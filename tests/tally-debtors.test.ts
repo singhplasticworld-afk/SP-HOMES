@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import {debtorHeaders,parseDelimited,rowsFromGrid,previewDebtors,identity,matchAccounts,type Debtor} from "../lib/tally-debtors";
+const sample:Debtor={company:"QA books",group:"SP HOMES Debtors",ledger:"QA Ledger",guid:"001-test",firm:"QA Firm",person:"QA person",address:"Road, Market\nCity",city:"Halol",pin:"001234",gstin:"",contact:"09876543210"};
+const grid=[debtorHeaders.slice(),Object.values(sample)];assert.deepEqual(rowsFromGrid(grid),[sample]);
+const csv=grid.map(row=>row.map(x=>'"'+x.replace(/"/g,'""')+'"').join(",")).join("\r\n");assert.deepEqual(rowsFromGrid(parseDelimited(csv)),[sample]);
+assert.equal(previewDebtors([sample],[])[0].status,"New");
+assert.equal(previewDebtors([{...sample,group:"Other group"}],[])[0].status,"Invalid");
+assert.equal(previewDebtors([sample,sample],[]).filter(x=>x.status==="Conflict").length,2);
+assert.equal(previewDebtors([sample],[{...sample,id:"old",importedAt:1}])[0].status,"Already imported");
+assert.equal(previewDebtors([{...sample,ledger:"Renamed ledger"}],[{...sample,id:"old",importedAt:1}])[0].status,"Conflict");
+assert.equal(previewDebtors([{...sample,person:"Changed"}],[{...sample,id:"old",importedAt:1}])[0].status,"Conflict");
+assert.equal(identity(sample).guid,"001-test");assert.equal(matchAccounts(sample,[{id:"A",firm:"QA FIRM",contact:"123",city:"Halol",username:"qa_firm",status:"active"}]).length,1);
+assert.throws(()=>rowsFromGrid([debtorHeaders.slice()]),/No ledger/);
+console.log("Tally template validation, quotes/multiline CSV, text identifiers, group restriction, duplicate checks and matching passed.");

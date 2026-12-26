@@ -1,0 +1,6 @@
+import {response} from "../../../lib/state-server";
+import {sameOrigin} from "../../../lib/distributor-auth";
+import {getActor} from "../../../lib/company-sales-server";
+import {readPhase2,writePhase2} from "../../../lib/company-phase2-server";
+export async function GET(req:Request){try{const actor=await getActor(req);if(!actor)return response({error:"Sign in required."},401);return response(await readPhase2(actor))}catch{return response({error:"Unable to load Phase 2."},503)}}
+export async function POST(req:Request){if(!sameOrigin(req))return response({error:"Invalid request origin."},403);try{const actor=await getActor(req);if(!actor)return response({error:"Sign in required."},401);const raw=await req.text();if(raw.length>100000)return response({error:"Request too large."},413);const a=JSON.parse(raw);if((a.action==="move"&&actor.mode==="employee")||(a.action==="review"&&actor.mode!=="admin")||(["expense","leave"].includes(a.action)&&actor.mode!=="employee"))return response({error:"Not permitted."},403);return response(await writePhase2(req,actor,a))}catch(e){const msg=e instanceof Error?e.message:"Unable to save.";return response({error:/D1_ERROR|SQLITE|R2_ERROR/i.test(msg)?"Unable to save. Contact Admin.":msg},400)}}

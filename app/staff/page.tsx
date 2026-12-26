@@ -1,0 +1,14 @@
+"use client";
+import {BrandLogo} from "../brand-logo";
+import {useEffect,useState} from "react";
+import Operations from "../operations-client";
+import type {Department} from "../../lib/staff-permissions";
+type Account={role:Department;username:string};
+export default function StaffPage(){
+ const [account,setAccount]=useState<Account|null>(null),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[username,setUsername]=useState(""),[password,setPassword]=useState(""),[error,setError]=useState("");
+ useEffect(()=>{fetch("/api/staff-auth",{cache:"no-store"}).then(async r=>{const d=await r.json() as any;if(!r.ok)throw Error(d.error);setAccount(d.account)}).catch(e=>setError(e.message)).finally(()=>setLoading(false))},[]);
+ async function login(e:React.FormEvent){e.preventDefault();setBusy(true);setError("");try{const r=await fetch("/api/staff-auth",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"login",username,password})});const d=await r.json() as any;if(!r.ok)throw Error(d.error);setPassword("");setAccount(d.account)}catch(e){setError(e instanceof Error?e.message:String(e))}finally{setBusy(false)}}
+ async function signOut(){setBusy(true);try{const r=await fetch("/api/staff-auth",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"logout"})});if(!r.ok)throw Error("Unable to sign out. Try again.");setAccount(null);setUsername("");setPassword("");}catch(e){setError(e instanceof Error?e.message:String(e))}finally{setBusy(false)}}
+ if(account)return <Operations key={account.role+"-"+account.username} department={account.role} staffName={account.username} staffLogout={signOut}/>;
+ return <div className="distributor"><div className="distHeader"><BrandLogo/><div><strong>SP HOMES</strong><small>Factory Department Portal</small></div></div><main className="distBody authBody"><section className="panel"><h1>Staff Login / स्टाफ लॉगिन</h1><p className="hint">Production or Packing: enter the ID and password supplied by your factory admin.</p>{error&&<p className="warning" role="alert">{error}</p>}{loading?<p>Checking login…</p>:<form onSubmit={login}><label>Department login ID<input required autoComplete="username" value={username} maxLength={40} onChange={e=>setUsername(e.target.value)}/></label><label>Password<input required type="password" autoComplete="current-password" value={password} maxLength={128} onChange={e=>setPassword(e.target.value)}/></label><button className="primary wide" disabled={busy}>{busy?"Signing in…":"Sign in / लॉगिन"}</button></form>}<div className="distActions" style={{marginTop:16}}><a className="secondary" href="/admin">Admin login</a><a className="secondary" href="/sales-order">Distributor login</a></div></section><footer>SP HOMES · Sachin Plastics</footer></main></div>
+}

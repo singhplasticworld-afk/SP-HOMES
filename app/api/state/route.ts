@@ -1,0 +1,31 @@
+import {apply} from "../../../lib/operations";
+import {response,getState,saveState,isOwner} from "../../../lib/state-server";
+import {getStaff} from "../../../lib/staff-auth";
+import {allowedStaffAction,departmentState} from "../../../lib/staff-permissions";
+import {sameOrigin,activeAccount} from "../../../lib/distributor-auth";
+const staffPortal=(req:Request)=>req.headers.get("x-sp-portal")==="staff";
+async function actor(req:Request){if(!staffPortal(req)&&(await isOwner(req)))return {owner:true as const};const staff=await getStaff(req);return staff?{owner:false as const,staff}:null}
+export async function GET(req:Request){try{const a=await actor(req);if(!a)return response({error:"Factory login required."},403);const {state,revision}=await getState();return response({revision,state:a.owner?state:departmentState(state,a.staff.role)})}catch{return response({error:"Database unavailable. Try again."},503)}}
+export async function POST(req:Request){
+ if(!sameOrigin(req))return response({error:"Invalid request origin."},403);
+ try{
+ const a=await actor(req);if(!a)return response({error:"Factory login required."},403);
+ const action=await req.json() as any;
+ if(!a.owner&&!allowedStaffAction(a.staff.role,action))return response({error:"This action is restricted to authorized departments / Admin."},403);
+ const {revision,state}=await getState(),view=(s:typeof state)=>a.owner?s:departmentState(s,a.staff.role);
+ if(action.revision!==revision)return response({error:"Data changed on another device. Refresh and retry.",revision,state:view(state)},409);
+ const previousIds=new Set(state.logs.map(l=>l.id));
+ const submitted={...action,...(!a.owner?{enteredBy:a.staff.username}:{}),...(action.type==="production"?{processCaptureRequired:true}:{})};
+ const orderAction=action.type==="order"||action.type==="orderBatch";
+ const selected=orderAction&&action.distributorId?await activeAccount(String(action.distributorId)):null;
+ if(orderAction&&action.distributorId&&!selected)return response({error:"Distributor is no longer active. Select an active distributor."},400);
+ const previousOrders=selected?new Set(state.orders.map(x=>x.id)):null;
+ // Always allocate on the server, including requests from older app versions.
+ const normalized={...submitted,...(orderAction?{ref:undefined}:{}),...(selected?{party:selected.firm,contact:selected.contact,city:selected.city}:{})};
+ const next=apply(state,normalized);
+ if(selected&&previousOrders)for(const o of next.orders)if(!previousOrders.has(o.id))o.submitter="distributor:"+selected.id;
+ if(!a.owner)for(const l of next.logs)if(!previousIds.has(l.id)){l.enteredBy=a.staff.username;l.department=a.staff.role;}
+ if(!await saveState(next,revision))return response({error:"Data changed on another device. Refresh and retry."},409);
+ return response({revision:revision+1,state:view(next),...(orderAction?{orderRef:next.orders[0].ref}:{})});
+ }catch(e){return response({error:e instanceof Error?e.message:"Unable to save"},400)}
+}

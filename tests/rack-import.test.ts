@@ -1,0 +1,31 @@
+import assert from "node:assert/strict";
+import {initial,normalize} from "../lib/operations";
+import {mappedRack} from "../lib/manufacturing";
+import {applyRackImport} from "../lib/rack-import";
+import {rackImportRows} from "../lib/rack-import-data";
+const original=normalize(initial());
+original.stock.push({code:rackImportRows[0][0],color:rackImportRows[0][1],pcs:200,rack:"A-01"});
+original.loose.push({code:rackImportRows[0][0],color:rackImportRows[0][1],pcs:12});
+original.manufacturing!.locations.push({id:JSON.stringify([rackImportRows[0][0],rackImportRows[0][1]]),sku:rackImportRows[0][0],color:rackImportRows[0][1],rack:"A-01",note:"preserved"});
+original.manufacturing!.locations.push({id:"unrelated",sku:"OTHER",color:"Other",rack:"A-02"});
+const snapshot=structuredClone(original),updated=applyRackImport(original);
+assert.deepEqual(original,snapshot);
+assert.equal(updated.rackMappingImport?.assignments,251);
+assert.equal(updated.rackMappingImport?.items,48);
+assert.equal(updated.rackMappingImport?.rackCodes,130);
+for(const [code,color,rack] of rackImportRows){
+ assert.equal(mappedRack(updated,code,color),rack);
+ assert.ok(updated.racks.includes(rack));
+ assert.ok(updated.colors.includes(color));
+ assert.ok(updated.products.find(p=>p.code===code)?.colors.includes(color));
+}
+for(const key of ["stock","loose","orders","logs","dispatch","productionPlans","materials","stockTakes","attendanceEmployees","attendanceRecords"] as const)assert.deepEqual(updated[key],original[key]);
+assert.equal(updated.manufacturing!.locations[0].note,"preserved");
+assert.deepEqual(updated.manufacturing!.locations[1],original.manufacturing!.locations[1]);
+assert.equal(applyRackImport(updated),updated);
+const missing=structuredClone(original);
+missing.products=missing.products.filter(p=>p.code!==rackImportRows[0][0]);
+const before=structuredClone(missing);
+assert.throws(()=>applyRackImport(missing),/Missing or ambiguous/);
+assert.deepEqual(missing,before);
+console.log("Rack import: 251 mappings, 48 items, 130 racks; stock preserved, idempotent, atomic preflight passed.");
