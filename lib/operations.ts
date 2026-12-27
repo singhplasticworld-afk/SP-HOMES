@@ -71,6 +71,7 @@ export function apply(s:State,a:Entry){
   const dealerRate=a.dealerRate===""||a.dealerRate==null?undefined:Number(a.dealerRate);
   ensure(dealerRate===undefined||(Number.isFinite(dealerRate)&&dealerRate>0&&dealerRate<=10000000&&Math.abs(dealerRate*100-Math.round(dealerRate*100))<1e-6),"Enter a valid dealer rate (GST inclusive)");
   const old=s.products.find(x=>x.code===code);
+  ensure(!Object.hasOwn(a,"photoId")||a.photoId===null||(typeof a.photoId==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(a.photoId)),"Upload a valid product photo.");
   ensure(a.editing===true?!!old:!old,a.editing===true?"Product no longer exists. Reload the product list.":"Product code already exists. Use Edit to change it.");
   ensure(code.length<=60&&name.length<=150&&category.length<=100,"Product code, name or category is too long.");
   const confirmed=old?.colorApplicabilityConfirmed===true||a.colorApplicabilityConfirmed===true;
@@ -79,6 +80,7 @@ export function apply(s:State,a:Entry){
   ensure(!(s.primaryDiscounts?.deadStock||[]).some(r=>r.code===code&&!c.includes(r.color)),"Remove the dead-stock offer in Discount Management before removing its colour.");
   if(old){if(activePlans(s,code).length)ensure(old.pack===pack&&old.colors.every((x:string)=>c.includes(x)),"Complete or cancel active production plans before changing pack size or removing colours");if(old.assemblyBom?.length)validateBom(s,{...old,colors:c},old.assemblyBom);if(old.innerStandard)validateInnerStandard(pack,c,old.innerStandard);const used=[...s.stock,...s.loose,...s.orders].filter(x=>x.code===code);ensure(used.every(x=>!old.colors.includes(x.color)||c.includes(x.color)),"Cannot remove a colour with stock/order history");Object.assign(old,{name,category,pack,min,minBdl,colors:c,minByColorBdl:Object.fromEntries(Object.entries(old.minByColorBdl||{}).filter(([color])=>c.includes(color))),minByColor:Object.fromEntries(Object.entries(old.minByColorBdl||{}).filter(([color])=>c.includes(color)).map(([color,n])=>[color,Number(n)*pack])),verified:true,...(confirmed?{colorApplicabilityConfirmed:true}:{}),...(dealerRate!==undefined?{dealerRate}:{})})}else s.products.push({code,name,category,pack,min,minBdl,minByColorBdl:{},minByColor:{},colors:c,verified:true,...(confirmed?{colorApplicabilityConfirmed:true}:{}),...(dealerRate!==undefined?{dealerRate}:{})});
   if(Object.hasOwn(a,"stdWeightG")){const weight=enteredWeight;const product=s.products.find(x=>x.code===code)!;if(weight===undefined)delete product.stdWeightG;else product.stdWeightG=weight;}
+  if(Object.hasOwn(a,"photoId"))s.products.find(x=>x.code===code)!.photoId=a.photoId;
   break;
  }
  case "manufacturingMaster":{saveManufacturing(s,a);break;}

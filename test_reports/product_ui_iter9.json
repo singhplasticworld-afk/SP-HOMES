@@ -1,0 +1,129 @@
+{
+  "checks": {
+    "one live admin login": true,
+    "real state and discount APIs accessible": true,
+    "admin-add-product touch target": true,
+    "admin-manage-products touch target": true,
+    "admin-manage-discounts touch target": true,
+    "dashboard 390px document no overflow": true,
+    "dashboard 320px document no overflow": true,
+    "code uppercases": true,
+    "product text/rate/pack inputs editable": true,
+    "search/select product colour": true,
+    "optional section expands": true,
+    "optional weight and minimum work": true,
+    "duplicate warning visible": true,
+    "product form 390px document no overflow": true,
+    "product form 390px dialog no overflow": true,
+    "product form 320px document no overflow": true,
+    "product form 320px dialog no overflow": true,
+    "manage products shortcut opens master": true,
+    "product master 390px document no overflow": true,
+    "product master 320px document no overflow": true,
+    "dead stock editor opens": true,
+    "only selected SKU colours offered": true,
+    "multiple checkboxes selected": true,
+    "aggregate selected stock agrees with real API": true,
+    "select all": true,
+    "clear selection": true,
+    "no selection rejected atomically": true,
+    "client rejects percent ''": true,
+    "client rejects percent '0'": true,
+    "client rejects percent '-1'": true,
+    "client rejects percent '101'": true,
+    "two-colour draft uses same percentage": true,
+    "draft notice and unsaved master": true,
+    "per-colour edit and pause": true,
+    "unpause": true,
+    "existing replacement count": true,
+    "replacement blocked without explicit consent": true,
+    "confirmed replace once and reactivate": true,
+    "replacement retains every unrelated rule": true,
+    "whole item selects all current colours": true,
+    "whole item future-colour explanation": true,
+    "switch to selected retains all choices": true,
+    "deselect after whole item works": true,
+    "whole item stock aggregate": true,
+    "SKU switch clears choices scope and consent": true,
+    "new SKU only valid colours": true,
+    "SKU switch never retains prior replacement consent": true,
+    "percentage change clears replacement consent": true,
+    "whole item creates one active rule per current colour": true,
+    "dead stock editor 390px document no overflow": true,
+    "dead stock editor 320px document no overflow": true,
+    "dead-stock-add touch target": true,
+    "dead-stock-product touch target": true,
+    "dead-stock-percent touch target": true,
+    "dead-stock-scope-colors touch target": true,
+    "dead-stock-scope-item touch target": true,
+    "dead-stock-select-all touch target": true,
+    "dead-stock-clear-colors touch target": true,
+    "discount-save-top touch target": true,
+    "discount-save-bottom touch target": true,
+    "390px colour label touch targets": true,
+    "320px colour label touch targets": true,
+    "mode select and Apply never submit outer form": true,
+    "Enter does not submit outer form": true,
+    "remove unsaved offer": true,
+    "live business state/settings unchanged": true,
+    "no uncaught page errors": true
+  },
+  "failures": [],
+  "page_errors": [],
+  "sizes": {
+    "dead-stock-add": {
+      "x": 39,
+      "y": 1437.875,
+      "width": 312,
+      "height": 48
+    },
+    "dead-stock-product": {
+      "x": 39,
+      "y": 335.875,
+      "width": 312,
+      "height": 48
+    },
+    "dead-stock-percent": {
+      "x": 39,
+      "y": 1196.875,
+      "width": 312,
+      "height": 48
+    },
+    "dead-stock-scope-colors": {
+      "x": 39,
+      "y": 397.875,
+      "width": 152,
+      "height": 48
+    },
+    "dead-stock-scope-item": {
+      "x": 199,
+      "y": 397.875,
+      "width": 152,
+      "height": 48
+    },
+    "dead-stock-select-all": {
+      "x": 39,
+      "y": 532.875,
+      "width": 152,
+      "height": 48
+    },
+    "dead-stock-clear-colors": {
+      "x": 199,
+      "y": 532.875,
+      "width": 152,
+      "height": 48
+    },
+    "discount-save-top": {
+      "x": 26,
+      "y": -817.40625,
+      "width": 338,
+      "height": 46
+    },
+    "discount-save-bottom": {
+      "x": 133.421875,
+      "y": 4228.875,
+      "width": 230.578125,
+      "height": 46
+    }
+  }
+}

@@ -1,6 +1,6 @@
 import {allocateSalesOrderRef} from "../../../lib/sales-order-number";
 import {apply,type Entry} from "../../../lib/operations";
-import {productPhotos} from "../../../lib/product-photos";
+import {productPhoto} from "../../../lib/product-photo-source";
 import {response,getState,saveState,isOwner} from "../../../lib/state-server";
 import {distributor,sameOrigin,activeAccount,publicOrderAccount} from "../../../lib/distributor-auth";
 import {primaryPolicy,priceNewPrimaryOrder,primaryTotals} from "../../../lib/primary-discounts";
@@ -19,7 +19,7 @@ export async function GET(req:Request){
    const items=own.filter(x=>x.ref===ref),t=primaryTotals(items);
    return {ref,date:items[0].date,bdl:items.reduce((s,x)=>s+x.pcs/x.packedAt,0),grossPaise:t.grossPaise,lines:items.length,...(items.some(x=>x.discount)?{discountPaise:t.distributorDiscountPaise+t.itemDiscountPaise+t.deadStockDiscountPaise+t.freightDiscountPaise+t.cashDiscountPaise}:{})};
   });
-  return response({history,distributorDetails:selected?publicOrderAccount(selected):null,discountPolicy:primaryPolicy(state.primaryDiscounts,selected?.id),products:state.products.map(({code,name,category,pack,colors,dealerRate})=>({code,name,category,pack,colors,dealerRate,...productPhotos[code]}))});
+  return response({history,distributorDetails:selected?publicOrderAccount(selected):null,discountPolicy:primaryPolicy(state.primaryDiscounts,selected?.id),products:state.products.map(({code,name,category,pack,colors,dealerRate,photoId})=>({code,name,category,pack,colors,dealerRate,...productPhoto({code,photoId})}))});
  }catch{return response({error:"Unable to load product list."},503)}
 }
 export async function POST(req:Request){

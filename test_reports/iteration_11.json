@@ -1,0 +1,53 @@
+{
+  "summary": "Critical photo persistence fix verified in actual disposable D1 worker routes. Build/typecheck and all nine regression suites pass, including extended catalogue and structural-image checks. One settled live login completed genuine managed upload/preview/replace/remove-draft checks without business writes; no functional failures observed in executed flows.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": [], "react_native_issues": []},
+  "test_report_links": [
+    "/app/test_reports/build_iter11.log",
+    "/app/test_reports/typecheck_iter11.log",
+    "/app/test_reports/pytest/photos_iter11.xml",
+    "/app/test_reports/pytest/photos_iter11.log",
+    "/app/test_reports/product_photo_ui_iter11.json",
+    "/app/test_reports/product_photo_ui_iter11.log",
+    "/app/test_reports/product_photo_iter11.jpg",
+    "/app/test_reports/lint_photo_feature_iter11.log",
+    "/app/test_reports/lint_photos_iter11.log",
+    "/app/test_reports/client_secret_names_iter11.log",
+    "/app/tests/product-photos.test.ts",
+    "/app/tests/product-photos-api.mts",
+    "/app/tests/e2e_product_photos_iter10.py",
+    "/app/backend/tests/test_product_photos_regression.py"
+  ],
+  "action_items": [
+    "No release-blocking defect reproduced. Optional remaining validation: live saved-product image reload/edit/catalogue E2E using an explicitly disposable business product; deliberately not performed on live records.",
+    "Remaining optional cases: browser cancellation/unmount, delayed transport failure, PNG/WebP browser compression/transparency/1600px resize/10MB boundary, live provider-path-to-D1 equality and production-deployment cache headers.",
+    "Broader lint invocation fails on operations/test any and prefer-const debt (24 errors); focused photo implementation lint passes with one no-img-element warning. No functionality edits made."
+  ],
+  "critical_code_review_comments": [
+    "lib/operations.ts now assigns a.photoId only when Object.hasOwn(a,photoId). Actual worker Create->GET, Edit->GET, changed-ID replacement, omitted-ID preservation, null removal, explicit-null creation, stale409 and invalid/deleted/foreign-owner ID rejection pass.",
+    "Actual distributor, company-employee and SFA-salesman catalogue GETs reflect uploaded ID, replacement ID and removal. Staff/distributor/company/SFA conditional image access passes while attached, rejects unattached images; anonymous conditional request rejects before304. Admin source wiring verified statically plus pure productPhoto resolution, not a rendered saved-image admin catalogue E2E.",
+    "Worker304 itself returns Cache-Control private and Vary Cookie after authorization. Live authenticated GET/304 passes; preview's private-or-stricter-no-store policy accepted, never public. Production cache parity not tested.",
+    "New genuine pixel-encoded 3x2 JPEG/PNG/WebP fixtures return exact positive dimensions. Truncation rejects; JPEG-shaped24-byte corruption and truncated PNG/WebP return HTTP415. Zero and over40MP PNG dimensions reject. This is bounded structural validation, NOT a full pixel decoder or proof every corrupt body rejects. Client code decodes/re-encodes JPEG; live JPEG decode/re-encode works.",
+    "uploadErrorMessage(413) returns size-specific smaller-image advice; regression checks helper behavior and ProductPhotoField's null JSON parse fallback wiring. Did not fabricate a browser413 via route interception or make another oversized live upload in this iteration.",
+    "Build and final typecheck exit0; final nine-suite pytest run passes in6.22s. Older pricing/bulk discount regressions pass unchanged. No new application image dependency installed; Pillow already installed in test venv generated fixture assets only.",
+    "Live existing script reports28 PASS assertions and zero failures/page errors: two real managed uploads, authenticated image render, replacement, failed local decode retaining prior preview, Save disabled during upload, remove draft,390/320px no overflow and >=44px action targets, unchanged business state/discount snapshots and anonymous read denial after logout.",
+    "No storage/database/auth API MOCKED. Isolated metadata rows use TEST_fixture_not_uploaded paths and are not represented as managed uploads; real managed uploads were exercised separately live. No key/.env inspected or credentials/cookies printed. Client build has zero EMERGENT_STORAGE_KEY or INTEGRATION_PROXY_URL name matches; secret-value scan intentionally not performed.",
+    "Actual application is Vinext/Vite/Cloudflare D1 web, not Expo; native runtime checks are inapplicable. Broader lint returned24 errors including pre-existing operations/API-test any/prefer-const and new test assertions using the same any pattern; focused photo-source/validator/client lint has zero errors and one img warning."
+  ],
+  "updated_files": [
+    "/app/tests/product-photos-api.mts",
+    "/app/tests/product-photos.test.ts",
+    "/app/tests/create_product_photo_fixtures.py",
+    "/app/tests/fixtures/product-photos/TEST_real.jpg",
+    "/app/tests/fixtures/product-photos/TEST_real.png",
+    "/app/tests/fixtures/product-photos/TEST_real.webp",
+    "/app/auth_testing.md",
+    "/app/test_reports/iteration_11.json"
+  ],
+  "success_rate": {"backend": "100%:9/9 regression suites", "frontend": "100% of executed live assertions; saved-product live E2E not executed"},
+  "seed_data_creation": "No live product/order/stock/discount/account changes. TEST_P1 untouched. Two real private unattached photo objects remain (no delete API):366ad019-b130-415c-8523-46a81c3b66a0 and fcee9b64-e85f-43c1-b167-09c376785265. One live session logged out. All D1 fixture data and the isolated ST01 fallback-removal mutation existed only in disposable Miniflare databases destroyed at teardown.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Iteration11 supersedes iteration10 persistence/cache findings. Read auth_testing.md and credentials before auth; avoid unnecessary logins. Rebuild before actual-worker tests. Reused e2e_product_photos_iter10.py as requested: it overwrote its named iter10 JSON/screenshot artifacts, then copied current results to iter11 paths. No public Save writes. All reviewer application-source changes: none. Tests/docs/fixtures only.",
+  "rca_of_issue": "Prior failure was a validated but discarded photoId in apply's product branch. Main-agent line83 assignment resolves create/edit/null persistence while Object.hasOwn preserves omission. Retest directly verifies worker writes/readback and catalogue projections. Prior non-JSON413 generic-copy defect is resolved by helper fallback wiring; prior strict-private cache failure was preview enforcing stronger no-store, not a shared-cache leak."
+}

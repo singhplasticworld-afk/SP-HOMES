@@ -1,4 +1,4 @@
-# Live read-only mobile review: one login, only unsaved form changes, own session logout.
+# Maintained iteration-9 regression (legacy filename retained): one login, unsaved drafts only.
 import asyncio
 import json
 import os
@@ -107,42 +107,115 @@ async def main():
             check('dead stock editor opens', await page.get_by_test_id('dead-stock-editor').is_visible())
             if not master_before['data']['settings']['enabled']:
                 check('disabled draft explanation visible', await page.get_by_test_id('dead-stock-disabled-notice').is_visible())
-            product = next(p for p in master_before['data']['products'] if p['colors'])
+            writes = []
+            page.on('request', lambda r: writes.append(r.url) if r.method != 'GET' and '/api/primary-discounts' in r.url else None)
+            product = next(p for p in master_before['data']['products'] if len(p['colors']) >= 3)
+            other_product = next(p for p in master_before['data']['products'] if p['code'] != product['code'] and p['colors'])
+            async def draft_rules():
+                return await page.evaluate('''() => Array.from(document.querySelectorAll('[data-testid^="dead-stock-rule-title-"]')).map(e=>{
+                    const i=e.dataset.testid.split('-').pop();
+                    return {title:e.querySelector('b').textContent, percent:document.querySelector(`[data-testid="dead-stock-rule-percent-${i}"]`).value, enabled:document.querySelector(`[data-testid="dead-stock-rule-enabled-${i}"]`).checked};
+                })''')
+            def title(color):
+                return product['code']+' · '+color
+            def rule_index(rules, color):
+                return next(i for i,r in enumerate(rules) if r['title'] == title(color))
             await page.get_by_test_id('dead-stock-product').select_option(product['code'])
-            await page.get_by_test_id('dead-stock-color').select_option(product['colors'][0])
-            options = await page.get_by_test_id('dead-stock-color').locator('option').all_text_contents()
-            check('only selected SKU colours offered', options[1:] == product['colors'])
-            current_stock = product['stockByColor'][product['colors'][0]]
+            labels = await page.locator('[data-testid^="dead-stock-color-label-"]').all_text_contents()
+            check('only selected SKU colours offered', len(labels) == len(product['colors']) and all(labels[i].startswith(c) for i,c in enumerate(product['colors'])))
+            for i in [0,1]:
+                await page.get_by_test_id('dead-stock-color-choice-'+str(i)).check(force=True)
+            check('multiple checkboxes selected', '2 / '+str(len(product['colors'])) in await page.get_by_test_id('dead-stock-selection-count').inner_text())
+            current_stock = sum(product['stockByColor'].get(c,0) for c in product['colors'][:2])
             stock_text = await page.get_by_test_id('dead-stock-current-stock').inner_text()
-            check('current stock agrees with real API', str(current_stock) == re.search(r'Finished stock: ([\d,]+)', stock_text).group(1).replace(',', ''))
+            check('aggregate selected stock agrees with real API', str(current_stock) == re.search(r'Selected finished stock: ([\d,]+)', stock_text).group(1).replace(',', ''))
+            await page.get_by_test_id('dead-stock-select-all').click(force=True)
+            check('select all', await page.locator('[data-testid^="dead-stock-color-choice-"]:checked').count() == len(product['colors']))
+            await page.get_by_test_id('dead-stock-clear-colors').click(force=True)
+            check('clear selection', await page.locator('[data-testid^="dead-stock-color-choice-"]:checked').count() == 0)
+            await page.get_by_test_id('dead-stock-percent').fill('15')
+            before_invalid = await draft_rules()
+            await page.get_by_test_id('dead-stock-add').click(force=True)
+            check('no selection rejected atomically', await page.get_by_test_id('dead-stock-add-error').is_visible() and await draft_rules() == before_invalid)
+            for i in [0,1]:
+                await page.get_by_test_id('dead-stock-color-choice-'+str(i)).check(force=True)
             for value in ['', '0', '-1', '101']:
                 await page.get_by_test_id('dead-stock-percent').fill(value)
                 await page.get_by_test_id('dead-stock-add').click(force=True)
-                check('client rejects percent '+repr(value), await page.get_by_test_id('dead-stock-add-error').is_visible())
-            count_before = await page.locator('[data-testid^="dead-stock-rule-percent-"]').count()
-            await page.get_by_test_id('dead-stock-percent').fill('20')
-            await page.get_by_test_id('dead-stock-add').click(force=True)
-            rule_id = str(count_before)
-            await page.get_by_test_id('dead-stock-rule-percent-'+rule_id).wait_for()
-            check('add unsaved offer', await page.get_by_test_id('dead-stock-rule-percent-'+rule_id).input_value() == '20')
-            await page.get_by_test_id('dead-stock-color').select_option(product['colors'][0])
+                check('client rejects percent '+repr(value), await page.get_by_test_id('dead-stock-add-error').is_visible() and await draft_rules() == before_invalid)
             await page.get_by_test_id('dead-stock-percent').fill('15')
+            if await page.get_by_test_id('dead-stock-replace-existing').count():
+                await page.get_by_test_id('dead-stock-replace-existing').check(force=True)
             await page.get_by_test_id('dead-stock-add').click(force=True)
-            check('client rejects duplicate SKU colour', 'Only one' in await page.get_by_test_id('dead-stock-add-error').inner_text())
+            batch = await draft_rules()
+            check('two-colour draft uses same percentage', all(batch[rule_index(batch,c)]['percent'] == '15' for c in product['colors'][:2]))
+            check('draft notice and unsaved master', '2 colours' in await page.get_by_test_id('dead-stock-batch-notice').inner_text() and 'Unsaved' in await page.get_by_test_id('discount-save-status').inner_text())
+            rule_id = str(rule_index(batch,product['colors'][0]))
             await page.get_by_test_id('dead-stock-rule-percent-'+rule_id).fill('25')
             await page.get_by_test_id('dead-stock-rule-enabled-'+rule_id).uncheck(force=True)
-            check('edit percent and pause', await page.get_by_test_id('dead-stock-rule-percent-'+rule_id).input_value() == '25' and not await page.get_by_test_id('dead-stock-rule-enabled-'+rule_id).is_checked())
+            check('per-colour edit and pause', await page.get_by_test_id('dead-stock-rule-percent-'+rule_id).input_value() == '25' and not await page.get_by_test_id('dead-stock-rule-enabled-'+rule_id).is_checked())
             await page.get_by_test_id('dead-stock-rule-enabled-'+rule_id).check(force=True)
             check('unpause', await page.get_by_test_id('dead-stock-rule-enabled-'+rule_id).is_checked())
+            await page.get_by_test_id('dead-stock-rule-enabled-'+rule_id).uncheck(force=True)
+            for i in [0,1]:
+                await page.get_by_test_id('dead-stock-color-choice-'+str(i)).check(force=True)
+            await page.get_by_test_id('dead-stock-percent').fill('18')
+            before_replace = await draft_rules()
+            check('existing replacement count', '2 existing offers' in await page.get_by_test_id('dead-stock-batch-preview').inner_text())
+            await page.get_by_test_id('dead-stock-add').click(force=True)
+            check('replacement blocked without explicit consent', 'Confirm replacing' in await page.get_by_test_id('dead-stock-add-error').inner_text() and await draft_rules() == before_replace)
+            await page.get_by_test_id('dead-stock-replace-existing').check(force=True)
+            await page.get_by_test_id('dead-stock-add').click(force=True)
+            replaced = await draft_rules()
+            check('confirmed replace once and reactivate', len(replaced) == len(before_replace) and all(replaced[rule_index(replaced,c)]['percent'] == '18' and replaced[rule_index(replaced,c)]['enabled'] for c in product['colors'][:2]))
+            selected_titles = [title(c) for c in product['colors'][:2]]
+            check('replacement retains every unrelated rule', [r for r in replaced if r['title'] not in selected_titles] == [r for r in before_replace if r['title'] not in selected_titles])
+            await page.get_by_test_id('dead-stock-scope-item').click(force=True)
+            check('whole item selects all current colours', await page.locator('[data-testid^="dead-stock-color-choice-"]:checked').count() == len(product['colors']) and 'Whole item:' in await page.get_by_test_id('dead-stock-selection-count').inner_text())
+            check('whole item future-colour explanation', 'later need a new offer' in await page.get_by_test_id('dead-stock-scope-help').inner_text())
+            await page.get_by_test_id('dead-stock-scope-colors').click(force=True)
+            check('switch to selected retains all choices', await page.locator('[data-testid^="dead-stock-color-choice-"]:checked').count() == len(product['colors']))
+            await page.get_by_test_id('dead-stock-color-choice-0').uncheck(force=True)
+            check('deselect after whole item works', await page.locator('[data-testid^="dead-stock-color-choice-"]:checked').count() == len(product['colors'])-1)
+            await page.get_by_test_id('dead-stock-scope-item').click(force=True)
+            stock_text = await page.get_by_test_id('dead-stock-current-stock').inner_text()
+            check('whole item stock aggregate', str(sum(product['stockByColor'].get(c,0) for c in product['colors'])) == re.search(r'Selected finished stock: ([\d,]+)', stock_text).group(1).replace(',', ''))
+            await page.get_by_test_id('dead-stock-replace-existing').check(force=True)
+            await page.get_by_test_id('dead-stock-product').select_option(other_product['code'])
+            check('SKU switch clears choices scope and consent', await page.locator('[data-testid^="dead-stock-color-choice-"]:checked').count() == 0 and await page.get_by_test_id('dead-stock-scope-colors').get_attribute('aria-pressed') == 'true' and await page.get_by_test_id('dead-stock-replace-existing').count() == 0)
+            check('new SKU only valid colours', await page.locator('[data-testid^="dead-stock-color-choice-"]').count() == len(other_product['colors']))
+            await page.get_by_test_id('dead-stock-product').select_option(product['code'])
+            await page.get_by_test_id('dead-stock-scope-item').click(force=True)
+            await page.get_by_test_id('dead-stock-percent').fill('20')
+            check('SKU switch never retains prior replacement consent', not await page.get_by_test_id('dead-stock-replace-existing').is_checked())
+            await page.get_by_test_id('dead-stock-replace-existing').check(force=True)
+            await page.get_by_test_id('dead-stock-percent').fill('21')
+            check('percentage change clears replacement consent', not await page.get_by_test_id('dead-stock-replace-existing').is_checked())
+            await page.get_by_test_id('dead-stock-replace-existing').check(force=True)
+            await page.get_by_test_id('dead-stock-add').click(force=True)
+            whole_draft = await draft_rules()
+            check('whole item creates one active rule per current colour', all(whole_draft[rule_index(whole_draft,c)]['percent'] == '21' and whole_draft[rule_index(whole_draft,c)]['enabled'] for c in product['colors']) and len({r['title'] for r in whole_draft}) == len(whole_draft))
             await layout('dead stock editor')
-            await page.get_by_test_id('dead-stock-rule-'+rule_id).scroll_into_view_if_needed()
-            await page.screenshot(path=str(OUT/'dead_stock_offer_iter8.jpg'), quality=40, full_page=False)
-            for tid in ['dead-stock-add', 'dead-stock-product', 'dead-stock-color', 'dead-stock-percent', 'discount-save-top', 'discount-save-bottom']:
+            await page.get_by_test_id('dead-stock-scope-item').click(force=True)
+            await page.get_by_test_id('dead-stock-selection-count').scroll_into_view_if_needed()
+            await page.screenshot(path=str(OUT/'dead_stock_batch_iter9.jpg'), quality=40, full_page=False)
+            await page.get_by_test_id('dead-stock-scope-colors').click(force=True)
+            for tid in ['dead-stock-add', 'dead-stock-product', 'dead-stock-percent', 'dead-stock-scope-colors', 'dead-stock-scope-item', 'dead-stock-select-all', 'dead-stock-clear-colors', 'discount-save-top', 'discount-save-bottom']:
                 box = await page.get_by_test_id(tid).bounding_box()
                 sizes[tid] = box
                 check(tid+' touch target', box['width'] >= 44 and box['height'] >= 44)
+            for width in [390,320]:
+                await page.set_viewport_size({'width':width,'height':844})
+                boxes = await page.locator('[data-testid^="dead-stock-color-choice-"]').evaluate_all('(es)=>es.map(e=>{const r=e.closest("label").getBoundingClientRect();return {width:r.width,height:r.height}})')
+                check(f'{width}px colour label touch targets', all(b['width']>=44 and b['height']>=44 for b in boxes))
+            check('mode select and Apply never submit outer form', not writes)
+            await page.get_by_test_id('dead-stock-percent').fill('22')
+            await page.get_by_test_id('dead-stock-percent').press('Enter')
+            await page.wait_for_timeout(200)
+            check('Enter does not submit outer form', not writes)
+            count_before = len(whole_draft)
             await page.get_by_test_id('dead-stock-rule-remove-'+rule_id).click(force=True)
-            check('remove unsaved offer', await page.locator('[data-testid^="dead-stock-rule-percent-"]').count() == count_before)
+            check('remove unsaved offer', await page.locator('[data-testid^="dead-stock-rule-percent-"]').count() == count_before-1)
             state_after, master_after = await api('/api/state'), await api('/api/primary-discounts')
             check('live business state/settings unchanged', state_before['data'] == state_after['data'] and master_before['data'] == master_after['data'])
             error_text = await page.evaluate('''() => {
@@ -158,7 +231,7 @@ async def main():
         finally:
             if any(c['name'] == 'sp_admin' for c in await page.context.cookies()):
                 await api('/api/admin-auth', 'POST', {'action': 'logout'})
-            (OUT/'product_ui_iter8.json').write_text(json.dumps({'checks': results, 'failures': failures, 'page_errors': errors, 'sizes': sizes}, indent=2))
+            (OUT/'product_ui_iter9.json').write_text(json.dumps({'checks': results, 'failures': failures, 'page_errors': errors, 'sizes': sizes}, indent=2))
             await browser.close()
 
 if __name__ == '__main__':

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "f6951d60-e398-4f35-9018-f95337bf44d5",
+    "status": 200,
+    "headers": {
+      "Content-Type": "image/jpeg",
+      "X-Content-Type-Options": "nosniff",
+      "Cache-Control": "no-store, no-cache, must-revalidate",
+      "ETag": "\"f6951d60-e398-4f35-9018-f95337bf44d5\"",
+      "Vary": "Cookie, RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch, Next-Url, X-Vinext-Interception-Context, X-Vinext-Mounted-Slots, X-Vinext-Rsc-Render-Mode"
+    },
+    "size": 4597
+  },
+  {
+    "id": "880ba494-8239-47e3-a5e3-f5cdfbdc96e2",
+    "status": 200,
+    "headers": {
+      "Content-Type": "image/jpeg",
+      "X-Content-Type-Options": "nosniff",
+      "Cache-Control": "no-store, no-cache, must-revalidate",
+      "ETag": "\"880ba494-8239-47e3-a5e3-f5cdfbdc96e2\"",
+      "Vary": "Cookie, RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch, Next-Url, X-Vinext-Interception-Context, X-Vinext-Mounted-Slots, X-Vinext-Rsc-Render-Mode"
+    },
+    "size": 4597
+  },
+  {
+    "case": "empty",
+    "status": 413,
+    "expected": 413,
+    "error": "Photo must be non-empty and 5 MB or smaller."
+  },
+  {
+    "case": "SVG",
+    "status": 415,
+    "expected": 415,
+    "error": "Choose a valid JPG, PNG or WebP photo. Other files are not supported."
+  },
+  {
+    "case": "bad magic",
+    "status": 415,
+    "expected": 415,
+    "error": "Choose a valid JPG, PNG or WebP photo. Other files are not supported."
+  },
+  {
+    "failure": "Expecting value: line 1 column 1 (char 0)"
+  }
+]

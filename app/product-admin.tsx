@@ -2,6 +2,7 @@
 import {useState} from "react";
 import type {Entry} from "../lib/operations";
 import styles from "./product-management.module.css";
+import ProductPhotoField from "./product-photo-field";
 
 export function AdminMasterShortcuts({add,manage,discounts}:{add:()=>void;manage:()=>void;discounts:()=>void}){
  return <section className={`panel ${styles.controls}`} data-testid="admin-product-controls">
@@ -14,11 +15,12 @@ export function AdminMasterShortcuts({add,manage,discounts}:{add:()=>void;manage
  </section>;
 }
 
-export function ProductMasterFields({value,colors,products,onChange}:{value:Entry;colors:string[];products:Entry[];onChange:(key:string,value:unknown)=>void}){
+export function ProductMasterFields({value,colors,products,onChange,busy,onPhotoBusy}:{value:Entry;colors:string[];products:Entry[];onChange:(key:string,value:unknown)=>void;busy:boolean;onPhotoBusy:(busy:boolean)=>void}){
  const [search,setSearch]=useState("");
  const chosen:string[]=value.colors||[];
  const duplicate=!value.editing&&products.some(p=>p.code===String(value.code||"").trim().toUpperCase());
  return <div className={styles.fields} data-testid="product-master-fields">
+  <ProductPhotoField code={value.code||""} photoId={value.photoId} onChange={id=>onChange("photoId",id)} busy={busy} onBusy={onPhotoBusy}/>
   <label>Product code / SKU<input data-testid="product-code" required maxLength={60} readOnly={!!value.editing} autoCapitalize="characters" value={value.code||""} onChange={e=>onChange("code",e.target.value.toUpperCase())}/></label>
   {value.editing&&<p className={styles.muted} data-testid="product-code-note">The code stays fixed so stock and order history remain linked.</p>}
   {duplicate&&<p className="warning" role="alert" data-testid="product-duplicate-warning">This code already exists. Cancel and use Edit on the existing product.</p>}

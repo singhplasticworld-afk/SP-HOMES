@@ -1,8 +1,28 @@
 # SP HOMES preview authentication regression
 
+## Product photo critical-fix verification (iteration 11, supersedes iteration 10)
+
+Persistence now passes disposable actual-D1 create/GET, edit/GET, replacement-ID, omission, explicit null create/removal, distributor/company/SFA catalogue propagation and authorized private conditional304 checks. Structural parser tests use genuine 3x2 JPEG/PNG/WebP fixtures; JPEG-shaped corruption and truncated PNG/WebP reject with415. The parser is bounded structural validation, not a full pixel decoder.
+
+Replay the nine suites with `/root/.venv/bin/python -m pytest backend/tests/test_dead_stock_regression.py backend/tests/test_product_photos_regression.py -p no:cacheprovider -n0 -v -s --junitxml=/app/test_reports/pytest/photos_iter11.xml` after build. Generated test fixtures are committed under `tests/fixtures/product-photos`; regenerating them optionally requires the already-installed Pillow in `/root/.venv`.
+
+One settled live login was used in iteration11, then logged out. Two genuine managed uploads rendered and authenticated reads/304 passed with private OR the preview edge's stricter no-store. Draft replacement, failed decode preserving preview, removal, disabled Save during upload and 390/320 layout checks passed. No product Save clicked; business state and discount snapshots unchanged. Results copied to `test_reports/product_photo_ui_iter11.json` and `.log`; reusing the existing iter10 script also overwrote its named JSON/screenshot artifacts. Current private unattached upload IDs are recorded in iteration11. No delete API exists; do not delete arbitrary storage objects. Do not repeat live logins unnecessarily.
+
+No live saved-product image reload/catalogue E2E was performed. Actual worker metadata fixtures do not represent managed uploads. No storage transport/database API was mocked and no key was read or printed.
+
+## Product photo review (iteration 10)
+
+Read the credential file below; never log passwords/cookies or inspect managed storage keys. Two successful live logins were used in iteration 10 (one settled browser login, one targeted API login); both logged out their own sessions. No live product/business writes were made. Two real uploaded TEST_ photos remain private and unattached; IDs are recorded in `test_reports/product_photo_ui_iter10.json`.
+
+Replay: `yarn -s build && yarn -s tsc --noEmit`, then `/root/.venv/bin/python -m pytest backend/tests/test_dead_stock_regression.py backend/tests/test_product_photos_regression.py -p no:cacheprovider -n0 -v -s --junitxml=/app/test_reports/pytest/photos_retest.xml`. All seven older suites pass. Photo pure suite passes; actual isolated-D1 route suite intentionally fails on product photo persistence (lib/operations.ts validates but never assigns photoId, including null). Its metadata fixtures are isolated and explicitly NOT successful storage uploads; storage transport is not mocked.
+
+Live UI replay (creates two real managed uploads, no business writes): `/usr/local/bin/python3 tests/e2e_product_photos_iter10.py`. It uses preview_endpoint, hydration gating and the existing credentials. Upload/replace/preview, failed replacement preservation, save blocking, remove draft, 390/320 layout and anonymous denial pass. Strict private-cache assertion fails on preview: actual header is `no-store, no-cache, must-revalidate`; MIME/nosniff/ETag and authorized 304 work. `tests/live_photo_headers_iter10.py` provides targeted header/validation checks with one additional API login. `tests/check_photo_ingress_iter10.py` checks oversized multipart without authentication; public ingress returns plain-text 413 before app auth/JSON. Do not overwrite TEST_P1 or real products to test persistence; use disposable D1.
+
 Read `/app/memory/test_credentials.md` before testing. Read credentials at runtime; never log passwords or cookies.
 
 ## Product and discount review (iteration 8)
+
+Iteration 9 maintains the same `tests/e2e_product_discounts_iter8.py` filename but supersedes its obsolete single-colour dropdown/duplicate rejection steps with multi-checkbox, whole-item and explicit replacement consent checks. Results now write to `test_reports/product_ui_iter9.json`. Run it once only; no live Save clicks. It checks unchanged state/settings and logs out its own session. Batch validation is in `tests/dead-stock-batch.test.ts`; the existing pytest wrapper now runs seven suites. Rebuild first and use `--junitxml=/app/test_reports/pytest/dead_stock_iter9.xml`. External owner recovery remains untested.
 
 Run `/usr/local/bin/python3 tests/e2e_product_discounts_iter8.py` with `preview_endpoint` set. It waits for login hydration, reads the credentials above, signs in once, checks product and dead-stock controls at 390/320px with unsaved changes only, compares authenticated state/settings before and after, and logs out its own session. Do not add live orders or save offers against real products. This run used two successful admin logins; avoid repeating within the shared login budget. Save/reload mutations, staff/distributor denial and pricing use the disposable in-memory D1 worker regression, not live data: `python -m pytest backend/tests/test_dead_stock_regression.py -v -s --junitxml=/app/test_reports/pytest/dead_stock_iter8.xml` after `yarn -s build`.
 

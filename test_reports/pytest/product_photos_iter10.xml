@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="1.526" timestamp="2026-12-27T15:40:40.645853+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_product_photos_regression" name="test_photo_regression[tests/product-photos.test.ts]" time="0.039" /><testcase classname="backend.tests.test_product_photos_regression" name="test_photo_regression[tests/product-photos-api.mts]" time="1.450"><failure message="AssertionError: PASS non-admin upload denied&#10;  PASS non-admin upload denied&#10;  PASS non-admin upload denied&#10;  PASS cross-origin upload denied&#10;  PASS validation missing&#10;  FAIL validation empty: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:&#10;  &#10;  400 !== 413&#10;  &#10;  FAIL validation SVG: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:&#10;  &#10;  400 !== 415&#10;  &#10;  FAIL validation invalid magic: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:&#10;[+134 more lines; full report in element text]">source = 'tests/product-photos-api.mts'
+
+    @pytest.mark.parametrize('source', ['tests/product-photos.test.ts', 'tests/product-photos-api.mts'])
+    def test_photo_regression(source):
+        output = ROOT / 'tests' / ('.generated-' + Path(source).stem + '.mjs')
+        try:
+            build = subprocess.run([str(ROOT/'node_modules/.bin/esbuild'), source, '--bundle', '--platform=node', '--format=esm', '--packages=external', f'--outfile={output}'], cwd=ROOT, capture_output=True, text=True)
+            assert build.returncode == 0, build.stdout+build.stderr
+            run = subprocess.run(['node',str(output)],cwd=ROOT,env=os.environ.copy(),capture_output=True,text=True,timeout=200)
+            print(run.stdout)
+&gt;           assert run.returncode == 0, run.stdout+run.stderr
+E           AssertionError: PASS non-admin upload denied
+E             PASS non-admin upload denied
+E             PASS non-admin upload denied
+E             PASS cross-origin upload denied
+E             PASS validation missing
+E             FAIL validation empty: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             400 !== 413
+E             
+E             FAIL validation SVG: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             400 !== 415
+E             
+E             FAIL validation invalid magic: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             400 !== 415
+E             
+E             PASS validation multiple
+E             FAIL validation oversize bytes: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             400 !== 413
+E             
+E             Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}
+E             PASS invalid/deleted/foreign photo rejected ../../TE
+E             PASS invalid/deleted/foreign photo rejected bad
+E             PASS invalid/deleted/foreign photo rejected 3b4cf800
+E             PASS invalid/deleted/foreign photo rejected 27d5f758
+E             PASS invalid/deleted/foreign photo rejected 742fae9a
+E             PASS invalid/deleted/foreign photo rejected 12
+E             PASS valid D1 metadata accepts product creation
+E             FAIL photoId persists create then GET: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             + actual - expected
+E             
+E             + undefined
+E             - 'cf02bc3e-0fe8-4afa-af24-dd2491b95207'
+E             
+E             FAIL distributor catalogue prefers uploaded photo: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             + actual - expected
+E             
+E             + undefined
+E             - '/api/product-photos/cf02bc3e-0fe8-4afa-af24-dd2491b95207'
+E             
+E             FAIL attached photo conditional authorized to catalogue: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             404 !== 304
+E             
+E             FAIL attached photo conditional authorized to catalogue: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             404 !== 304
+E             
+E             PASS stale revision CAS
+E             PASS photo edit accepted
+E             FAIL photoId persists edit then GET: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             + actual - expected
+E             
+E             + undefined
+E             - 'cf02bc3e-0fe8-4afa-af24-dd2491b95207'
+E             
+E             FAIL omission retains photo: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             + actual - expected
+E             
+E             + undefined
+E             - 'cf02bc3e-0fe8-4afa-af24-dd2491b95207'
+E             
+E             FAIL null removal persists: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             + actual - expected
+E             
+E             + undefined
+E             - null
+E             
+E             PASS pending photo denied to catalogue
+E             PASS pending photo denied to catalogue
+E             PASS own pending photo admin conditional read
+E             PASS conditional request authorizes before 304
+E             FAIL unavailable storage handled without mock: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             400 !== 503
+E             
+E             file:///app/tests/.generated-product-photos-api.mjs:255
+E               if (failures.length) throw Error(failures.length + " checks failed:\n" + failures.join("\n"));
+E                                          ^
+E             
+E             Error: 12 checks failed:
+E             validation empty: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             400 !== 413
+E             
+E             validation SVG: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             400 !== 415
+E             
+E             validation invalid magic: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             400 !== 415
+E             
+E             validation oversize bytes: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             400 !== 413
+E             
+E             photoId persists create then GET: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             + actual - expected
+E             
+E             + undefined
+E             - 'cf02bc3e-0fe8-4afa-af24-dd2491b95207'
+E             
+E             distributor catalogue prefers uploaded photo: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             + actual - expected
+E             
+E             + undefined
+E             - '/api/product-photos/cf02bc3e-0fe8-4afa-af24-dd2491b95207'
+E             
+E             attached photo conditional authorized to catalogue: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             404 !== 304
+E             
+E             attached photo conditional authorized to catalogue: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             404 !== 304
+E             
+E             photoId persists edit then GET: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             + actual - expected
+E             
+E             + undefined
+E             - 'cf02bc3e-0fe8-4afa-af24-dd2491b95207'
+E             
+E             omission retains photo: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             + actual - expected
+E             
+E             + undefined
+E             - 'cf02bc3e-0fe8-4afa-af24-dd2491b95207'
+E             
+E             null removal persists: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             + actual - expected
+E             
+E             + undefined
+E             - null
+E             
+E             unavailable storage handled without mock: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             400 !== 503
+E             
+E                 at file:///app/tests/.generated-product-photos-api.mjs:255:30
+E                 at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+E             
+E             Node.js v24.19.0
+E             
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['node', '/app/tests/.generated-product-photos-api.mjs'], returncode=1, stdout='PASS non-admin upload denied\nPASS non-admin upload denied\nPASS non-admin upload denied\nPASS cross-origin upload denied\nPASS validation missing\nFAIL validation empty: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n400 !== 413\n\nFAIL validation SVG: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n400 !== 415\n\nFAIL validation invalid magic: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n400 !== 415\n\nPASS validation multiple\nFAIL validation oversize bytes: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n400 !== 413\n\nApproved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalCo...tly equal:\n+ actual - expected\n\n+ undefined\n- \'/api/product-photos/cf02bc3e-0fe8-4afa-af24-dd2491b95207\'\n\nattached photo conditional authorized to catalogue: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n404 !== 304\n\nattached photo conditional authorized to catalogue: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n404 !== 304\n\nphotoId persists edit then GET: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- \'cf02bc3e-0fe8-4afa-af24-dd2491b95207\'\n\nomission retains photo: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- \'cf02bc3e-0fe8-4afa-af24-dd2491b95207\'\n\nnull removal persists: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- null\n\nunavailable storage handled without mock: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n400 !== 503\n\n    at file:///app/tests/.generated-product-photos-api.mjs:255:30\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n\nNode.js v24.19.0\n').returncode
+
+backend/tests/test_product_photos_regression.py:17: AssertionError</failure></testcase></testsuite></testsuites>

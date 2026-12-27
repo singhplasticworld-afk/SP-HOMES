@@ -61,6 +61,14 @@ export default defineConfig(async ({ command }) => {
         inspectorPort: false,
         config: {
           ...localBindingConfig,
+          // Local Worker bindings come from the server process at runtime.
+          // Never serialize managed credentials into the production build or
+          // expose them via Vite's client-side `define` / VITE_* variables.
+          ...(command === "serve" ? {vars: Object.fromEntries(
+            ["EMERGENT_STORAGE_KEY", "INTEGRATION_PROXY_URL"]
+              .filter(key => Boolean(process.env[key]))
+              .map(key => [key, process.env[key]!])
+          )} : {}),
           ...(command === "serve"
             ? {
                 services: [

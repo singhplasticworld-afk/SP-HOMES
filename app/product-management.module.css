@@ -21,4 +21,23 @@
 .offers button { min-height:48px; white-space:normal; }
 .offers label { display:grid; gap:6px; min-width:0; font-size:14px; font-weight:600; }
 .offerSavings { display:grid; gap:8px; background:var(--sp-selected); border:1px solid var(--sp-gold); padding:12px; border-radius:8px; font-size:14px; line-height:1.5; }
+.batchColors { display:grid; gap:12px; min-width:0; }
+.scopeButtons,.selectionActions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.scopeButtons button,.selectionActions button { padding:10px 8px; font-size:14px; }
+.colorSelection { border:0; padding:0; margin:0; min-width:0; }
+.colorSelection legend { font-size:14px; font-weight:650; margin-bottom:10px; }
+.batchColorGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.batchColorGrid label { background:var(--sp-white); min-width:0; }
+.batchColorGrid label:has(input:checked) { border-color:var(--sp-gold-deep); background:var(--sp-selected); }
+.batchColorGrid span { min-width:0; overflow-wrap:anywhere; }
+.batchColorGrid small { display:block; font-size:12px; color:var(--sp-muted); font-weight:400; margin-top:4px; }
+.photoField { display:grid; gap:12px; padding:16px; border:1px solid var(--sp-border); border-radius:12px; background:var(--sp-canvas); }
+.photoField h3 small { font-size:13px; font-weight:400; color:var(--sp-muted); }
+.photoPreview { display:grid; place-items:center; min-height:160px; background:var(--sp-white); border:1px dashed var(--sp-border); border-radius:8px; overflow:hidden; }
+.photoPreview img { display:block; max-width:100%; width:100%; height:180px; object-fit:contain; }
+.photoPreview>div { display:grid; gap:10px; justify-items:center; text-align:center; color:var(--sp-muted); padding:20px; font-size:14px; }
+.photoActions { display:flex; gap:8px; flex-wrap:wrap; }
+.photoActions button { min-height:48px; flex:1; white-space:normal; font-size:14px; padding:10px; }
+.photoField p { font-size:14px; line-height:1.5; }
+@media(max-width:420px){.batchColorGrid{grid-template-columns:1fr;}}
 @media(max-width:720px){.controlButtons { grid-template-columns:1fr; }.controlButtons button { flex-direction:row; justify-content:space-between; min-height:54px; }.offerCard { grid-template-columns:1fr; }.offerForm,.offerCard { padding:12px; }}

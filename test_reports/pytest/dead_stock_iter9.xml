@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="7" time="3.924" timestamp="2026-12-27T15:28:29.657046+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_dead_stock_regression" name="test_native_regression[tests/primary-discounts.test.ts]" time="0.051" /><testcase classname="backend.tests.test_dead_stock_regression" name="test_native_regression[tests/operations.test.ts]" time="0.134" /><testcase classname="backend.tests.test_dead_stock_regression" name="test_native_regression[tests/dead-stock.test.ts]" time="0.054" /><testcase classname="backend.tests.test_dead_stock_regression" name="test_native_regression[tests/dead-stock-batch.test.ts]" time="0.039" /><testcase classname="backend.tests.test_dead_stock_regression" name="test_native_regression[tests/dead-stock-ui.test.tsx]" time="0.163" /><testcase classname="backend.tests.test_dead_stock_regression" name="test_native_regression[tests/primary-discounts-api.mts]" time="1.276" /><testcase classname="backend.tests.test_dead_stock_regression" name="test_native_regression[tests/dead-stock-api.mts]" time="2.166"><failure message="AssertionError: Approved master imports completed {&quot;rack&quot;:{&quot;id&quot;:&quot;2026-12-24-3f6d05a5101cefc2&quot;,&quot;assignments&quot;:251,&quot;items&quot;:48,&quot;rackCodes&quot;:130,&quot;addedRacks&quot;:130,&quot;addedColours&quot;:2,&quot;addedProductColours&quot;:120,&quot;changedMappings&quot;:251,&quot;unchangedMappings&quot;:0},&quot;weight&quot;:{&quot;id&quot;:&quot;2026-12-24-55b5973ab1cde8b6&quot;,&quot;items&quot;:107,&quot;changedWeights&quot;:107,&quot;unchangedWeights&quot;:0,&quot;unit&quot;:&quot;g/PCS&quot;},&quot;colour&quot;:{&quot;id&quot;:&quot;2026-12-24-f4888a27643d0af1&quot;,&quot;items&quot;:107,&quot;options&quot;:597,&quot;mixedAllowed&quot;:89,&quot;mixedDisabled&quot;:18,&quot;newGlobalColours&quot;:4,&quot;changedItem...&#10;[+232 more lines; full report in element text]">source = 'tests/dead-stock-api.mts'
+
+    @pytest.mark.parametrize("source", [
+        "tests/primary-discounts.test.ts",
+        "tests/operations.test.ts",
+        "tests/dead-stock.test.ts",
+        "tests/dead-stock-batch.test.ts",
+        "tests/dead-stock-ui.test.tsx",
+        "tests/primary-discounts-api.mts",
+        "tests/dead-stock-api.mts",
+    ])
+    def test_native_regression(source):
+        output = ROOT / "tests" / (".generated-" + Path(source).stem + ".mjs")
+        try:
+            build = subprocess.run([str(ROOT / "node_modules/.bin/esbuild"), source,
+                "--bundle", "--platform=node", "--format=esm", "--packages=external", "--jsx=automatic", "--loader:.css=empty",
+                f"--outfile={output}"], cwd=ROOT, capture_output=True, text=True)
+            assert build.returncode == 0, build.stdout + build.stderr
+            run = subprocess.run(["node", str(output)], cwd=ROOT,
+                env=os.environ.copy(), capture_output=True, text=True, timeout=200)
+            print(run.stdout)
+&gt;           assert run.returncode == 0, run.stdout + run.stderr
+E           AssertionError: Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}
+E             PASS real route anonymous/staff/distributor product and discount authorization
+E             PASS product create/read/edit/read, duplicate/nonexistent guards and distributor catalogue
+E             PASS draft persistence, invalid/duplicate rules, CAS, 28% pricing, receipts/history and threshold-independent colour rule
+E             PASS both actual server pricing paths, sequential freight/cash, stale quote rejection, manual exemption, 100%, paused, snapshots and retry
+E             PASS offered-colour removal guard, colour rename migration/version, old-client preservation, remove/save/reload
+E             node:internal/modules/run_main:107
+E                 triggerUncaughtException(
+E                 ^
+E             
+E             AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+E             + actual - expected
+E             ... Skipped lines
+E             
+E               [
+E                 {
+E                   address: '',
+E                   basicPaise: 9000,
+E                   basicRate: 90,
+E             ...
+E                   code: 'TEST_PRODUCT',
+E             +     color: 'TEST_RENAMED',
+E             -     color: 'Blue',
+E                   contact: '9876543210',
+E                   date: '2026-12-27',
+E                   discount: {
+E                     cashDiscountPaise: 0,
+E                     cashPercent: 0,
+E             
+E                 at file:///app/tests/.generated-dead-stock-api.mjs:339:10
+E                 at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E               generatedMessage: true,
+E               code: 'ERR_ASSERTION',
+E               actual: [
+E                 {
+E                   id: 'd2da8f35-bc78-4a17-b822-3d505856bb84',
+E                   ref: 'SO2',
+E                   date: '2026-12-27',
+E                   party: 'TEST Distributor',
+E                   code: 'TEST_PRODUCT',
+E                   color: 'Orange',
+E                   pcs: 1,
+E                   packedAt: 1,
+E                   remaining: 1,
+E                   orderId: '0d24604a-9997-42c2-98f2-8a5cae881502',
+E                   rate: 118,
+E                   basicRate: 90,
+E                   gstRate: 18,
+E                   basicPaise: 9000,
+E                   taxPaise: 1620,
+E                   grossPaise: 10620,
+E                   contact: '9876543210',
+E                   city: 'TEST City',
+E                   address: '',
+E                   gstin: '',
+E                   remarks: '',
+E                   requestId: 'cd3d486a-dc6f-4782-bd98-b0d761d06079',
+E                   submitter: 'distributor:TEST_D',
+E                   source: 'Distributor',
+E                   discount: {
+E                     version: 2,
+E                     skuPcs: 2,
+E                     minPcs: 2,
+E                     distributorPercent: 0,
+E                     itemPercent: 10,
+E                     deadStockPercent: 0,
+E                     freightPercent: 0,
+E                     cashPercent: 0,
+E                     originalBasicPaise: 10000,
+E                     distributorDiscountPaise: 0,
+E                     itemDiscountPaise: 1000,
+E                     deadStockDiscountPaise: 0,
+E                     freightDiscountPaise: 0,
+E                     cashDiscountPaise: 0,
+E                     choices: {
+E                       destinationState: '',
+E                       directTruck: false,
+E                       advancePayment: false
+E                     }
+E                   }
+E                 },
+E                 {
+E                   id: 'e9cf7f2f-65ac-4bf5-a15d-acf4a2d07e0c',
+E                   ref: 'SO2',
+E                   date: '2026-12-27',
+E                   party: 'TEST Distributor',
+E                   code: 'TEST_PRODUCT',
+E                   color: 'TEST_RENAMED',
+E                   pcs: 1,
+E                   packedAt: 1,
+E                   remaining: 1,
+E                   orderId: '0d24604a-9997-42c2-98f2-8a5cae881502',
+E                   rate: 118,
+E                   basicRate: 72,
+E                   gstRate: 18,
+E                   basicPaise: 7200,
+E                   taxPaise: 1296,
+E                   grossPaise: 8496,
+E                   contact: '9876543210',
+E                   city: 'TEST City',
+E                   address: '',
+E                   gstin: '',
+E                   remarks: '',
+E                   requestId: 'cd3d486a-dc6f-4782-bd98-b0d761d06079',
+E                   submitter: 'distributor:TEST_D',
+E                   source: 'Distributor',
+E                   discount: {
+E                     version: 2,
+E                     skuPcs: 2,
+E                     minPcs: 2,
+E                     distributorPercent: 0,
+E                     itemPercent: 10,
+E                     deadStockPercent: 20,
+E                     freightPercent: 0,
+E                     cashPercent: 0,
+E                     originalBasicPaise: 10000,
+E                     distributorDiscountPaise: 0,
+E                     itemDiscountPaise: 1000,
+E                     deadStockDiscountPaise: 1800,
+E                     freightDiscountPaise: 0,
+E                     cashDiscountPaise: 0,
+E                     choices: {
+E                       destinationState: '',
+E                       directTruck: false,
+E                       advancePayment: false
+E                     }
+E                   }
+E                 }
+E               ],
+E               expected: [
+E                 {
+E                   id: 'd2da8f35-bc78-4a17-b822-3d505856bb84',
+E                   ref: 'SO2',
+E                   date: '2026-12-27',
+E                   party: 'TEST Distributor',
+E                   code: 'TEST_PRODUCT',
+E                   color: 'Orange',
+E                   pcs: 1,
+E                   packedAt: 1,
+E                   remaining: 1,
+E                   orderId: '0d24604a-9997-42c2-98f2-8a5cae881502',
+E                   rate: 118,
+E                   basicRate: 90,
+E                   gstRate: 18,
+E                   basicPaise: 9000,
+E                   taxPaise: 1620,
+E                   grossPaise: 10620,
+E                   contact: '9876543210',
+E                   city: 'TEST City',
+E                   address: '',
+E                   gstin: '',
+E                   remarks: '',
+E                   requestId: 'cd3d486a-dc6f-4782-bd98-b0d761d06079',
+E                   submitter: 'distributor:TEST_D',
+E                   source: 'Distributor',
+E                   discount: {
+E                     version: 2,
+E                     skuPcs: 2,
+E                     minPcs: 2,
+E                     distributorPercent: 0,
+E                     itemPercent: 10,
+E                     deadStockPercent: 0,
+E                     freightPercent: 0,
+E                     cashPercent: 0,
+E                     originalBasicPaise: 10000,
+E                     distributorDiscountPaise: 0,
+E                     itemDiscountPaise: 1000,
+E                     deadStockDiscountPaise: 0,
+E                     freightDiscountPaise: 0,
+E                     cashDiscountPaise: 0,
+E                     choices: {
+E                       destinationState: '',
+E                       directTruck: false,
+E                       advancePayment: false
+E                     }
+E                   }
+E                 },
+E                 {
+E                   id: 'e9cf7f2f-65ac-4bf5-a15d-acf4a2d07e0c',
+E                   ref: 'SO2',
+E                   date: '2026-12-27',
+E                   party: 'TEST Distributor',
+E                   code: 'TEST_PRODUCT',
+E                   color: 'Blue',
+E                   pcs: 1,
+E                   packedAt: 1,
+E                   remaining: 1,
+E                   orderId: '0d24604a-9997-42c2-98f2-8a5cae881502',
+E                   rate: 118,
+E                   basicRate: 72,
+E                   gstRate: 18,
+E                   basicPaise: 7200,
+E                   taxPaise: 1296,
+E                   grossPaise: 8496,
+E                   contact: '9876543210',
+E                   city: 'TEST City',
+E                   address: '',
+E                   gstin: '',
+E                   remarks: '',
+E                   requestId: 'cd3d486a-dc6f-4782-bd98-b0d761d06079',
+E                   submitter: 'distributor:TEST_D',
+E                   source: 'Distributor',
+E                   discount: {
+E                     version: 2,
+E                     skuPcs: 2,
+E                     minPcs: 2,
+E                     distributorPercent: 0,
+E                     itemPercent: 10,
+E                     deadStockPercent: 20,
+E                     freightPercent: 0,
+E                     cashPercent: 0,
+E                     originalBasicPaise: 10000,
+E                     distributorDiscountPaise: 0,
+E                     itemDiscountPaise: 1000,
+E                     deadStockDiscountPaise: 1800,
+E                     freightDiscountPaise: 0,
+E                     cashDiscountPaise: 0,
+E                     choices: {
+E                       destinationState: '',
+E                       directTruck: false,
+E                       advancePayment: false
+E                     }
+E                   }
+E                 }
+E               ],
+E               operator: 'deepStrictEqual',
+E               diff: 'simple'
+E             }
+E             
+E             Node.js v24.19.0
+E             
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['node', '/app/tests/.generated-dead-stock-api.mjs'], returncode=1, stdout='Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}\nPASS real route anonymous/staff/distributor product and discount authorization\nPASS product create/read/edit/read, duplicate/nonexistent guards and distributor catalogue\nPASS draft persistence, invalid/duplicate rules, CAS, 28% pricing, receipts/history and threshold-independent colour rule\nPASS both actual server pricing paths, sequential freig...\n      code: 'TEST_PRODUCT',\n      color: 'Blue',\n      pcs: 1,\n      packedAt: 1,\n      remaining: 1,\n      orderId: '0d24604a-9997-42c2-98f2-8a5cae881502',\n      rate: 118,\n      basicRate: 72,\n      gstRate: 18,\n      basicPaise: 7200,\n      taxPaise: 1296,\n      grossPaise: 8496,\n      contact: '9876543210',\n      city: 'TEST City',\n      address: '',\n      gstin: '',\n      remarks: '',\n      requestId: 'cd3d486a-dc6f-4782-bd98-b0d761d06079',\n      submitter: 'distributor:TEST_D',\n      source: 'Distributor',\n      discount: {\n        version: 2,\n        skuPcs: 2,\n        minPcs: 2,\n        distributorPercent: 0,\n        itemPercent: 10,\n        deadStockPercent: 20,\n        freightPercent: 0,\n        cashPercent: 0,\n        originalBasicPaise: 10000,\n        distributorDiscountPaise: 0,\n        itemDiscountPaise: 1000,\n        deadStockDiscountPaise: 1800,\n        freightDiscountPaise: 0,\n        cashDiscountPaise: 0,\n        choices: {\n          destinationState: '',\n          directTruck: false,\n          advancePayment: false\n        }\n      }\n    }\n  ],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.19.0\n").returncode
+
+backend/tests/test_dead_stock_regression.py:28: AssertionError</failure></testcase></testsuite></testsuites>

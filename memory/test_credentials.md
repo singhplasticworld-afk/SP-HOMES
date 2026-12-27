@@ -7,3 +7,5 @@ Admin login at /admin
 
 ## Isolated automated tests
 `tests/dead-stock-api.mts` and `tests/primary-discounts-api.mts` create disposable in-memory D1 accounts with generated passwords per run. They do not exist in the app preview and are destroyed when the test ends; no reusable login credentials apply. The preview admin above is unchanged.
+
+`tests/product-photos-api.mts` also creates ephemeral admin/distributor/staff/company/SFA fixture sessions only inside a disposable D1 instance. No persistent account passwords were added or changed. Photo tests use the existing preview admin above for genuine managed-upload checks and revoke their own sessions afterwards.

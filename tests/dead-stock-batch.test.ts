@@ -1,0 +1,33 @@
+// Atomic multi-colour draft construction, replacement consent and unchanged wire validation.
+import assert from "node:assert/strict";
+import {buildDeadStockBatch,validateDeadStockRules,type DeadStockRule} from "../lib/dead-stock";
+const products=[{code:"TEST_SKU",colors:["Blue","Pink","Green"]},{code:"TEST_OTHER",colors:["Blue","Foreign"]}];
+const rules:DeadStockRule[]=[{code:"TEST_SKU",color:"Blue",percent:5,enabled:false},{code:"TEST_SKU",color:"Green",percent:7,enabled:true},{code:"TEST_OTHER",color:"Blue",percent:9,enabled:false}];
+const original=structuredClone(rules);
+Object.freeze(rules);rules.forEach(Object.freeze);
+let rejected=0;
+const reject=(code:string,colors:string[],percent:unknown,replace=true)=>{assert.throws(()=>buildDeadStockBatch(rules,products,code,colors,percent,replace));assert.deepEqual(rules,original);rejected++;};
+reject("TEST_UNKNOWN",["Blue"],15);
+reject("TEST_SKU",[],15);
+reject("TEST_SKU",["Pink","Pink"],15);
+reject("TEST_SKU",["Pink","Foreign"],15);
+reject("TEST_SKU",["Pink","Unknown"],15);
+for(const percent of [0,-1,101,NaN,Infinity,-Infinity,"NaN","Infinity","", " ",null,true,1.001,"12.345"])reject("TEST_SKU",["Pink"],percent);
+reject("TEST_SKU",["Blue","Pink"],15,false);
+const next=buildDeadStockBatch(rules,products,"TEST_SKU",["Blue","Pink"],"15.25",true);
+assert.equal(next.length,4);
+assert.deepEqual(next.filter(r=>r.code==="TEST_SKU"&&["Blue","Pink"].includes(r.color)).map(r=>[r.color,r.percent,r.enabled]),[["Blue",15.25,true],["Pink",15.25,true]]);
+assert.deepEqual(next.find(r=>r.color==="Green"),original[1]);
+assert.deepEqual(next.find(r=>r.code==="TEST_OTHER"),original[2]);
+const full=buildDeadStockBatch(next,products,"TEST_SKU",products[0].colors,100,true);
+assert.equal(full.length,4);
+assert.equal(new Set(full.map(r=>JSON.stringify([r.code,r.color]))).size,full.length);
+assert.ok(full.filter(r=>r.code==="TEST_SKU").every(r=>r.percent===100&&r.enabled));
+assert.deepEqual(full.find(r=>r.code==="TEST_OTHER"),original[2]);
+assert.deepEqual(rules,original);
+assert.throws(()=>validateDeadStockRules([next[0],next[0]],products));
+// Even invalid pre-existing input cannot cause a partial return or input mutation.
+const invalid=[...original,{...original[0]}],snapshot=structuredClone(invalid);
+assert.throws(()=>buildDeadStockBatch(invalid,products,"TEST_SKU",["Pink"],20,true));
+assert.deepEqual(invalid,snapshot);
+console.log(`PASS batch: ${rejected} atomic rejections; shared decimal percent; consent; paused reactivation; unrelated retention; whole-current-item 100%; duplicate wire payload rejection`);

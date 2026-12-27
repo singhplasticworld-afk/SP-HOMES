@@ -1,10 +1,10 @@
 import {response,getState} from "../../../lib/state-server";
 import {sameOrigin} from "../../../lib/distributor-auth";
 import {salesman,manager,listSalesmen,manageSalesman,visibleRecords,changeRecords} from "../../../lib/sfa-server";
-import {productPhotos} from "../../../lib/product-photos";
+import {productPhoto} from "../../../lib/product-photo-source";
 import type {SfaProduct} from "../../../lib/sfa";
 const sellerMode=(req:Request)=>req.headers.get("x-sp-sfa")==="salesman";
-const products=async():Promise<SfaProduct[]>=>{const {state}=await getState();return state.products.map(({code,name,pack,colors})=>({code,name,pack,colors,...productPhotos[code]}));};
+const products=async():Promise<SfaProduct[]>=>{const {state}=await getState();return state.products.map(({code,name,pack,colors,photoId})=>({code,name,pack,colors,...productPhoto({code,photoId})}));};
 export async function GET(req:Request){
  try{if(sellerMode(req)){const s=await salesman(req);if(!s)return response({error:"Salesman login required."},401);return response({account:s,records:await visibleRecords([s.distributorId],s),products:await products()});}
  const m=await manager(req);if(!m)return response({error:"Distributor or SP HOMES admin login required."},401);

@@ -1,0 +1,33 @@
+{
+  "checks": {
+    "one settled real login": true,
+    "invalid client type has actionable error": true,
+    "upload 0 disables Save Product": true,
+    "real managed upload 0": true,
+    "upload exposes only public metadata": true,
+    "preview 0 renders server photo": true,
+    "authenticated GET headers": true,
+    "authenticated ETag returns 304": true,
+    "failed replacement retains previous photo": true,
+    "upload 1 disables Save Product": true,
+    "real managed upload 1": true,
+    "preview 1 renders server photo": true,
+    "replace gets fresh ID": true,
+    "390px no overflow": true,
+    "390px product-photo-upload 44px": true,
+    "390px product-photo-remove 44px": true,
+    "320px no overflow": true,
+    "320px product-photo-upload 44px": true,
+    "320px product-photo-remove 44px": true,
+    "remove clears unsaved preview": true,
+    "business state and discounts unchanged": true,
+    "no uncaught browser errors": true,
+    "anonymous cannot read uploaded photo": true
+  },
+  "failures": [],
+  "photo_ids": [
+    "366ad019-b130-415c-8523-46a81c3b66a0",
+    "fcee9b64-e85f-43c1-b167-09c376785265"
+  ],
+  "page_errors": []
+}

@@ -2,7 +2,7 @@ import {env} from "cloudflare:workers";
 import {accounts,distributor,limit,normalizeUsername,passwordHash} from "./distributor-auth";
 import {isOwner} from "./state-server";
 import {initial,normalize,type State} from "./operations";
-import {productPhotos} from "./product-photos";
+import {productPhoto} from "./product-photo-source";
 import {type Employee,type Actor,type Rec,type Order,type Shop,type Dist,type CompanyProduct,distributorOwns,check,field,parsePolicy,applyCompany,companyView} from "./company-sales";
 import {indiaDate} from "./sfa";
 import {directoryRows,directoryMappings} from "./bizom-directory-server";
@@ -27,7 +27,7 @@ export const clearCompanyCookie=()=>COOKIE+"=; Path=/; HttpOnly; Secure; SameSit
 export async function getActor(req:Request):Promise<Actor|null>{if(req.headers.get("x-sp-company-sales")==="employee"){const e=await companyEmployee(req);if(!e)return null;const [dir,maps]=await Promise.all([directoryRows(),directoryMappings()]);return {mode:"employee",employee:effectiveEmployee(e,maps,dir.groups)}}if(await isOwner(req))return {mode:"admin"};const d=await distributor(req);if(!d)return null;const [dir,maps]=await Promise.all([directoryRows(),directoryMappings()]);return {mode:"distributor",distributorId:d.id,distributorAliases:distributorAliases(d.id,maps,dir.groups)}}
 export const employees=async()=>{const q=await db().prepare("SELECT "+cols+" FROM company_salesmen a ORDER BY a.name").all<Row>();return q.results.map(pub)};
 export const dists=async():Promise<Dist[]> => (await accounts()).map(({id,firm,city,status})=>({id,firm,city,status}));
-export const products=async():Promise<CompanyProduct[]>=>{const row=await db().prepare("SELECT payload FROM operations_state WHERE id=1").first<{payload:string}>();const state=normalize(row?JSON.parse(row.payload) as State:initial());return state.products.map(({code,name,pack,colors,dealerRate})=>({code,name,pack,colors,dealerRate,...productPhotos[code]}))};
+export const products=async():Promise<CompanyProduct[]>=>{const row=await db().prepare("SELECT payload FROM operations_state WHERE id=1").first<{payload:string}>();const state=normalize(row?JSON.parse(row.payload) as State:initial());return state.products.map(({code,name,pack,colors,dealerRate,photoId})=>({code,name,pack,colors,dealerRate,...productPhoto({code,photoId})}))};
 const records=async()=>{const r=await db().prepare("SELECT payload FROM company_sales_records ORDER BY date DESC").all<{payload:string}>();return r.results.map(x=>JSON.parse(x.payload) as Rec)};
 const legacy=async():Promise<Shop[]>=>{const r=await db().prepare("SELECT payload FROM sfa_records WHERE kind='retailer'").all<{payload:string}>();return r.results.map(x=>{const s=JSON.parse(x.payload);return {id:"legacy:"+s.id,date:indiaDate(s.at),at:s.at,kind:"retailer",distributorId:s.distributorId,name:s.name,phone:s.phone,city:s.city,address:s.address,gps:s.gps,legacy:true}})};
 async function companyDirectory(){

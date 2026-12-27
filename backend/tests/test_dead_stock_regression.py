@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
     "tests/primary-discounts.test.ts",
     "tests/operations.test.ts",
     "tests/dead-stock.test.ts",
+    "tests/dead-stock-batch.test.ts",
     "tests/dead-stock-ui.test.tsx",
     "tests/primary-discounts-api.mts",
     "tests/dead-stock-api.mts",

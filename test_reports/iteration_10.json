@@ -1,0 +1,70 @@
+{
+  "summary": "Real managed uploads and authenticated previews work (NOT MOCKED), but release-blocking photo persistence fails: /api/state returns 200 while dropping photoId on create/edit and null on removal. Build/typecheck and all seven existing pricing/operations suites pass; pure photo-source suite passes, new actual-worker D1 photo API suite fails seven assertions from the persistence defect. Live phone UI passes upload/replace/failure/remove-draft/layout checks; private-cache requirement differs on preview.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "POST /api/state (product)", "issue": "Validated photoId is never assigned in lib/operations.ts:68-83. Actual disposable-D1 Create->GET and Edit->GET return undefined instead of uploaded ID; photoId:null is also discarded. Save reports success but photos disappear on reload, static fallback cannot be explicitly removed, distributor catalogue photo is absent and staff/distributor image GET remains 404 because photoIsAttached is false.", "priority": "CRITICAL"}
+    ],
+    "minor": [
+      {"endpoint": "GET /api/product-photos/[id]", "issue": "Live preview returns Cache-Control: no-store, no-cache, must-revalidate, not requested private,max-age=300. Image MIME, nosniff, Vary:Cookie, ETag and authorized304 pass. Likely preview/framework override; not a public caching leak. Production-worker parity needs verification."},
+      {"endpoint": "POST /api/product-photos (oversized public request)", "issue": "Public ingress rejects actual ~5.3MB multipart with 413 text/plain 'Payload Too Large', before route/auth. Route itself returns correct JSON413 in disposable-worker tests. Browser helper assumes JSON, so this path falls back to generic upload-failed copy rather than size-specific guidance."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "Save Product -> reload/edit/catalogue", "issue": "Backend discards photoId despite success; end-to-end persisted photos and removal cannot work. Actual worker save/read regression reproduces this without touching live business records.", "affected_testIDs": ["entry-save-button", "product-photo-image", "product-photo-remove"]}
+    ],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/test_reports/build_iter10.log",
+    "/app/test_reports/typecheck_iter10.log",
+    "/app/test_reports/lint_photos_iter10.log",
+    "/app/test_reports/pytest/dead_stock_iter10.xml",
+    "/app/test_reports/pytest/dead_stock_iter10.log",
+    "/app/test_reports/pytest/product_photos_iter10_final.xml",
+    "/app/test_reports/pytest/product_photos_iter10_final.log",
+    "/app/test_reports/product_photo_ui_iter10.json",
+    "/app/test_reports/product_photo_ui_iter10.log",
+    "/app/test_reports/product_photo_iter10.jpg",
+    "/app/test_reports/live_photo_headers_iter10.json",
+    "/app/test_reports/photo_ingress_iter10.json",
+    "/app/tests/e2e_product_photos_iter10.py",
+    "/app/tests/product-photos-api.mts",
+    "/app/tests/product-photos.test.ts",
+    "/app/backend/tests/test_product_photos_regression.py"
+  ],
+  "action_items": [
+    "Main agent: persist explicitly supplied photoId for product create/edit, preserving omission and persisting null; rerun failing actual-worker photo suite, then rebuild/retest pricing suites.",
+    "After persistence fix verify all four catalogue surfaces, actual saved-image reload/edit and explicit static fallback removal. No live product Save was performed because only real/other-run records were available; did not alter TEST_P1.",
+    "Verify private cache headers in production worker versus public dev preview; preserve authorization before304.",
+    "Handle HTTP413 non-JSON upload errors with size-specific UI guidance.",
+    "Remaining coverage: browser cancellation/unmount abort, delayed upload failure preserving old photo, PNG/WebP/transparency/1600px resize/10MB boundary, company and SFA actual role catalogues, live provider-path-to-D1 equality and secret-VALUE build scan. Secret key was intentionally never read, so literal-value scanning was not performed."
+  ],
+  "critical_code_review_comments": [
+    "RCA confirmed at lib/operations.ts:74 versus81-82: format validation exists but neither Object.assign(old,...) nor new product push includes photoId. No later photo assignment exists. No app implementation fixes were made.",
+    "Actual isolated routes pass anonymous/staff/distributor upload denial, cross-origin denial, missing/empty/multiple/SVG/bad-magic/oversize rejection, malformed/unknown/deleted/foreign-owner ID rejection, stale revision409, admin pending-photo conditional304, catalogue pending-photo404 and anonymous conditional403. Missing storage binding returns actionable503 without changing any real key/account.",
+    "Two live UI uploads returned200 with new opaque IDs, same-origin URLs, JPEG MIME and <=5MB sizes. Both rendered via authenticated GET with nonzero4597-byte bodies. Response exposes only id/url/size/contentType, no storage path. Failed local decode retains prior preview. UI save disabled during each upload; upload/remove buttons >=44px at390/320 with no document/dialog overflow. No uncaught page errors.",
+    "Build and typecheck exit0; 7/7 older suites pass. Photo-file ESLint exit0 with one no-img-element warning. dist/client contains zero EMERGENT_STORAGE_KEY/INTEGRATION_PROXY_URL name matches; generated dist/server/wrangler.json vars is empty. Vite runtime bindings are gated to command serve. Did not inspect .env files, managed key values or print cookies.",
+    "Photo validation checks only short signatures, not full image decodability. The isolated unavailable-storage case uses a24-byte JPEG-shaped fixture accepted by validation; consider structural image validation if route must reject corrupt image bodies from non-browser clients.",
+    "Initial isolated multipart failures were test transport errors: native FormData was not serialized through Miniflare dispatchFetch. Fixed test to encode with Request then pass content-type and bytes; validation cases all pass. Initial/final logs retained. No application behavior modified to force tests to pass.",
+    "Actual stack is Vinext/Vite/Cloudflare D1 web, not Expo/Mongo; native runtime checks are not applicable. No storage/database/auth API was MOCKED. Isolated metadata rows are explicit fixtures, never represented as real managed uploads."
+  ],
+  "updated_files": [
+    "/app/tests/e2e_product_photos_iter10.py",
+    "/app/tests/product-photos-api.mts",
+    "/app/tests/product-photos.test.ts",
+    "/app/tests/live_photo_headers_iter10.py",
+    "/app/tests/check_photo_ingress_iter10.py",
+    "/app/backend/tests/test_product_photos_regression.py",
+    "/app/auth_testing.md",
+    "/app/test_reports/iteration_10.json"
+  ],
+  "success_rate": {"backend": "8/9 suite runs pass (7 existing + photo pure pass; photo D1 API fails7 persistence/propagation assertions)", "frontend": "26/28 executed live assertions pass; two strict private-cache assertions fail, other upload/UI checks pass. Full save/reload flow blocked by confirmed backend defect."},
+  "seed_data_creation": "No live products, orders, stocks, discounts or credentials changed; state and discount API snapshots exactly unchanged. Two real TEST_ photo uploads remain as private unattached metadata/storage objects (no delete API): f6951d60-e398-4f35-9018-f95337bf44d5 and880ba494-8239-47e3-a5e3-f5cdfbdc96e2. Disposable D1 TEST_ accounts/product/metadata destroyed on Miniflare disposal. Two live sessions logged out.",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Read auth_testing.md and credentials. Rebuild before actual-worker suites. Use preview_endpoint only for public tests. Preserve existing business data; do not edit TEST_P1. Replay commands and coverage gaps documented above. Key never read/printed. Main agent must fix product photo persistence; this reviewer changed only tests/docs/reports. Live targeted oversized test initially failed JSON parsing; subsequent cookie-free replay confirms public text/plain413. No auth failure observed.",
+  "rca_of_issue": "POST /api/state verifies photo metadata then calls apply(state, action). apply's product branch validates action.photoId but only copies normal product fields, ignoring photoId entirely. saveState commits a successful revision with missing/unchanged image association. productPhoto then returns static fallback or no image; photoIsAttached denies catalogue reads. Persisting explicit photoId/null while leaving omitted fields untouched is the needed main-agent fix."
+}
