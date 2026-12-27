@@ -1,0 +1,87 @@
+{
+  "checks": {
+    "one live admin login": true,
+    "real state and discount APIs accessible": true,
+    "admin-add-product touch target": true,
+    "admin-manage-products touch target": true,
+    "admin-manage-discounts touch target": true,
+    "dashboard 390px document no overflow": true,
+    "dashboard 320px document no overflow": true,
+    "code uppercases": true,
+    "product text/rate/pack inputs editable": true,
+    "search/select product colour": true,
+    "optional section expands": true,
+    "optional weight and minimum work": true,
+    "duplicate warning visible": true,
+    "product form 390px document no overflow": true,
+    "product form 390px dialog no overflow": true,
+    "product form 320px document no overflow": true,
+    "product form 320px dialog no overflow": true,
+    "manage products shortcut opens master": true,
+    "product master 390px document no overflow": true,
+    "product master 320px document no overflow": true,
+    "dead stock editor opens": true,
+    "disabled draft explanation visible": true,
+    "only selected SKU colours offered": true,
+    "current stock agrees with real API": true,
+    "client rejects percent ''": true,
+    "client rejects percent '0'": true,
+    "client rejects percent '-1'": true,
+    "client rejects percent '101'": true,
+    "add unsaved offer": true,
+    "client rejects duplicate SKU colour": true,
+    "edit percent and pause": true,
+    "unpause": true,
+    "dead stock editor 390px document no overflow": true,
+    "dead stock editor 320px document no overflow": true,
+    "dead-stock-add touch target": true,
+    "dead-stock-product touch target": true,
+    "dead-stock-color touch target": true,
+    "dead-stock-percent touch target": true,
+    "discount-save-top touch target": true,
+    "discount-save-bottom touch target": true,
+    "remove unsaved offer": true,
+    "live business state/settings unchanged": true,
+    "no uncaught page errors": true
+  },
+  "failures": [],
+  "page_errors": [],
+  "sizes": {
+    "dead-stock-add": {
+      "x": 39,
+      "y": 457.875,
+      "width": 312,
+      "height": 48
+    },
+    "dead-stock-product": {
+      "x": 39,
+      "y": 122.875,
+      "width": 312,
+      "height": 48
+    },
+    "dead-stock-color": {
+      "x": 39,
+      "y": 206.875,
+      "width": 312,
+      "height": 48
+    },
+    "dead-stock-percent": {
+      "x": 39,
+      "y": 325.875,
+      "width": 312,
+      "height": 48
+    },
+    "discount-save-top": {
+      "x": 26,
+      "y": -1118.40625,
+      "width": 338,
+      "height": 46
+    },
+    "discount-save-bottom": {
+      "x": 133.421875,
+      "y": 928.875,
+      "width": 230.578125,
+      "height": 46
+    }
+  }
+}

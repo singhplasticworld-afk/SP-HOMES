@@ -1,21 +1,30 @@
 "use client";
 import {useState} from "react";
+import styles from "./login.module.css";
 export function AdminLoginForm(){
  const [username,setUsername]=useState("sphomes_admin"),[password,setPassword]=useState(""),[busy,setBusy]=useState(false),[error,setError]=useState("");
+ const [showPassword,setShowPassword]=useState(false);
  async function submit(e:React.FormEvent){
   e.preventDefault();if(busy)return;setError("");setBusy(true);
   try{
    const r=await fetch("/api/admin-auth",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"login",username,password})});
-   const d=await r.json() as {error?:string};if(!r.ok)throw Error(d.error||"Unable to sign in.");
-   setPassword("");window.location.replace("/admin");
-  }catch(e){setError(e instanceof Error?e.message:"Unable to sign in.");}
+   const d=await r.json().catch(()=>null) as {error?:string}|null;
+   if(!r.ok||!d)throw Error(d?.error||"Sign-in is temporarily unavailable. Please try again.");
+   setPassword("");setShowPassword(false);window.location.replace("/admin");
+  }catch(e){setError(e instanceof TypeError?"Unable to connect. Check your connection and try again.":e instanceof Error?e.message:"Unable to sign in.");}
   finally{setBusy(false);}
  }
- return <form onSubmit={submit}>
-  <label>Admin Login ID<input data-testid="admin-login-username" autoComplete="username" required maxLength={40} value={username} onChange={e=>setUsername(e.target.value)}/></label>
-  <label>Password<input data-testid="admin-login-password" type="password" autoComplete="current-password" required maxLength={128} value={password} onChange={e=>setPassword(e.target.value)}/></label>
-  {error&&<p className="warning" role="alert">{error}</p>}
-  <button data-testid="admin-login-submit" className="primary wide" disabled={busy}>{busy?"Signing in…":"Admin Sign In"}</button>
+ return <form className={styles.form} onSubmit={submit} aria-busy={busy}>
+  <label>Admin Login ID<input data-testid="admin-login-username" autoComplete="username" autoCapitalize="none" spellCheck={false} required disabled={busy} maxLength={40} value={username} onChange={e=>setUsername(e.target.value)}/></label>
+  <div className={styles.passwordField}>
+   <label htmlFor="admin-password">Password</label>
+   <div className={styles.passwordRow}>
+    <input id="admin-password" data-testid="admin-login-password" type={showPassword?"text":"password"} autoComplete="current-password" required disabled={busy} maxLength={128} value={password} onChange={e=>setPassword(e.target.value)} aria-describedby={error?"admin-login-error":undefined}/>
+    <button data-testid="admin-password-toggle" type="button" className={styles.passwordToggle} aria-label={showPassword?"Hide password":"Show password"} aria-pressed={showPassword} aria-controls="admin-password" disabled={busy} onClick={()=>setShowPassword(!showPassword)}>{showPassword?"Hide":"Show"}</button>
+   </div>
+  </div>
+  {error&&<p id="admin-login-error" data-testid="admin-login-error" className="warning" role="alert">{error}</p>}
+  <button data-testid="admin-login-submit" className={`primary wide ${styles.submit}`} disabled={busy}>{busy?"Signing in…":"Admin Sign In"}</button>
  </form>;
 }
 

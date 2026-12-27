@@ -344,7 +344,7 @@ console.log("Six-PCS liner, four liners per master, adjusted batch colour consum
 const legacyStock=initial(),legacyItem=legacyStock.products.find(p=>p.code==="G513")!;
 legacyItem.minByColor={Blue:21,"Mixed Color":40};legacyItem.min=19;
 assert.equal(colorMinimumBdl(legacyItem,"Blue"),2);assert.equal(overallMinimumBdl(legacyItem),1);
-apply(legacyStock,{type:"product",...legacyItem,pack:25,minBdl:1});
+apply(legacyStock,{type:"product",...legacyItem,editing:true,pack:25,minBdl:1});
 assert.equal(colorMinimumBdl(legacyItem,"Blue"),2);assert.equal(colorMinimum(legacyItem,"Blue"),50);assert.equal(colorMinimum(legacyItem,"Mixed Color"),50);assert.equal(overallMinimumBdl(legacyItem),1);
 assert.equal(minimumText(50,25),"2 BDL (50 PCS)");
 console.log("Legacy minimum conversion, bundle thresholds after pack-size change and bracketed PCS passed.");

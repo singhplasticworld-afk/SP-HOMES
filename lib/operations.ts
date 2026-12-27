@@ -71,9 +71,12 @@ export function apply(s:State,a:Entry){
   const dealerRate=a.dealerRate===""||a.dealerRate==null?undefined:Number(a.dealerRate);
   ensure(dealerRate===undefined||(Number.isFinite(dealerRate)&&dealerRate>0&&dealerRate<=10000000&&Math.abs(dealerRate*100-Math.round(dealerRate*100))<1e-6),"Enter a valid dealer rate (GST inclusive)");
   const old=s.products.find(x=>x.code===code);
+  ensure(a.editing===true?!!old:!old,a.editing===true?"Product no longer exists. Reload the product list.":"Product code already exists. Use Edit to change it.");
+  ensure(code.length<=60&&name.length<=150&&category.length<=100,"Product code, name or category is too long.");
   const confirmed=old?.colorApplicabilityConfirmed===true||a.colorApplicabilityConfirmed===true;
   const c=[...new Set<string>([...(Array.isArray(a.colors)?a.colors.map(str).map((c:string)=>c==="Mixed"?MIXED:c):[]),...(confirmed?[]:[MIXED])])];
   ensure(code&&name&&category&&c.length&&c.every(x=>s.colors.includes(x))&&Number.isSafeInteger(minBdl)&&minBdl>=0&&Number.isSafeInteger(min)&&min>=0,"Product details invalid");
+  ensure(!(s.primaryDiscounts?.deadStock||[]).some(r=>r.code===code&&!c.includes(r.color)),"Remove the dead-stock offer in Discount Management before removing its colour.");
   if(old){if(activePlans(s,code).length)ensure(old.pack===pack&&old.colors.every((x:string)=>c.includes(x)),"Complete or cancel active production plans before changing pack size or removing colours");if(old.assemblyBom?.length)validateBom(s,{...old,colors:c},old.assemblyBom);if(old.innerStandard)validateInnerStandard(pack,c,old.innerStandard);const used=[...s.stock,...s.loose,...s.orders].filter(x=>x.code===code);ensure(used.every(x=>!old.colors.includes(x.color)||c.includes(x.color)),"Cannot remove a colour with stock/order history");Object.assign(old,{name,category,pack,min,minBdl,colors:c,minByColorBdl:Object.fromEntries(Object.entries(old.minByColorBdl||{}).filter(([color])=>c.includes(color))),minByColor:Object.fromEntries(Object.entries(old.minByColorBdl||{}).filter(([color])=>c.includes(color)).map(([color,n])=>[color,Number(n)*pack])),verified:true,...(confirmed?{colorApplicabilityConfirmed:true}:{}),...(dealerRate!==undefined?{dealerRate}:{})})}else s.products.push({code,name,category,pack,min,minBdl,minByColorBdl:{},minByColor:{},colors:c,verified:true,...(confirmed?{colorApplicabilityConfirmed:true}:{}),...(dealerRate!==undefined?{dealerRate}:{})});
   if(Object.hasOwn(a,"stdWeightG")){const weight=enteredWeight;const product=s.products.find(x=>x.code===code)!;if(weight===undefined)delete product.stdWeightG;else product.stdWeightG=weight;}
   break;
@@ -188,6 +191,10 @@ export function apply(s:State,a:Entry){
  }
  case "dispatch":{const o=s.orders.find(o=>o.id===a.order);ensure(o&&o.remaining>0,"Choose pending order");const p=s.products.find(p=>p.code===o!.code)!;rk(rack);const pcs=positive(a.qty)*(a.unit==="BDL"?p.pack:1);ensure(pcs<=o!.remaining,"Quantity exceeds pending order");balance(s.stock,{code:o!.code,color:o!.color,rack},-pcs);o!.remaining-=pcs;const deliveryNote=str(a.invoice)||"DN-"+(a.dispatchId||id()).replace(/-/g,"").slice(0,12).toUpperCase();const entry={id:id(),date,ref:o!.ref,party:o!.party,deliveryNote,orderLineId:o!.id,orderKey:orderKey(o!),...(a.dispatchId?{dispatchId:a.dispatchId}:{}),code:o!.code,color:o!.color,rack,pcs,pack:p.pack,invoice:str(a.invoice),vehicle:str(a.vehicle)};s.dispatch.unshift(entry);log("Dispatch",entry);break;}
  default:throw new Error("Unknown action");
+ }
+ // Colour master renames retain their offers and invalidate stale price quotes.
+ if(a.type==="color"&&a.old&&str(a.old)!==str(a.name)&&s.primaryDiscounts?.deadStock?.some(r=>r.color===str(a.old))){
+  s.primaryDiscounts={...s.primaryDiscounts,version:s.primaryDiscounts.version+1,updatedAt:Date.now(),deadStock:s.primaryDiscounts.deadStock.map(r=>r.color===str(a.old)?{...r,color:str(a.name)}:r)};
  }
  return s;
 }

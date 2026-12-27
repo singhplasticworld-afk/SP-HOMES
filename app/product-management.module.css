@@ -1,0 +1,24 @@
+.controls { display:grid; gap:16px; }
+.controlButtons { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.controlButtons button { min-height:64px; padding:12px; white-space:normal; flex-direction:column; }
+.controlButtons small { font-weight:400; color:var(--sp-muted); }
+.controlButtons :global(.primary) small { color:var(--sp-charcoal); }
+.fields,.offers { display:grid; gap:16px; min-width:0; }
+.fields h3,.offers h3 { margin:0; font-size:16px; }
+.fields input,.fields select,.offers input:not([type=checkbox]),.offers select { min-height:48px; font-size:16px; width:100%; padding:10px; border:1px solid var(--sp-border); background:var(--sp-white); color:var(--sp-ink); }
+.fields fieldset { min-width:0; border:0; padding:0; margin:0; }
+.fields legend { font-weight:650; margin-bottom:10px; }
+.fields details summary { min-height:48px; padding:14px 0; cursor:pointer; font-weight:600; }
+.fields details[open]>div { display:grid; gap:14px; padding:8px 0; }
+.colors { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:12px; }
+.colors label,.check { display:flex!important; flex-direction:row!important; align-items:center; gap:10px; min-height:48px; padding:8px; border:1px solid var(--sp-border); border-radius:8px; font-size:14px; overflow-wrap:anywhere; }
+.colors input,.check input { width:20px; min-height:20px; height:20px; flex:0 0 20px; }
+.muted { font-size:14px; color:var(--sp-muted); line-height:1.5; }
+.offerForm,.offerCard { display:grid; gap:14px; padding:16px; border:1px solid var(--sp-border); border-radius:12px; background:var(--sp-canvas); min-width:0; }
+.offerForm { max-width:600px; }
+.offerCard { grid-template-columns:2fr 1fr 1fr auto; align-items:center; background:var(--sp-white); }
+.offerCard>div { overflow-wrap:anywhere; }
+.offers button { min-height:48px; white-space:normal; }
+.offers label { display:grid; gap:6px; min-width:0; font-size:14px; font-weight:600; }
+.offerSavings { display:grid; gap:8px; background:var(--sp-selected); border:1px solid var(--sp-gold); padding:12px; border-radius:8px; font-size:14px; line-height:1.5; }
+@media(max-width:720px){.controlButtons { grid-template-columns:1fr; }.controlButtons button { flex-direction:row; justify-content:space-between; min-height:54px; }.offerCard { grid-template-columns:1fr; }.offerForm,.offerCard { padding:12px; }}

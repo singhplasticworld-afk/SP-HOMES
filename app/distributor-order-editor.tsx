@@ -27,7 +27,12 @@ export default function DistributorOrderEditor({products,groups,entry,onGroups,o
   else if(entry.code!==code&&groups.length<100){onEntry({...blankOrderGroup(),code});setNotice("");}
   scrollToEditor();
  };
- const ruleInfo=(g:DraftGroup,p:Product)=>{const rule=discountPolicy?.enabled?discountPolicy.items[p.code]:undefined;if(!rule)return null;const pcs=Object.values(g.quantities).reduce((sum,q)=>sum+(Number(q)>0?Number(q)*p.pack:0),0);return <p className="discountEligibility">{pcs>=rule.minPcs?rule.percent+"% item discount qualified":n(pcs)+" / "+n(rule.minPcs)+" PCS for "+rule.percent+"% item discount"}</p>};
+ const ruleInfo=(g:DraftGroup,p:Product,scope:string)=>{
+  if(!discountPolicy?.enabled)return null;
+  const rule=discountPolicy.items[p.code],offers=(discountPolicy.deadStock||[]).filter(r=>r.enabled&&r.code===p.code);
+  const pcs=Object.values(g.quantities).reduce((sum,q)=>sum+(Number(q)>0?Number(q)*p.pack:0),0);
+  return <div>{rule&&<p className="discountEligibility">{pcs>=rule.minPcs?rule.percent+"% item discount qualified":n(pcs)+" / "+n(rule.minPcs)+" PCS for "+rule.percent+"% item discount"}</p>}{offers.length>0&&<p className="hint" data-testid={`available-color-offers-${scope}-${g.id}`}><b>Extra colour offers:</b> {offers.map(r=>r.color+" extra "+r.percent+"%").join(" · ")}. Applied after any item discount, only to these colours.</p>}</div>;
+ };
  const current=products.find(p=>p.code===entry.code);
  const save=()=>{
   if(!entryResult||entryResult.error)return;
@@ -45,7 +50,7 @@ export default function DistributorOrderEditor({products,groups,entry,onGroups,o
    <div className="panelHeading"><div><h2>{editing?"Edit Product":"Add New Product"}</h2><p>Select a product and enter BDL quantities for all required colours. Add it to the order when ready.</p></div></div>
    {notice&&<p role="status" className="distItemNotice">{notice}</p>}
    {loading?<p>Loading product master…</p>:error&&!products.length?<><p role="alert" className="warning">{error}</p><button className="secondary" type="button" onClick={retry}>Retry product list</button></>:<>
-    <ItemGroup key={entry.id} group={entry} products={products} chosen={chosen} onChange={g=>{onEntry(g);setNotice("");}} onRemove={()=>{clearEntry();setNotice("");}} canRemove={!!entry.code} requiredProduct={false} lockProduct={hasQuantities||editing}/>{current&&ruleInfo(entry,current)}
+    <ItemGroup key={entry.id} group={entry} products={products} chosen={chosen} onChange={g=>{onEntry(g);setNotice("");}} onRemove={()=>{clearEntry();setNotice("");}} canRemove={!!entry.code} requiredProduct={false} lockProduct={hasQuantities||editing}/>{current&&ruleInfo(entry,current,"draft")}
     <div className="distItemActions">
      <button className="primary wide" type="button" disabled={!entryResult||!!entryResult.error} onClick={save}><Plus size={18}/>{editing?"Save Changes":"Add Product to Order"}</button>
      {!!entry.code&&<button className="secondary" type="button" onClick={()=>{clearEntry();setNotice("");}}>Cancel</button>}
@@ -68,7 +73,7 @@ export default function DistributorOrderEditor({products,groups,entry,onGroups,o
     return <article key={group.id} className="distAddedItem">
      <div className="distAddedHeader"><div>{p.photo&&<img src={p.photo} alt="" loading="lazy"/>}<div><b>{p.code} · {p.name}</b><small>{n(p.pack)} PCS/BDL</small></div></div><div className="distAddedActions"><button type="button" className="secondary" disabled={!!entry.code&&entry.id!==group.id} onClick={()=>{if(entry.id===group.id){scrollToEditor();return;}onEntry({...group,quantities:{...group.quantities}});setNotice("");scrollToEditor();}} aria-label={"Edit "+p.code}><Pencil size={16}/> Edit</button><button type="button" className="iconButton" onClick={()=>remove(group.id)} aria-label={"Remove "+p.code}><Trash2 size={17}/></button></div></div>
      <div className="distAddedColours">{lines.map(l=><div key={l.color}><span><i style={{background:colourSwatch(l.color)}}/>{l.color}</span><b>{n(Number(l.qty))} BDL · {n(Number(l.qty)*p.pack)} PCS</b></div>)}</div>
-     {ruleInfo(group,p)}<div className="distAddedTotal"><b>{n(bdl)} BDL · {n(bdl*p.pack)} PCS</b>{p.dealerRate&&<b>{money(priceLine(p.dealerRate,bdl*p.pack).grossPaise)} {discountPolicy?.enabled?"list value":"incl. GST"}</b>}</div>
+     {ruleInfo(group,p,"saved")}<div className="distAddedTotal"><b>{n(bdl)} BDL · {n(bdl*p.pack)} PCS</b>{p.dealerRate&&<b>{money(priceLine(p.dealerRate,bdl*p.pack).grossPaise)} {discountPolicy?.enabled?"list value":"incl. GST"}</b>}</div>
     </article>
    })}
   </section>

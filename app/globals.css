@@ -441,3 +441,20 @@ input[type=checkbox],input[type=radio]{accent-color:var(--sp-gold-deep)}
 .sharePreview{overflow-wrap:anywhere}
 .globalSearchToggle{width:44px;height:44px}
 .globalSearchClear{min-width:44px;min-height:44px}
+
+/* Keep all admin header controls accessible on narrow phones. The full page
+   title remains below the header when its duplicate breadcrumb is hidden. */
+@media(max-width:720px){
+ .shell>main>header:has(.accountMenu){gap:6px}
+ .shell>main>header:has(.accountMenu) .breadcrumb{min-width:0;flex:1}
+ .shell>main>header:has(.accountMenu) .breadcrumb b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .shell>main>header:has(.accountMenu) .hamb,.shell>main>header:has(.accountMenu) .refresh,.accountMenu summary{width:44px;height:44px;flex:0 0 44px}
+ .shell>main>header:has(.accountMenu) .headRight{flex:0 0 auto;gap:4px}
+ .shell>main>header:has(.accountMenu) .role{gap:4px}
+ .shell>main>header:has(.accountMenu) .role select{width:92px;max-width:92px;min-height:44px}
+ .shell>main>header:has(.accountMenu) .globalSearch{flex:0 0 44px}
+}
+@media(max-width:380px){
+ .shell>main>header:has(.accountMenu) .breadcrumb{flex:0 0 44px}
+ .shell>main>header:has(.accountMenu) .breadcrumb b{display:none}
+}

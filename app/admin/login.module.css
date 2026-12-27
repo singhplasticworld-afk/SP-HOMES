@@ -1,0 +1,18 @@
+.intro { display:grid; gap:10px; margin-bottom:24px; }
+.intro p { color:var(--sp-muted); font-size:15px; line-height:1.55; }
+.form input { min-height:48px; font-size:16px; }
+.passwordField { display:grid; gap:6px; min-width:0; }
+.passwordField>label { font-size:14px; font-weight:650; color:var(--sp-ink); }
+.passwordRow { display:flex; align-items:stretch; gap:8px; min-width:0; }
+.passwordRow input { flex:1; width:0; min-width:0; }
+.passwordToggle { min-width:64px; min-height:48px; padding:8px; border:1px solid var(--sp-border); color:var(--sp-ink); background:var(--sp-canvas); font-size:14px; font-weight:650; }
+.passwordToggle:hover { background:var(--sp-selected); }
+.submit { min-height:48px; margin-top:4px; }
+.portals { display:grid; gap:10px; padding-top:24px; margin-top:24px; border-top:1px solid var(--sp-border); }
+.portals h2 { font-size:15px; color:var(--sp-muted); margin-bottom:2px; }
+.portals a,.recovery a { min-height:48px; white-space:normal; text-align:center; border-radius:8px; font-size:14px; text-decoration:none; }
+.recovery { margin-top:24px; border-top:1px solid var(--sp-border); }
+.recovery summary { cursor:pointer; min-height:48px; padding:15px 0; font-size:14px; font-weight:600; color:var(--sp-muted); }
+.recovery summary:focus-visible { outline:3px solid var(--sp-gold-deep); outline-offset:3px; border-radius:4px; }
+.recoveryBody { display:grid; gap:12px; padding:4px 0 8px; font-size:14px; color:var(--sp-muted); line-height:1.5; overflow-wrap:anywhere; }
+.recoveryBody p { margin:0; }

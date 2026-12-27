@@ -1,0 +1,21 @@
+// Actual React render checks for quote/order/receipt savings and distributor colour-offer messaging.
+import React from "react";
+import assert from "node:assert/strict";
+import {renderToStaticMarkup} from "react-dom/server";
+import {PrimaryDiscountSummary} from "../app/primary-discount-ui";
+import DistributorOrderEditor from "../app/distributor-order-editor";
+import {quotePrimaryOrder,emptyDiscountChoices,primaryPolicy,emptyPrimaryDiscounts} from "../lib/primary-discounts";
+const settings={...emptyPrimaryDiscounts(),enabled:true,deadStock:[{code:"TEST_SKU",color:"Blue",percent:20,enabled:true}]};
+const policy=primaryPolicy(settings,"TEST_D");
+const lines=quotePrimaryOrder([{code:"TEST_SKU",color:"Blue",pcs:1,rate:118}],policy,emptyDiscountChoices());
+const html=renderToStaticMarkup(<PrimaryDiscountSummary lines={lines}/>);
+assert.match(html,/data-testid="dead-stock-total"/);
+assert.match(html,/TEST_SKU · Blue: extra 20%/);
+assert.match(html,/20\.00/);
+const products=[{code:"TEST_SKU",name:"TEST",category:"TEST",pack:1,colors:["Blue"],dealerRate:118}];
+const entry={id:"TEST_ENTRY",code:"TEST_SKU",quantities:{Blue:"1"}};
+const composer=renderToStaticMarkup(<DistributorOrderEditor products={products} groups={[]} entry={entry} onGroups={()=>{}} onEntry={()=>{}} loading={false} error="" retry={()=>{}} discountPolicy={policy}/>);
+assert.match(composer,/Blue extra 20%/);
+const disabled=renderToStaticMarkup(<DistributorOrderEditor products={products} groups={[]} entry={entry} onGroups={()=>{}} onEntry={()=>{}} loading={false} error="" retry={()=>{}} discountPolicy={{...policy,enabled:false}}/>);
+assert.doesNotMatch(disabled,/Extra colour offers/);
+console.log("PASS React savings summary percent/amount and active/disabled distributor composer offers");

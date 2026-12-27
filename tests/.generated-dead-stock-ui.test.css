@@ -1,0 +1,157 @@
+/* app/product-management.module.css */
+.product_management_controls {
+  display: grid;
+  gap: 16px;
+}
+.product_management_controlButtons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.product_management_controlButtons button {
+  min-height: 64px;
+  padding: 12px;
+  white-space: normal;
+  flex-direction: column;
+}
+.product_management_controlButtons small {
+  font-weight: 400;
+  color: var(--sp-muted);
+}
+.product_management_controlButtons .primary small {
+  color: var(--sp-charcoal);
+}
+.product_management_fields,
+.product_management_offers {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.product_management_fields h3,
+.product_management_offers h3 {
+  margin: 0;
+  font-size: 16px;
+}
+.product_management_fields input,
+.product_management_fields select,
+.product_management_offers input:not([type=checkbox]),
+.product_management_offers select {
+  min-height: 48px;
+  font-size: 16px;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--sp-border);
+  background: var(--sp-white);
+  color: var(--sp-ink);
+}
+.product_management_fields fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.product_management_fields legend {
+  font-weight: 650;
+  margin-bottom: 10px;
+}
+.product_management_fields details summary {
+  min-height: 48px;
+  padding: 14px 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+.product_management_fields details[open] > div {
+  display: grid;
+  gap: 14px;
+  padding: 8px 0;
+}
+.product_management_colors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.product_management_colors label,
+.product_management_check {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px;
+  border: 1px solid var(--sp-border);
+  border-radius: 8px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.product_management_colors input,
+.product_management_check input {
+  width: 20px;
+  min-height: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+}
+.product_management_muted {
+  font-size: 14px;
+  color: var(--sp-muted);
+  line-height: 1.5;
+}
+.product_management_offerForm,
+.product_management_offerCard {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--sp-border);
+  border-radius: 12px;
+  background: var(--sp-canvas);
+  min-width: 0;
+}
+.product_management_offerForm {
+  max-width: 600px;
+}
+.product_management_offerCard {
+  grid-template-columns: 2fr 1fr 1fr auto;
+  align-items: center;
+  background: var(--sp-white);
+}
+.product_management_offerCard > div {
+  overflow-wrap: anywhere;
+}
+.product_management_offers button {
+  min-height: 48px;
+  white-space: normal;
+}
+.product_management_offers label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.product_management_offerSavings {
+  display: grid;
+  gap: 8px;
+  background: var(--sp-selected);
+  border: 1px solid var(--sp-gold);
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+@media (max-width: 720px) {
+  .product_management_controlButtons {
+    grid-template-columns: 1fr;
+  }
+  .product_management_controlButtons button {
+    flex-direction: row;
+    justify-content: space-between;
+    min-height: 54px;
+  }
+  .product_management_offerCard {
+    grid-template-columns: 1fr;
+  }
+  .product_management_offerForm,
+  .product_management_offerCard {
+    padding: 12px;
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "summary": "Frontend-only login clarity verification on the public preview: 20/20 saved Playwright checks passed. No application bugs found. One wrong-password attempt returned the expected visible 401 error; one real login loaded Factory overview and Quick Entry, persisted after one reload, and was logged out successfully. No business data or credentials changed.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": [], "react_native_issues": []},
+  "test_report_links": [
+    "/app/tests/e2e_admin_clarity_iter7.py",
+    "/app/test_reports/admin_ui_iter7.json",
+    "/app/test_reports/admin_login_iter7.jpg",
+    "/app/test_reports/admin_dashboard_iter7.jpg",
+    "/app/test_reports/browser_iter7/automation_output/20261227_145749_664340ba3f66/console_20261227_145749.log",
+    "/app/auth_testing.md"
+  ],
+  "action_items": [
+    "No fixes required for the tested scope. External owner ChatGPT recovery requires an authorised owner account and was deliberately not attempted.",
+    "Network failure/non-JSON fallback branches were reviewed but not fault-injected in this narrow live verification."
+  ],
+  "critical_code_review_comments": [
+    "Changed login controls have test IDs. Show/Hide uses type=button, preserving the controlled password value without form submission. Recovery uses native details/summary and retains /signin-with-chatgpt?return_to=%2Fadmin.",
+    "All nine tested login controls meet 44x44px minimum at 320px and 390px; no document horizontal overflow in either width with recovery expanded. Screenshot review found no spacing or layout defects in the requested login scope.",
+    "Portal hrefs remain /staff, /sales-order and /company-field-sales; all returned HTTP 200 with HTML content. Portal authentication was not attempted.",
+    "Actual stack is Vinext/Vite, not Expo. All live flows tested were NOT MOCKED; backend pytest was skipped as requested."
+  ],
+  "updated_files": [
+    "/app/tests/e2e_admin_clarity_iter7.py",
+    "/app/auth_testing.md",
+    "/app/test_reports/admin_ui_iter7.json",
+    "/app/test_reports/admin_login_iter7.jpg",
+    "/app/test_reports/admin_dashboard_iter7.jpg",
+    "/app/test_reports/iteration_7.json",
+    "/app/test_reports/browser_iter7/"
+  ],
+  "success_rate": {"backend": "Not run (frontend-only request)", "frontend": "100% (20/20 saved checks)"},
+  "seed_data_creation": "None. Only this test's login session was created and revoked; no records, users, passwords or roles changed.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Exactly two login attempts used: one invalid, one real. Do not rerun unnecessarily due to the shared rate limiter. Credentials read at runtime from memory/test_credentials.md, never logged. Saved test uses environment preview_endpoint. External ChatGPT OAuth not verified. No production source files modified.",
+  "rca_of_issue": "Initial browser-tool script used page.request.get with a relative URL but the request context had no base URL, causing Invalid URL before portal checks. This was instrumentation-only, not an application failure. Saved regression corrected requests to use the environment-derived absolute base and all portal checks passed. No login attempts were made by the initial browser script."
+}

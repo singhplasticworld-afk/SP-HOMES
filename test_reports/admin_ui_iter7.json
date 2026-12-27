@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "clear login headings and grouped portals": true,
+    "recovery initially closed": true,
+    "password initially masked": true,
+    "show preserves value": true,
+    "hide preserves value without submitting": true,
+    "empty password native validation without request": true,
+    "recovery expands with preserved href": true,
+    "390px touch targets and no overflow": true,
+    "320px touch targets and no overflow": true,
+    "recovery collapses": true,
+    "/staff preserved and responds": true,
+    "/sales-order preserved and responds": true,
+    "/company-field-sales preserved and responds": true,
+    "one wrong password shows server error": true,
+    "one real form login succeeds": true,
+    "Factory overview fully loaded": true,
+    "existing session and operations work": true,
+    "session persists after one reload": true,
+    "no runtime or dashboard errors": true,
+    "only test session logged out and state protected": true
+  },
+  "page_errors": []
+}

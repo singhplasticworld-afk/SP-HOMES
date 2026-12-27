@@ -17,7 +17,7 @@ export async function GET(req:Request){
   const own=account?state.orders.filter(x=>x.submitter==="distributor:"+account.id):[];
   const history=Array.from(new Set(own.map(x=>x.ref))).map(ref=>{
    const items=own.filter(x=>x.ref===ref),t=primaryTotals(items);
-   return {ref,date:items[0].date,bdl:items.reduce((s,x)=>s+x.pcs/x.packedAt,0),grossPaise:t.grossPaise,lines:items.length,...(items.some(x=>x.discount)?{discountPaise:t.distributorDiscountPaise+t.itemDiscountPaise+t.freightDiscountPaise+t.cashDiscountPaise}:{})};
+   return {ref,date:items[0].date,bdl:items.reduce((s,x)=>s+x.pcs/x.packedAt,0),grossPaise:t.grossPaise,lines:items.length,...(items.some(x=>x.discount)?{discountPaise:t.distributorDiscountPaise+t.itemDiscountPaise+t.deadStockDiscountPaise+t.freightDiscountPaise+t.cashDiscountPaise}:{})};
   });
   return response({history,distributorDetails:selected?publicOrderAccount(selected):null,discountPolicy:primaryPolicy(state.primaryDiscounts,selected?.id),products:state.products.map(({code,name,category,pack,colors,dealerRate})=>({code,name,category,pack,colors,dealerRate,...productPhotos[code]}))});
  }catch{return response({error:"Unable to load product list."},503)}
@@ -40,7 +40,9 @@ export async function POST(req:Request){
   const {state,revision}=await getState();
   const existing=state.orders.filter(x=>x.requestId===idempotency&&x.submitter===submitter);
   // Retries retain the original recorded discounts even after an Admin master change.
-  if(existing.length)return response(receipt(existing));
+  // State stores order lines newest-first; preserve the initial receipt order
+  // on retries without recalculating any of the saved prices or discounts.
+  if(existing.length)return response(receipt(existing.reverse()));
   const date=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
   const ref=allocateSalesOrderRef(state);
   const keys=new Set<string>();const created:Entry[]=[];const orderId=crypto.randomUUID();

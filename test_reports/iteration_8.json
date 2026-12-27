@@ -1,0 +1,75 @@
+{
+  "summary": "Both-scope review of the actual Vinext/Cloudflare D1 app. Build and typecheck pass; all 6 native regression suites pass through pytest/JUnit, including the existing primary-discounts unit/API and operations suites plus new pricing/product/API/React-render regressions. Live mobile review: 39/43 checks pass; all four failures are the same 320px header overflow. Found two additional minor issues: weak shortcut subtitle contrast and receipt line-order reversal on idempotent retry. No business-data mutations in live preview.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [{"endpoint": "POST /api/distributor-order", "issue": "Multi-colour order receipt reverses line order on idempotent retry. First response uses created[] in input order; retry filters state.orders, populated by unshift, giving reverse order. Per-colour recorded rates, discounts and totals remain identical. Reproduced on the actual isolated worker routes, not just a helper."}]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Authenticated dashboard, product master, product modal background and discounts at 320px", "issues": ["Document scrollWidth is 368px on dashboard/product form, 358px on product master and 371px on discounts, against innerWidth=320. Header .headRight/.role/account menu extend past the right edge. New product dialog itself has no internal horizontal overflow. All four screens pass at 390px. Shared header issue, not the new form grids."]},
+      {"screen": "Dashboard Add product shortcut", "issues": ["The small 'One item at a time' subtitle uses --sp-muted #68645a on primary --sp-gold #d1a92d, approximately 2.65:1 contrast, below 4.5:1 for this small text. Screenshot shows the subtitle is difficult to read; override the primary shortcut subtitle with a darker colour."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_dead_stock_regression.py",
+    "/app/tests/dead-stock.test.ts",
+    "/app/tests/dead-stock-api.mts",
+    "/app/tests/dead-stock-ui.test.tsx",
+    "/app/tests/e2e_product_discounts_iter8.py",
+    "/app/test_reports/pytest/dead_stock_iter8.xml",
+    "/app/test_reports/product_ui_iter8.json",
+    "/app/test_reports/product_ui_iter8.log",
+    "/app/test_reports/products_dashboard_iter8.jpg",
+    "/app/test_reports/product_form_iter8.jpg",
+    "/app/test_reports/dead_stock_offer_iter8.jpg",
+    "/app/test_reports/browser_iter8/automation_output/20261227_150740_302cd068313c/console_20261227_150740.log"
+  ],
+  "action_items": [
+    "Make shared authenticated header shrink/wrap correctly at 320px; retest document overflow on dashboard, masters and discounts. Do not hide body overflow as a substitute for accessible controls.",
+    "Darken the subtitle specifically inside the gold Add product shortcut.",
+    "Return receipt lines in stable order for both initial creation and retry, without repricing historical lines. Update regression to require identical line ordering once fixed.",
+    "Browser Save Discount Master/reload persistence and product create/edit submission were deliberately NOT executed on live business data. Actual API persistence, draft, CAS, permissions and both pricing paths passed in disposable D1. If further UI save coverage is required, use a disposable full-app database/browser environment rather than real products/offers.",
+    "No failed external integrations, API 500s or pricing failures observed. Active distributor offer text and savings percent/amount were verified with real React server rendering; live scheme was disabled, so no live distributor order or receipt was created."
+  ],
+  "critical_code_review_comments": [
+    "Updated only the requested legacy operations test payload to editing:true. Duplicate-create guard remains intact; product create/read/edit/read, unknown edit and authorization are verified through real routes.",
+    "New tests cover 10% + extra20% =28%, combined SKU thresholds, extra below threshold, matching code+colour only, another SKU unaffected, full sequential distributor/item/colour/freight/cash rounding and residual GST, 100%, paused/draft/manual exemption, backward compatibility, stale quote versions, history savings totals and original-price idempotency.",
+    "API validation rejects empty, zero, negative, >100, non-finite strings, null, boolean, >2-decimal percentages, unknown product/colour and duplicate pairs. Invalid saves preserve existing rules. Anonymous/staff/distributor denied product and discount writes on actual routes; admin allowed.",
+    "Colour rename migrates offers and increments version; offered-colour removal rejected. Product stock/order history guards verified in-memory. Existing rule omission preserves offers; remove/save/reload verified through isolated API.",
+    "New product/dead-stock controls tested have usable 44px+ targets. Existing master table Edit, modal Cancel and legacy discount-rate inputs lack test IDs; tests used role/name selectors only where no test ID exists. Consider adding IDs when those legacy controls are next changed.",
+    "App uses relative same-origin API paths by design; Expo/Mongo requirements do not apply. No production app source was changed by this review. Real worker routes, real in-memory D1, real React components and live preview UI were tested; no API/integration was MOCKED. Disposable fixture accounts/password hashes are test-only and not printed."
+  ],
+  "updated_files": [
+    "/app/tests/operations.test.ts",
+    "/app/tests/dead-stock.test.ts",
+    "/app/tests/dead-stock-api.mts",
+    "/app/tests/dead-stock-ui.test.tsx",
+    "/app/backend/tests/test_dead_stock_regression.py",
+    "/app/tests/e2e_product_discounts_iter8.py",
+    "/app/auth_testing.md",
+    "/app/test_reports/iteration_8.json",
+    "/app/test_reports/product_ui_iter8.json",
+    "/app/test_reports/product_ui_iter8.log",
+    "/app/test_reports/pytest/dead_stock_iter8.xml"
+  ],
+  "success_rate": {"backend": "100% (6/6 suites; retry line-order defect separately reported)", "frontend": "90.7% (39/43 live checks; 4 failures share one 320px overflow root cause); React render suite also passes"},
+  "seed_data_creation": "None on live preview. Only unsaved product/offer input state and this run's own admin sessions were created; authenticated state/settings deep-equal before/after. Both successful live sessions logged out in finally. TEST_ products/accounts/orders exist solely in disposable in-memory D1 fixtures, disposed at test completion. No real orders, stock, users, passwords or roles changed.",
+  "main_agent_followup": {
+    "fixes": [
+      "Responsive admin header retains accessible controls without document overflow at 320px; the duplicate breadcrumb hides at very narrow widths while the full page title stays visible.",
+      "Gold Add product subtitle now uses brand charcoal, verified in updated dashboard screenshot.",
+      "Idempotent receipt reverses the newest-first filtered state array to return original input order without changing saved prices. Regression now asserts exact receipt equality, not canonicalized equality."
+    ],
+    "verification": "yarn -s build succeeded; all six regression suites passed against rebuilt worker; saved live Playwright script rerun in foreground passed all 43 checks, no page errors, no live business/settings mutations.",
+    "junit": "/app/test_reports/pytest/dead_stock_iter8_final.xml",
+    "mobile_results": "/app/test_reports/product_ui_iter8.json",
+    "remaining_limitations": "Live browser product/offer SAVE mutations and external owner ChatGPT recovery not exercised; product/offer persistence, registered-distributor receipts and authorization were tested through real isolated D1 API routes. No new functionality is mocked."
+  },
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Use preview_endpoint environment; read auth_testing.md and memory/test_credentials.md. Two successful live admin logins used; do not repeat within shared budget. Native tests are bundled by esbuild then run with Node against current dist/server worker. Rebuild after server changes. Use /usr/local/bin/python3 for browser scripts (venv python lacks playwright); default python supports pytest. Do not run old live mutation scripts. Product/discount saves were tested only in isolated D1, not live browser. No automatic stock ageing/expiry is implemented or promised.",
+  "rca_of_issue": "Overflow: header breadcrumb/search/refresh/role/account controls do not fit 320px; measured overflowing .headRight and .accountMenu summary. Contrast: module CSS forces muted subtitle colour even on gold primary button. Retry ordering: initial created.push uses request sequence, whereas apply unshifts each order into state; retry receipt(existing) reads the reversed state sequence. Instrumentation-only failures resolved: first browser script used venv without Playwright, then unhydrated SSR login inputs yielded no response; waited for hydration and validated toggle before login. A forced click on offscreen optional details initially dismissed modal; scrolling it into view and waiting before click passed. Initial strict retry equality exposed real ordering inconsistency; final test explicitly records that defect and compares canonicalized per-colour receipts to verify original prices, not to conceal ordering. No functional app fixes were made."
+}
