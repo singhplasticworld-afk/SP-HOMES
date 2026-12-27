@@ -1,0 +1,17 @@
+{
+  "results": {
+    "anonymous distributor Production reject all count actions without writes": true,
+    "invalid SKU/date/future/leap/calendar rejects atomically": true,
+    "Admin start persisted exact frozen Blue15 Orange0 Red5 pack10; no other state changed": true,
+    "duplicate start rejected, other SKU allowed, Packing identity overrides forgery": true,
+    "invalid numbers/missing halves reject whole batches with no partial persistence": true,
+    "duplicate/foreign lines, add/sync, partial finish and incomplete atomic save reject": true,
+    "partial save GET/resume preserves blank versus explicit zero and all inventory": true,
+    "packing transfer dispatch and master changes do not alter captured snapshot/pack/colours": true,
+    "stale revision409 leaves state unchanged": true,
+    "save plus complete atomic readback returns -3 +4 zero and keeps current inventory unchanged": true,
+    "completed edits refused, new same-SKU count allowed with explicit zeros and finish": true,
+    "year zero rejected as invalid physical calendar year": true
+  },
+  "failures": []
+}

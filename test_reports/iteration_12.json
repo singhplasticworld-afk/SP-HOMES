@@ -1,0 +1,71 @@
+{
+  "summary": "Reviewed simplified SKU stock-taking implementation; added pure/action, real disposable-D1 API and integrated React/Playwright regressions. Core start/partial-save/reload/complete/history/export workflow passes without changing inventory. One minor strict-calendar defect remains: backend accepts year0000. Live read-only checks pass at390/320/1920px; business state and revision unchanged. Build, typecheck, focused feature lint and all9 original suites pass.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/state (stockTakeStart, mode=sku-colour)", "issue": "Accepts date='0000-01-01' with HTTP200 instead of400. HTML physical-date input requires a positive calendar year. lib/stock-taking.ts:9 checks Date.parse and ISO roundtrip but does not reject year0000. Reproduced in actual disposable-D1 routes; API regression intentionally remains failing."}
+    ]
+  },
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": [], "react_native_issues": []},
+  "test_report_links": [
+    "/app/test_reports/pytest/sku_stock_iter12.xml",
+    "/app/test_reports/pytest/sku_stock_iter12.log",
+    "/app/test_reports/pytest/stock_baseline_iter12.xml",
+    "/app/test_reports/pytest/stock_baseline_iter12.log",
+    "/app/test_reports/sku_stock_api_iter12.json",
+    "/app/test_reports/sku_stock_browser_iter12.json",
+    "/app/test_reports/sku_stock_live_iter12.json",
+    "/app/test_reports/sku_stock_live_iter12.log",
+    "/app/test_reports/build_iter12.log",
+    "/app/test_reports/typecheck_iter12.log",
+    "/app/test_reports/lint_sku_stock_iter12.log",
+    "/app/test_reports/sku_count_huge_iter12.jpg",
+    "/app/test_reports/sku_count_live_320_iter12.jpg",
+    "/app/test_reports/sku_count_live_1920_iter12.jpg",
+    "/app/backend/tests/test_sku_stock_taking_regression.py",
+    "/app/tests/sku-stock-taking.test.ts",
+    "/app/tests/sku-stock-taking-api.mts",
+    "/app/tests/sku-stock-taking-browser.mts",
+    "/app/tests/sku-stock-taking-browser-fixture.tsx",
+    "/app/tests/e2e_sku_stock_taking_iter12.py",
+    "/app/tests/e2e_sku_stock_readonly_iter12.py"
+  ],
+  "action_items": [
+    "Reject year0000 in the shared date validator, preserving valid years0001-9999 and leap-century correctness; rerun the new API regression after rebuilding.",
+    "Optional remaining coverage: actual full operations-shell dirty page/role navigation (component event guard and browser unload pass), simultaneous competing HTTP starts, and positive stored non-applicable colours through actual API (pure helper passes). Do not mutate public business records to cover these."
+  ],
+  "critical_code_review_comments": [
+    "lib/stock-taking.ts date helper permits ECMAScript astronomical year0000; positive-year validation is missing. No other concrete source defect identified in reviewed feature files. No application code was changed by reviewer.",
+    "Actual route tests verify frozen Blue15 across two racks, Orange0, Red5 atpack10; final variances-3/+4/0. Start/save/complete leave every other state field unchanged. Real intervening packing, transfer, order/dispatch and product pack/colour changes preserve captured rows.",
+    "Actual /api/state routes reject anonymous/distributor/Production count actions, allow Admin/Packing, override forged staff identities, reject duplicate open counts perSKU, allow otherSKU, reject stale revision409, malformed quantities/missing halves/duplicate/foreign lines/frozen-row add/sync/incomplete completion/completed edits without partial persistence. Ordinary invalid dates, future9999, non-leap2025/1900 and impossible calendar days reject; valid leap2024 accepted.",
+    "Integrated browser fixture uses the actual SimpleStockTaking React component, bundled module CSS and real worker/D1 fetches; only the outer shell is a test host. An artificial400ms forwarding delay exposes pending states without altering responses. No API, database or auth is MOCKED.",
+    "Browser editable workflow covers blank-vs-zero, immediate statuses, separate shortages/excesses, save-disabled partial half, pending button disabling, SKU/history cancellation, cancellable navigation event, real beforeunload cancellation, partial save/reload/resume, atomic completion/read-only retention, New count, CSV download, legacy retention/no legacy start, pack-change warning, captured pack and no new rows. Huge1e9PCS and valid55-character colour labels fit390/320/1920px, including closing-cell bounds.",
+    "CSV pure/action checks include captured metadata/date/status, numeric negative variance (not formula escaped), uncounted blanks and formula-safe initial=,+,-,@ string names. Browser downloads real generated comparison CSV.",
+    "Live actual operations shell verifies35 checks: C310 closing agrees with authenticated state, physical inputs read-only beforeStart, date/scope explanation, minimum44px new controls,390/320/1920px no overflow, Packing navigation, Production absence, unchanged entire state/revision, logout and subsequent anonymous403. No full live save was performed; editable persistence was isolated D1 only.",
+    "Initial test-harness failures were corrected, not app code: missing fixture dealerRate blocked test order, normalization changed unnormalized fixture metadata, overlength125-char colour fixture exceeded existing59-char master limit, and mobile department-tab selector is intentionally hidden at desktop width. Final functional results above exclude these deterministic harness errors; no flaky app failure observed.",
+    "Actual application is Vinext/Vite/Cloudflare D1 web, not Expo. Native checks are inapplicable. Build exit0; TypeScript exit0; focused new-feature lint exit0; all9 original pricing/operations/photo suites pass. New suite result2passed/1failed solely because of year0000 assertion."
+  ],
+  "updated_files": [
+    "/app/tests/sku-stock-taking.test.ts",
+    "/app/tests/sku-stock-taking-api.mts",
+    "/app/tests/sku-stock-taking-browser-fixture.tsx",
+    "/app/tests/sku-stock-taking-browser.mts",
+    "/app/tests/e2e_sku_stock_taking_iter12.py",
+    "/app/tests/e2e_sku_stock_readonly_iter12.py",
+    "/app/backend/tests/test_sku_stock_taking_regression.py",
+    "/app/auth_testing.md",
+    "/app/memory/test_credentials.md",
+    "/app/test_reports/iteration_12.json"
+  ],
+  "success_rate": {"backend": "91.7%:11/12 new API groups; pure/actions pass;9/9 original regression suites pass", "frontend": "100%:50/50 isolated integrated browser checks and35/35 final live read-only checks"},
+  "seed_data_creation": "Only disposable D1 TEST_ products/counts and generated-password fixture accounts; all destroyed at teardown. No public count sessions started/saved/deleted; no live stock/orders/logs/settings/products changed. Two live admin sessions were used, both logged out. Existing credentials unchanged. No reset/seed scripts run.",
+  "main_agent_followup": {
+    "fix": "Shared stock-taking date validator explicitly requires a positive four-digit year before existing ISO calendar roundtrip; year0000 now rejected without changing valid leap-year handling.",
+    "verification": "Rebuilt worker, typechecked and ran all12 suites in foreground. SKU pure/action, actual D1 API, integrated browser and all9 original regression suites passed. The previously failing year0000 assertion now passes. No live business data or credentials changed.",
+    "junit": "/app/test_reports/pytest/stock_taking_final.xml"
+  },
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Read auth_testing.md and credentials. Rebuild before actual-worker tests. New pytest wrapper runs3 source suites, including ephemeral browser server with real worker routes; use foreground execution. API suite is intentionally red for year0000 only; do not weaken assertion. Pure and browser suites green. Original9 suites separately green in stock_baseline_iter12.xml. Live read-only script uses mobile department tabs only at mobile width; first-run desktop-hidden-tab screenshot is a harness artifact, not a UI defect. No need to repeat live auth for the date fix. PRD verification status remains for E1 to update.",
+  "rca_of_issue": "Reproduction: authenticated Admin POST /api/state with current revision,type=stockTakeStart,mode=sku-colour,valid TEST_ SKU,counter=TEST,date=0000-01-01 returns200. Shared date() converts the string via Date.parse and compares its ISO date. JavaScript accepts astronomical year0000 and roundtrips it, so validation succeeds. Add an explicit positive four-digit year constraint before the existing calendar roundtrip; verify leap years and original legacy count behavior remain intact. Reviewer reported only; no functionality fix applied."
+}

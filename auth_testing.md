@@ -1,5 +1,15 @@
 # SP HOMES preview authentication regression
 
+## Simplified stock taking review (iteration 12)
+
+Read `/app/memory/test_credentials.md` first. Build with `yarn -s build`, then run `/root/.venv/bin/python -m pytest backend/tests/test_sku_stock_taking_regression.py -p no:cacheprovider -n0 -v -s --junitxml=/app/test_reports/pytest/sku_stock_iter12.xml`. The new suite covers pure/actions, actual worker routes in disposable D1, and the actual React component integrated with those routes through an ephemeral local test host. No app API/database/auth is mocked. Browser host uses the component CSS and a small test shell, not the full operations navigation.
+
+Current result: pure and integrated-browser suites pass; API suite deliberately fails its year-zero test because `date: "0000-01-01"` is accepted with HTTP200. Other eleven API groups pass. Original nine suites still pass (pytest/stock_baseline_iter12.xml). Build/typecheck/focused new-feature lint pass.
+
+Live read-only replay: `/usr/local/bin/python3 tests/e2e_sku_stock_readonly_iter12.py` using `preview_endpoint`. It reads existing credentials at runtime, makes one login, navigates Godown > Stock Taking, compares real C310 closing stock, checks 390/320/1920 layouts/targets and role views, proves business state/revision unchanged, then logs out. Do not click Start/Save on the public preview. Iteration12 used two live sessions, both logged out: the first run stopped at a test selector targeting the intentionally hidden mobile department bar at desktop width; the corrected replay passes35 checks. No live business writes occurred. All editable workflow testing was disposable D1; no full live save was performed.
+
+Remaining narrower gaps: full operations-shell navigation/role switches while an editable count is dirty (the component's cancellable event handler and real browser unload were tested), simultaneous competing HTTP starts, and a positive stored non-applicable shade through the API route (covered by pure helper). See iteration_12.json.
+
 ## Product photo critical-fix verification (iteration 11, supersedes iteration 10)
 
 Persistence now passes disposable actual-D1 create/GET, edit/GET, replacement-ID, omission, explicit null create/removal, distributor/company/SFA catalogue propagation and authorized private conditional304 checks. Structural parser tests use genuine 3x2 JPEG/PNG/WebP fixtures; JPEG-shaped corruption and truncated PNG/WebP reject with415. The parser is bounded structural validation, not a full pixel decoder.

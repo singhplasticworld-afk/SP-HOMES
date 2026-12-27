@@ -34,7 +34,7 @@ Next.js (vinext) web app on Cloudflare Workers + D1 (drizzle). Not Expo. Main ad
 - Public order status page /order-status/<token> (unguessable per-order link stored in D1 table order_status_links, created lazily); dispatched / packed-ready / in-production progress; "Copy status link" + link included in WhatsApp messages
 
 ## Backlog
-- P0: None outstanding for product controls, batch SKU/colour discounts or main product photos.
+- P0: None outstanding for simplified stock taking, product controls, batch discounts or main product photos.
 - P1: Allocate ready stock across orders by date on status page
 - P2: Order status reminders to distributors
 - P2: Search across all pages from header
@@ -78,3 +78,14 @@ Next.js (vinext) web app on Cloudflare Workers + D1 (drizzle). Not Expo. Main ad
 - Live product Save was deliberately not exercised to preserve user data; saved-product flows tested through actual isolated D1 APIs, not mocks. External owner recovery, browser cancellation/delayed failures and PNG/WebP client resizing boundaries remain optional unverified cases. Existing broad lint debt remains; focused new photo implementation lint has no errors.
 - Preview edge can enforce no-store instead of private caching, which is stricter and not a public-cache leak. Non-JSON ingress413 returns actionable smaller-image advice. A few real TEST_ uploads remain private/unattached; no live business records or credentials were changed.
 - Reports: test_reports/iteration_11.json, product_photo_ui_iter11.json, pytest/photos_iter11.xml. Main feature files: app/product-photo-field.tsx, lib/product-photo-{storage,server,validation,source}.ts, lib/photo-image.ts, src/utils/{upload,product-photo}.ts.
+
+## Simplified stock taking (completed, iteration 12)
+- User wants selected SKU, physical-count date, colour-wise closing stock, physical counts and colour-wise variance. Confirmed BDL + loose PCS and current stock frozen when count starts, NOT historical date reconstruction.
+- New default stock-taking view groups finished stock across all racks by colour; unpacked production excluded explicitly in UI. Includes every applicable colour even with zero system stock, plus stocked legacy colours. Count date labels physical count; system capture timestamp displayed separately.
+- New `mode: sku-colour` sessions reuse existing stockTake actions/permissions. Captured quantities and packing remain fixed; one open count per SKU. Live packing/dispatch, pack changes or new colours do not silently alter the comparison. No stock, loose, orders or movements are adjusted.
+- Blank is not zero. Input BDL and loose PCS separately, instant variance (physical total PCS minus captured closing PCS), shortage/excess totals, partial save, atomic Save+Complete when all colours counted, completed read-only history and CSV export. Unsaved-count confirmation guards SKU/history/page/role navigation and browser unload.
+- Previous rack-based counts remain intact under a collapsed legacy section; can finish existing open legacy sessions but no new legacy start button in simplified page.
+- Files: app/stock-taking-simple.tsx, app/stock-taking-colour-row.tsx, app/stock-taking-simple.module.css, lib/sku-stock-taking.ts; backward-compatible extensions in lib/stock-taking.ts.
+- Verified: build/typecheck/focused lint pass; all 12 regression suites pass after fixing positive-year date validation (reject year0000). Actual disposable-D1 routes verify frozen closing quantities and packing, saved/reloaded -3/+4/0 variances, staff permissions, atomic completion, CAS and unchanged stock/loose/orders/logs. Original9 product/photo/discount/legacy-operation suites remain green.
+- Browser verification: 50 integrated editable-flow checks using the real component and real Worker/D1 routes in a test host, plus35 public-preview read-only checks at320/390/1920px. No app APIs mocked; no live counts/business records changed. Full live Save deliberately skipped; actual persisted editable flows verified against disposable D1. Full operations-shell dirty navigation concurrency remains optional deeper coverage; component event guard/unload verified.
+- Reports: test_reports/iteration_12.json, sku_stock_browser_iter12.json, sku_stock_live_iter12.json and pytest/stock_taking_final.xml. Date fix rerun in foreground passed all suites; no retest needed.

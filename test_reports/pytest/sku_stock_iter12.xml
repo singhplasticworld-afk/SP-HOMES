@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="3" time="14.206" timestamp="2026-12-27T16:02:52.806289+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_sku_stock_taking_regression" name="test_sku_stock_taking[tests/sku-stock-taking.test.ts]" time="0.061" /><testcase classname="backend.tests.test_sku_stock_taking_regression" name="test_sku_stock_taking[tests/sku-stock-taking-api.mts]" time="3.805"><failure message="AssertionError: Approved master imports completed {&quot;rack&quot;:{&quot;id&quot;:&quot;2026-12-24-3f6d05a5101cefc2&quot;,&quot;assignments&quot;:251,&quot;items&quot;:48,&quot;rackCodes&quot;:130,&quot;addedRacks&quot;:130,&quot;addedColours&quot;:2,&quot;addedProductColours&quot;:120,&quot;changedMappings&quot;:251,&quot;unchangedMappings&quot;:0},&quot;weight&quot;:{&quot;id&quot;:&quot;2026-12-24-55b5973ab1cde8b6&quot;,&quot;items&quot;:107,&quot;changedWeights&quot;:107,&quot;unchangedWeights&quot;:0,&quot;unit&quot;:&quot;g/PCS&quot;},&quot;colour&quot;:{&quot;id&quot;:&quot;2026-12-24-f4888a27643d0af1&quot;,&quot;items&quot;:107,&quot;options&quot;:597,&quot;mixedAllowed&quot;:89,&quot;mixedDisabled&quot;:18,&quot;newGlobalColours&quot;:4,&quot;changedItem...&#10;[+40 more lines; full report in element text]">source = 'tests/sku-stock-taking-api.mts'
+
+    @pytest.mark.parametrize('source', ['tests/sku-stock-taking.test.ts', 'tests/sku-stock-taking-api.mts', 'tests/sku-stock-taking-browser.mts'])
+    def test_sku_stock_taking(source):
+        output = ROOT / 'tests' / ('.generated-' + Path(source).stem + '.mjs')
+        try:
+            build = subprocess.run([str(ROOT/'node_modules/.bin/esbuild'), source, '--bundle', '--platform=node', '--format=esm', '--packages=external', '--jsx=automatic', '--loader:.css=empty', f'--outfile={output}'], cwd=ROOT, capture_output=True, text=True)
+            assert build.returncode == 0, build.stdout+build.stderr
+            run = subprocess.run(['node',str(output)],cwd=ROOT,env=os.environ.copy(),capture_output=True,text=True,timeout=240)
+            print(run.stdout)
+&gt;           assert run.returncode == 0, run.stdout+run.stderr
+E           AssertionError: Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}
+E             PASS anonymous distributor Production reject all count actions without writes
+E             PASS invalid SKU/date/future/leap/calendar rejects atomically
+E             PASS Admin start persisted exact frozen Blue15 Orange0 Red5 pack10; no other state changed
+E             PASS duplicate start rejected, other SKU allowed, Packing identity overrides forgery
+E             PASS invalid numbers/missing halves reject whole batches with no partial persistence
+E             PASS duplicate/foreign lines, add/sync, partial finish and incomplete atomic save reject
+E             PASS partial save GET/resume preserves blank versus explicit zero and all inventory
+E             PASS packing transfer dispatch and master changes do not alter captured snapshot/pack/colours
+E             PASS stale revision409 leaves state unchanged
+E             PASS save plus complete atomic readback returns -3 +4 zero and keeps current inventory unchanged
+E             PASS completed edits refused, new same-SKU count allowed with explicit zeros and finish
+E             FAIL year zero rejected as invalid physical calendar year: AssertionError [ERR_ASSERTION]: /api/state {"revision":56,"state":{"colourMappingImport":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines"
+E             
+E             200 !== 400
+E             
+E             node:internal/modules/run_main:107
+E                 triggerUncaughtException(
+E                 ^
+E             
+E             AssertionError [ERR_ASSERTION]: year zero rejected as invalid physical calendar year: AssertionError [ERR_ASSERTION]: /api/state {"revision":56,"state":{"colourMappingImport":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines"
+E             
+E             200 !== 400
+E             
+E             
+E             1 !== 0
+E             
+E                 at file:///app/tests/.generated-sku-stock-taking-api.mjs:301:10
+E                 at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E               generatedMessage: false,
+E               code: 'ERR_ASSERTION',
+E               actual: 1,
+E               expected: 0,
+E               operator: 'strictEqual',
+E               diff: 'simple'
+E             }
+E             
+E             Node.js v24.19.0
+E             
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['node', '/app/tests/.generated-sku-stock-taking-api.mjs'], returncode=1, stdout='Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}\nPASS anonymous distributor Production reject all count actions without writes\nPASS invalid SKU/date/future/leap/calendar rejects atomically\nPASS Admin start persisted exact frozen Blue15 Orange0 Red5 pack10; no other state changed\nPASS duplicate start rejected, other SKU allowed, Packing identity overrides forgery\nPASS invalid numbers/mis...s and finish\nFAIL year zero rejected as invalid physical calendar year: AssertionError [ERR_ASSERTION]: /api/state {"revision":56,"state":{"colourMappingImport":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines"\n\n200 !== 400\n\n', stderr='node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: year zero rejected as invalid physical calendar year: AssertionError [ERR_ASSERTION]: /api/state {"revision":56,"state":{"colourMappingImport":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines"\n\n200 !== 400\n\n\n1 !== 0\n\n    at file:///app/tests/.generated-sku-stock-taking-api.mjs:301:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: false,\n  code: \'ERR_ASSERTION\',\n  actual: 1,\n  expected: 0,\n  operator: \'strictEqual\',\n  diff: \'simple\'\n}\n\nNode.js v24.19.0\n').returncode
+
+backend/tests/test_sku_stock_taking_regression.py:17: AssertionError</failure></testcase><testcase classname="backend.tests.test_sku_stock_taking_regression" name="test_sku_stock_taking[tests/sku-stock-taking-browser.mts]" time="10.305" /></testsuite></testsuites>

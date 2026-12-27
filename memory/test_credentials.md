@@ -9,3 +9,5 @@ Admin login at /admin
 `tests/dead-stock-api.mts` and `tests/primary-discounts-api.mts` create disposable in-memory D1 accounts with generated passwords per run. They do not exist in the app preview and are destroyed when the test ends; no reusable login credentials apply. The preview admin above is unchanged.
 
 `tests/product-photos-api.mts` also creates ephemeral admin/distributor/staff/company/SFA fixture sessions only inside a disposable D1 instance. No persistent account passwords were added or changed. Photo tests use the existing preview admin above for genuine managed-upload checks and revoke their own sessions afterwards.
+
+`tests/sku-stock-taking-api.mts` and `tests/sku-stock-taking-browser.mts` create temporary generated-password admin, Packing/Production staff and distributor fixtures only inside disposable D1. They are destroyed at teardown and are not preview accounts. Iteration12's two live read-only sessions used the unchanged admin above and both logged out; no persistent users were added or changed.
