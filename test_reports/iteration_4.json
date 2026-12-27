@@ -1,0 +1,48 @@
+{
+  "summary": "Iteration 4 tested the preview fix: supervisor-managed launchers (frontend/package.json -> scripts/preview-server.mjs on 3000 -> vite 5173; backend/server.py Starlette+httpx proxy on 8001 for /api/*). Both supervisor services are RUNNING. Backend pytest 11/11 pass. UI E2E 14/14 pass on the public preview URL: the root goes to /sales-order and shows the distributor login; the real /admin form login (Admin Sign In) reaches 'Factory overview' and sets the sp_admin cookie through the python proxy; global search returns results; SO1 Order Details Share on WhatsApp contains an /order-status/<token> link on the preview host; Masters > Racks > Add Rack TEST_RK2 sends POST /api/state 200 (no 403 origin error), the rack shows up and is still there after a reload; the public /order-status/<token> page renders in a fresh context with no cookies. Phone regression: all 6 dept tabs and 25 sub-screens render with no page errors and no API status >= 400. ONE PREVIEW-RELIABILITY ISSUE FOUND: the Cloudflare/ingress edge in front of the preview returned HTTP 429 for Vite dev module requests after several full app loads close together (about 330 requests per admin login and dashboard load, because the dev server serves the code as separate unbundled modules with cache-control no-store). This shows the Next/vinext error screen 'Failed to fetch dynamically imported module /app/operations-client.tsx' / 'This page couldn't load'. It recovered after about 60s, and 3 back-to-back loads (about 1000 requests) did not trigger it, so a normal user is unlikely to hit it, but heavy refreshing or several tabs can.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "ALL (preview proxy)", "issue": "Both proxies (server.py line 18-19, preview-server.mjs line 16) rewrite ANY incoming Origin header to localhost:5173. The app's sameOrigin() CSRF check therefore passes for any cross-site Origin in preview. SameSite=Strict cookies limit the risk, and this is preview only, but rewriting only when Origin equals the public host (x-forwarded-host/host) would keep the check meaningful."},
+      {"endpoint": "/api/* (server.py)", "issue": "The Location header is not rewritten in server.py (preview-server.mjs does rewrite it). A redirect from an /api route would point at http://localhost:5173. No /api route redirects today."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Preview edge rate limit", "issue": "After several full app loads close together the preview edge (server: cloudflare, via google) returns 429 for /app/*.tsx, /lib/*.ts and /node_modules/.vite/deps/* requests. The client then shows 'Failed to fetch dynamically imported module .../app/operations-client.tsx' and 'This page couldn't load'. Vite and the proxies log no 429, so the edge sends it. Each admin login plus dashboard load makes about 330 requests (unbundled dev modules, cache-control no-store). This can come back as 'preview not working' when a user refreshes a lot.", "testID": "n/a", "priority": "MEDIUM"},
+      {"component": "Manufacturing Masters (phone)", "issue": "At 390px, documentElement.scrollWidth is 406, so the page scrolls sideways a little.", "testID": "sub-tab-manufacturing", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_preview_proxy.py",
+    "/app/tests/e2e_preview_proxy.py",
+    "/app/tests/e2e_preview_phone_tabs.py",
+    "/app/tests/debug_preview_assets.py",
+    "/app/tests/debug_preview_count.py",
+    "/app/test_reports/pytest/pytest_preview_proxy.xml"
+  ],
+  "action_items": [
+    "MEDIUM: Lower the request count per page load in preview so the edge stops returning 429. Options: (a) serve a production build in preview (vite build, then the vinext start/preview server behind preview-server.mjs), which gives a few bundled chunks instead of about 330 modules; or (b) let the node proxy keep or allow caching for /node_modules/.vite/deps/* (versioned with ?v=) so reloads hit the browser cache.",
+    "LOW: In server.py and preview-server.mjs, rewrite Origin/Referer only when they match the public preview host, so sameOrigin() still rejects cross-site Origins in preview.",
+    "LOW: preview-server.mjs has no 'upgrade' (WebSocket) handler, so the Vite HMR websocket cannot connect through port 3000. Pages still load, but live reload does not work in preview. Add server.on('upgrade') piping to 5173 if HMR is wanted.",
+    "LOW: If preview-server.mjs is SIGKILLed, the vite child can stay alive holding 5173, and --strictPort then makes supervisor restarts fail. Consider killing a stale 5173 process on start or using detached:false with a process group kill.",
+    "LOW: Manufacturing Masters scrolls sideways by 16px on a 390px phone.",
+    "INFO: Racks can only be renamed, not deleted. The test racks TEST_RK2 (this run) and TEST_RK1 (earlier) remain in state.racks."
+  ],
+  "critical_code_review_comments": [
+    "server.py buffers the full request and response bodies (no streaming). That is fine for the JSON APIs but would be slow for large CSV/R2 downloads under /api.",
+    "server.py strips content-encoding correctly because httpx decompresses. Multiple Set-Cookie headers are kept through multi_items() (verified: the sp_admin cookie is set in the browser).",
+    "httpx.AsyncClient defaults to follow_redirects=False, which is correct for a proxy.",
+    "The supervisor command passes 'start --port 3000' to preview-server.mjs, which ignores it and uses PREVIEW_PORT or 3000. This is harmless."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (11/11)", "frontend": "100% functional (14/14 E2E checks + 25/25 phone screens) when not rate-limited; intermittent 429 under burst load"},
+  "seed_data_creation": "Added rack TEST_RK2 through the UI. It cannot be deleted because the app has no rack delete.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Preview URL is in env var preview_endpoint (there is no frontend/.env). Use /usr/local/bin/python3 for Playwright and /root/.venv/bin/python -m pytest -p no:cacheprovider for the API tests. Wait about 4.5s after /admin loads before filling the form; filling earlier loses the password to hydration and gives a 401. Wait about 60s between full E2E runs, or the preview edge returns 429 for Vite modules and the page shows 'Failed to fetch dynamically imported module'. The order-status link in the Share on WhatsApp href is filled in asynchronously, so wait for /order-status/ in the href before reading it.",
+  "rca_of_issue": "Intermittent 'This page couldn't load / Failed to fetch dynamically imported module': the Vite dev server serves about 330 separate module requests per admin load, with no-store caching. The Cloudflare/ingress edge rate-limits bursts with 429, so the dynamic import of operations-client.tsx fails. To reproduce, run e2e_preview_proxy.py and then e2e_preview_phone_tabs.py back to back. To fix, serve a bundled production build in preview or allow caching of the versioned deps."
+}

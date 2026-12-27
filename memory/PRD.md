@@ -37,3 +37,7 @@ Next.js (vinext) web app on Cloudflare Workers + D1 (drizzle). Not Expo. Main ad
 - P1: Allocate ready stock across orders by date on status page
 - P2: Order status reminders to distributors
 - P2: Search across all pages from header
+
+## Preview setup (27 Dec 2026)
+- Preview-only launchers so supervisor runs the web app: frontend/package.json ("expo" script -> scripts/preview-server.mjs: vite on 127.0.0.1:5173 + proxy on 3000) and backend/server.py (proxy for /api on 8001). Not used in production.
+- Local preview admin: sphomes_admin / PreviewAdmin2026! (gitignored .dev.vars)

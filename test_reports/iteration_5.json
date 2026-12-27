@@ -1,0 +1,48 @@
+{
+  "summary": "Re-tested the SP HOMES preview (vinext web app behind supervisor-managed proxies: node scripts/preview-server.mjs on 3000 and python backend/server.py on 8001) after the origin-scoping and deps cache-header changes. Backend pytest: 18 passed, 1 xfailed. E2E: e2e_preview_proxy.py 14/14 pass on the final run; header search for SO1 passes on desktop and phone; 3 back-to-back reloads loaded the dashboard every time with no 429. Origin checks work on both proxies: preview origin 200; evil.example, a lookalike host, an http:// preview origin and a missing Origin all get 403. ONE FINDING: the long cache-control header for /node_modules/.vite/deps/*?v= is set correctly by the 3000 proxy, but the public preview edge replaces it with 'no-store, no-cache, must-revalidate' (it does this for every response). The 429 mitigation therefore does not take effect for users. Vite itself already sends max-age=31536000,immutable, so the proxy change only adds 'public'. First E2E failures in this run were caused by the tests: (1) the app's own admin login limiter (10 attempts per IP per fixed 15-min window, successful logins included) returned 429 'Too many attempts' after repeated pytest and E2E runs; (2) the E2E reused rack code TEST_RK2, which already existed from iteration 4, so POST /api/state returned 400 'Already exists'. The script now uses a unique code per run.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /node_modules/.vite/deps/*?v=<hash> (public URL)", "issue": "The 3000 proxy returns 'cache-control: public, max-age=31536000, immutable', but the public preview edge (Cloudflare, cf-cache-status DYNAMIC) rewrites it to 'no-store, no-cache, must-revalidate'. Verified with curl on 127.0.0.1:3000 vs the public URL. The edge also adds no-store to HTML that has no cache-control upstream. The header change cannot reduce edge 429s; it only helps local or direct access."},
+      {"endpoint": "Origin allow-list in scripts/preview-server.mjs:16 and backend/server.py:11", "issue": "The regex accepts ANY *.preview.emergentagent.com / *.preview.emergentcf.cloud host, including other tenants' preview apps on the same registrable domain. The admin cookie is SameSite=None in preview, so a page on another preview subdomain could send same-origin-passing POSTs for a logged-in preview admin. Preview-only, low risk. Better: allow only the host from the preview_endpoint env var, or the request's own Host / X-Forwarded-Host."},
+      {"endpoint": "POST /api/admin-auth (app/api/admin-auth/route.ts:27)", "issue": "Not a bug, but a testing hazard: the limiter counts successful logins too (10 per IP per fixed 15-min window). Repeated test runs hit 'Too many attempts. Try again after 15 minutes.' (429), which can look like a broken preview."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_preview_proxy.py",
+    "/app/tests/e2e_preview_proxy.py",
+    "/app/tests/e2e_reload_429_iter5.py",
+    "/app/tests/e2e_search_so1_iter5.py",
+    "/app/tests/debug_admin_login_iter5.py",
+    "/app/test_reports/pytest/pytest_results_iter5.xml"
+  ],
+  "action_items": [
+    "Tell the user the deps cache header cannot pass through the preview edge, because the edge forces no-store on every response. Either drop the claim that it reduces 429s, or reduce the module count in other ways (e.g. optimizeDeps include for more deps, or serving a production build in preview).",
+    "Optional hardening: limit the proxy Origin rewrite to the exact preview host (env preview_endpoint or the request's Host / X-Forwarded-Host) instead of any *.preview.emergentagent.com subdomain.",
+    "Optional: racks have no delete or rename in the UI, so test racks TEST_RK1, TEST_RK2 (iteration 4) and TEST_RK1303 (this run) stay in preview data."
+  ],
+  "critical_code_review_comments": [
+    "preview-server.mjs:21: the deps cache override is redundant upstream (Vite already sends max-age=31536000,immutable) and has no effect past the edge.",
+    "preview-server.mjs:17 rewrites Referer for all requests, including foreign origins. This is harmless because sameOrigin() in lib/distributor-auth.ts checks only Origin, with no Referer fallback.",
+    "Both proxies reject http:// preview origins and lookalike suffix hosts correctly (verified)."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_preview_proxy.py (added 7 tests: foreign, lookalike and preview origin checks, state POST with foreign origin, deps cache local and public, no immutable on app modules)",
+    "/app/tests/e2e_preview_proxy.py (rack code is now unique per run: TEST_RK<HHMM>)",
+    "/app/tests/e2e_reload_429_iter5.py (new)",
+    "/app/tests/e2e_search_so1_iter5.py (new)",
+    "/app/tests/debug_admin_login_iter5.py (new)"
+  ],
+  "success_rate": {"backend": "100% (18/18, plus 1 xfail for the edge cache override)", "frontend": "100% (14/14 E2E plus 5/5 search and reload checks)"},
+  "seed_data_creation": "Added rack TEST_RK1303 through Masters > Racks > Add Rack. It cannot be deleted because the UI has no rack delete. No other data was changed.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Use env preview_endpoint (there is no frontend/.env). Use /usr/local/bin/python3 for Playwright and /root/.venv/bin/python -m pytest -p no:cacheprovider -n 0 for the API tests. Admin login limit: 10 attempts (success or fail) per IP per fixed 15-min window (floor(now/900s)). Each pytest run uses 2 and each E2E uses 1. If you see 'Too many attempts', wait for the next 15-min boundary. Wait about 4.5s after /admin loads before filling the form. Wait about 45-60s between full E2E runs. In this run, login cost about 140 requests and reloads cost 56, then 13, then 12, with no 429.",
+  "rca_of_issue": "Deps cache header: curl to 127.0.0.1:3000 gives 'public, max-age=31536000, immutable'; the public URL gives 'no-store, no-cache, must-revalidate' with cf-cache-status DYNAMIC. The edge overrides it. First E2E failure ('admin login -> Factory overview' FAIL): POST /api/admin-auth returned 429 from the app limiter (route.ts:27) after test runs used up the 10-per-window budget. It passed after the window reset. Rack POST 400: duplicate TEST_RK2 from iteration 4. The script now uses a unique code."
+}

@@ -1,0 +1,8 @@
+{
+  "name": "sp-homes-preview-launcher",
+  "private": true,
+  "description": "Preview-only launcher: starts the SP HOMES web app for the Emergent preview. Not used in production.",
+  "scripts": {
+    "expo": "node ../scripts/preview-server.mjs"
+  }
+}
