@@ -34,6 +34,7 @@ async def main():
         print("PASS" if step and step.startswith("3") else "FAIL", "wizard reaches step 3:", step)
         await page.click('[data-testid="entry-step-back"]')
         print("PASS" if await form.locator('label:has-text("Operator") input').first.input_value() == "TEST_Op" else "FAIL", "back keeps values")
+        await page.click('[data-testid="entry-step-back"]')  # step 2 -> 1 (Cancel only on step 1)
         await page.locator('.modalActions button:has-text("Cancel")').click()
         # WhatsApp share on first order
         await page.click('[data-testid="dept-tab-sales"]')

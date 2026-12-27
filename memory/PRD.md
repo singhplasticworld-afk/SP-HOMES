@@ -27,7 +27,13 @@ Next.js (vinext) web app on Cloudflare Workers + D1 (drizzle). Not Expo. Main ad
 - Production & Packing Entry: guided 3-step flow (Product → Machine/Rack → Quantity) with Next/Back, per-step validation, summary
 - WhatsApp order share: "Share on WhatsApp" in order details (lib/order-share.ts), opens distributor chat if a 10-digit contact is saved
 
+## Implemented (27 Dec 2026, iteration 3)
+- Dispatch WhatsApp share: "Dispatch saved" sheet after dispatch + "Share last dispatch" in order details (delivery note, vehicle, items, pending, tracking link)
+- Global header search: products, orders, distributors (phone: search icon)
+- Low stock "Share list" on dashboard: WhatsApp list of colours below minimum with BDL to make
+- Public order status page /order-status/<token> (unguessable per-order link stored in D1 table order_status_links, created lazily); dispatched / packed-ready / in-production progress; "Copy status link" + link included in WhatsApp messages
+
 ## Backlog
-- P1: Share dispatch / delivery note on WhatsApp
+- P1: Allocate ready stock across orders by date on status page
 - P2: Order status reminders to distributors
 - P2: Search across all pages from header

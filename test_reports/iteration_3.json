@@ -1,0 +1,63 @@
+{
+  "summary": "Iteration 3 tested the backend and frontend on phone 390x844 and desktop 1440. (1) Dispatch WhatsApp share: Confirm Dispatch on SO1 (4 PCS from A-01, note TEST_DN..., vehicle GJ06AB1234) opens the 'Dispatch saved' sheet. The preview shows the delivery note, vehicle, items sent, still pending and a 'Track your order:' link. The share-sheet-whatsapp href is wa.me/919876543210 and its text matches the preview. A second dispatch with no note or vehicle got an auto note DN-... and 'Vehicle: Not recorded'. 'Share last dispatch' picks the newest dispatch only. (2) Order detail: Copy status link is enabled ('Link copied' after a tap). The Share on WhatsApp text has the same 48-hex token. The token stays the same across calls. (3) Public /order-status/<token> works in a fresh browser context with no cookies. It shows the ref, party, city, a 'Part dispatched' badge, the three percentages, per-item bars and BDL/PCS amounts, and both dispatches with note and vehicle. It shows no prices and does not scroll sideways on a phone. Invalid tokens show 'Order not found'. The link API returns 403 without login, 400 for a missing or too-long orderKey, and 503 for invalid JSON. (4) Global search works on phone (toggle) and desktop. It needs at least 2 characters and groups results into Products, Orders and Distributors. Picking a product opens Finished Stock filtered by C310. Picking an order opens Order Details. Picking a distributor opens the Sales Order Register filtered by party (1 row). The no-match text, the clear button and Esc work. (5) Low stock: after setting C310 Blue min to 2 BDL and Orange to 1 BDL, the dashboard 'Share list' points to wa.me/?text= with the date, code, name, colour, stock, min and the BDL to make (2 and 1, correct). The minimums were set back to 0 afterwards. (6) Regression: all phone dept tabs and sub tabs load with no page errors, the 3-step wizard works, the order WhatsApp share works and tsc --noEmit is clean. ONE CRITICAL BUG FOUND AND FIXED: the 'Share last dispatch' sheet opened BEHIND the Order Details modal (same z-index, rendered earlier in the DOM), so Send on WhatsApp could not be tapped. I added the shareBackdrop class with z-index 60 and re-checked on phone and desktop: the sheet is on top and the button can be tapped.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/order-status-link", "issue": "Creates and stores a token for ANY orderKey string, even when no such order exists (e.g. 'x'). Rows can pile up in order_status_links, and the link only resolves to 'Order not found'. Check that the order exists in state before calling statusToken."},
+      {"endpoint": "POST /api/order-status-link", "issue": "Invalid JSON body returns 503 'Unable to create status link' instead of 400."},
+      {"endpoint": "POST /api/order-status-link (env note)", "issue": "Through the preview proxy (/tmp/proxy.mjs) a foreign Origin gets 200, because the proxy rewrites every Origin to localhost. Directly on 127.0.0.1:5173 it correctly returns 403. Not an app bug, but the preview proxy hides CSRF checks."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Share last dispatch sheet", "issue": "FIXED by testing agent: the sheet was rendered under the Order Details modal (both .modalBackdrop z-index 50), so it was invisible and could not be tapped on phone and desktop.", "testID": "share-sheet", "priority": "HIGH (fixed)"},
+      {"component": "Dispatch saved sheet (phone)", "issue": "The 'Entry saved' toast (z-index 80, bottom 12px) covers the sheet's Close / Send on WhatsApp buttons for 3.5s right after Confirm Dispatch.", "testID": "share-sheet-whatsapp", "priority": "MEDIUM"},
+      {"component": "share-preview <pre>", "issue": "The long 'Track your order' URL does not wrap on a 390px phone, so it is cut off on the right or needs a sideways scroll. Add overflow-wrap:anywhere (or word-break:break-all) to .sharePreview.", "testID": "share-preview", "priority": "LOW"},
+      {"component": "Global search", "issue": "The results dropdown stays open after tapping outside. Only Esc, a pick or the toggle closes it. Close it on outside click or blur.", "testID": "global-search-results", "priority": "LOW"},
+      {"component": "Manufacturing Masters (phone)", "issue": "The inner tab row (Mould Master / Machine–Mould Mapping buttons) makes the page scroll 12px sideways (scrollWidth 402 at 390). Probably existed before this iteration.", "testID": "sub-tab-manufacturing", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Header search", "issues": ["global-search-toggle is 40x40 and the clear (X) button is 24x24, both below the 44px minimum touch target"]},
+      {"screen": "Share texts / status page", "issues": ["Amounts under 1 BDL show as '0 BDL + 4 PCS'. '4 PCS' reads better for distributors (dispatch text, status page item lines, low-stock 'stock 0 BDL + 6 PCS')"]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/tests/test_order_status_api.py",
+    "/app/tests/e2e_dispatch_share_status.py",
+    "/app/tests/e2e_dispatch_second.py",
+    "/app/tests/e2e_share_last_dispatch_overlay.py",
+    "/app/tests/e2e_global_search.py",
+    "/app/tests/e2e_low_stock_share.py",
+    "/app/tests/e2e_iter3_regression.py",
+    "/app/tests/e2e_phone_wizard_whatsapp.py",
+    "/app/test_reports/pytest/iter3_order_status.xml"
+  ],
+  "action_items": [
+    "Check the share-backdrop fix (app/operations-client.tsx line 177 'modalBackdrop shareBackdrop', globals.css .shareBackdrop{z-index:60}) and keep it.",
+    "Hide or shift the 'Entry saved' toast while the Dispatch saved share sheet is open, so it does not cover Send on WhatsApp.",
+    "Add overflow-wrap:anywhere to .sharePreview so the long status URL wraps on phones.",
+    "In /api/order-status-link, check the orderKey belongs to an existing order (return 404) before creating a token, and return 400 for invalid JSON.",
+    "Close the global search dropdown on outside click. Make the toggle and clear buttons at least 44x44.",
+    "Optional: format amounts under one bundle as 'N PCS' instead of '0 BDL + N PCS'.",
+    "Optional: on the status page, 'Packed ready' counts all free stock of a SKU for every order (no reservation across orders), so two orders for the same colour both show the same stock as ready. Consider allocating stock by order date or labelling it 'available in godown'."
+  ],
+  "critical_code_review_comments": [
+    "lib/order-status.ts buildOrderStatus: 'ready' only deducts free stock between lines of the same order, not across other pending orders, so the ready % may be overstated.",
+    "operations-client.tsx order-share-last-dispatch: takes rows[0] as the newest dispatch, which relies on state.dispatch being newest-first (verified with 2 dispatches). Old rows with no dispatchId or deliveryNote would be grouped together under undefined.",
+    "operations-client.tsx is a 204-line file with very long single-line JSX (several 2-5k character lines). That makes review and diffs hard; split the share sheet and order detail into components.",
+    "The status page correctly hides prices, uses robots noindex, and uses a 192-bit random token with a strict regex check before the DB lookup."
+  ],
+  "updated_files": [
+    "/app/app/operations-client.tsx (share sheet backdrop gets class shareBackdrop)",
+    "/app/app/globals.css (.shareBackdrop{z-index:60})",
+    "/app/tests/e2e_phone_wizard_whatsapp.py (on step 2 the left button is Back, so press Back before Cancel)"
+  ],
+  "success_rate": {"backend": "100% (8 passed, 1 skipped due to preview proxy Origin rewrite)", "frontend": "~93% (1 critical overlay bug fixed; remaining issues are minor)"},
+  "seed_data_creation": "Two dispatches on test order SO1 from rack A-01 for C310 Blue: 4 PCS 'TEST_DN121802' with vehicle GJ06AB1234, and 2 PCS with auto note DN-C095A7FCF9B8. SO1 now has 1 BDL + 282 PCS pending and 4 PCS stock left. order_status_links rows: SO1 token c63a31f662fbdddbacc6dac7db17c21e2c477616dc2ec90e, plus one junk row for orderKey 'x'. C310 Blue and Orange minimum stock were set to 2 and 1 BDL during the test and set back to 0.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Use /usr/local/bin/python3 for Playwright scripts and /root/.venv/bin/python -m pytest -p no:cacheprovider for the API tests. Shared helpers are in tests/e2e_iter3_common.py (admin cookie, wait 4.5s after load). Phone: dept-tab-<group> then sub-tab-<page>. Desktop: nav-group-sales then nav-orders. Order key format is 'order:'+orderId. The preview proxy rewrites Origin, so test CSRF directly against 127.0.0.1:5173. Only 4 PCS of C310 Blue are left in stock, so add Opening Stock before more dispatch tests.",
+  "rca_of_issue": "Share last dispatch invisible: the share sheet backdrop and the order detail backdrop both use .modalBackdrop (position fixed, z-index 50). The share sheet JSX comes before the form modal in the DOM, so when it is opened from inside Order Details it is drawn underneath. Reproduce: Sales > View on SO1 > Share last dispatch; elementFromPoint at the sheet centre hits 'modal order-modal'. Mitigation applied: shareBackdrop z-index 60."
+}
