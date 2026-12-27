@@ -17,5 +17,6 @@ export function departmentState(s:State,role:Department):State{
  });
  const manufacturing=s.manufacturing?{...s.manufacturing,machines:s.manufacturing.machines.map(({hourlyCost,...m})=>m),...(role==="Packing"?{standards:[]}: {})}:undefined;
  const productionPlans=s.productionPlans?.map(p=>role==="Packing"?{...p,processStandard:undefined}:p);
- return {...s,products,logs,manufacturing,productionPlans,orders:[...orders.values()],dispatch:[],attendanceEmployees:role==="Production"?s.attendanceEmployees:[],attendanceRecords:role==="Production"?s.attendanceRecords:[],stockTakes:role==="Packing"?s.stockTakes:[],packingContractor:s.packingContractor?{name:s.packingContractor.name}:undefined};
+ const {primaryDiscounts,...departmentData}=s;
+ return {...departmentData,products,logs,manufacturing,productionPlans,orders:[...orders.values()],dispatch:[],attendanceEmployees:role==="Production"?s.attendanceEmployees:[],attendanceRecords:role==="Production"?s.attendanceRecords:[],stockTakes:role==="Packing"?s.stockTakes:[],packingContractor:s.packingContractor?{name:s.packingContractor.name}:undefined};
 }

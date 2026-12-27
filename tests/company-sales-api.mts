@@ -46,6 +46,14 @@ try{
  const ph=await mf.dispatchFetch(base+"/api/company-sales?photo="+encodeURIComponent(duty.startPhoto),{headers:{Cookie:seller,"X-SP-Company-Sales":"employee"}});assert.equal(ph.status,200);assert.equal(ph.headers.get("content-type"),"image/jpeg");await ph.arrayBuffer();
  const distA=(await api("/api/distributor-auth",{action:"login",username:"test_dist_a",password})).cookie;
  const distB=(await api("/api/distributor-auth",{action:"login",username:"test_dist_b",password})).cookie;assert.ok(distA&&distB);
+ const download=(cookie:string,mode:string)=>mf.dispatchFetch(base+"/api/company-order-csv",{method:"POST",headers:{Origin:base,Cookie:cookie,"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({mode,id:order.id}).toString()});
+ for(const [cookie,mode] of [[seller,"employee"],[distB,"distributor"],[admin,"admin"]]){
+  const csv=await download(cookie,mode);assert.equal(csv.status,200,mode);assert.match(csv.headers.get("content-disposition")||"",/attachment.*csv/);
+  const body=await csv.text();assert.ok(body.includes(order.id)&&body.includes("Test outlet B")&&body.includes("QA Test")&&body.includes("Final INR"));
+ }
+ assert.equal((await download(distA,"distributor")).status,403);
+ assert.equal((await download("","employee")).status,401);
+ console.log("Order downloads tested for staff, distributor, admin and denied access.");
  const visibleA=(await api("/api/company-sales",undefined,distA)).d,visibleB=(await api("/api/company-sales",undefined,distB)).d;
  assert.ok(!visibleA.records.some((r:any)=>r.id===order.id));assert.ok(visibleB.records.some((r:any)=>r.id===order.id));assert.ok(!visibleB.records.some((r:any)=>r.kind==="duty"));
  await api("/api/company-sales",{action:"status",id:order.id,status:"Completed"},distA,false,400);
@@ -143,8 +151,14 @@ try{
  await db.prepare("INSERT INTO bizom_mapping VALUES(?,?,?,?)").bind("distributor","qa-source","B",now).run();
  const beforeBooking=await allProtected();
  const otherPost=(a:any,expected=200)=>api("/api/company-sales",a,other,true,expected);
+ const beforeDuty=(await api("/api/company-sales",undefined,other,true)).d;
+ assert.ok(beforeDuty.records.some((x:any)=>x.id==="bizom:qa-shop"));
+ assert.ok(beforeDuty.distributors.some((x:any)=>x.id==="bizom-dist:qa-source"));
+ assert.ok(!(await get()).records.some((x:any)=>x.id==="bizom:qa-shop"));
+ await otherPost({action:"checkin",retailerId:"bizom:qa-shop",gps},400);
  await otherPost({action:"start",consent:true,travel:"Local",odometer:100,gps,photo});
  await otherPost({action:"checkin",retailerId:"bizom:qa-shop",gps});
+ await otherPost({action:"checkin",retailerId:"bizom:qa-shop",gps},400);
  const ov=(await api("/api/company-sales",undefined,other,true)).d.records.find((x:any)=>x.kind==="visit");
  const rq=crypto.randomUUID(),job={action:"order",requestId:rq,lines:[{code:p.code,color:p.colors[0],pcs:7,discount:0,expectedDP:p.dealerRate}],orderDiscount:0,note:"QA mapped order",offline:{visitId:ov.id,capturedAt:ov.at,expectedTotal:Math.round(p.dealerRate*100)*7}};
  const response1=(await otherPost(job)).d,response2=(await otherPost(job)).d;

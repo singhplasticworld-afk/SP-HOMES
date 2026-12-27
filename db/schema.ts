@@ -35,3 +35,7 @@ export const bizomMapping=sqliteTable("bizom_mapping",{kind:text("kind").notNull
 // Tally ledger master import: new tables only. Existing distributor accounts remain independent.
 export const tallyDebtorMaster=sqliteTable("tally_debtor_master",{id:text("id").primaryKey(),companyKey:text("company_key").notNull(),ledgerKey:text("ledger_key").notNull(),guidKey:text("guid_key").notNull(),payload:text("payload").notNull(),importedAt:integer("imported_at").notNull()},t=>[uniqueIndex("tally_debtor_company_ledger").on(t.companyKey,t.ledgerKey),uniqueIndex("tally_debtor_company_guid").on(t.companyKey,t.guidKey).where(sql`guid_key <> ''`)]);
 export const tallyDebtorLinks=sqliteTable("tally_debtor_links",{debtorId:text("debtor_id").primaryKey().references(()=>tallyDebtorMaster.id),distributorId:text("distributor_id").notNull().unique().references(()=>distributors.id),linkedAt:integer("linked_at").notNull()});
+
+// Read-only Tally billed-quantity reconciliation. No accounting or stock writes.
+export const tallyInvoiceConnector=sqliteTable("tally_invoice_connector",{id:integer("id").primaryKey(),company:text("company").notNull(),tokenHash:text("token_hash").notNull(),requestedAt:integer("requested_at").notNull(),updatedAt:integer("updated_at").notNull()});
+export const tallyInvoiceSnapshots=sqliteTable("tally_invoice_snapshots",{company:text("company").notNull(),month:text("month").notNull(),through:text("through").notNull(),receivedAt:integer("received_at").notNull(),payload:text("payload").notNull()},t=>[primaryKey({columns:[t.company,t.month]})]);

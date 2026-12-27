@@ -1,5 +1,6 @@
+import {provisionBizomTeam} from "../../../lib/bizom-team-bootstrap";
 import {response} from "../../../lib/state-server";
 import {sameOrigin} from "../../../lib/distributor-auth";
 import {companyEmployee,loginCompany,logoutCompany,clearCompanyCookie} from "../../../lib/company-sales-server";
-export async function GET(req:Request){try{return response({account:await companyEmployee(req)})}catch{return response({error:"Unable to check login."},503)}}
+export async function GET(req:Request){try{await provisionBizomTeam().catch(e=>console.error("Bizom team provisioning:",e instanceof Error?e.message:"failed"));return response({account:await companyEmployee(req)})}catch{return response({error:"Unable to check login."},503)}}
 export async function POST(req:Request){if(!sameOrigin(req))return response({error:"Invalid request origin."},403);try{const a=await req.json() as any;if(a.action==="logout"){await logoutCompany(req);return Response.json({ok:true},{headers:{"Set-Cookie":clearCompanyCookie(),"Cache-Control":"no-store"}})}if(a.action!=="login")return response({error:"Invalid action."},400);const result=await loginCompany(req,a);if(!result)return response({error:"Invalid login or account disabled."},401);return Response.json({account:result.account},{headers:{"Set-Cookie":result.cookie,"Cache-Control":"no-store"}})}catch(e){return response({error:e instanceof Error&&e.message.startsWith("Too many attempts")?e.message:"Unable to sign in."},e instanceof Error&&e.message.startsWith("Too many attempts")?429:503)}}

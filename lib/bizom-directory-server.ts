@@ -1,10 +1,11 @@
+import {includeTeamGroups} from "./bizom-team";
 import {env} from "cloudflare:workers";
 import {check,type Dist} from "./company-sales";
 import {sourceGroups,projectOutlet,type SourceOutlet,type Mapping} from "./bizom-directory";
 const db=()=>env.DB!;
 export async function directoryRows(){
  const q=await db().prepare("SELECT payload FROM bizom_history WHERE kind='outlet'").all<{payload:string}>();
- const rows=q.results.map(r=>JSON.parse(r.payload) as SourceOutlet);return {groups:sourceGroups(rows),shops:rows.map(projectOutlet).filter((s):s is NonNullable<typeof s>=>s!==null)};
+ const rows=q.results.map(r=>JSON.parse(r.payload) as SourceOutlet);return {groups:includeTeamGroups(sourceGroups(rows)),shops:rows.map(projectOutlet).filter((s):s is NonNullable<typeof s>=>s!==null)};
 }
 export async function directoryMappings(){
  const q=await db().prepare("SELECT kind,source_id,target_id,updated_at FROM bizom_mapping").all<Mapping>();return q.results;

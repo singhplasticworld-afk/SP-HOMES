@@ -1,3 +1,4 @@
+import {bizomTeam} from "../../../lib/bizom-team";
 import {isOwner,response} from "../../../lib/state-server";
 import {sameOrigin} from "../../../lib/distributor-auth";
 import {directoryRows,directoryMappings,sourceSKUs,saveMapping} from "../../../lib/bizom-directory-server";
@@ -5,7 +6,7 @@ import {employees,dists,products} from "../../../lib/company-sales-server";
 import {mappedSKU} from "../../../lib/bizom-directory";
 async function read(){
  const [dir,maps,skus,es,ds,ps]=await Promise.all([directoryRows(),directoryMappings(),sourceSKUs(),employees(),dists(),products()]);
- return {groups:dir.groups,maps,employees:es.map(({id,name,username,status})=>({id,name,username,status})),accounts:ds,products:ps.map(({code,name,dealerRate})=>({code,name,dealerRate})),skus:skus.map(s=>{const p=mappedSKU(s.code,ps,maps);return {...s,target:p?.code??null,dp:p?.dealerRate??null,exact:p?.code===s.code}})};
+ return {team:bizomTeam(dir.groups),groups:dir.groups,maps,employees:es.map(({id,name,username,status})=>({id,name,username,status})),accounts:ds,products:ps.map(({code,name,dealerRate})=>({code,name,dealerRate})),skus:skus.map(s=>{const p=mappedSKU(s.code,ps,maps);return {...s,target:p?.code??null,dp:p?.dealerRate??null,exact:p?.code===s.code}})};
 }
 export async function GET(req:Request){
  if(!await isOwner(req))return response({error:"Admin login required."},401);

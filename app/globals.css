@@ -199,3 +199,92 @@ input[type=checkbox],input[type=radio]{accent-color:var(--sp-gold-deep)}
 .production-stage-nav .workflow-back{background:#292923;color:#fff}
 @media(max-width:1050px){.production-flow-grid{grid-template-columns:1fr}.production-flow-attendance{grid-template-columns:1fr auto;align-items:center}.production-flow-attendance>p,.production-flow-side-title{grid-column:1}.production-attendance-metric{grid-row:1/4;grid-column:2}.production-flow-attendance button{grid-column:1/-1}}
 @media(max-width:600px){.production-flow-card{padding:14px;gap:10px;flex-wrap:wrap}.production-flow-icon{width:40px;height:40px;flex-basis:40px}.production-flow-icon svg{width:21px;height:21px}.production-flow-text h2{font-size:17px}.production-flow-stat{flex:1;min-width:0;text-align:left;margin-left:50px}.production-flow-stat strong{font-size:18px}.production-flow-chevron{margin-left:auto}.production-flow-handoff{flex-wrap:wrap}.production-flow-handoff>div{flex-basis:75%}.production-flow-handoff button{width:100%}.production-flow-attendance{display:grid;grid-template-columns:1fr}.production-attendance-metric{grid-area:auto}.production-flow-attendance button{width:100%}.production-stage-nav button{font-size:11px;padding:8px}}
+
+/* Primary sales: sales order → physical delivery note → Tally billed quantity. */
+.invoice-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;margin:0 0 16px;color:#9a7321}
+.invoice-flow>button,.invoice-flow-active,.invoice-flow-static{display:flex;align-items:center;gap:12px;text-align:left;padding:16px;border-radius:11px;background:#fff;border:1px solid #dfdcd2;min-height:76px;color:#27271f}
+.invoice-flow-active{background:#fff1c6;border-color:#d3a32c}.invoice-flow>button svg,.invoice-flow-active svg,.invoice-flow-static svg{flex-shrink:0;color:#947021}
+.invoice-flow b,.invoice-flow small{display:block}.invoice-flow small{margin-top:4px;color:#696356;font-size:12px}
+.tally-sync-panel .panelHeading h2{display:flex;align-items:center;gap:8px}.invoice-sync-status,.invoice-totals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}
+.invoice-sync-status>div,.invoice-totals>div{border:1px solid #e3dfd4;background:#f8f6f0;border-radius:8px;padding:12px;min-width:0}
+.invoice-sync-status small,.invoice-totals small{display:block;color:#686254;font-size:12px;margin-bottom:5px}.invoice-sync-status b{font-size:14px}
+.invoice-totals{grid-template-columns:repeat(5,minmax(0,1fr))}.invoice-totals strong{font-size:20px;font-variant-numeric:tabular-nums}.invoice-totals>div.outstanding-total{background:#fff0c7;border-color:#dbb657}
+.invoice-setup{padding:15px;border:1px solid #e3dfd4;background:#f9f7f1;border-radius:9px;margin-top:10px;display:grid;gap:12px}
+.invoice-setup label,.invoice-filters label,.invoice-token label{display:grid;gap:6px;color:#49453b;font-weight:600;font-size:13px}
+.invoice-setup input,.invoice-filters input,.invoice-filters select{width:100%;padding:9px 10px;min-height:40px;border:1px solid #d8d4c9;background:white;color:#292923}
+.invoice-token{display:flex;align-items:end;gap:8px}.invoice-token label{flex:1;min-width:0}.invoice-token input{font-family:monospace;font-size:12px}
+.invoice-setup-list{margin:0;padding-left:22px;line-height:1.5;font-size:13px}.invoice-setup-list li{margin:5px 0}.invoice-setup-list code{background:#eae5d7;padding:3px 5px;border-radius:4px;overflow-wrap:anywhere}
+.invoice-filters{display:grid;grid-template-columns:minmax(180px,2fr) minmax(115px,1fr) minmax(115px,1fr) minmax(170px,1fr);gap:10px;margin-top:10px}
+.invoice-outstanding-table{min-width:1060px}.invoice-outstanding-table td{vertical-align:top;white-space:normal}.invoice-outstanding-table td small,.invoice-outstanding-table th small{display:block;margin-top:4px;color:#716c60;font-size:12px;overflow-wrap:anywhere}.invoice-outstanding-table th{white-space:normal}.invoice-outstanding-cell{background:#fff7df}.invoice-outstanding-table td .redText{color:#a33131}
+@media(max-width:850px){.invoice-flow{grid-template-columns:1fr}.invoice-flow>svg{justify-self:center;transform:rotate(90deg)}.invoice-filters{grid-template-columns:1fr 1fr}.invoice-sync-status,.invoice-totals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.invoice-filters{grid-template-columns:1fr}.invoice-token{flex-wrap:wrap}.invoice-token label{flex-basis:100%}.invoice-totals strong{font-size:17px}}
+
+/* Keep the retailer chosen from the directory, route or map visible on Today. */
+.cs-retailer-selection { border-left:4px solid var(--sp-gold,#d5aa2a); }
+.cs-retailer-selection .panelHeading { align-items:flex-start; flex-wrap:wrap; gap:12px; }
+.cs-retailer-selection strong { font-size:1.1rem; overflow-wrap:anywhere; }
+#selected-retailer-panel,#attendance-panel,#retailer-visit-panel { scroll-margin-top:84px; }
+#selected-retailer-panel:focus-visible,#attendance-panel:focus-visible,#retailer-visit-panel:focus-visible { outline:2px solid #b98919; outline-offset:3px; }
+.sp-csv-dialog{width:min(94vw,460px);max-height:90dvh;overflow:auto;border:0;border-top:5px solid var(--sp-gold,#e8b632);border-radius:14px;padding:20px;color:#192641;background:white;box-shadow:0 16px 64px #10233a33}
+.sp-csv-dialog::backdrop{background:#0c193e99}
+.sp-csv-dialog[open]{display:grid;gap:12px}
+.sp-csv-dialog :is(h2,p){margin:0;overflow-wrap:anywhere}
+.sp-csv-dialog :is(a,button){display:flex;align-items:center;justify-content:center;width:100%;min-height:44px}
+.sp-csv-dialog textarea{white-space:pre;width:100%;min-width:0;padding:10px;font:14px monospace;border:1px solid #ccd4df;border-radius:8px}
+
+/* Distributor order composer: one entry at the top, compact committed items below. */
+.distAddProduct{scroll-margin-top:12px}
+.distAddProduct .panelHeading,.distAddedProducts .panelHeading{margin-bottom:12px;flex-wrap:wrap;gap:12px}
+.distItemActions{display:flex;align-items:stretch;gap:8px;margin-top:12px}
+.distItemActions .primary{flex:1;min-height:46px}
+.distItemActions .secondary{white-space:nowrap}
+.distItemNotice{color:#17694b;background:#edf7ef;border:1px solid #c4e7ce;padding:10px 12px;border-radius:8px;margin:0 0 12px;font-weight:600}
+.distCatalogueBrowse{margin-top:14px;border:1px solid #e4e0d6;border-radius:8px;padding:12px;background:#fff}
+.distCatalogueBrowse summary{cursor:pointer;font-weight:650;color:#33312a}
+.distCatalogueBrowse input{margin:12px 0 6px;width:100%}
+.distAddedItem{border:1px solid #e4e0d6;border-radius:10px;margin:12px 0;background:#fff;overflow:hidden}
+.distAddedHeader,.distAddedHeader>div:first-child,.distAddedActions,.distAddedTotal,.distAddedColours>div{display:flex;align-items:center;gap:9px;justify-content:space-between}
+.distAddedHeader{padding:12px;background:#f9f7f1}
+.distAddedHeader>div:first-child{justify-content:flex-start;min-width:0}
+.distAddedHeader img{width:52px;height:52px;object-fit:contain;background:white;border-radius:6px;flex:none}
+.distAddedHeader b{overflow-wrap:anywhere}
+.distAddedHeader small{display:block;color:#605d54;margin-top:4px}
+.distAddedActions{flex:none}
+.distAddedActions .secondary{padding:7px 10px}
+.distAddedColours{padding:0 12px}
+.distAddedColours>div{padding:10px 0;border-bottom:1px solid #eee9db;font-size:14px}
+.distAddedColours>div>span{display:flex;align-items:center;gap:8px}
+.distAddedColours i{width:14px;height:14px;border-radius:50%;border:1px solid #b2bdca;display:inline-block;flex:none}
+.distAddedTotal{padding:12px;background:#f9f7f1;font-size:14px;flex-wrap:wrap}
+@media(max-width:480px){.distAddedHeader{flex-wrap:wrap}.distAddedActions{margin-left:auto}.distItemActions{flex-wrap:wrap}.distItemActions .primary{flex-basis:100%}.distAddedColours>div{font-size:13px}}
+
+/* Keep the salesman PCS composer above its committed items, matching the distributor layout. */
+.csOrderComposer .csAddProduct,.csOrderComposer .distAddedProducts{background:white;margin:0;min-width:0}
+.csOrderComposer .csAddProduct .colourOrderGroup{min-width:0;margin:0}
+.csOrderComposer .csAddProduct .panelHeading h3,.csOrderComposer .distAddedProducts .panelHeading h3{margin:0}
+.csOrderComposer .cs-colour-row input[type=number]{font-variant-numeric:tabular-nums}
+.csOrderComposer .cs2-recommend summary{cursor:pointer;font-weight:650}
+
+/* Primary order discount master and order summary use the existing SP HOMES theme. */
+.discountMaster form{display:grid;gap:16px}
+.discountEnable,.discountChoices{background:#f9f7f1;border:1px solid #e4e0d6;border-radius:10px;padding:14px;display:grid;gap:12px}
+.discountRateGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.discountRateGrid small,.discountCheck small,.discountMasterTable small{display:block;color:#605d54;font-weight:400;margin-top:4px}
+.discountCheck{display:flex!important;flex-direction:row!important;align-items:flex-start!important;gap:10px!important;line-height:1.45}
+.discountCheck input[type=checkbox]{width:20px!important;height:20px!important;min-height:20px!important;flex:0 0 20px;margin-top:2px;accent-color:#b68e1e}
+.discountSearch{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.discountSearch>input{flex:1;min-width:180px}
+.discountMasterTable input{width:120px;min-width:100px}.discountMasterTable td{vertical-align:middle}.discountMasterTable table{min-width:650px}
+.discountSave{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap;padding-top:10px;border-top:1px solid #e4e0d6}
+.discountSummary{display:grid;gap:12px;margin-top:12px}.discountRuleTable h3{margin-bottom:9px}.discountRuleTable table{min-width:360px}
+.discountEligibility{margin:8px 0;color:#17694b;font-weight:600;font-size:14px}
+
+/* Keep a save action above the long item master, with explicit save feedback. */
+.discountMasterFields{border:0;padding:0;margin:0;min-width:0;display:grid;gap:16px}
+.discountSaveTop{padding:0 0 12px;border-top:0;border-bottom:1px solid #e4e0d6;align-items:center;justify-content:space-between}
+.discountSaveStatus{flex:1;min-width:160px}.discountSaveStatus .warning,.discountSaveStatus .sfa-success{display:block;margin:0}
+@media(max-width:600px){.discountSaveTop .primary{width:100%}}
+
+.distributor-billing-details{display:grid;gap:12px;grid-column:1/-1;min-width:0}
+.distributor-billing-details textarea{resize:vertical}
+.distributor-billing-details input[readonly],.distributor-billing-details textarea[readonly]{background:#f6f7f9;color:#222c3a}
+.order-billing-address{white-space:pre-line;overflow-wrap:anywhere}

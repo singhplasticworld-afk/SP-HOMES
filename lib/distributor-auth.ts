@@ -34,12 +34,33 @@ export async function accounts(){const a=await db().prepare("SELECT id,username,
 export async function changeStatus(id:string,status:string){if(!["active","pending","disabled"].includes(status))throw Error("Invalid status.");await db().batch([db().prepare("UPDATE distributors SET status=? WHERE id=?").bind(status,id),db().prepare("DELETE FROM distributor_sessions WHERE distributor_id=?").bind(id)])}
 export async function resetPassword(id:string,password:string){if(password.length<10||password.length>128)throw Error("Password must contain 10–128 characters.");const salt=random(),digest=await passwordHash(password,salt);await db().batch([db().prepare("UPDATE distributors SET salt=?,password_hash=? WHERE id=?").bind(salt,digest,id),db().prepare("DELETE FROM distributor_sessions WHERE distributor_id=?").bind(id)])}
 
-// Selection is read-only and uses the current approved account directory.
-export type ActiveDistributor=Pick<Account,"id"|"firm"|"contact"|"city">;
+// Selection is read-only. Only explicitly linked Tally ledgers supply billing details.
+export type ActiveDistributor=Pick<Account,"id"|"firm"|"city">&{address:string;gstin:string};
+type OrderAccount=ActiveDistributor&{contact:string};
+type OrderAccountRow=Pick<Account,"id"|"firm"|"city"|"contact">&{debtor_payload:string|null};
+const billingSelect="SELECT d.id,d.firm,d.contact,d.city,m.payload AS debtor_payload FROM distributors d LEFT JOIN tally_debtor_links l ON l.distributor_id=d.id LEFT JOIN tally_debtor_master m ON m.id=l.debtor_id WHERE d.status='active'";
+function orderAccount(row:OrderAccountRow):OrderAccount{
+ const {id,firm,city,contact,debtor_payload}=row;
+ let address="",gstin="";
+ if(debtor_payload){
+  const debtor=JSON.parse(debtor_payload);
+  const part=(key:string)=>typeof debtor?.[key]==="string"?debtor[key].trim():"";
+  // The ledger is the source of the full billing address; keep the legacy account city intact.
+  if(part("address")){
+   const parts=[part("address")];
+   for(const detail of [part("city")||city,part("pin")])if(detail&&!parts.join(" ").toLowerCase().includes(detail.toLowerCase()))parts.push(detail);
+   address=parts.join("\n");
+  }
+  gstin=part("gstin");
+ }
+ return {id,firm,city,contact,address,gstin};
+}
+export const publicOrderAccount=({id,firm,city,address,gstin}:OrderAccount):ActiveDistributor=>({id,firm,city,address,gstin});
 export async function activeAccounts(){
- const result=await db().prepare("SELECT id,firm,contact,city FROM distributors WHERE status='active' ORDER BY firm COLLATE NOCASE,city COLLATE NOCASE,id").all<ActiveDistributor>();
- return result.results;
+ const result=await db().prepare(billingSelect+" ORDER BY d.firm COLLATE NOCASE,d.city COLLATE NOCASE,d.id").all<OrderAccountRow>();
+ return result.results.map(row=>publicOrderAccount(orderAccount(row)));
 }
 export async function activeAccount(id:string){
- return db().prepare("SELECT id,firm,contact,city FROM distributors WHERE id=? AND status='active'").bind(id).first<ActiveDistributor>();
+ const row=await db().prepare(billingSelect+" AND d.id=?").bind(id).first<OrderAccountRow>();
+ return row?orderAccount(row):null;
 }

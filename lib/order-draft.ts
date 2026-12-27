@@ -24,3 +24,11 @@ export function orderDraft(groups:DraftGroup[],products:DraftProduct[]){
  if(lines.length>100)error ||= "Maximum 100 product-colour lines per order.";
  return {lines,error};
 }
+
+// Commit a distributor draft only after all selected colours and quantities pass the
+// existing order validation. Edits replace the original group, never duplicate it.
+export function commitDistributorItem(groups:DraftGroup[],entry:DraftGroup,products:DraftProduct[]){
+ const next=groups.some(g=>g.id===entry.id)?groups.map(g=>g.id===entry.id?entry:g):[...groups,entry];
+ const {error}=orderDraft(next,products);
+ return {groups:error?groups:next,error};
+}

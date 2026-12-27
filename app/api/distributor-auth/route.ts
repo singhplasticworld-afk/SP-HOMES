@@ -1,6 +1,7 @@
+import {provisionDistributor} from "../../../lib/distributor-provision";
 import {response,isOwner} from "../../../lib/state-server";
 import {distributor,register,login,logout,session,limit,normalizeUsername,sameOrigin,clearCookie} from "../../../lib/distributor-auth";
-export async function GET(req:Request){try{return response({account:await distributor(req),owner:(await isOwner(req))})}catch{return response({error:"Unable to check login. Please retry."},503)}}
+export async function GET(req:Request){try{await provisionDistributor().catch(e=>console.error("Distributor provisioning:",e instanceof Error?e.message:"failed"));return response({account:await distributor(req),owner:(await isOwner(req))})}catch{return response({error:"Unable to check login. Please retry."},503)}}
 export async function POST(req:Request){
  if(!sameOrigin(req))return response({error:"Invalid request origin."},403);
  try{const a=await req.json() as Record<string,unknown>;

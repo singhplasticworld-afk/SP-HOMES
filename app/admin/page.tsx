@@ -17,6 +17,6 @@ export default async function AdminPage(){
  <AdminLoginForm/>
  <hr/>
  {!user?<><p className="hint">Owner recovery: sign in with the ChatGPT account that owns SP HOMES Operations.</p><a className="primary wide" href={chatGPTSignInPath("/admin")} target="_top">Sign in with ChatGPT</a></>:<><p className="warning">This ChatGPT account is not authorised for factory access.</p><div className="hint"><b>Signed in as:</b><br/>{user.email}</div><p>Use the ChatGPT account that owns SP HOMES Operations.</p><a className="primary wide" href={chatGPTSignOutPath("/admin")} target="_top">Switch ChatGPT account</a></>}
- <a className="secondary wide" href="/staff">Production / Packing Staff Login</a><a className="secondary wide" href="/sales-order">Distributor Order Login</a><a className="secondary wide" href="/field-sales">Salesman Login</a>
+ <a className="secondary wide" href="/staff">Production / Packing Staff Login</a><a className="secondary wide" href="/sales-order">Distributor Order Login</a><a className="secondary wide" href="/company-field-sales">Salesman Login</a>
  </section><footer>SP HOMES · Sachin Plastics</footer></main></div>
 }
