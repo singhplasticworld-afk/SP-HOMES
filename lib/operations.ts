@@ -12,13 +12,15 @@ import {validateInnerStandard,innerStandard,fixedMix,batchInnerStandard} from ".
 import {type Material,validateMaterial,validateMaterialLines,packingMaterialUsage} from "./packing-materials";
 import {type PackingContractor,contractorSnapshot,optionalDecimal} from "./contractor-packing";
 import {type Component,type ComponentQty,type ProductionPlan,validateComponent,validateBom,buildPlan,activePlans,releasePlan,cancelPlan,planProduction,completeAssembly,recordComponent} from "./production-planning";
+import {dispatchPlanAction} from "./dispatch-plan-actions";
+import {productionLinks} from "./production-demand";
 export type Entry={ [key:string]:any };
-export type State={primaryDiscounts?:import("./primary-discounts").PrimaryDiscountSettings,lastSalesOrderSerial?:number,colourMappingImport?:import("./colour-import").ColourMappingImport,weightMappingImport?:import("./weight-import").WeightMappingImport,rackMappingImport?:import("./rack-import").RackMappingImport,catalogueShadeMasterVersion?:number,products:Entry[],colors:string[],racks:string[],loose:Entry[],stock:Entry[],orders:Entry[],logs:Entry[],dispatch:Entry[],materials?:Material[],materialPlan?:Record<string,number>,packingContractor?:PackingContractor,components?:Component[],componentStock?:ComponentQty[],productionPlans?:ProductionPlan[],manufacturing?:Manufacturing,stockTakes?:StockTake[],attendanceEmployees?:Employee[],attendanceRecords?:Attendance[]};
+export type State={dispatchPlans?:import("./dispatch-plans").DispatchPlan[],productionSuggestions?:import("./production-demand").ProductionSuggestion[],primaryDiscounts?:import("./primary-discounts").PrimaryDiscountSettings,lastSalesOrderSerial?:number,colourMappingImport?:import("./colour-import").ColourMappingImport,weightMappingImport?:import("./weight-import").WeightMappingImport,rackMappingImport?:import("./rack-import").RackMappingImport,catalogueShadeMasterVersion?:number,products:Entry[],colors:string[],racks:string[],loose:Entry[],stock:Entry[],orders:Entry[],logs:Entry[],dispatch:Entry[],materials?:Material[],materialPlan?:Record<string,number>,packingContractor?:PackingContractor,components?:Component[],componentStock?:ComponentQty[],productionPlans?:ProductionPlan[],manufacturing?:Manufacturing,stockTakes?:StockTake[],attendanceEmployees?:Employee[],attendanceRecords?:Attendance[]};
 export const MIXED = "Mixed Color";
 export const initial=():State=>({products:structuredClone(products),colors:[...colors],racks:["A-01","A-02","A-03","B-01","B-02","B-03","C-01","C-02"],loose:[],stock:[],orders:[],logs:[],dispatch:[],materials:[],materialPlan:{}});
 // Adapt existing persisted state without dropping stock or duplicating balances.
 export function normalize(s:State):State{
- s.stockTakes??=[];s.attendanceEmployees??=[];s.attendanceRecords??=[];s.manufacturing??=emptyManufacturing();s.materials??=[];s.materialPlan??={};s.components??=[];s.componentStock??=[];s.productionPlans??=[];
+ s.dispatchPlans??=[];s.stockTakes??=[];s.attendanceEmployees??=[];s.attendanceRecords??=[];s.manufacturing??=emptyManufacturing();s.materials??=[];s.materialPlan??={};s.components??=[];s.componentStock??=[];s.productionPlans??=[];
  const canonical=(c:string)=>c==="Mixed"?MIXED:c;
  s.colors=[...new Set([...s.colors.map(canonical),MIXED])];
  // Register shades once without relabelling existing inventory or enabling unconfirmed SKUs.
@@ -95,7 +97,7 @@ export function apply(s:State,a:Entry){
   const r=recordComponent(s,a);log("Component "+r.kind,{code:r.code,color:r.color,pcs:r.pcs,team:str(a.operator),machine:str(a.machine),component:true});break;
  }
  case "productionPlan":{
-  const v=buildPlan(s,a);if(a.planId){const old=s.productionPlans!.find(p=>p.id===a.planId);ensure(old?.status==="Draft","Only draft plans can be edited.");Object.assign(old!,v)}else s.productionPlans!.unshift({...v,id:id(),status:"Draft",reserved:[]});break;
+  const v=buildPlan(s,a),old=s.productionPlans!.find(p=>p.id===a.planId),links=productionLinks(s,a,v,old);if(a.planId){ensure(old?.status==="Draft","Only draft plans can be edited.");Object.assign(old!,v,links)}else s.productionPlans!.unshift({...v,...links,id:id(),status:"Draft",reserved:[]});break;
  }
  case "packingRevision":{savePackingRevision(s,a);break;}
  case "releaseProductionPlan":{releasePlan(s,a.planId);break;}
@@ -178,6 +180,7 @@ export function apply(s:State,a:Entry){
   Object.assign(s,working);break;
  }
  case "order":{validate();ensure(str(a.party),"Enter distributor / party");ensure(a.unit==="BDL","Sales orders must be in BDL only");const pcs=qty();ensure(p!.dealerRate>0,"Set the dealer rate in Product Master before ordering");const pricing=priceLine(p!.dealerRate,pcs);const ref=str(a.ref)||allocateSalesOrderRef(s);s.orders.unshift({id:id(),ref,date,party:str(a.party),code:a.code,color,pcs,packedAt:p!.pack,remaining:pcs,...(a.orderId?{orderId:a.orderId}:{}),...pricing,contact:str(a.contact),city:str(a.city),...(typeof a.address==="string"?{address:str(a.address)}:{}),...(typeof a.gstin==="string"?{gstin:str(a.gstin)}:{}),remarks:str(a.remarks)});log("Sales order",{code:a.code,color,pcs,team:str(a.party),ref,...(a.orderId?{orderId:a.orderId}:{})});break;}
+ case "saveDispatchPlan":case "submitDispatchPlan":case "approveDispatchPlan":case "rejectDispatchPlan":case "cancelDispatchPlan":case "executeDispatchPlan":{dispatchPlanAction(s,a);break;}
  case "dispatchBatch":{
   ensure(Array.isArray(a.lines)&&a.lines.length>=1&&a.lines.length<=100,"Select dispatch quantities");
   const working=structuredClone(s),seen=new Set<string>(),dispatchId=id();let count=0;

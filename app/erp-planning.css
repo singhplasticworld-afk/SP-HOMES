@@ -1,0 +1,32 @@
+.erp-planning,.erp-card,.erp-line,.erp-demand{min-width:0;overflow-wrap:anywhere}
+.erp-card{border:1px solid var(--border,#dce3eb);border-radius:16px;padding:22px;margin:20px 0;background:var(--card,#fff)}
+.erp-line{border:1px solid var(--border,#dce3eb);border-radius:12px;padding:16px;margin:12px 0;background:var(--card,#fff)}
+.erp-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;margin:16px 0}
+.erp-card-grid>.erp-line{margin:0}
+.erp-field-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.erp-fieldset{border:0;padding:0;margin:0;min-width:0}
+.erp-planning input,.erp-planning select,.erp-planning textarea,.erp-card input,.erp-card select,.erp-card textarea,.erp-demand input{width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;font-size:16px}
+.erp-planning button,.erp-card button,.erp-demand button,.erp-planning summary,.erp-card summary{min-height:44px;white-space:normal}
+.erp-card label,.erp-line label{display:block;margin:12px 0}
+.erp-card textarea{font:inherit;padding:12px;border:1px solid var(--border,#dce3eb);border-radius:8px}
+.erp-card summary{cursor:pointer;padding:12px 0;font-weight:600}
+.erp-note{background:#f1f6fa;border-left:3px solid #245377;padding:16px;margin:16px 0;border-radius:8px;white-space:pre-wrap}
+.erp-demand{background:#f6f8fb;border-radius:14px;padding:18px;margin:24px 0}
+.erp-demand-row{display:grid;gap:6px;margin:16px 0;padding-bottom:12px;border-bottom:1px solid #e1e7ed}
+.erp-demand-row small{line-height:1.6;color:#526174}
+.erp-stock{margin:24px 0;padding:18px;background:#f7f9fc;border-radius:12px}
+.erp-stock-row{margin:20px 0}.erp-stock-row>div:first-child{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.erp-stock-track{height:12px;border-radius:6px;background:#e5ebf1;margin:8px 0;overflow:hidden}
+.erp-stock-track>div{height:100%;border:1px solid #7b8a9b;border-radius:6px;box-sizing:border-box}
+@media(max-width:720px){
+ .shell>main>header:has(.role>.pill){display:grid;grid-template-columns:minmax(0,1fr) 44px;grid-template-rows:44px 44px;gap:8px;padding:8px 12px}
+ .shell>main>header:has(.role>.pill) .breadcrumb{grid-column:1;grid-row:1;min-width:0}
+ .shell>main>header:has(.role>.pill) .breadcrumb b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .shell>main>header:has(.role>.pill) .globalSearch{grid-column:2;grid-row:1;min-width:0;width:44px;margin:0}
+ .shell>main>header:has(.role>.pill) .headRight{grid-column:1/-1;grid-row:2;min-width:0;width:100%;gap:8px}
+ .shell>main>header:has(.role>.pill) .role{flex:1;min-width:0;gap:8px}
+ .shell>main>header:has(.role>.pill) .role>.pill{flex:1;min-width:0;max-width:none}
+ .shell>main>header:has(.role>.pill) button{flex-shrink:0;min-width:44px;min-height:44px}
+ .shell>main>header:has(.role>.pill)+.deptBar{top:113px}
+}
+@media(max-width:550px){.erp-field-pair{grid-template-columns:1fr;gap:2px}.erp-card{padding:14px}.erp-line{padding:12px}.erp-demand{padding:12px}.erp-card .distActions,.erp-planning .distActions{gap:10px}.erp-card .distActions>button,.erp-planning .distActions>button{flex:1 1 130px}.erp-stock{padding:12px}.erp-card .panelHeading,.erp-planning .panelHeading{flex-wrap:wrap;gap:12px}}

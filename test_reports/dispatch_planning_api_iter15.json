@@ -1,0 +1,21 @@
+{
+  "results": {
+    "department create login logout disable and old-session invalidation": true,
+    "real permission matrix denies forbidden actions and forged identities": true,
+    "staff projections exclude financial dispatch and manufacturing secrets": true,
+    "draft save reload immutable order inventory active uniqueness and audit snapshots": true,
+    "invalid dispatch fields and quantities reject atomically": true,
+    "reject requires reason then edit resubmit approval; edits reset Submitted and Approved": true,
+    "CAS revision and plan version leave whole state unchanged": true,
+    "actual dispatch stored lines atomic racks matching fulfilment extras unchanged finance idempotence": true,
+    "substitution colour never fulfils original demand; partial allows subsequent linked plan": true,
+    "insufficient specific rack future date and changed order block atomically": true,
+    "pack rack changes detected and cancelled plan locked with unchanged inventory": true,
+    "production demand aggregate approved extras only safe sources mixed review and real staff suggestions": true,
+    "demand subtracts finished loose and unassembled target without double-counting output": true,
+    "linked shortage saves refs blocks covered stale targets edit and explicit manual switch": true,
+    "draft rejected and stale-approved extras excluded from production suggestions": true,
+    "actual operations staff browser integrated Worker D1": true
+  },
+  "failures": []
+}

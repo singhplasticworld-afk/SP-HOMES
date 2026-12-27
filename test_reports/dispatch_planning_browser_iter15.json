@@ -1,0 +1,96 @@
+{
+  "checks": {
+    "actual order detail opens linked initial remaining lines": true,
+    "dispatch unsaved navigation dismiss preserves edits": true,
+    "dispatch editor 320 no overflow/duplicate IDs/short targets": true,
+    "dispatch editor 390 no overflow/duplicate IDs/short targets": true,
+    "dispatch editor 1920 no overflow/duplicate IDs/short targets": true,
+    "actual edited draft saved immutable order and stock": true,
+    "dispatch reload keeps reference notes source": true,
+    "admin reject disabled without reason": true,
+    "actual UI reject edit resubmit approve lifecycle": true,
+    "Dispatch login defaults planner and only stock/dispatch navigation": true,
+    "Dispatch staff has confirm but no admin decision": true,
+    "staff approved detail 320 no overflow/duplicate IDs/short targets": true,
+    "staff approved detail 390 no overflow/duplicate IDs/short targets": true,
+    "staff approved detail 1920 no overflow/duplicate IDs/short targets": true,
+    "staff actual confirm stored proper partial fulfilment and colour extras": true,
+    "audit includes approval and authenticated staff confirmation": true,
+    "staff share correct delivery ref truck and no internal notes": true,
+    "staff share never contains NaN/undefined financial placeholders": true,
+    "staff UI logout revokes own session": true,
+    "Department Logins option includes Dispatch account": true,
+    "original Connected work shows dispatched plan": true,
+    "shortage UI preloads BDL targets and safe source reference": true,
+    "production stock bars actual totals": true,
+    "unadded colour disables Save": true,
+    "editable colour cards update PCS preview": true,
+    "production draft 320 no overflow/duplicate IDs/short targets": true,
+    "production draft 390 no overflow/duplicate IDs/short targets": true,
+    "production draft 1920 no overflow/duplicate IDs/short targets": true,
+    "actual production save source refs notes no duplicate shortage": true,
+    "saved production edit retains source refs and notes": true,
+    "production unsaved shell navigation dismiss retains draft": true,
+    "production View Plan guards dirty draft": true,
+    "no uncaught runtime errors": true
+  },
+  "failures": [],
+  "page_errors": [],
+  "layouts": [
+    {
+      "label": "dispatch editor 320",
+      "overflow": false,
+      "duplicates": [],
+      "small": []
+    },
+    {
+      "label": "dispatch editor 390",
+      "overflow": false,
+      "duplicates": [],
+      "small": []
+    },
+    {
+      "label": "dispatch editor 1920",
+      "overflow": false,
+      "duplicates": [],
+      "small": []
+    },
+    {
+      "label": "staff approved detail 320",
+      "overflow": false,
+      "duplicates": [],
+      "small": []
+    },
+    {
+      "label": "staff approved detail 390",
+      "overflow": false,
+      "duplicates": [],
+      "small": []
+    },
+    {
+      "label": "staff approved detail 1920",
+      "overflow": false,
+      "duplicates": [],
+      "small": []
+    },
+    {
+      "label": "production draft 320",
+      "overflow": false,
+      "duplicates": [],
+      "small": []
+    },
+    {
+      "label": "production draft 390",
+      "overflow": false,
+      "duplicates": [],
+      "small": []
+    },
+    {
+      "label": "production draft 1920",
+      "overflow": false,
+      "duplicates": [],
+      "small": []
+    }
+  ],
+  "scope": "Actual operations/staff components and real Worker/D1. Disposable accounts and TEST records only. No mocked API/save callbacks."
+}

@@ -1,5 +1,14 @@
 # SP HOMES preview authentication regression
 
+## Dispatch / production planning review (iteration 15)
+
+Final replay after fixes: all15 API groups and33/33 browser assertions pass; no failures, runtime errors, duplicate test IDs or measured layout overflows. Dirty View Plan dismissal retains notes. Staff approved-detail views pass320/390/1920px. Final26 original suites also pass (`test_reports/pytest/erp_final_baseline.xml`). Build/typecheck/focused12-file ESLint pass with0 findings. See `test_reports/iteration_15_final.json` and `test_reports/pytest/dispatch_retest.xml`; these supersede the initial failure summary below. Account generation remains disposable only; test_credentials.md updated accordingly.
+
+Read `/app/memory/test_credentials.md`. New `tests/dispatch-planning-api.mts` generates ephemeral admin/Dispatch/Production/Packing credentials in disposable D1; no public accounts are created or reset and no credentials/cookies are logged. After `yarn -s build`, replay with `DISPATCH_BROWSER=1 /root/.venv/bin/python -m pytest backend/tests/test_dispatch_planning_regression.py -p no:cacheprovider -n0 -v -s --junitxml=test_reports/pytest/dispatch_retest.xml` (`preview_endpoint` required). Omit DISPATCH_BROWSER for API-only coverage. The actual staff page login/logout and operations shell use real Worker routes; no save/API mocks.
+
+Iteration15: all26 existing suites and15 new API groups pass. Browser30/33 assertions pass; failures are authenticated staff header overflow at320/390px and silent dirty production-draft loss through table View Plan. Tests intentionally retain failures. Build/final typecheck pass; focused lint has1 explicit-any error in production-plan-draft.tsx. Public checking was anonymous `/staff` load only, no public business POSTs. See `/app/test_reports/iteration_15.json` and final dispatch JSON/logs for RCA and exact coverage gaps. Earlier new-test input/scroll timing failures were corrected in tests only; stale early failure screenshots are superseded.
+
+
 ## Unified workflow critical-fix verification (iteration 14, supersedes iteration 13 failures)
 
 Read `/app/memory/test_credentials.md`. All original25 suites now pass; the additional full-page saved-order suite also passes (26/26 total). Build/typecheck and focused10-file ESLint pass with0 errors/2 existing native-image warnings. Restore-positive report browser assertions cover remove/restage/staged cancel/last-empty cancellation, combined CSV, completion/history and completed mutation refusal;108/108 component-browser checks pass.

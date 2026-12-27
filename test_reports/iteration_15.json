@@ -1,0 +1,69 @@
+{
+  "summary": "Reviewed linked Dispatch and simplified Production Planning. All 26 existing regression suites pass; 15 new real Worker/disposable-D1 API groups pass. Actual operations/staff browser checks: 30/33 pass, with two distinct UI defects (phone header overflow and silent production-draft loss). Production build and final TypeScript pass; focused lint fails with one new explicit-any error. No application code changes or public business mutations.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "ProductionPlanning saved-plan table / View Plan", "issue": "Edit a saved draft, change notes, then tap View Plan in the still-visible saved-plan table: no discard confirmation appears, editor disappears and unsaved changes are lost. Handler directly invokes setDraft(null), bypassing the draft's sp-before-page-change guard.", "testID": "Missing on View Plan; affected production-plan-draft and production-plan-notes", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Authenticated Dispatch staff shell at 320/390px", "issues": ["Header overflows horizontally and clips Sign out. At320px the button extends to x401.28; at390px to x422.28. Actual offending elements: .headRight > .role > button.smallButton. Desktop1920 passes. The admin shell and dispatch/production editors do not overflow at tested widths."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/tests/dispatch-planning-api.mts",
+    "/app/tests/dispatch-planning-fixture.tsx",
+    "/app/tests/e2e_dispatch_planning_iter15.py",
+    "/app/backend/tests/test_dispatch_planning_regression.py",
+    "/app/test_reports/dispatch_planning_api_iter15.json",
+    "/app/test_reports/dispatch_planning_browser_iter15.json",
+    "/app/test_reports/pytest/dispatch_iter15.xml",
+    "/app/test_reports/pytest/dispatch_iter15.log",
+    "/app/test_reports/pytest/baseline_iter15.xml",
+    "/app/test_reports/pytest/baseline_iter15.log",
+    "/app/test_reports/pytest/unified_iter15.xml",
+    "/app/test_reports/pytest/unified_iter15.log",
+    "/app/test_reports/staff_overflow_320_iter15.jpg",
+    "/app/test_reports/staff_overflow_390_iter15.jpg",
+    "/app/test_reports/dispatch_staff_delivery_iter15.jpg",
+    "/app/test_reports/production_planning_iter15.jpg",
+    "/app/test_reports/browser_iter15/public_staff.jpeg",
+    "/app/test_reports/build_iter15.log",
+    "/app/test_reports/typecheck_iter15.log",
+    "/app/test_reports/lint_planning_iter15.log"
+  ],
+  "action_items": [
+    "HIGH: Guard every production draft-discard path, especially saved-table View Plan; preserve edits when discard is declined. Add testIDs to existing View Plan/Edit Draft controls.",
+    "MEDIUM: Make the authenticated staff header fit320/390px without clipping Sign out; flex sizing/wrapping must account for breadcrumb, global search, refresh, department badge and sign-out button.",
+    "LOW: Fix focused lint error app/production-plan-draft.tsx:14:45 (product as any). Four unused-destructuring warnings also remain in lib/staff-permissions.ts.",
+    "Rebuild and rerun DISPATCH_BROWSER=1 /root/.venv/bin/python -m pytest backend/tests/test_dispatch_planning_regression.py -p no:cacheprovider -n0 -v -s --junitxml=test_reports/pytest/dispatch_retest.xml. API-only run omits DISPATCH_BROWSER; preview_endpoint must be set.",
+    "Remaining narrower gaps: simultaneous competing writes beyond stale revision/version checks; explicit new-SKU substitution rather than new-colour substitution; shortage-linked manufacturing completion with BOM in the same new end-to-end flow; full production-page reload/reopen and UI manual-mode switching; browser Department Login creation/disable forms; browser staff independently editing/submitting rather than admin editing plus staff confirming. Existing manufacturing/BOM/mixed suites pass but do not replace these new E2E scenarios."
+  ],
+  "critical_code_review_comments": [
+    "app/production-planning.tsx:27 directly setDraft(null) on View Plan; draft guards only observe shell events/beforeunload. Confirmed data-loss reproduction, not merely a static concern.",
+    "app/operations-client.tsx:156 staff header uses a single nonwrapping flex role with badge plus Sign out. globals.css limits badge width but does not constrain total header min-content; measured overflow and screenshots identify the exact elements.",
+    "15 new API groups exercise actual /api/admin-auth, /api/staff-admin, /api/staff-auth and /api/state with real auth/cookies/origin/CAS and disposable D1. No APIs or save callbacks are MOCKED. Generated-password TEST accounts and direct fixture payload setup exist only in disposable D1, destroyed in finally.",
+    "Verified department creation/login/logout/disabled-session invalidation; anonymous/Production/Packing dispatch denial; Dispatch approval/rejection/legacy dispatch/product/order denial; forged erpActor ignored and audit identity derived from session. Dispatch projection excludes rates/totals/discounts/attendance/manufacturing; Production/Packing exclude dispatch notes and private party/order finances in tested fixtures.",
+    "Verified positive BDL/PCS conversion, invalid SKU/colour/rack/unit/duplicate/empty/decimal/negative/zero/date rejection, one active plan, original order/inventory immutability, saved audit snapshots, rejection reason, edit-reset approval, stale version/revision rejection, stored-approved-line-only shipment, atomic racks, exact matching-colour fulfilment cap, extra/substitution records, idempotence, future actual-date denial, changed order/pack/rack blocking, cancellation locks and subsequent partial plans.",
+    "Verified real Production staff suggestions aggregate pending orders and approved extras only; draft/submitted/rejected/cancelled/stale-approved extras excluded. Safe line:<id> sources, mixed packing-review kind, finished/loose/remaining production subtraction without assembled-output double counting, linked save/edit refs, stale-covered-plan denial and explicit manual override pass.",
+    "Actual page browser flow passes admin order detail -> linked draft -> qty/unit/colour/add/remove/notes edits -> save/reload -> reject/edit/resubmit/approve -> separate Dispatch login -> confirm -> share delivery note -> logout. Inventory/fulfilment/financial snapshots verified through actual GET routes. Connected work, Department Logins, production shortage preload, stock bars, colour-card add/edit/remove, save, source links and edit pass. No uncaught runtime errors, duplicate testIDs or sub44px targets inside sampled new planning controls.",
+    "All26 original suites pass without weakening legacy assertions or intentional-view exceptions. Existing order-wrapper submit tests remain MOCKED/CAPTURE-ONLY as previously documented; actual full-page saved-order suite also passes independently.",
+    "Early new-test failure omitted required production shift/settings-unavailable reason; corrected test input, no application fix. Two initial force-click save attempts raced scrolling after responsive resizing;200ms scroll settle fixes the test precondition and subsequent complete flows pass twice. Stale early failure screenshots are not current defects; final JSON/logs supersede them.",
+    "Public scope: anonymous /staff at390px loads Production/Packing/Dispatch labels with no overflow; no public login or authenticated business API POST performed. Isolated320px is explicitly required by the review; desktop tested1920px. Actual architecture is Vinext/Vite React and Cloudflare Worker/D1, not Expo/FastAPI."
+  ],
+  "updated_files": [
+    "/app/tests/dispatch-planning-api.mts",
+    "/app/tests/dispatch-planning-fixture.tsx",
+    "/app/tests/e2e_dispatch_planning_iter15.py",
+    "/app/backend/tests/test_dispatch_planning_regression.py",
+    "/app/auth_testing.md",
+    "/app/test_reports/iteration_15.json"
+  ],
+  "success_rate": {"backend": "100%:15/15 new API groups;26/26 existing regression suites", "frontend": "90.9%:30/33 new browser assertions;3 failures represent2 distinct UI bugs; public anonymous load passes"},
+  "seed_data_creation": "TEST accounts/products/orders/plans/stock only in disposable in-memory D1; generated credentials never printed. Disposable database destroyed after each run. No public accounts created/reset, no public business data changed, no seed/reset scripts executed.",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Read auth_testing.md and memory/test_credentials.md. Build before real-worker tests. New pytest suite runs15 API groups by default; set DISPATCH_BROWSER=1 for actual operations/staff browser integrated with the same real Worker. Whole suite currently exits1 only because browser assertions detect overflow and silent View Plan draft discard. Final build/typecheck pass; lint has1 error. Use latest iteration15 JSON/logs, not leftover early failure screenshots. No app implementation files edited. Tests intentionally retain failing assertions. Public preview is read-only for business records; all mutations belong to disposable D1.",
+  "rca_of_issue": "UI1: saved-plan View Plan handler bypasses confirmation/event protection and immediately clears draft. Repro: save linked production plan, View Plan, Edit Draft, change notes, tap table View Plan; no dialog, editor removed, unsaved notes gone. UI2: staff header flex children have combined intrinsic width greater than viewport; Sign out ends81px beyond320px and32px beyond390px despite truncated badge. Fix responsive header sizing/wrapping, not global overflow hiding. Quality1: new product as any cast violates repository no-explicit-any lint rule. No backend/API defect reproduced in executed scoped tests."
+}

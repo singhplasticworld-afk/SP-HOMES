@@ -6,7 +6,7 @@ export type Component={code:string,name:string,colors:string[]};
 export type AssemblyLine={componentCode:string,qty:number,colorMode:"same"|"fixed",fixedColor?:string};
 export type ComponentQty={code:string,color:string,pcs:number};
 export type PlanRow={color:string,singleBdl:number,mixedPcs:number,target:number,produced:number,assembled:number};
-export type ProductionPlan={id:string,date:string,code:string,name:string,pack:number,mixedBdl:number,mix:Record<string,number>,rows:PlanRow[],bom:AssemblyLine[],requirements:ComponentQty[],reserved:ComponentQty[],status:"Draft"|"Released"|"Completed"|"Cancelled",remarks:string,mappingId?:string,machineId?:string,mouldId?:string,processStandard?:Entry,packingRevisions?:PackingRevision[]};
+export type ProductionPlan={id:string,date:string,code:string,name:string,pack:number,mixedBdl:number,mix:Record<string,number>,rows:PlanRow[],bom:AssemblyLine[],requirements:ComponentQty[],reserved:ComponentQty[],status:"Draft"|"Released"|"Completed"|"Cancelled",remarks:string,mappingId?:string,machineId?:string,mouldId?:string,processStandard?:Entry,packingRevisions?:PackingRevision[],sourceMode?:"shortage",sourceOrderKeys?:string[],sourceOrderRefs?:string[],sourceDispatchPlanIds?:string[]};
 const str=(x:unknown)=>String(x??"").trim();
 const whole=(x:unknown,max=100000000)=>{const n=Number(x);if(!Number.isSafeInteger(n)||n<0||n>max)throw Error("Enter valid whole quantities.");return n};
 const key=(r:{code:string,color:string})=>JSON.stringify([r.code,r.color]);

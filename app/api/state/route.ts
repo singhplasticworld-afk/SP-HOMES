@@ -18,7 +18,7 @@ export async function POST(req:Request){
  if(action.revision!==revision)return response({error:"Data changed on another device. Refresh and retry.",revision,state:view(state)},409);
  if(action.type==="product"&&Object.hasOwn(action,"photoId")&&action.photoId!==null)await requireProductPhoto(action.photoId);
  const previousIds=new Set(state.logs.map(l=>l.id));
- const submitted={...action,...(!a.owner?{enteredBy:a.staff.username}:{}),...(action.type==="production"?{processCaptureRequired:true}:{})};
+ const submitted={...action,erpActor:{name:a.owner?"Admin":a.staff.username,role:a.owner?"Admin":a.staff.role},...(!a.owner?{enteredBy:a.staff.username}:{}),...(action.type==="production"?{processCaptureRequired:true}:{})};
  const orderAction=action.type==="order"||action.type==="orderBatch";
  const selected=orderAction&&action.distributorId?await activeAccount(String(action.distributorId)):null;
  if(orderAction&&action.distributorId&&!selected)return response({error:"Distributor is no longer active. Select an active distributor."},400);
