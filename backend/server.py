@@ -1,27 +1,25 @@
 # Preview-only: the preview ingress sends /api/* to port 8001. This forwards those
-# requests to the SP HOMES web app dev server. Not used in production.
+# requests through the same preview proxy as pages. Not used in production.
 import os
-import re
-from urllib.parse import urlparse
 import httpx
+from dotenv import load_dotenv
 from starlette.applications import Starlette
 from starlette.requests import Request
 from starlette.responses import Response
 from starlette.routing import Route
 
-TARGET = "http://127.0.0.1:5173"
-PREVIEW_ID = re.sub(r"[^a-z0-9-]", "", (urlparse(os.environ.get("APP_URL", "")).hostname or "").split(".")[0])
-PREVIEW_ORIGIN = re.compile(r"^https://" + PREVIEW_ID + r"(\.cluster-\d+)?\.preview\.(emergentagent\.com|emergentcf\.cloud)$")
+load_dotenv()
+
+# The page proxy owns the exact preview-origin allow-list. APP_URL can differ
+# between services after a fork, so never independently rewrite Origin here.
+TARGET = os.environ.get("PREVIEW_PROXY_URL") or (
+    "http://127.0.0.1:" + os.environ.get("PREVIEW_PORT", "3000")
+)
 client = httpx.AsyncClient(base_url=TARGET, timeout=60)
 
 
 async def forward(request: Request):
-    proto = (request.headers.get("x-forwarded-proto") or "").split(",")[0].strip()
-    scheme = "https" if proto == "https" else "http"
     headers = {k: v for k, v in request.headers.items() if k.lower() not in ("host", "content-length")}
-    headers["host"] = "localhost:5173"
-    if "origin" in headers and PREVIEW_ORIGIN.match(headers["origin"]):
-        headers["origin"] = f"{scheme}://localhost:5173"
     url = request.url.path + (("?" + request.url.query) if request.url.query else "")
     try:
         r = await client.request(request.method, url, headers=headers, content=await request.body())

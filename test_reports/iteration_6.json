@@ -1,0 +1,61 @@
+{
+  "summary": "Verified the real public /admin form at 390x844: credentials unchanged, POST login 200, Factory overview fully loaded with Quick Entry and operations statistics, no loading message or page errors. Screenshot saved. Backend regression has 19 passing unique cases across runs: final foreground pytest 18 passed with wrong-password deliberately deselected; wrong-password 401 passed once on the initial run. UI stopped at an unnecessarily strict SameSite assertion, now corrected but not rerun to honor the two-login-attempt budget. Authenticated GET checks, one-reload persistence and full logout-revocation assertions therefore remain unverified. No actual application regression observed.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_preview_origin_regression.py",
+    "/app/tests/e2e_admin_login_regression.py",
+    "/app/auth_testing.md",
+    "/app/test_reports/pytest/pytest_origin_iter6.xml",
+    "/app/test_reports/admin_ui_iter6.json",
+    "/app/test_reports/admin_dashboard_iter6.jpg",
+    "/app/test_reports/browser_iter6/automation_output/20261227_142305_dbcf392d4627/console_20261227_142305.log"
+  ],
+  "action_items": [
+    "Run the corrected tests/e2e_admin_login_regression.py once within the next login budget. It checks actual login cookie Secure/HttpOnly, authenticated GET /api/admin-auth and /api/state, one reload with persisted session, authenticated logout, and subsequent state 403. These later checks were not reached during this run.",
+    "Keep the expected preview-edge SameSite=None behavior separate from Secure/HttpOnly requirements. Do not change production auth to accommodate the test.",
+    "Use only the new narrow regression files; do not run the old rack-creating E2E. No business records were changed in this run."
+  ],
+  "critical_code_review_comments": [
+    "backend/server.py now delegates to the page proxy and preserves Origin/x-forwarded-proto. Four isolated transport unit cases prove exact header preservation (including 'https, http'), query/body forwarding, APP_URL independence and PREVIEW_PROXY_URL override.",
+    "Both public ingress and direct backend reject foreign, other-app, lookalike and absent Origin with 403. Current preview and same-ID cluster-1 alias return 200 using cookie-free logout, avoiding the login limiter.",
+    "Vinext intentionally returns plain-text Forbidden for foreign/other-app/lookalike origins before the JSON route; initial six pytest failures were incorrect JSON assertions, corrected after confirming logs. Missing Origin reaches the route's JSON 403.",
+    "Public preview edge rewrites SameSite=Strict to SameSite=None: independently confirmed on logout Set-Cookie, while direct backend retains Strict. Both logout responses retain Secure and HttpOnly. The UI initially required Strict, causing an instrumentation failure rather than a demonstrated login defect.",
+    "Live APIs and UI were NOT MOCKED. Only isolated proxy unit tests use a MOCKED outgoing transport; no cryptographic implementation or authentication logic was changed.",
+    "Older test_preview_proxy.py and e2e_preview_proxy.py embed credentials; the new tests read the credential file at runtime. Older E2E creates persistent test racks and was intentionally not executed."
+  ],
+  "updated_files": [
+    "/app/app/admin/login-form.tsx (only added three data-testid attributes)",
+    "/app/auth_testing.md",
+    "/app/backend/tests/test_preview_origin_regression.py",
+    "/app/tests/e2e_admin_login_regression.py",
+    "/app/test_reports/iteration_6.json",
+    "/app/test_reports/pytest/pytest_origin_iter6.xml",
+    "/app/test_reports/admin_ui_iter6.json",
+    "/app/test_reports/admin_dashboard_iter6.jpg",
+    "/app/test_reports/admin_failure_iter6.jpg",
+    "/app/test_reports/browser_iter6/"
+  ],
+  "success_rate": {
+    "backend": "100% of 19 unique cases after correcting text-response assertions; final JUnit 18 passed, 1 deselected to avoid repeating wrong password",
+    "frontend": "3/4 executed assertions passed; fourth failed on overstrict SameSite expectation, now corrected. Remaining workflow assertions not executed."
+  },
+  "seed_data_creation": "None. One real login plus one wrong-password request. Only this run's admin session was created and cleanup logout was attempted. Credentials/users/business state untouched; no rack creation, seed/reset/migration or credential changes.",
+  "main_agent_followup": {
+    "command": "/usr/local/bin/python3 /app/tests/e2e_admin_login_regression.py",
+    "result": "All 10 assertions passed in foreground: real form login, fully loaded dashboard, Secure/HttpOnly cookie, authenticated API responses, session and operations persisted after reload, no runtime errors or warnings, successful logout and protected state denied after logout. Phone viewport 390px equals scrollWidth 390px. Credentials and business records unchanged.",
+    "results_file": "/app/test_reports/admin_ui_iter6.json"
+  },
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Actual stack is Vinext/Vite with Cloudflare/D1, not Expo. Public base is environment preview_endpoint. Read memory/test_credentials.md and auth_testing.md. Corrected UI script is ready: /usr/local/bin/python3 /app/tests/e2e_admin_login_regression.py. Do not rerun wrong-password test: already verified exactly once this run. Final backend command: PREVIEW_API_URL=http://127.0.0.1:8001 /root/.venv/bin/python -m pytest backend/tests/test_preview_origin_regression.py -v -s --tb=short -p no:cacheprovider -n 0 -k 'not wrong_password' --junitxml=/app/test_reports/pytest/pytest_origin_iter6.xml. Browser inspection after cleanup found authenticated=false; no new login was attempted. The dashboard screenshot was captured after operations loaded, despite the original filename admin_failure_iter6.jpg referring only to the test assertion. No API/flow was observed failing; remaining coverage must not be represented as passing.",
+  "rca_of_issue": "Original login origin mismatch no longer reproduces: real form POST returns 200 and fully loads operations. The initial backend test failures were instrumentation-only (assuming JSON for Vinext's text/plain 403). The UI test aborted because it demanded SameSite=Strict as well as Secure/HttpOnly. Public logout headers demonstrate the edge changes Strict to None, unlike direct backend. Corrected the test to assert requested Secure/HttpOnly and print safe metadata only; stopped short of a third login request, leaving authenticated API/reload/logout verification pending."
+}

@@ -41,3 +41,8 @@ Next.js (vinext) web app on Cloudflare Workers + D1 (drizzle). Not Expo. Main ad
 ## Preview setup (27 Dec 2026)
 - Preview-only launchers so supervisor runs the web app: frontend/package.json ("expo" script -> scripts/preview-server.mjs: vite on 127.0.0.1:5173 + proxy on 3000) and backend/server.py (proxy for /api on 8001). Not used in production.
 - Local preview admin: sphomes_admin / PreviewAdmin2026! (gitignored .dev.vars)
+
+## Preview login repair (27 Dec 2026)
+- Fixed a fork-specific preview address mismatch: the API service was validating the old APP_URL while the page service used the current EXPO_PACKAGER_PROXY_URL.
+- API requests now pass through the page proxy's exact per-app origin handling, so login and other protected actions use the same preview address. Foreign origins remain rejected; existing credentials and production authentication are unchanged.
+- Verified: real phone-browser login fully loads the dashboard; authenticated APIs and session persistence pass after reload; logout revokes the session and blocks protected state. 19 API/proxy regression cases passed across testing runs; foreign/other-app/missing origins remain rejected. See iteration_6.json and admin_ui_iter6.json.

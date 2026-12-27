@@ -12,10 +12,10 @@ export function AdminLoginForm(){
   finally{setBusy(false);}
  }
  return <form onSubmit={submit}>
-  <label>Admin Login ID<input autoComplete="username" required maxLength={40} value={username} onChange={e=>setUsername(e.target.value)}/></label>
-  <label>Password<input type="password" autoComplete="current-password" required maxLength={128} value={password} onChange={e=>setPassword(e.target.value)}/></label>
+  <label>Admin Login ID<input data-testid="admin-login-username" autoComplete="username" required maxLength={40} value={username} onChange={e=>setUsername(e.target.value)}/></label>
+  <label>Password<input data-testid="admin-login-password" type="password" autoComplete="current-password" required maxLength={128} value={password} onChange={e=>setPassword(e.target.value)}/></label>
   {error&&<p className="warning" role="alert">{error}</p>}
-  <button className="primary wide" disabled={busy}>{busy?"Signing in…":"Admin Sign In"}</button>
+  <button data-testid="admin-login-submit" className="primary wide" disabled={busy}>{busy?"Signing in…":"Admin Sign In"}</button>
  </form>;
 }
 

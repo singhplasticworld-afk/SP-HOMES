@@ -1,0 +1,21 @@
+{
+  "checks": {
+    "login form retains entered credentials": true,
+    "real form login returns 200": true,
+    "Factory overview fully loaded": true,
+    "cookie Secure HttpOnly": true,
+    "authenticated admin-auth GET": true,
+    "authenticated state GET structure": true,
+    "session and operations persist after one reload": true,
+    "no dashboard warnings or runtime errors": true,
+    "authenticated logout succeeds": true,
+    "logout revokes auth and protects state": true
+  },
+  "page_errors": [],
+  "http_errors": [
+    {
+      "status": 403,
+      "path": "https://neat-flow-1--4vradnid.preview.emergentagent.com/api/state"
+    }
+  ]
+}
