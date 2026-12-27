@@ -1,0 +1,40 @@
+{
+  "summary": "I tested the frontend of the SP HOMES Operations web app (vinext/Next.js) with Playwright on the public preview URL, at phone (390x844) and desktop (1440x900) sizes. Every requested layout feature works. Department tabs on phone open the first page of each department. Sub-page chips list the sibling pages, e.g. Godown -> stock, stock-taking, transfer and dispatch. The desktop sidebar groups fold open and closed: the group holding the current page is open, a header click toggles it, nav-<page> buttons navigate, and the dept tab row is hidden on desktop. No Devanagari text appears on any of the 24 admin pages, the dashboard, /sales-order, /admin, /staff, /distributors or /field-sales, and a grep of app/, lib/, worker/, db/ and components/ found none. The dashboard order is right: Quick Entry, stats, Needs Attention: Low Stock, Stock Status, Recent Activity. All 4 Quick Entry buttons open the right modal. On phone, forms are full-screen (390x844) with a sticky title and sticky Cancel/Save. The New Sales Order form has no Order Number field and puts remarks under a collapsible 'Add remarks (optional)'. Shared tables show as cards with header labels on phone and as normal tables on desktop. Product Masters Edit and all 5 More menu actions work, and the last 3 open their page with the product preselected. The account menu shows 'Change admin password' (/admin/security) and Sign out. The role switch shows the right departments for each role. BLOCKER FOUND AND FIXED (test environment only): every POST to /api/* through the public URL failed with 403 'Invalid request origin'. Cause: /tmp/proxy.mjs and /tmp/proxy8001.mjs rewrite Origin to http://localhost:5173, but the app builds req.url as https://localhost:5173 because of X-Forwarded-Proto: https. I fixed both proxies. After that, adding a rack, adding a product, the rack transfer stock check ('Insufficient stock') and the browser admin login all worked. The dispatch form's collapsible 'Delivery note and vehicle' section was checked in code only, because the database has 0 orders and 0 distributors.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/* (preview env only)", "issue": "403 'Invalid request origin' through the public preview URL. The preview proxies rewrite Origin to http://localhost:5173, but lib/distributor-auth.ts sameOrigin() compares it with new URL(req.url).origin, which is https://localhost:5173 because of X-Forwarded-Proto. This also explains why the browser login 'did not hydrate reliably'. Fixed in /tmp/proxy.mjs and /tmp/proxy8001.mjs (Origin now follows x-forwarded-proto). The app code is fine: production on Cloudflare is not affected."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Sub-page chip row (phone)", "issue": "The chip row keeps its horizontal scroll position when you switch department. Example: Godown -> Dispatch, then the Masters tab. The active 'Product Masters' chip ends up at left=-131px, off screen. The useEffect at operations-client.tsx:66 only scrolls .deptTab.active into view, not .subTab.active.", "testID": "sub-page-tabs", "priority": "medium"},
+      {"component": "Form error message (phone)", "issue": "A save error, e.g. 'Insufficient stock' in Rack Transfer, appears just above the sticky Cancel/Save bar at the bottom of the scrollable form. On phone it sits under the sticky bar or below the fold, so the user sees no feedback after tapping Save.", "testID": "modal .warning", "priority": "medium"},
+      {"component": "Product Masters table (desktop 1440)", "issue": "The Action column (Edit/More) only shows after scrolling the table sideways. The More menu is absolute inside .tablewrap (overflow-x:auto), so on the last rows it gets clipped or adds inner scroll.", "testID": "moreMenu", "priority": "low"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Phone header nav", "issues": ["Dept tabs are 36px tall and sub-page chips 34px tall, below the 44px minimum touch target."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": ["/app/test_reports/iteration_1.json"],
+  "action_items": [
+    "Scroll the active .subTab into view (inline:'nearest') when page or department changes, or reset subTabs scrollLeft (operations-client.tsx:66).",
+    "In modals, scroll the error into view after a failed save, or render the error inside the sticky .modalActions footer.",
+    "Increase .deptTab / .subTab min-height to 44px on phone.",
+    "Optional: on desktop, make the Product Masters Action column sticky on the right, or lift the More menu out of the overflow container.",
+    "Preview env only: keep the /tmp proxy fix (Origin protocol follows x-forwarded-proto) if the proxies are recreated, or POSTs from the browser will fail with 403."
+  ],
+  "critical_code_review_comments": [
+    "operations-client.tsx is a minified single 186-line file with very long lines (~64KB). It is hard to review and maintain and should be split into modules (nav, dashboard, masters, forms).",
+    "Roles map: the Sales role has no Godown group beyond 'stock', so a single-item group shows as 'Finished Stock' with the Godown icon. This is acceptable."
+  ],
+  "updated_files": ["/tmp/proxy.mjs (test env proxy, not app code)", "/tmp/proxy8001.mjs (test env proxy, not app code)"],
+  "success_rate": {"backend": "N/A (frontend only)", "frontend": "95% - every requested feature works; 3 UI bugs and 1 touch-target issue remain"},
+  "seed_data_creation": "Created in the local preview D1 while testing the save flows: rack 'TEST_RK1' and product 'TEST_P1' (TEST Product One, category TEST, 10 PCS/BDL, Blue). The app has no delete for racks or products, so they were not removed. The product count is now 108.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Auth: add the sp_admin cookie (secure, httpOnly, sameSite Strict) for the preview host, or log in at /admin with the 'Admin Sign In' button (it is not type=submit). Cloudflare bot verification sometimes shows on repeated page.goto with networkidle; use domcontentloaded. The database has 0 stock, 0 orders and 0 distributors, so the dispatch forms cannot be opened from the UI.",
+  "rca_of_issue": "Every browser POST to /api failed with 403 because Origin was rewritten to http://localhost:5173 while req.url was https://localhost:5173 (X-Forwarded-Proto https from the ingress). Reproduce: curl -X POST <preview>/api/state -H 'Origin: <preview>' gives 403. A local curl to :8001 without X-Forwarded-Proto passes. Fix: the proxy sets Origin to https://localhost:5173 when x-forwarded-proto is https."
+}

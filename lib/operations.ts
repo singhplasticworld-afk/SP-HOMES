@@ -59,7 +59,7 @@ export function apply(s:State,a:Entry){
  const p=s.products.find(p=>p.code===a.code);
  const color=str(a.color)==="Mixed"?MIXED:str(a.color), rack=str(a.rack);
  const validate=(allowExisting=false)=>{ensure(p,"Select valid product");ensure(p!.colors.includes(color)||allowExisting,"Select applicable product colour");};
- const balance=(arr:Entry[],key:Entry,delta:number)=>{let r=arr.find(v=>Object.keys(key).every(k=>v[k]===key[k]));let n=(r?.pcs||0)+delta;ensure(n>=0,"Insufficient stock / स्टॉक कम है");if(r)r.pcs=n;else arr.push({...key,pcs:n});};
+ const balance=(arr:Entry[],key:Entry,delta:number)=>{let r=arr.find(v=>Object.keys(key).every(k=>v[k]===key[k]));let n=(r?.pcs||0)+delta;ensure(n>=0,"Insufficient stock");if(r)r.pcs=n;else arr.push({...key,pcs:n});};
  const qty=()=>{const q=positive(a.qty);return a.unit==="BDL"?q*p!.pack:q};
  const rk=(r:string)=>ensure(s.racks.includes(r),"Select valid rack");
  switch(a.type){

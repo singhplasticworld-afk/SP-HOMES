@@ -9,7 +9,7 @@ const n=(v:number)=>v.toLocaleString("en-IN");
 export function DiscountChoicesFields({policy,value,onChange,disabled=false}:{policy:PrimaryDiscountPolicy;value:DiscountChoices;onChange:(v:DiscountChoices)=>void;disabled?:boolean}){
  if(!policy.enabled||(!policy.freightPercent&&!policy.cashPercent))return null;
  return <div className="discountChoices">
-  <h3>Order discounts / ऑर्डर छूट</h3>
+  <h3>Order discounts</h3>
   {policy.freightPercent>0&&<>
    <label>Delivery destination state<select disabled={disabled} value={value.destinationState} onChange={e=>onChange({...value,destinationState:e.target.value,directTruck:e.target.value&&e.target.value!=="Gujarat"?value.directTruck:false})}><option value="">Select destination state</option>{shippingStates.map(s=><option key={s}>{s}</option>)}</select></label>
    <label className="discountCheck"><input type="checkbox" checked={value.directTruck} disabled={disabled||!value.destinationState||value.destinationState==="Gujarat"} onChange={e=>onChange({...value,directTruck:e.target.checked})}/><span>Full truck load direct from factory — freight discount {policy.freightPercent}%<small>Only for delivery outside Gujarat.</small></span></label>
@@ -26,7 +26,7 @@ export function PrimaryDiscountSummary({lines,showRuleTable=true}:{lines:Summary
  for(const l of lines){const d=l.discount;if(!d)continue;const existing=items.get(l.code)||{code:l.code,skuPcs:d.skuPcs,minPcs:d.minPcs,percent:d.itemPercent,amount:0};existing.amount+=d.itemDiscountPaise;items.set(l.code,existing);}
  const first=lines.find(l=>l.discount)?.discount;
  return <div className="discountSummary">
-  {showRuleTable&&items.size>0&&<div className="discountRuleTable"><h3>Item discount by SKU / आइटम छूट</h3><div className="tablewrap"><table><thead><tr><th>Product</th><th>Total PCS</th><th>Minimum PCS</th><th>Item discount</th></tr></thead><tbody>{[...items.values()].map(r=><tr key={r.code}><td><b>{r.code}</b></td><td>{n(r.skuPcs)}</td><td>{r.minPcs?n(r.minPcs):"—"}</td><td>{r.percent? <><b>{r.percent}%</b> · {money(r.amount)}</>:r.minPcs&&r.skuPcs<r.minPcs?"Not qualified":"—"}</td></tr>)}</tbody></table></div></div>}
+  {showRuleTable&&items.size>0&&<div className="discountRuleTable"><h3>Item discount by SKU</h3><div className="tablewrap"><table><thead><tr><th>Product</th><th>Total PCS</th><th>Minimum PCS</th><th>Item discount</th></tr></thead><tbody>{[...items.values()].map(r=><tr key={r.code}><td><b>{r.code}</b></td><td>{n(r.skuPcs)}</td><td>{r.minPcs?n(r.minPcs):"—"}</td><td>{r.percent? <><b>{r.percent}%</b> · {money(r.amount)}</>:r.minPcs&&r.skuPcs<r.minPcs?"Not qualified":"—"}</td></tr>)}</tbody></table></div></div>}
   <div className="priceSummary">
    <span>Basic before discounts <b>{money(t.originalBasicPaise)}</b></span>
    <span>Distributor discount {first?.distributorPercent??0}% <b>− {money(t.distributorDiscountPaise)}</b></span>
@@ -60,7 +60,7 @@ export default function PrimaryDiscountManager({onSaved}:{onSaved?:()=>void}){
   try{const r=await fetch("/api/primary-discounts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({version:settings.version,settings})}),d=await r.json() as any;if(!r.ok)throw Error(d.error);setSettings(d.settings);setDirty(false);setNotice(d.settings.enabled?"Saved. Discount rules apply to NEW primary distributor orders only.":"Saved as draft. New orders continue without the discount scheme.");onSaved?.()}catch(e){setError((e as Error).message)}finally{setSaving(false)}
  };
  const visible=products.filter(p=>(!configured||Object.hasOwn(settings.items,p.code))&&[p.code,p.name].join(" ").toLowerCase().includes(search.trim().toLowerCase()));
- return <section className="panel discountMaster"><div className="panelHeading"><div><h2>Discount Management / डिस्काउंट मास्टर</h2><p>Primary orders · Set the rules for distributors buying from SP HOMES.</p></div><span className={"pill "+(settings.enabled?"greenPill":"bluePill")}>{settings.enabled?"Enabled":"Disabled / draft"}</span></div>
+ return <section className="panel discountMaster"><div className="panelHeading"><div><h2>Discount Management</h2><p>Primary orders · Set the rules for distributors buying from SP HOMES.</p></div><span className={"pill "+(settings.enabled?"greenPill":"bluePill")}>{settings.enabled?"Enabled":"Disabled / draft"}</span></div>
  {loading?<p>Loading discount master…</p>:!products.length?<><p className="warning">{error||"No product master available."}</p><button className="secondary" onClick={refresh}>Retry</button></>:<form onSubmit={save} noValidate>
   <div className="discountSave discountSaveTop"><div className="discountSaveStatus" aria-live="polite">{error?<span className="warning" role="alert">{error}</span>:notice?<span className="sfa-success" role="status">{notice}</span>:<small>{dirty?"Unsaved changes":"Save your current settings, even with the scheme disabled."}</small>}</div><button className="primary" type="submit" disabled={saving}>{saving?"Saving…":"Save Discount Master"}</button></div>
   <fieldset disabled={saving} className="discountMasterFields">

@@ -3,10 +3,10 @@ import {ClipboardList,Factory,SlidersHorizontal,Package,Users,ArrowDown,ChevronR
 import type {State} from "../lib/operations";
 
 const stages=[
- {page:"production-plan",title:"Production Planning",sub:"उत्पादन प्लान",detail:"Plan item, colour and quantity against demand and available stock.",Icon:ClipboardList},
- {page:"production",title:"Production",sub:"उत्पादन",detail:"Enter actual machine, mould, operator and production quantities.",Icon:Factory},
- {page:"process-records",title:"Process Records",sub:"मशीन सेटिंग रिकॉर्ड",detail:"Review production parameters and deviations from the process standard.",Icon:SlidersHorizontal},
- {page:"packing-plan",title:"Packing Planner",sub:"पैकिंग प्लान",detail:"Prepare single and mixed BDL quantities using actual available PCS.",Icon:Package}
+ {page:"production-plan",title:"Production Planning",sub:"Plan what to make next",detail:"Plan item, colour and quantity against demand and available stock.",Icon:ClipboardList},
+ {page:"production",title:"Production",sub:"Record daily production",detail:"Enter actual machine, mould, operator and production quantities.",Icon:Factory},
+ {page:"process-records",title:"Process Records",sub:"Machine setting records",detail:"Review production parameters and deviations from the process standard.",Icon:SlidersHorizontal},
+ {page:"packing-plan",title:"Packing Planner",sub:"Mixed and single BDL plan",detail:"Prepare single and mixed BDL quantities using actual available PCS.",Icon:Package}
 ] as const;
 const number=(n:number)=>n.toLocaleString("en-IN");
 export function ProductionWorkflowNav({page,go}:{page:string,go:(page:string)=>void}){
@@ -39,8 +39,7 @@ export default function ProductionWorkflow({state,go,canPack,date}:{state:State,
    </div>
    <aside className="production-flow-attendance">
     <div className="production-flow-side-title"><Users size={23}/><h2>Production Attendance</h2></div>
-    <p className="production-flow-hindi">उत्पादन उपस्थिति</p>
-    <p>Daily employee attendance and shift records, alongside the production workflow.</p>
+        <p>Daily employee attendance and shift records, alongside the production workflow.</p>
     <div className="production-attendance-metric"><strong>{number(attendance.length)}</strong><small>Attendance records today</small></div>
     <button type="button" className="secondary" onClick={()=>go("attendance")}>Open Attendance <ChevronRight size={17}/></button>
    </aside>

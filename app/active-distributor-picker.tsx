@@ -16,7 +16,7 @@ export default function ActiveDistributorPicker({value,onSelect}:{value:string;o
  },[refresh]);
  const available=value===MANUAL_PARTY||accounts.some(a=>a.id===value);
  return <div>
-  <label>Active Distributor / डिस्ट्रीब्यूटर
+  <label>Active Distributor
    <select required value={available?value:""} onChange={e=>onSelect(e.target.value,accounts.find(a=>a.id===e.target.value))}>
     <option value="">{loading?"Loading distributors…":"Select active distributor"}</option>
     {accounts.map(a=><option key={a.id} value={a.id}>{a.firm}{a.city?" · "+a.city:""}</option>)}

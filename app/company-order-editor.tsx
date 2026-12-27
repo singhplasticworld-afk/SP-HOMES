@@ -18,12 +18,12 @@ function ProductEntry({entry,products,chosen,editing,onEntry,cap,busy}:{entry:Co
  const p=products.find(p=>p.code===entry.code);
  const hasQuantities=Object.values(entry.quantities).some(q=>q.trim()!==""&&Number(q)!==0);
  return <div className="distLine colourOrderGroup">
-  <label>Product / आइटम<select value={entry.code} disabled={busy||editing||hasQuantities} onChange={e=>{setColour("");onEntry({...entry,code:e.target.value,quantities:{},discount:"0"})}}><option value="">Select product</option>{products.map(x=><option key={x.code} value={x.code} disabled={!x.dealerRate||chosen.has(x.code)}>{x.code} · {x.name}{x.dealerRate?"":" — no dealer price"}</option>)}</select></label>
+  <label>Product<select value={entry.code} disabled={busy||editing||hasQuantities} onChange={e=>{setColour("");onEntry({...entry,code:e.target.value,quantities:{},discount:"0"})}}><option value="">Select product</option>{products.map(x=><option key={x.code} value={x.code} disabled={!x.dealerRate||chosen.has(x.code)}>{x.code} · {x.name}{x.dealerRate?"":" — no dealer price"}</option>)}</select></label>
   {p&&<>
    <ColourPhoto product={p} colour={colour}/>
    <div className="distCalc"><span>DP incl. GST / PCS</span><b>{money(Math.round((p.dealerRate||0)*100))}</b></div>
    <label>Item discount %<input required type="number" min="0" max={cap} step=".01" value={entry.discount} disabled={busy} onChange={e=>onEntry({...entry,discount:e.target.value})}/></label>
-   <div className="cs-colour-rows"><div className="cs-colour-row"><b>Colour / रंग</b><b>Quantity (PCS)</b></div>{p.colors.map(c=><div className="cs-colour-row" key={c}><button aria-pressed={colour===c} type="button" className="colourOrderLabel" onClick={()=>setColour(c)}><i style={{background:colourSwatch(c)}}/><b>{c}</b></button><input aria-label={p.code+" "+c+" PCS"} type="number" min="0" max="100000" step="1" inputMode="numeric" placeholder="0" value={entry.quantities[c]??""} disabled={busy} onFocus={()=>setColour(c)} onChange={e=>onEntry({...entry,quantities:{...entry.quantities,[c]:e.target.value}})}/></div>)}</div>
+   <div className="cs-colour-rows"><div className="cs-colour-row"><b>Colour</b><b>Quantity (PCS)</b></div>{p.colors.map(c=><div className="cs-colour-row" key={c}><button aria-pressed={colour===c} type="button" className="colourOrderLabel" onClick={()=>setColour(c)}><i style={{background:colourSwatch(c)}}/><b>{c}</b></button><input aria-label={p.code+" "+c+" PCS"} type="number" min="0" max="100000" step="1" inputMode="numeric" placeholder="0" value={entry.quantities[c]??""} disabled={busy} onFocus={()=>setColour(c)} onChange={e=>onEntry({...entry,quantities:{...entry.quantities,[c]:e.target.value}})}/></div>)}</div>
   </>}
  </div>
 }
@@ -39,17 +39,17 @@ export function CompanyOrderProducts({products,groups,entry,onEntry,onGroups,ord
  };
  return <>
   <section className="distLine distAddProduct csAddProduct" id="company-add-product">
-   <div className="panelHeading"><div><h3>{editing?"Edit Product / आइटम बदलें":"Add New Product / नया आइटम जोड़ें"}</h3><p>Select a product, enter PCS for each required colour and add it to the order.</p></div></div>
+   <div className="panelHeading"><div><h3>{editing?"Edit Product":"Add New Product"}</h3><p>Select a product, enter PCS for each required colour and add it to the order.</p></div></div>
    {notice&&<p role="status" className="distItemNotice">{notice}</p>}
    <ProductEntry key={entry.id} entry={entry} products={products} chosen={chosen} editing={editing} onEntry={g=>{onEntry(g);onNotice("")}} cap={cap} busy={busy}/>
    <div className="distItemActions">
-    <button type="button" className="primary wide" disabled={busy||!result||!!result.error} onClick={commit}><Plus size={18}/>{editing?"Save Changes / बदलाव सेव करें":"Add Product to Order / ऑर्डर में जोड़ें"}</button>
+    <button type="button" className="primary wide" disabled={busy||!result||!!result.error} onClick={commit}><Plus size={18}/>{editing?"Save Changes":"Add Product to Order"}</button>
     {!!entry.code&&<button type="button" className="secondary" disabled={busy} onClick={()=>{clear();onNotice("")}}>Cancel</button>}
    </div>
    {entry.code&&result?.error&&<p className="hint" role="status">{result.error}</p>}
   </section>
   <section className="distLine distAddedProducts">
-   <div className="panelHeading"><div><h3>Order Items / जोड़े गए आइटम</h3><p>{groups.length} {groups.length===1?"product":"products"} added</p></div><button className="secondary" type="button" onClick={scrollToProduct}><Plus size={17}/> Add New Product</button></div>
+   <div className="panelHeading"><div><h3>Order Items</h3><p>{groups.length} {groups.length===1?"product":"products"} added</p></div><button className="secondary" type="button" onClick={scrollToProduct}><Plus size={17}/> Add New Product</button></div>
    {!groups.length?<p className="hint">Added products will appear here.</p>:groups.map(g=>{
     const p=products.find(x=>x.code===g.code),draft=companyOrderDraft([g],products,orderDiscount,cap);
     return <article key={g.id} className="distAddedItem">
@@ -93,7 +93,7 @@ export default function CompanyOrderEditor({data,visit,save,busy,online}:{data:D
    setGroups([]);setEntry(newCompanyOrderGroup());setOrderDiscount("0");setNote("");setNotice("");setRequestId(crypto.randomUUID());
   }
  };
- return <form className="sfa-form csOrderComposer" onSubmit={submit}><h3>Book retailer order / ऑर्डर</h3><p className="hint">Dealer Price List (GST inclusive). Quantity in PCS. Discount on basic price before GST. Maximum combined discount {cap}%.</p>
+ return <form className="sfa-form csOrderComposer" onSubmit={submit}><h3>Book retailer order</h3><p className="hint">Dealer Price List (GST inclusive). Quantity in PCS. Discount on basic price before GST. Maximum combined discount {cap}%.</p>
   <CompanyOrderProducts products={data.products} groups={groups} entry={entry} onGroups={g=>{setGroups(g);setError("")}} onEntry={g=>{setEntry(g);setError("")}} orderDiscount={orderDiscount} cap={cap} busy={busy} notice={notice} onNotice={setNotice}/>
   {(rec.repeat.length>0||rec.recommendations.length>0)&&<details className="cs2-recommend"><summary>Repeat order &amp; product suggestions</summary><p>Based on your previous orders at this retailer. Current prices and colours apply; repeat order discounts reset.</p>{rec.repeat.length>0&&<button type="button" className="secondary" disabled={busy} onClick={()=>chooseRepeat(rec.repeat)}>Repeat last order · {rec.latest?.date}</button>}{rec.omitted>0&&<p className="hint">{rec.omitted} unavailable item-colour lines skipped.</p>}{rec.recommendations.length>0&&<><p>Frequently ordered:</p><div className="distActions">{rec.recommendations.map(l=><button key={l.code+"|"+l.color} type="button" className="secondary" disabled={busy||!!entry.code||groups.some(g=>g.code===l.code&&Number(g.quantities[l.color])>0)} onClick={()=>recommend(l)}>{l.code} · {l.color} ({l.count})</button>)}</div>{entry.code&&<p className="hint">Add or cancel your current product to use suggestions.</p>}</>}</details>}
   <label>Additional whole-order discount %<input type="number" required min="0" max={cap} step=".01" value={orderDiscount} disabled={busy} onChange={e=>{setOrderDiscount(e.target.value);setError("")}}/></label>

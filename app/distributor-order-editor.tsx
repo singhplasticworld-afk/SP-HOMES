@@ -42,17 +42,17 @@ export default function DistributorOrderEditor({products,groups,entry,onGroups,o
  };
  return <>
   <section className="panel distAddProduct" id="distributor-add-product">
-   <div className="panelHeading"><div><h2>{editing?"Edit Product / आइटम बदलें":"Add New Product / नया आइटम जोड़ें"}</h2><p>Select a product and enter BDL quantities for all required colours. Add it to the order when ready.</p></div></div>
+   <div className="panelHeading"><div><h2>{editing?"Edit Product":"Add New Product"}</h2><p>Select a product and enter BDL quantities for all required colours. Add it to the order when ready.</p></div></div>
    {notice&&<p role="status" className="distItemNotice">{notice}</p>}
    {loading?<p>Loading product master…</p>:error&&!products.length?<><p role="alert" className="warning">{error}</p><button className="secondary" type="button" onClick={retry}>Retry product list</button></>:<>
     <ItemGroup key={entry.id} group={entry} products={products} chosen={chosen} onChange={g=>{onEntry(g);setNotice("");}} onRemove={()=>{clearEntry();setNotice("");}} canRemove={!!entry.code} requiredProduct={false} lockProduct={hasQuantities||editing}/>{current&&ruleInfo(entry,current)}
     <div className="distItemActions">
-     <button className="primary wide" type="button" disabled={!entryResult||!!entryResult.error} onClick={save}><Plus size={18}/>{editing?"Save Changes / बदलाव सेव करें":"Add Product to Order / ऑर्डर में जोड़ें"}</button>
+     <button className="primary wide" type="button" disabled={!entryResult||!!entryResult.error} onClick={save}><Plus size={18}/>{editing?"Save Changes":"Add Product to Order"}</button>
      {!!entry.code&&<button className="secondary" type="button" onClick={()=>{clearEntry();setNotice("");}}>Cancel</button>}
     </div>
     {entry.code&&entryResult?.error&&<p className="hint" role="status">{entryResult.error}</p>}
     <details className="distCatalogueBrowse">
-     <summary>Browse Product Catalogue / फोटो से चुनें</summary>
+     <summary>Browse Product Catalogue</summary>
      <input aria-label="Search products" placeholder="Search product code or name" value={search} onChange={e=>{setSearch(e.target.value);setShowCount(12)}} onKeyDown={e=>{if(e.key==="Enter")e.preventDefault()}}/>
      <p className="hint">{catalog.length} products · Dealer rate incl. GST / PCS</p>
      <div className="catalogGrid">{catalog.slice(0,showCount).map(p=><button type="button" className="catalogCard" key={p.code} disabled={(!!entry.code&&entry.code!==p.code&&(hasQuantities||editing))||(groups.length>=100&&!groups.some(g=>g.code===p.code))} onClick={()=>chooseProduct(p.code)}>{p.photo&&<img src={p.photo} alt={p.name} loading="lazy"/>}<b>{p.code} · {p.name}</b><small>{p.pack} PCS/BDL</small><strong>{p.dealerRate?rateText(p.dealerRate):"Rate unavailable"}</strong><span>{groups.some(g=>g.code===p.code)?"Edit quantities":"+ Select product"}</span></button>)}</div>
@@ -61,7 +61,7 @@ export default function DistributorOrderEditor({products,groups,entry,onGroups,o
    </>}
   </section>
   <section className="panel distAddedProducts">
-   <div className="panelHeading"><div><h2>Order Items / जोड़े गए आइटम</h2><p>{groups.length} {groups.length===1?"product":"products"} added</p></div><button type="button" className="secondary" onClick={scrollToEditor}><Plus size={17}/> Add New Product</button></div>
+   <div className="panelHeading"><div><h2>Order Items</h2><p>{groups.length} {groups.length===1?"product":"products"} added</p></div><button type="button" className="secondary" onClick={scrollToEditor}><Plus size={17}/> Add New Product</button></div>
    {!groups.length?<p className="hint">Added products will appear here.</p>:groups.map(group=>{
     const p=products.find(p=>p.code===group.code);if(!p)return null;
     const lines=orderDraft([group],products).lines,bdl=lines.reduce((sum,l)=>sum+Number(l.qty),0);

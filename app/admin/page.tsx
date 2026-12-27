@@ -13,7 +13,7 @@ export default async function AdminPage(){
  if(chatOwner(h)||passwordSession)return <Operations adminPasswordSession={passwordSession}/>;
  const user=await getChatGPTUser();
  return <div className="distributor"><div className="distHeader"><BrandLogo/><div><strong>SP HOMES</strong><small>Factory & Admin Portal</small></div></div><main className="distBody authBody"><section className="panel">
- <h1>Admin Login / फैक्ट्री लॉगिन</h1>
+ <h1>Admin Login</h1>
  <AdminLoginForm/>
  <hr/>
  {!user?<><p className="hint">Owner recovery: sign in with the ChatGPT account that owns SP HOMES Operations.</p><a className="primary wide" href={chatGPTSignInPath("/admin")} target="_top">Sign in with ChatGPT</a></>:<><p className="warning">This ChatGPT account is not authorised for factory access.</p><div className="hint"><b>Signed in as:</b><br/>{user.email}</div><p>Use the ChatGPT account that owns SP HOMES Operations.</p><a className="primary wide" href={chatGPTSignOutPath("/admin")} target="_top">Switch ChatGPT account</a></>}
