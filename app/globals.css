@@ -380,3 +380,19 @@ input[type=checkbox],input[type=radio]{accent-color:var(--sp-gold-deep)}
 .moreMenu[open] .moreMenuList{position:static;box-shadow:none;margin-top:6px;min-width:0}
 .cardTable td[data-label="Action"]{position:sticky;right:0;background:#fff;box-shadow:-6px 0 8px -6px #1a1a1822}
 @media(max-width:720px){.deptTab{height:44px}.subTab{height:40px}.cardTable td[data-label="Action"]{position:static;box-shadow:none}}
+/* Guided 3-step entry */
+.stepper{list-style:none;margin:0 0 4px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.stepper li{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:650;color:#8a8577;padding:8px;border-radius:8px;background:#f6f5f1;min-width:0}
+.stepper li span{display:grid;place-items:center;width:24px;height:24px;flex:0 0 24px;border-radius:50%;background:#e3dfd4;color:#4a463c;font-size:12px}
+.stepper li.current{background:#fcf4d9;color:#4d3b06;box-shadow:inset 0 -3px var(--sp-gold)}
+.stepper li.current span{background:var(--sp-gold);color:var(--sp-charcoal)}
+.stepper li.done{color:#267548}.stepper li.done span{background:#e0f6e8;color:#267548}
+.stepSummary{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.whatsappButton{color:#fff!important;background:#1f8f4e!important;border-color:#1a7a43!important;text-decoration:none}
+.whatsappButton:hover{background:#1a7a43!important}
+.orderDetailActions{flex-wrap:wrap}
+@media(max-width:720px){.orderDetailActions{grid-template-columns:1fr}.stepper li{font-size:12px;padding:6px;gap:5px}}
+.cardTable td[data-label=""]:before{display:none}
+@media(max-width:720px){.cardTable td[data-label=""]{justify-content:flex-start;text-align:left;font-weight:700}.cardTable td input,.cardTable td select{max-width:60%}.cardTable td[data-label="Remarks"] input{max-width:60%}.colourReportGroup .cardTable table{min-width:0}}
+.material-form-grid select,.material-form-grid input{width:100%;max-width:100%;min-width:0}
+.material-form-grid>label{min-width:0;overflow:hidden}

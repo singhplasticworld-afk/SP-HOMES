@@ -1,0 +1,33 @@
+{
+  "summary": "Frontend-only test of iteration 2 (phone 390x844 + desktop 1440). Phone Cards: Stock Taking, Attendance, Packing Report, Contractor Packing, Outstanding Orders, Finished Stock, Dispatch and Order Detail tables all show as .cardTable cards with correct data-label column labels and no horizontal scroll inside the table. Material Used has 0 rows, so it was only checked as a cardTable. Inputs inside the cards work: Attendance status, in/out time and remarks save and persist after reload, and Stock Taking Physical BDL, Loose PCS and Remarks save and persist. Desktop still shows normal tables. Step-by-step entry: the stepper, per-step validation, Back keeping values and the step summary all work. CRITICAL BUG FOUND AND FIXED: on step 2, tapping Next submitted the form at once (an entry was saved with the default qty 1 PCS) and skipped step 3. The cause is React reusing the same <button> node when Next (type=button) turns into Save (type=submit) during the click. Fixed with distinct keys and e.preventDefault(), then re-verified: step 3 shows, Save works (+12 PCS). Packing: Product -> Rack -> Quantity works; with an empty rack, Next is blocked on step 2; Save stays disabled when qty is above the available amount; packing material section shows on step 3; save succeeded. Rack Transfer, New Sales Order and Add Rack are still single-step with Cancel + Save. WhatsApp: SO1 was created with a manual party and contact '98765 43210'; href = https://wa.me/919876543210?text=... with ref, date, party+city, item code/name/colour/BDL, totals, pending and total incl GST. One new phone layout issue: the Stock Taking 'Add count row' selects overflow the viewport.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Production/Packing wizard Next button", "issue": "On step 2, tapping Next immediately submitted the form (saved the entry) and skipped step 3, because the same DOM button switched type=button -> type=submit during the click. FIXED by tester (key props + preventDefault). Verified.", "testID": "entry-step-next", "priority": "CRITICAL (fixed)"},
+      {"component": "Stock Taking - Add count row form", "issue": "Item / Colour / Rack selects are 381px wide (right edge 419px) on a 390px viewport because of long option text, so the whole page scrolls sideways (document scrollWidth 419). Needs label{min-width:0} and select{width:100%;max-width:100%} (or a minmax(0,1fr) grid) on this form.", "testID": "n/a", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Packing Entry step 2", "issues": ["Destination Rack is pre-filled with the machine/production area 'E56-III' instead of empty or a godown rack, so the 'rack required' check is passed silently. Confirm this default is intended."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": ["/app/tests/e2e_phone_wizard_whatsapp.py"],
+  "action_items": [
+    "Review the tester fix in app/operations-client.tsx (entry-step-next: key='entry-next' + e.preventDefault(); entry-save-button: key='entry-save'). Keep it, or render Next and Save as separate keyed elements.",
+    "Fix horizontal overflow of the Stock Taking 'Add count row' selects on phones (app/stock-taking.tsx + globals.css).",
+    "Decide whether Packing Entry should pre-select the production area (E56-III) as the Destination Rack."
+  ],
+  "critical_code_review_comments": [
+    "operations-client.tsx is a very dense single-line JSX file (~199 lines, but each line holds thousands of chars), which is hard to review or maintain. Consider splitting the entry wizard into its own component.",
+    "phone-cards.ts: MutationObserver watches childList only, so no attribute-loop risk. Good. Header cells are read once per table, so this is fine for tables that re-render.",
+    "order-share.ts: phone normalization handles 10-digit and 91-prefixed 12-digit numbers. A '+91 0xxxxx' style (11 digits starting with 0) gives an empty phone, so WhatsApp asks for a contact. That is acceptable."
+  ],
+  "updated_files": ["/app/app/operations-client.tsx"],
+  "success_rate": {"backend": "N/A (not requested)", "frontend": "95% (1 critical bug fixed by tester, 1 medium layout issue open)"},
+  "seed_data_creation": "Created by tester (not cleaned up, all TEST_ prefixed): attendance employee TEST_E1 'TEST_Employee One' + today's attendance (Present 09:00-17:30); stock count session F5F2ABD (open) with row C310 Blue A-01 counted 2 BDL+5 PCS by TEST_Tester; production entries C310 Blue operator TEST_Op machine TEST_M1: 1 PCS (unintended, caused by the wizard bug) + 12 PCS; packing 10 PCS C310 Blue to rack A-01; sales order SO1 for manual party 'TEST_Party Traders', TEST_City, contact 9876543210, 2 BDL C310 Blue.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Wait about 4-5s after domcontentloaded before clicking (hydration), or clicks on dept tabs are ignored. On phones, navigate with dept-tab-<group> then sub-tab-<page>; nav-<page> buttons are not in the DOM when the sidebar is closed. Scope 'View' selectors to .content (nav-dashboard 'Overview' contains 'View'). Data now: 13 PCS produced, 10 PCS packed in A-01 and 3 loose C310 Blue, order SO1 pending.",
+  "rca_of_issue": "Wizard auto-submit: the button in .modalActions is a ternary of two <button> elements in the same position without keys. Clicking Next calls setStep(3). React flushes the discrete-event update synchronously and reuses the DOM node, setting type=submit before the browser's activation behaviour runs, so the form submits. Mitigation: e.preventDefault() in the Next onClick plus distinct key props."
+}

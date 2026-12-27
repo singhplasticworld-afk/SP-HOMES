@@ -22,7 +22,12 @@ Next.js (vinext) web app on Cloudflare Workers + D1 (drizzle). Not Expo. Main ad
 - Forms full-screen on phone with sticky title and Save/Cancel; optional fields (remarks, delivery note/vehicle, packing material) collapsed; read-only Order Number field removed; errors scroll into view
 - Header: "Viewing as" role selector + account menu (change password, sign out)
 
+## Implemented (27 Dec 2026, iteration 2)
+- Phone cards everywhere: app/phone-cards.ts labels every .tablewrap table (Stock Taking, Attendance, reports, outstanding, contractor, dispatch)
+- Production & Packing Entry: guided 3-step flow (Product → Machine/Rack → Quantity) with Next/Back, per-step validation, summary
+- WhatsApp order share: "Share on WhatsApp" in order details (lib/order-share.ts), opens distributor chat if a 10-digit contact is saved
+
 ## Backlog
-- P1: Convert remaining component tables (stock taking, attendance, reports) to phone cards
-- P1: Step-by-step Production / Packing entry wizard
+- P1: Share dispatch / delivery note on WhatsApp
+- P2: Order status reminders to distributors
 - P2: Search across all pages from header
