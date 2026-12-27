@@ -441,6 +441,16 @@ input[type=checkbox],input[type=radio]{accent-color:var(--sp-gold-deep)}
 .sharePreview{overflow-wrap:anywhere}
 .globalSearchToggle{width:44px;height:44px}
 .globalSearchClear{min-width:44px;min-height:44px}
+.unifiedOrderItems{display:grid;gap:20px;min-width:0}
+.unifiedOrderItems>.panel{min-width:0;max-width:100%}
+.unifiedOrderItems .distAddProduct{scroll-margin-top:80px}
+.unifiedOrderItems button,.unifiedOrderItems input,.unifiedOrderItems select{min-height:44px}
+.unifiedOrderItems .panelHeading h2{font-size:20px}
+.unifiedOrderItems .distAddedHeader b{overflow-wrap:anywhere}
+.colourOrderHeading.pcsOnly,.colourOrderRow.pcsOnly{grid-template-columns:minmax(0,1fr) minmax(80px,130px)}
+@media(max-width:600px){.modal .unifiedOrderItems>.panel{padding:12px}.unifiedOrderItems .distAddedHeader{flex-wrap:wrap}.unifiedOrderItems .distAddedHeader>div{min-width:0}.unifiedOrderItems .distAddedColours>div{flex-wrap:wrap}.unifiedOrderItems .distAddedActions{flex-wrap:wrap}}
+@media(max-width:720px){.modalActions{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.modalActions>*{min-width:0;white-space:normal;min-height:48px}}
+@media(max-width:600px){.panelHeading{min-width:0;flex-wrap:wrap}.panelHeading>button{max-width:100%;min-width:0;white-space:normal;min-height:44px}.panelHeading>div{min-width:0;max-width:100%}}
 
 /* Keep all admin header controls accessible on narrow phones. The full page
    title remains below the header when its duplicate breadcrumb is hidden. */

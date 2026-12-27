@@ -63,7 +63,7 @@ export function apply(s:State,a:Entry){
  const qty=()=>{const q=positive(a.qty);return a.unit==="BDL"?q*p!.pack:q};
  const rk=(r:string)=>ensure(s.racks.includes(r),"Select valid rack");
  switch(a.type){
- case "stockTakeStart":case "stockTakeAdd":case "stockTakeSync":case "stockTakeSave":case "stockTakeFinish":{stockTakeActions(s,a);break;}
+ case "stockTakeStart":case "stockTakeAdd":case "stockTakeSync":case "stockTakeSave":case "stockTakeFinish":case "stockTakeRemove":{stockTakeActions(s,a);break;}
  case "attendanceEmployee":case "attendanceSave":{attendanceActions(s,a);break;}
  case "product": {
   const code=str(a.code).toUpperCase(),name=str(a.name),category=str(a.category),pack=positive(a.pack),minBdl=a.minBdl!==undefined?Number(a.minBdl||0):legacyMinimumBdl(a.min,pack),min=minBdl*pack;

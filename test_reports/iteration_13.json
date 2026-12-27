@@ -1,0 +1,97 @@
+{
+  "summary": "Tested unified order entry across four wrapper contexts and real multi-SKU stock reports in disposable Worker/D1; live main Sales Orders and Quick Entry were draft-only. Found HIGH stockTakeRemove dispatch defect and persistent main-Sales 320px document overflow. Build/typecheck pass. Original12 suites pass; aggregate latest suite status22/25 pass (new API/browser remain red for remove; existing order-number API test has an obsolete active-distributor response assertion).",
+  "backend_issues": {
+    "critical": [
+      {
+        "endpoint": "POST /api/state type=stockTakeRemove",
+        "issue": "Admin and Packing cannot remove an added or staged SKU: HTTP400 {error:'Unknown action'}. lib/operations.ts:66 routes Start/Add/Sync/Save/Finish to stockTakeActions but omits stockTakeRemove. New stockReportActions implementation and staff allowlist exist but are unreachable. Cancelling a captured SKU and cancelling an empty last-SKU report are consequently broken. Reproduced with actual D1 routes and browser Remove confirmation; rejected requests leave state unchanged.",
+        "priority": "HIGH"
+      }
+    ],
+    "minor": [
+      {
+        "endpoint": "GET /api/active-distributors (existing sales-order-number-api.mts regression)",
+        "issue": "Existing suite stops at line27: expects keys city/contact/firm/id, actual is address/city/firm/gstin/id. Current publicOrderAccount explicitly uses linked billing fields and excludes contact. This is a stale test contract, not evidence of an API failure; later serial/concurrent-booking assertions in that suite were not reached. Existing pure order-number and primary API suites pass. Reviewer left this unrelated contract assertion unchanged."
+      }
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {
+        "flow": "Multi-SKU report Remove / cancel captured SKU",
+        "issue": "Remove confirmation calls actual API but displays Unknown action and leaves SKU in cart. Captured-SKU Cancel uses the same rejected action, so pending entries cannot be cancelled and an otherwise empty report cannot be discarded. No application fix applied.",
+        "affected_testIDs": ["stock-report-remove-0", "stock-report-remove-1", "stock-report-cancel-sku"]
+      }
+    ],
+    "design_issues": [
+      {
+        "screen": "Admin Sales Orders, 320px with new-order modal open",
+        "issues": [
+          "Confirmed twice live: document348px at viewport320 while modal clientWidth/scrollWidth both320. Quick Entry on dashboard is320/320 and all390/1920 checks pass. Thus sticky modalActions fix works inside modal, but an underlying Sales register secondary button remains322px wide at x26/right348. Existing global white-space:nowrap permits that page action to escape its container. Check register panelHeading secondary action in app/operations-client.tsx:177; captured dimensions/class are in unified_live_iter13.log. Offscreen department/subtabs are intentionally scroll-clipped and not the348px culprit."
+        ]
+      }
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/test_reports/pytest/baseline_iter13.xml",
+    "/app/test_reports/pytest/baseline_iter13.log",
+    "/app/test_reports/pytest/unified_iter13.xml",
+    "/app/test_reports/pytest/unified_iter13.log",
+    "/app/test_reports/pytest/unified_recheck_iter13.xml",
+    "/app/test_reports/pytest/unified_recheck_iter13.log",
+    "/app/test_reports/stock_report_api_iter13.json",
+    "/app/test_reports/unified_browser_iter13.json",
+    "/app/test_reports/unified_live_iter13.json",
+    "/app/test_reports/unified_live_iter13.log",
+    "/app/test_reports/build_iter13.log",
+    "/app/test_reports/typecheck_iter13.log",
+    "/app/test_reports/lint_unified_iter13.log",
+    "/app/test_reports/main_sales_live_320_iter13.jpg",
+    "/app/test_reports/quick_entry_live_320_iter13.jpg",
+    "/app/test_reports/admin_order_320_iter13.jpg",
+    "/app/test_reports/stock_report_failure_iter13.jpg",
+    "/app/backend/tests/test_unified_workflow_regression.py"
+  ],
+  "action_items": [
+    "Route stockTakeRemove through stockTakeActions in the central operations dispatcher; retain Admin/Packing-only permissions and new-mode-only validation. Retest added removal, staged cancel, last removal cancellation and completed/cancelled refusal.",
+    "Constrain/wrap the underlying Sales register secondary action at320px. Recheck document width, not only modal width; dashboard Quick Entry already fits.",
+    "Resolve new stock-taking-report.tsx memoization lint error. CompanyOrderEditor explicit-any lint error predates this refactor. Full focused command currently returns2 errors/7 warnings; build and TypeScript pass.",
+    "Reconcile sales-order-number-api.mts line27 with intentional public billing contract, preserving serial/idempotency/concurrency assertions, then rerun the entire suite.",
+    "Coverage still needed: full-page isolated saved workflows for distributor/company/field-sales with login/logout/check-out and cross-customer draft isolation; actual company repeat-order browser interaction; all-channel image rendering; stock report huge counts/long labels in new multi-SKU cards; simultaneous competing report starts and exact accepted upper-limit boundaries. Existing pure and real-route suites cover pricing, GPS/scope/auth/idempotency separately, but do not substitute for those full-page browser workflows."
+  ],
+  "critical_code_review_comments": [
+    "Concrete root cause of report cancellation/removal is missing switch case in lib/operations.ts:66, not a permissions problem: Admin/Packing already allowed and report handler is implemented. Do not change stock/order transaction math to address it.",
+    "New report API11/13 groups pass: invalid/unknown/future/year0000/leap dates atomic; exact frozen Blue15/Orange0/Red5 pack10 with loose999 excluded; forged closing/status/pack ignored; one open report/duplicates/pending finish rejected; invalid/partial/foreign/duplicate lines rejected atomically; Packing identity server-enforced; Production/distributor/anonymous deny all6 action types; current revision required; later captured SKU has own later timestamp; intervening real packing/master/opening preserve first pack/snapshot; completion locks;100SKU/5000row/500colour overflow rejects. Removal groups intentionally fail.",
+    "Actual report browser passes add2 SKUs, reload, edit first without duplication, original timestamp/closing preservation, added-only shortage/excess summary, dirty event guard and real beforeunload cancellation, pending button locks, complete/read-only/history/New and real combined CSV with both SKUs/timestamps/numeric negative variance. Stock/loose/orders/logs and every other non-stockTakes field are unchanged across report flow.",
+    "All4 wrapper contexts pass2-SKU carts, edit/cancel/remove, duplicate option prevention, catalogue search/select, busy locks, pending final-submit guard, native form submission with an empty new entry, invalid/huge qty and secondary rate safeguards. Company own5% item discount survives edit, PCS plus2% order discount total37730paise matches original formula. Secondary2+1BDL at pack10/rate12.34 plus2BDL at pack20/rate20 totals117020paise. Primary BDL lines unchanged. Existing full primary discount suites remain green.",
+    "IMPORTANT TEST SCOPE: stock report browser uses real worker/D1 saves; no app API/database/auth is MOCKED. ORDER SAVE IS A MOCKED/CAPTURE-ONLY CALLBACK in the wrapper browser fixture, not a saved order. Existing real isolated primary/company API suites separately verify persistence, rate/discount pricing and permissions. Actual page-level company/distributor/SFA browser save integration is not claimed.",
+    "Live2 admin sessions, both logged out: actual main Sales and Quick Entry each add C310+C307 drafts, block final Save while pending, prevent duplicate selection; same shared flow; report preview agrees with finished stock. Both runs prove entire business state/revision unchanged and zero POST /api/state. Only modal/page layout differs at320 due to underlying Sales content.",
+    "Harness-only initial failures corrected: unnormalized pure fixture added min metadata; forced clicks under fixture sticky footer and immediate React state reads caused false order failures; corrected centered scrolling/state waits pass all4 contexts. Fixture TypeScript types corrected and final tsc passes. No application code changed. No flaky app failure observed.",
+    "Focused lint reports new react-hooks/preserve-manual-memoization error in stock-taking-report.tsx:17 (mutable entryCode dependency), one existing explicit-any error in company-order-editor.tsx:21, plus7 warnings including unused CountRow/new img warnings. Do not claim focused lint passed. Actual app is Vinext/Vite/Cloudflare D1 web, not Expo."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_unified_workflow_regression.py",
+    "/app/tests/unified-workflow.test.ts",
+    "/app/tests/stock-report-api.mts",
+    "/app/tests/unified-workflow-browser-fixture.tsx",
+    "/app/tests/unified-workflow-browser.mts",
+    "/app/tests/e2e_unified_workflow_iter13.py",
+    "/app/tests/e2e_unified_readonly_iter13.py",
+    "/app/tests/distributor-order-editor.test.tsx",
+    "/app/tests/company-order-editor.test.tsx",
+    "/app/auth_testing.md",
+    "/app/memory/test_credentials.md",
+    "/app/test_reports/iteration_13.json"
+  ],
+  "success_rate": {
+    "backend": "84.6% new report API groups (11/13); pure/actions pass;12/12 baseline suites pass;9/10 requested pre-existing extra suites pass. Latest aggregate22/25 suites pass,3 remain red (reportAPI/browser removal, stale order-numberAPI contract).",
+    "frontend": "99.0% isolated checks97/98;96.0% live checks24/25, repeated twice. Four-context order wrapper interactions all pass; report Remove and live320 Sales overflow remain."
+  },
+  "seed_data_creation": "Only generated-password disposable-D1 accounts and TEST_ products/reports/order fixtures; isolated databases destroyed at teardown. No persistent accounts created/reset and no public business data changed. Two public admin sessions, both logged out. No public stock report started/saved, no orders submitted, no stock changes or reset/seed scripts run.",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Read auth_testing.md and credentials. Build first. Exact commands: yarn -s build; yarn -s tsc --noEmit; /root/.venv/bin/python -m pytest backend/tests/test_dead_stock_regression.py backend/tests/test_product_photos_regression.py backend/tests/test_sku_stock_taking_regression.py -p no:cacheprovider -n0 -v -s --junitxml=/app/test_reports/pytest/baseline_iter13.xml; /root/.venv/bin/python -m pytest backend/tests/test_unified_workflow_regression.py -p no:cacheprovider -n0 -v -s --junitxml=/app/test_reports/pytest/unified_iter13.xml. New pure/browser recheck used exact pytest node IDs tests/unified-workflow.test.ts and tests/unified-workflow-browser.mts, JUnit unified_recheck_iter13.xml. Run foreground only. /usr/local/bin/python3 tests/e2e_unified_readonly_iter13.py uses one public login, draft-only, logout. Two live sessions already used this run; do not repeat unnecessarily. Browser currently records known Unknown action on Remove and continues independent completion tests; after fixing dispatch restore successful remove/restage/cancel branches rather than weakening assertion. New report APIs are real; only wrapper order-submit callback is a test stand-in.",
+  "rca_of_issue": "1) Real authorized stockTakeRemove reaches apply(), whose switch omits that action and throws Unknown action before stockTakeActions/stockReportActions. This blocks both visible removal and captured-entry Cancel and leaves a pending SKU locking capture/finish. 2) At320px the modal itself fits exactly320 after the footer CSS change, but underlying Sales page has an unwrapped322px secondary button atx26/right348. Dashboard lacks that register action and remains320;390/1920 fit. Constrain the page action instead of further changing transaction flow or masking overflow globally."
+}

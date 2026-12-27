@@ -1,0 +1,33 @@
+{
+  "checks": {
+    "distributor actual login fills firm": true,
+    "distributor full-page save receipt correct pricing": true,
+    "distributor saved three lines actual state and BDL prices": true,
+    "distributor history persists reload with exact total": true,
+    "distributor logout revokes session": true,
+    "distributor logout clears unfinished cart": true,
+    "company full page cap rejects above ten": true,
+    "company full page combined discount cap blocks save": true,
+    "company actual queued save server confirms": true,
+    "company actual records retain PCS discounts and prices": true,
+    "company real repeat preserves PCS resets item/order discount": true,
+    "company repeated two SKU order saved at current undiscounted prices": true,
+    "company both saved orders persist independently": true,
+    "company actual checkout ends visit order booked": true,
+    "company actual logout revokes session": true,
+    "secondary full-page two SKU booking saves agreed rates": true,
+    "secondary save persists actual route record": true,
+    "secondary checkout clears committed and staged draft on new visit": true,
+    "secondary logout revokes session": true,
+    "secondary logout clears draft despite retained open visit": true,
+    "secondary no accidental draft orders and checkout outcome stored": true,
+    "admin actual operations save registered distributor": true,
+    "admin saved full-page three lines expected discounts and party": true,
+    "admin saved order visible after full page reload": true,
+    "all actual saved page flows preserve stock loose dispatch": true,
+    "full-page browser no uncaught errors": true
+  },
+  "failures": [],
+  "page_errors": [],
+  "scope": "Actual distributor/company/secondary/operations page components and real Worker/D1 APIs; disposable accounts; browser GPS simulated; no public writes; no mocked order callbacks."
+}

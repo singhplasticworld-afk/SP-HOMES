@@ -1,71 +1,24 @@
 "use client";
 import {useState} from "react";
-import {Plus,Pencil,Trash2} from "lucide-react";
+import SalesOrderItems from "./sales-order-items";
 import {type CompanyProduct,type Order,type Visit} from "../lib/company-sales";
 import {type CompanyOrderGroup,newCompanyOrderGroup,companyOrderDraft,commitCompanyOrderItem,groupsFromRepeat} from "../lib/company-order-draft";
 import {repeatOptions} from "../lib/company-phase2";
 import {money} from "../lib/pricing";
-import {ColourPhoto} from "./order-items";
-import {colourSwatch} from "../lib/colour-preview";
 import {type Data} from "./company-sales-ui";
 
 const n=(v:number)=>v.toLocaleString("en-IN");
 const scrollToProduct=()=>requestAnimationFrame(()=>document.getElementById("company-add-product")?.scrollIntoView({behavior:"smooth",block:"start"}));
 type ProductProps={products:CompanyProduct[];groups:CompanyOrderGroup[];entry:CompanyOrderGroup;onEntry:(g:CompanyOrderGroup)=>void;onGroups:(g:CompanyOrderGroup[])=>void;orderDiscount:string;cap:number;busy:boolean;notice:string;onNotice:(n:string)=>void};
 
-function ProductEntry({entry,products,chosen,editing,onEntry,cap,busy}:{entry:CompanyOrderGroup;products:CompanyProduct[];chosen:Set<string>;editing:boolean;onEntry:(g:CompanyOrderGroup)=>void;cap:number;busy:boolean}){
- const [colour,setColour]=useState("");
- const p=products.find(p=>p.code===entry.code);
- const hasQuantities=Object.values(entry.quantities).some(q=>q.trim()!==""&&Number(q)!==0);
- return <div className="distLine colourOrderGroup">
-  <label>Product<select value={entry.code} disabled={busy||editing||hasQuantities} onChange={e=>{setColour("");onEntry({...entry,code:e.target.value,quantities:{},discount:"0"})}}><option value="">Select product</option>{products.map(x=><option key={x.code} value={x.code} disabled={!x.dealerRate||chosen.has(x.code)}>{x.code} · {x.name}{x.dealerRate?"":" — no dealer price"}</option>)}</select></label>
-  {p&&<>
-   <ColourPhoto product={p} colour={colour}/>
-   <div className="distCalc"><span>DP incl. GST / PCS</span><b>{money(Math.round((p.dealerRate||0)*100))}</b></div>
-   <label>Item discount %<input required type="number" min="0" max={cap} step=".01" value={entry.discount} disabled={busy} onChange={e=>onEntry({...entry,discount:e.target.value})}/></label>
-   <div className="cs-colour-rows"><div className="cs-colour-row"><b>Colour</b><b>Quantity (PCS)</b></div>{p.colors.map(c=><div className="cs-colour-row" key={c}><button aria-pressed={colour===c} type="button" className="colourOrderLabel" onClick={()=>setColour(c)}><i style={{background:colourSwatch(c)}}/><b>{c}</b></button><input aria-label={p.code+" "+c+" PCS"} type="number" min="0" max="100000" step="1" inputMode="numeric" placeholder="0" value={entry.quantities[c]??""} disabled={busy} onFocus={()=>setColour(c)} onChange={e=>onEntry({...entry,quantities:{...entry.quantities,[c]:e.target.value}})}/></div>)}</div>
-  </>}
- </div>
-}
-
 export function CompanyOrderProducts({products,groups,entry,onEntry,onGroups,orderDiscount,cap,busy,notice,onNotice}:ProductProps){
- const editing=groups.some(g=>g.id===entry.id);
- const chosen=new Set(groups.filter(g=>g.id!==entry.id).map(g=>g.code));
- const result=entry.code?commitCompanyOrderItem(groups,entry,products,orderDiscount,cap):null;
- const clear=()=>onEntry(newCompanyOrderGroup());
- const commit=()=>{
-  if(!result||result.error||busy)return;
-  onGroups(result.groups);onNotice(entry.code+(editing?" updated.":" added to order."));clear();scrollToProduct();
- };
- return <>
-  <section className="distLine distAddProduct csAddProduct" id="company-add-product">
-   <div className="panelHeading"><div><h3>{editing?"Edit Product":"Add New Product"}</h3><p>Select a product, enter PCS for each required colour and add it to the order.</p></div></div>
-   {notice&&<p role="status" className="distItemNotice">{notice}</p>}
-   <ProductEntry key={entry.id} entry={entry} products={products} chosen={chosen} editing={editing} onEntry={g=>{onEntry(g);onNotice("")}} cap={cap} busy={busy}/>
-   <div className="distItemActions">
-    <button type="button" className="primary wide" disabled={busy||!result||!!result.error} onClick={commit}><Plus size={18}/>{editing?"Save Changes":"Add Product to Order"}</button>
-    {!!entry.code&&<button type="button" className="secondary" disabled={busy} onClick={()=>{clear();onNotice("")}}>Cancel</button>}
-   </div>
-   {entry.code&&result?.error&&<p className="hint" role="status">{result.error}</p>}
-  </section>
-  <section className="distLine distAddedProducts">
-   <div className="panelHeading"><div><h3>Order Items</h3><p>{groups.length} {groups.length===1?"product":"products"} added</p></div><button className="secondary" type="button" onClick={scrollToProduct}><Plus size={17}/> Add New Product</button></div>
-   {!groups.length?<p className="hint">Added products will appear here.</p>:groups.map(g=>{
-    const p=products.find(x=>x.code===g.code),draft=companyOrderDraft([g],products,orderDiscount,cap);
-    return <article key={g.id} className="distAddedItem">
-     <div className="distAddedHeader"><div>{p?.photo&&<img src={p.photo} alt="" loading="lazy"/>}<div><b>{g.code}{p?" · "+p.name:""}</b><small>DP {p?.dealerRate?money(Math.round(p.dealerRate*100)):"unavailable"} / PCS · Item discount {g.discount}%</small></div></div><div className="distAddedActions">
-      <button type="button" className="secondary" disabled={busy||(!!entry.code&&entry.id!==g.id)} aria-label={"Edit "+g.code} onClick={()=>{if(entry.id!==g.id){onEntry({...g,quantities:{...g.quantities}});onNotice("")}scrollToProduct()}}><Pencil size={16}/> Edit</button>
-      <button type="button" className="iconButton" aria-label={"Remove "+g.code} disabled={busy} onClick={()=>{onGroups(groups.filter(x=>x.id!==g.id));if(entry.id===g.id)clear();onNotice("")}}><Trash2 size={17}/></button>
-     </div></div>
-     <div className="distAddedColours">{Object.entries(g.quantities).filter(([,q])=>Number(q)>0).map(([c,q])=><div key={c}><span><i style={{background:colourSwatch(c)}}/>{c}</span><b>{n(Number(q))} PCS</b></div>)}</div>
-     <div className="distAddedTotal"><b>{n(draft.lines.reduce((sum,l)=>sum+l.pcs,0))} PCS</b>{draft.error?<span className="redText">{draft.error}</span>:<b>{money(draft.totals.totalPaise)} incl. GST</b>}</div>
-    </article>
-   })}
-  </section>
- </>;
+ return <div id="company-add-product">{notice&&<p role="status" data-testid="company-order-external-notice" className="distItemNotice">{notice}</p>}<SalesOrderItems products={products} groups={groups} entry={entry} onGroups={v=>{onGroups(v);onNotice("");}} onEntry={v=>{onEntry(v);onNotice("");}} newEntry={newCompanyOrderGroup} commit={(g,e)=>commitCompanyOrderItem(g,e,products,orderDiscount,cap)} prefix="company-order" unit="PCS" busy={busy} showValue={false} catalogRate={p=>p.dealerRate?money(Math.round(p.dealerRate*100))+" / PCS incl. GST":"Rate unavailable"}
+  renderFields={(g,p)=><><div className="distCalc" data-testid="company-order-dealer-price"><span>DP incl. GST / PCS</span><b>{money(Math.round((p.dealerRate||0)*100))}</b></div><label>Item discount %<input data-testid="company-order-item-discount" required type="number" min="0" max={cap} step=".01" value={g.discount} disabled={busy} onChange={e=>onEntry({...g,discount:e.target.value})}/></label></>}
+  renderInfo={(g,_p,scope)=><p className="hint" data-testid={`company-order-discount-${scope}-${g.id}`}>Item discount {g.discount}%</p>}
+  renderSummary={g=>{const d=companyOrderDraft([g],products,orderDiscount,cap);return <><b>{n(d.lines.reduce((sum,l)=>sum+l.pcs,0))} PCS</b>{d.error?<span className="redText">{d.error}</span>:<b>{money(d.totals.totalPaise)} incl. GST</b>}</>;}}/></div>;
 }
 
-export default function CompanyOrderEditor({data,visit,save,busy,online}:{data:Data;visit:Visit;save:(a:any,total:number)=>Promise<boolean>;busy:boolean;online:boolean}){
+export default function CompanyOrderEditor({data,visit,save,busy,online}:{data:Data;visit:Visit;save:(a:Record<string,unknown>,total:number)=>Promise<boolean>;busy:boolean;online:boolean}){
  const [groups,setGroups]=useState<CompanyOrderGroup[]>([]),[entry,setEntry]=useState<CompanyOrderGroup>(newCompanyOrderGroup),[orderDiscount,setOrderDiscount]=useState("0"),[note,setNote]=useState(""),[requestId,setRequestId]=useState(()=>crypto.randomUUID()),[error,setError]=useState(""),[notice,setNotice]=useState("");
  const cap=data.account!.policy.maxDiscount;
  const draft=companyOrderDraft(groups,data.products,orderDiscount,cap),{lines,totals}=draft;

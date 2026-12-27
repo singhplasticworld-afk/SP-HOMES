@@ -1,0 +1,53 @@
+{
+  "summary": "Critical fixes verified. Restored positive report remove/restage/cancel assertions without weakening existing tests. All25 original regression suites pass plus new full-page saved-order suite:26/26 total. Report/shared-component browser108/108; new actual-page saved-flow checks26/26; report API13/13 groups. Build, TypeScript and focused lint pass. No unresolved application failure reproduced; no application code edits.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": [], "react_native_issues": []},
+  "test_report_links": [
+    "/app/test_reports/pytest/baseline_iter14.xml",
+    "/app/test_reports/pytest/baseline_iter14.log",
+    "/app/test_reports/pytest/unified_iter14.xml",
+    "/app/test_reports/pytest/unified_iter14.log",
+    "/app/test_reports/unified_browser_iter14.json",
+    "/app/test_reports/stock_report_api_iter14.json",
+    "/app/test_reports/fullpage_orders_iter14.json",
+    "/app/test_reports/fullpage_orders_iter14.log",
+    "/app/test_reports/fullpage_saved_orders_iter14.jpg",
+    "/app/test_reports/browser_iter14/public_distributor_login.jpeg",
+    "/app/test_reports/build_iter14.log",
+    "/app/test_reports/typecheck_iter14.log",
+    "/app/test_reports/lint_unified_iter14.log",
+    "/app/backend/tests/test_unified_workflow_regression.py"
+  ],
+  "action_items": [
+    "No blocking fixes needed from this run. Keep the new full-page suite in regression runs.",
+    "Optional deeper coverage not executed: exact accepted report upper bounds, concurrent report starts, company cross-retailer/logout draft replay, browser-rendered images across every sales channel. Existing API suites exercise projections/limits; do not equate that with full visual coverage."
+  ],
+  "critical_code_review_comments": [
+    "stockTakeRemove is now dispatched through stockTakeActions; real browser removal preserves other SKU rows/snapshot, restage/cancel preserves added SKU, last staged cancel and last added removal cancel empty reports. Completed Add/Save/Remove/Finish return400 with unchanged whole state. CSV retains both SKUs, capture timestamps and numeric negative variance; completion/history/New and legacy history pass. Every non-stockTakes state field remains unchanged throughout this report browser flow.",
+    "New full-page test host mounts ACTUAL page components and proxies every API call to built Worker/D1; authentication cookies and same-origin checks remain active. No API response or order-save callback is mocked. Runtime-generated TEST accounts and records exist only in disposable D1. Browser GPS is simulated; company duty/visit prerequisites are created through actual APIs, not attendance UI.",
+    "Distributor full-page login adds2 SKUs/3 colours, saves70PCS/5BDL with exact412250paise total under15% distributor then5% qualifying SKU rule. Actual state stores3 lines; history survives reload with exact ref/total/BDL. Logout revokes session and clears unfinished entry on re-login.",
+    "Actual company-field-sales page and complete CompanyOrderEditor save5PCS/3 lines for37730paise with item5% then order2%. Item11% and combined5%+6% exceed the10% cap and block submission. After reload, actual Repeat last order keeps2/1/2PCS, resets discounts to0 and saves a separate40000paise order; original record remains byte-for-byte equivalent. Real checkout stores Order booked and logout revokes session.",
+    "Actual secondary page logs in, starts duty, checks in, saves2SKUs/3 colour lines with agreed12.34/20 rates,70PCS and117020paise; GET record matches saved response. Checkout with both committed and staged unsaved products clears the cart on next visit. Logout with unfinished draft clears it on re-login despite retained open visit. Only1 real sale exists; checkout outcome persists; end duty/logout succeed.",
+    "Actual operations page selects registered TEST distributor, saves2SKUs/3 lines through POST /api/state at exact412250paise with server-enforced party/submitter, and displays saved reference after full reload. Stock, loose, dispatch and products unchanged across saved-page workflows.",
+    "MOCKED/CAPTURE-ONLY: existing unified-workflow-browser-fixture.tsx order-wrapper submit remains a payload inspection callback. Its stock-report saves are real. The new full-page suite independently proves actual persistence; do not mislabel old wrapper submit checks as saved-order tests.",
+    "Live scope this iteration: anonymous public /sales-order load and ready login form verified at390px, no public login attempts and no business writes. Previous public320/390/1920 overflow fix verification retained from main agent, not repeated here.",
+    "Focused ESLint on10 shared editor/draft/report files has0 errors/2 existing native-img warnings. Production build and final TypeScript checks pass. Full-page login, checkout and other legacy actions lack testIDs; tests use exact accessible roles/labels when IDs are absent. No unrelated app refactor was made."
+  ],
+  "updated_files": [
+    "/app/tests/e2e_unified_workflow_iter13.py",
+    "/app/tests/fullpage-orders-fixture.tsx",
+    "/app/tests/fullpage-orders-browser.mts",
+    "/app/tests/e2e_fullpage_orders_iter14.py",
+    "/app/backend/tests/test_unified_workflow_regression.py",
+    "/app/auth_testing.md",
+    "/app/memory/test_credentials.md",
+    "/app/memory/PRD.md",
+    "/app/test_reports/iteration_14.json"
+  ],
+  "success_rate": {"backend": "100%:26/26 regression suites total; report API13/13 groups", "frontend": "100%:108/108 report/shared-wrapper checks plus26/26 actual-page saved-flow checks; anonymous public load passes"},
+  "seed_data_creation": "Generated-password TEST distributor, secondary salesman, company employee, products, shops, duties, visits, orders and reports only in disposable D1 instances destroyed on teardown. No public accounts/business data altered; no seed/reset scripts run; no persistent test records created.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "App is Vinext/Vite/Cloudflare D1 web, not Expo. Read auth_testing.md and credentials. Run yarn -s build; yarn -s tsc --noEmit. Run baseline3 pytest files for12 suites, then backend/tests/test_unified_workflow_regression.py for14 suites, foreground -n0 with JUnit output. New full-page suite is included automatically and bundles its actual page-component fixture with esbuild. Public mutations are prohibited. Stock API/browser scripts still write iter13-named JSON; latest iteration14 copies are preserved. Original25 suites green; new suite adds1. No application changes by this reviewer.",
+  "rca_of_issue": "Stale failure-only browser branch explicitly awaited Unknown action after successful Remove. Replaced with positive real-state assertions and restored restage/staged-cancel/last-empty/CSV/completion/history paths; all now pass. New harness initially supplied TEST-only catalog before fixed master imports could process the initial catalog, yielding fixture-only503; corrected by initializing normal disposable state, completing existing import read, then installing TEST catalog as the established infrastructure does. Two get_by_label exact native-select lookups included option text and missed visible controls; corrected to exact combobox accessible roles. No application/API defect remained after these test-only corrections."
+}

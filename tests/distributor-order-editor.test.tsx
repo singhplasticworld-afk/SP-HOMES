@@ -28,12 +28,12 @@ for(const invalid of [empty,{...first,id:"duplicate"},{...first,quantities:{Blue
 }
 const props={products,groups:savedSecond.groups,entry:empty,onGroups:()=>{},onEntry:()=>{},loading:false,error:"",retry:()=>{}};
 const html=renderToStaticMarkup(createElement(DistributorOrderEditor,props));
-assert.ok(html.indexOf("Add New Product /")<html.indexOf("Order Items /"));
-assert.ok(html.indexOf("Order Items /")<html.indexOf("5 BDL · 50 PCS"));
+assert.ok(html.indexOf("Add New Product")<html.indexOf("Order Items"));
+assert.ok(html.indexOf("Order Items")<html.indexOf("5 BDL · 50 PCS"));
 assert.ok(html.includes("2 BDL · 20 PCS")&&html.includes("3 BDL · 60 PCS"));
 assert.ok(html.includes('aria-label="Edit C017"')&&html.includes('aria-label="Remove R506"'));
-assert.ok(html.includes('id="distributor-add-product"'));
+assert.ok(html.includes('data-testid="distributor-order-entry-panel"'));
 const editHtml=renderToStaticMarkup(createElement(DistributorOrderEditor,{...props,entry:edited}));
-assert.ok(editHtml.indexOf("Edit Product /")<editHtml.indexOf("Order Items /"));
+assert.ok(editHtml.indexOf("Edit Product")<editHtml.indexOf("Order Items"));
 assert.ok(editHtml.includes("Save Changes"));
 console.log("Distributor order editor: top entry, multiple colours, committed items below, editing, validation and immutable existing groups verified.");

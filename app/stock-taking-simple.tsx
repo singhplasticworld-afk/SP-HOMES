@@ -11,7 +11,7 @@ const n=(v:number)=>v.toLocaleString("en-IN");
 const timestamp=(value:string)=>new Date(value).toLocaleString("en-IN",{timeZone:"Asia/Kolkata",dateStyle:"medium",timeStyle:"short"});
 function download(take:StockTake){const url=URL.createObjectURL(new Blob(["\uFEFF"+exportSkuCount(take)],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download=`SP_HOMES_${take.code}_${take.date}_Stock_Count.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 
-export default function SimpleStockTaking({state,save,staffName}:{state:State;save:(v:Entry)=>Promise<void>;staffName?:string}){
+export default function SimpleStockTaking({state,save,staffName,historyOnly=false}:{state:State;save:(v:Entry)=>Promise<void>;staffName?:string;historyOnly?:boolean}){
  const [code,setCode]=useState(""),[selected,setSelected]=useState(""),[date,setDate]=useState(today),[counter,setCounter]=useState(staffName||"Admin"),[drafts,setDrafts]=useState<Record<string,CountDraft>>({}),[busy,setBusy]=useState(false),[error,setError]=useState(""),[message,setMessage]=useState("");
  const takes=(state.stockTakes||[]).filter(t=>t.mode==="sku-colour"),legacy=(state.stockTakes||[]).filter(t=>t.mode!=="sku-colour");
  const take=selected?takes.find(t=>t.id===selected):takes.find(t=>t.code===code&&t.status==="Open");
@@ -47,8 +47,8 @@ export default function SimpleStockTaking({state,save,staffName}:{state:State;sa
    <label>Physical count date<input data-testid="stock-taking-date" type="date" max={today()} value={take?.date||date} readOnly={!!take} disabled={busy} onChange={e=>setDate(e.target.value)}/></label>
    <details><summary data-testid="stock-taking-details-toggle">Count details</summary><label>Counted by<input data-testid="stock-taking-counter" value={counter} maxLength={100} readOnly={!!staffName} disabled={busy||take?.status==="Completed"} onChange={e=>setCounter(e.target.value)}/></label><p className={styles.help} data-testid="stock-taking-loose-help">Enter loose pieces found with finished stock, not production awaiting packing. The chosen date labels your physical count, not a historical stock balance.</p></details>
    <p className={styles.help} data-testid="stock-taking-scope">All finished-stock racks · unpacked production excluded.</p>
-   {!take&&<div className={styles.actions}><button type="button" className="primary" data-testid="stock-taking-start" disabled={busy||!product||!rows.length||!date||!counter.trim()||!!preview.error} onClick={()=>void action({type:"stockTakeStart",mode:"sku-colour",code,date,counter},"Count started. Closing stock is now fixed for this comparison.")}>{busy?"Starting…":"Start count"}</button></div>}
-   {take?.status==="Completed"&&<div className={styles.actions}><button type="button" className="secondary" data-testid="stock-taking-new" onClick={()=>{setSelected("");setDate(today());reset();}}>Start another count</button></div>}
+   {!take&&!historyOnly&&<div className={styles.actions}><button type="button" className="primary" data-testid="stock-taking-start" disabled={busy||!product||!rows.length||!date||!counter.trim()||!!preview.error} onClick={()=>void action({type:"stockTakeStart",mode:"sku-colour",code,date,counter},"Count started. Closing stock is now fixed for this comparison.")}>{busy?"Starting…":"Start count"}</button></div>}
+   {take?.status==="Completed"&&!historyOnly&&<div className={styles.actions}><button type="button" className="secondary" data-testid="stock-taking-new" onClick={()=>{setSelected("");setDate(today());reset();}}>Start another count</button></div>}
   </div>
   {!code&&<div className={styles.empty} data-testid="stock-taking-empty">Choose a SKU above to see its closing stock for every colour.</div>}
   {code&&!take&&<p className={styles.help} data-testid="stock-taking-preview-notice">{preview.error||"Start count to freeze these closing quantities and enter physical stock."}</p>}

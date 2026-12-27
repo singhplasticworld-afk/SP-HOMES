@@ -1,5 +1,19 @@
 # SP HOMES preview authentication regression
 
+## Unified workflow critical-fix verification (iteration 14, supersedes iteration 13 failures)
+
+Read `/app/memory/test_credentials.md`. All original25 suites now pass; the additional full-page saved-order suite also passes (26/26 total). Build/typecheck and focused10-file ESLint pass with0 errors/2 existing native-image warnings. Restore-positive report browser assertions cover remove/restage/staged cancel/last-empty cancellation, combined CSV, completion/history and completed mutation refusal;108/108 component-browser checks pass.
+
+`tests/fullpage-orders-browser.mts` bundles the ACTUAL `/sales-order`, `/company-field-sales`, `/field-sales` and operations page components. All API requests proxy to the actual built Worker and disposable D1, preserving browser Origin/Host/Cookie and response Set-Cookie. Generated disposable accounts only; no order-save callbacks or API responses are mocked. Browser GPS is simulated. Company duty/visit prerequisites are created through real APIs; secondary duty/check-in/check-out/end-duty are exercised through UI.26/26 checks verify real saved multi-SKU orders, exact existing pricing, distributor reload/history/logout clearing, company PCS/caps/repeat, secondary agreed rates and checkout/logout draft clearing, admin registered-distributor save and reload. No public business writes or public login attempts in iteration14; only anonymous public distributor-login load checked. Existing wrapper order-submit fixture remains MOCKED/CAPTURE-ONLY and is not counted as saved-order coverage.
+
+Replay after `yarn -s build`: run the12 baseline suites in the existing three pytest files, then `backend/tests/test_unified_workflow_regression.py` (now14 suites), foreground and `-n0`, with JUnit paths under `test_reports/pytest`. See iteration_14.json for artifacts. The stock/report scripts retain iter13 output filenames; iteration14 copies are preserved separately. New full-page suite outputs `fullpage_orders_iter14.json`. No application code changed during this verification.
+
+## Unified sales order / multi-SKU stock report review (iteration 13)
+
+Read `/app/memory/test_credentials.md`. Run `yarn -s build` before real-worker tests. `backend/tests/test_unified_workflow_regression.py` runs pure/shared-editor, actual disposable-D1 report, isolated React browser and existing company/SFA/order-number suites. No live business changes. All generated-password fixture accounts are discarded with their D1 instance. Report saves use actual worker routes; order-wrapper browser forms only inspect callback payloads (TEST CALLBACK, not saved orders); pricing/API persistence is covered separately by existing isolated suites.
+
+Live replay: `/usr/local/bin/python3 tests/e2e_unified_readonly_iter13.py` using `preview_endpoint`. One admin login read from credentials; main Sales Orders and Quick Entry create unsaved carts only; stock report preview only. No Capture/Add SKU/Save Complete Order on the public app. Compare `/api/state` and revision before/after, then revoke that session using logout. Source regression currently detects missing stockTakeRemove routing in lib/operations.ts: remove/cancel cannot succeed. See iteration_13.json and JUnit artifacts. Do not weaken this assertion.
+
 ## Simplified stock taking review (iteration 12)
 
 Read `/app/memory/test_credentials.md` first. Build with `yarn -s build`, then run `/root/.venv/bin/python -m pytest backend/tests/test_sku_stock_taking_regression.py -p no:cacheprovider -n0 -v -s --junitxml=/app/test_reports/pytest/sku_stock_iter12.xml`. The new suite covers pure/actions, actual worker routes in disposable D1, and the actual React component integrated with those routes through an ephemeral local test host. No app API/database/auth is mocked. Browser host uses the component CSS and a small test shell, not the full operations navigation.

@@ -2,7 +2,7 @@ import type {Entry,State} from "./operations";
 export type Department="Production"|"Packing";
 export const departments:Department[]=["Production","Packing"];
 export function isDepartment(x:unknown):x is Department{return typeof x==="string"&&departments.includes(x as Department)}
-const actions:Record<Department,string[]>={Production:["production","productionPlan","componentEntry","assemblyComplete","attendanceSave","packingRevision"],Packing:["packing","packingRevision","stockTakeStart","stockTakeAdd","stockTakeSync","stockTakeSave","stockTakeFinish"]};
+const actions:Record<Department,string[]>={Production:["production","productionPlan","componentEntry","assemblyComplete","attendanceSave","packingRevision"],Packing:["packing","packingRevision","stockTakeStart","stockTakeAdd","stockTakeSync","stockTakeSave","stockTakeFinish","stockTakeRemove"]};
 export function allowedStaffAction(role:Department,action:Entry){
  // Staff may create draft plans, production/assembly output and packing revisions, but cannot release, cancel, amend masters or enter opening stock.
  return actions[role].includes(action.type)&&!(action.type==="componentEntry"&&action.kind!=="Production");

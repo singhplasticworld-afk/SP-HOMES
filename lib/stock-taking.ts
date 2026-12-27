@@ -1,8 +1,9 @@
 import type {Entry,State} from "./operations";
 import {skuClosingRows,countInput} from "./sku-stock-taking";
+import {stockReportActions,type ReportSku} from "./stock-taking-report";
 export const LOOSE_AREA="__UNPACKED__";
 export type CountRow={id:string;code:string;name:string;color:string;location:string;pack:number;snapshotPcs:number;bdl?:number;loosePcs?:number;systemAtCount?:number;countedAt?:string;countedBy?:string;remarks?:string};
-export type StockTake={id:string;date:string;createdAt:string;startedBy:string;status:"Open"|"Completed";rows:CountRow[];completedAt?:string;mode?:"sku-colour";code?:string};
+export type StockTake={id:string;date:string;createdAt:string;startedBy:string;status:"Open"|"Completed"|"Cancelled";rows:CountRow[];completedAt?:string;cancelledAt?:string;mode?:"sku-colour"|"sku-report";code?:string;skus?:ReportSku[]};
 const key=(code:string,color:string,location:string)=>JSON.stringify([code,color,location]);
 const text=(x:unknown,max=150)=>String(x??"").trim().slice(0,max);
 const integer=(x:unknown,label:string)=>{if(x===""||x===null||x===undefined||!Number.isSafeInteger(Number(x))||Number(x)<0||Number(x)>100000000)throw Error("Enter valid whole "+label+".");return Number(x)};
@@ -22,6 +23,7 @@ export const variance=(r:CountRow)=>{const p=physicalPcs(r);return p===null||r.s
 export function stockTakeActions(s:State,a:Entry){
  const takes=s.stockTakes??=[];
  const actor=text(a.enteredBy||a.counter,100);
+ if((a.type==="stockTakeStart"&&a.mode==="sku-report")||takes.some(t=>t.id===a.takeId&&t.mode==="sku-report"))return stockReportActions(s,a,actor,date);
  if(a.type==="stockTakeStart"){
   if(a.mode==="sku-colour"){
    const code=text(a.code,60),physicalDate=date(a.date),today=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());

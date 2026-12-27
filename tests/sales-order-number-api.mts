@@ -24,7 +24,7 @@ try{
  await api("/api/active-distributors",undefined,"",403);await api("/api/active-distributors",undefined,dist,403);
  const before=(await db.prepare("SELECT * FROM distributors ORDER BY id").all()).results;
  const choices=(await api("/api/active-distributors",undefined,admin)).d.distributors;
- assert.deepEqual(choices.map((a:any)=>a.id),["A","B"]);assert.deepEqual(Object.keys(choices[0]).sort(),["city","contact","firm","id"]);
+ assert.deepEqual(choices.map((a:any)=>a.id),["A","B"]);assert.deepEqual(Object.keys(choices[0]).sort(),["address","city","firm","gstin","id"]);
  let current=(await api("/api/state",undefined,admin)).d;
  const p=current.state.products.find((p:any)=>p.dealerRate>0&&p.colors.length);
  assert.ok(p);

@@ -1,0 +1,18 @@
+{
+  "results": {
+    "invalid dates/modes reject atomically": true,
+    "start derives exact snapshot and ignores forged state": true,
+    "anonymous distributor Production deny all six report actions": true,
+    "one open report, duplicate SKU, pending capture/finish reject": true,
+    "bad counts and incomplete foreign duplicate row sets reject atomically": true,
+    "Packing save identity server-enforced, whole SKU saved": true,
+    "intervening real stock/master changes preserve first snapshot; new SKU captures later": true,
+    "edit original uses captured pack and replaces without duplicate": true,
+    "CAS409 leaves all state unchanged": true,
+    "remove only own SKU then restage, no inventory/log/order changes": true,
+    "finish persists two SKUs; completed mutations denied": true,
+    "last removal cancels empty draft and cancelled mutations reject": true,
+    "report limits 100 SKUs 5000 rows and 500 colours reject atomically": true
+  },
+  "failures": []
+}

@@ -1,0 +1,32 @@
+{
+  "checks": {
+    "one live admin login": true,
+    "quick_entry pending final save blocked C310": true,
+    "quick_entry pending final save blocked C307": true,
+    "quick_entry two SKUs in cart": true,
+    "quick_entry duplicate cannot enter via disabled option": true,
+    "quick_entry modal document no overflow 320": true,
+    "quick_entry modal document no overflow 390": true,
+    "quick_entry modal document no overflow 1920": true,
+    "main_sales pending final save blocked C310": true,
+    "main_sales pending final save blocked C307": true,
+    "main_sales two SKUs in cart": true,
+    "main_sales duplicate cannot enter via disabled option": true,
+    "main_sales modal document no overflow 320": true,
+    "main_sales modal document no overflow 390": true,
+    "main_sales modal document no overflow 1920": true,
+    "default stock report has new sequential composer": true,
+    "report closing equals real stock": true,
+    "live report no overflow 320": true,
+    "live report no overflow 390": true,
+    "live report no overflow 1920": true,
+    "entire live business state revision unchanged": true,
+    "zero live business POSTs": true,
+    "no uncaught live browser errors": true,
+    "live logout": true,
+    "anonymous state denied": true
+  },
+  "failures": [],
+  "page_errors": [],
+  "business_writes": []
+}

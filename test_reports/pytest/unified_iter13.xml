@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="13" time="97.964" timestamp="2026-12-27T17:14:12.699721+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_unified_workflow_regression" name="test_unified_workflow[tests/unified-workflow.test.ts]" time="0.064"><failure message="AssertionError: node:internal/modules/run_main:107&#10;      triggerUncaughtException(&#10;      ^&#10;  &#10;  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:&#10;  + actual - expected&#10;  &#10;[+19 more lines; full report in element text]">source = 'tests/unified-workflow.test.ts'
+
+    @pytest.mark.parametrize('source', [
+        'tests/unified-workflow.test.ts',
+        'tests/stock-report-api.mts',
+        'tests/unified-workflow-browser.mts',
+        'tests/distributor-order-editor.test.tsx',
+        'tests/company-order-editor.test.tsx',
+        'tests/colour-orders.test.ts',
+        'tests/company-phase1.test.ts',
+        'tests/company-phase2.test.ts',
+        'tests/company-sales.test.ts',
+        'tests/sfa.test.ts',
+        'tests/sales-order-number.test.ts',
+        'tests/company-sales-api.mts',
+        'tests/sales-order-number-api.mts',
+    ])
+    def test_unified_workflow(source):
+        output = ROOT / 'tests' / ('.generated-' + Path(source).stem + '.mjs')
+        try:
+            build = subprocess.run([str(ROOT/'node_modules/.bin/esbuild'), source, '--bundle', '--platform=node', '--format=esm', '--packages=external', '--jsx=automatic', '--loader:.css=empty', f'--outfile={output}'], cwd=ROOT, capture_output=True, text=True)
+            assert build.returncode == 0, build.stdout+build.stderr
+            run = subprocess.run(['node',str(output)],cwd=ROOT,env=os.environ.copy(),capture_output=True,text=True,timeout=260)
+            print(run.stdout)
+&gt;           assert run.returncode == 0, run.stdout+run.stderr
+E           AssertionError: node:internal/modules/run_main:107
+E                 triggerUncaughtException(
+E                 ^
+E             
+E             AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             + actual - expected
+E             
+E             + '{"products":[{"code":"TEST_A","name":"=TEST A","category":"TEST","pack":10,"dealerRate":100,"colors":["Blue","Red"],"colorApplicabilityConfirmed":true,"minByColorBdl":{},"minByColor":{},"minBdl":0,"min":0},{"code":"TEST_B","name":"TEST B","category":"TEST","pack":20,"dealerRate":50,"colors":["Blue"],"colorApplicabilityConfirmed":true,"minByColorBdl":{},"minByColor":{},"minBdl":0,"min":0}],"colors":["Blue","Orange","Green","Pink","Silver","Marble B","Black","White","Red","Yellow","Mixed Color","Firoza Green","Ice Green","Baby Blue","Dark Blue"],"racks":["A-01","A-02","A-03","B-01","B-02","B-03","C-01","C-02"],"loose":[{"code":"TEST_A","color":"Blue","pcs":999}],"stock":[{"code":"TEST_A","color":"Blue","rack":"A-01","pcs":15},{"code":"TEST_A","color":"Red","rack":"A-01","pcs":5}],"orders":[],"logs":[],"dispatch":[],"materials":[],"materialPlan":{},"attendanceEmployees":[],"attendanceRecords":[],"manufacturing":{"machines":[],"moulds":[],"items":[],"mappings":[],"racks":[],"locations":[],"standards":[]},"components":[],"componentStock":[],"productionPlans":[],"catalogueShadeMasterVersion":1}'
+E             - '{"products":[{"code":"TEST_A","name":"=TEST A","category":"TEST","pack":10,"dealerRate":100,"colors":["Blue","Red"],"colorApplicabilityConfirmed":true},{"code":"TEST_B","name":"TEST B","category":"TEST","pack":20,"dealerRate":50,"colors":["Blue"],"colorApplicabilityConfirmed":true}],"colors":["Blue","Orange","Green","Pink","Silver","Marble B","Black","White","Red","Yellow","Mixed Color","Firoza Green","Ice Green","Baby Blue","Dark Blue"],"racks":["A-01","A-02","A-03","B-01","B-02","B-03","C-01","C-02"],"loose":[{"code":"TEST_A","color":"Blue","pcs":999}],"stock":[{"code":"TEST_A","color":"Blue","rack":"A-01","pcs":15},{"code":"TEST_A","color":"Red","rack":"A-01","pcs":5}],"orders":[],"logs":[],"dispatch":[],"materials":[],"materialPlan":{},"attendanceEmployees":[],"attendanceRecords":[],"manufacturing":{"machines":[],"moulds":[],"items":[],"mappings":[],"racks":[],"locations":[],"standards":[]},"components":[],"componentStock":[],"productionPlans":[],"catalogueShadeMasterVersion":1}'
+E             
+E                 at file:///app/tests/.generated-unified-workflow.test.mjs:1675:8
+E                 at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+E                 at async node:internal/modules/esm/loader:643:26
+E                 at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+E               generatedMessage: true,
+E               code: 'ERR_ASSERTION',
+E               actual: '{"products":[{"code":"TEST_A","name":"=TEST A","category":"TEST","pack":10,"dealerRate":100,"colors":["Blue","Red"],"colorApplicabilityConfirmed":true,"minByColorBdl":{},"minByColor":{},"minBdl":0,"min":0},{"code":"TEST_B","name":"TEST B","category":"TEST","pack":20,"dealerRate":50,"colors":["Blue"],"colorApplicabilityConfirmed":true,"minByColorBdl":{},"minByColor":{},"minBdl":0,"min":0}],"colors":["Blue","Orange","Green","Pink","Silver","Marble B","Black","White","Red","Yellow","Mixed Color","Firoza Green","Ice Green","Baby Blue","Dark Blue"],"racks":["A-01","A-02","A-03","B-01","B-02","B-03","C-01","C-02"],"loose":[{"code":"TEST_A","color":"Blue","pcs":999}],"stock":[{"code":"TEST_A","color":"Blue","rack":"A-01","pcs":15},{"code":"TEST_A","color":"Red","rack":"A-01","pcs":5}],"orders":[],"logs":[],"dispatch":[],"materials":[],"materialPlan":{},"attendanceEmployees":[],"attendanceRecords":[],"manufacturing":{"machines":[],"moulds":[],"items":[],"mappings":[],"racks":[],"locations":[],"standards":[]},"components":[],"componentStock":[],"productionPlans":[],"catalogueShadeMasterVersion":1}',
+E               expected: '{"products":[{"code":"TEST_A","name":"=TEST A","category":"TEST","pack":10,"dealerRate":100,"colors":["Blue","Red"],"colorApplicabilityConfirmed":true},{"code":"TEST_B","name":"TEST B","category":"TEST","pack":20,"dealerRate":50,"colors":["Blue"],"colorApplicabilityConfirmed":true}],"colors":["Blue","Orange","Green","Pink","Silver","Marble B","Black","White","Red","Yellow","Mixed Color","Firoza Green","Ice Green","Baby Blue","Dark Blue"],"racks":["A-01","A-02","A-03","B-01","B-02","B-03","C-01","C-02"],"loose":[{"code":"TEST_A","color":"Blue","pcs":999}],"stock":[{"code":"TEST_A","color":"Blue","rack":"A-01","pcs":15},{"code":"TEST_A","color":"Red","rack":"A-01","pcs":5}],"orders":[],"logs":[],"dispatch":[],"materials":[],"materialPlan":{},"attendanceEmployees":[],"attendanceRecords":[],"manufacturing":{"machines":[],"moulds":[],"items":[],"mappings":[],"racks":[],"locations":[],"standards":[]},"components":[],"componentStock":[],"productionPlans":[],"catalogueShadeMasterVersion":1}',
+E               operator: 'strictEqual',
+E               diff: 'simple'
+E             }
+E             
+E             Node.js v24.19.0
+E             
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['node', '/app/tests/.generated-unified-workflow.test.mjs'], returncode=1, stdout='', stderr='node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ \'{"products":[{"code":"TEST_A","name":"=TEST A","category":"TEST","pack":10,"dealerRate":100,"colors":["Blue","Red"],"colorApplicabilityConfirmed":true,"minByColorBdl":{},"minByColor":{},"minBdl":0,"min":0},{"code":"TEST_B","name":"TEST B","category":"TEST","pack":20,"dealerRate":50,"colors":["Blue"],"colorApplicabilityConfirmed":true,"minByColorBdl":{},"minByColor":{},"minBdl":0,"min":0}],"colors":["Blue","Orange","Green","Pink","Silver","Marble B","Black","White","Red","Yellow","Mixed Color","Firoza Green","Ice Green","Baby Blue","Dark Blue"],"racks":["A-01","A-02","A-03","B-01","B-02","B-03","C-01","C-02"],"loose":[{"code":"TEST_A","color":"Blue","pcs":999}],"stock":[{"code":"TEST_A","color":"Blue","rack":"A-01","pcs":15},{"code":"TEST_A","color":"Red","rack":"A-01","pcs":5}],"orders":[],"logs":[],"dispatch":[],"materials":[],"materialPlan":{},"attendanceEmployees":[],"attendanceRecords":[],"m...tandards":[]},"components":[],"componentStock":[],"productionPlans":[],"catalogueShadeMasterVersion":1}\',\n  expected: \'{"products":[{"code":"TEST_A","name":"=TEST A","category":"TEST","pack":10,"dealerRate":100,"colors":["Blue","Red"],"colorApplicabilityConfirmed":true},{"code":"TEST_B","name":"TEST B","category":"TEST","pack":20,"dealerRate":50,"colors":["Blue"],"colorApplicabilityConfirmed":true}],"colors":["Blue","Orange","Green","Pink","Silver","Marble B","Black","White","Red","Yellow","Mixed Color","Firoza Green","Ice Green","Baby Blue","Dark Blue"],"racks":["A-01","A-02","A-03","B-01","B-02","B-03","C-01","C-02"],"loose":[{"code":"TEST_A","color":"Blue","pcs":999}],"stock":[{"code":"TEST_A","color":"Blue","rack":"A-01","pcs":15},{"code":"TEST_A","color":"Red","rack":"A-01","pcs":5}],"orders":[],"logs":[],"dispatch":[],"materials":[],"materialPlan":{},"attendanceEmployees":[],"attendanceRecords":[],"manufacturing":{"machines":[],"moulds":[],"items":[],"mappings":[],"racks":[],"locations":[],"standards":[]},"components":[],"componentStock":[],"productionPlans":[],"catalogueShadeMasterVersion":1}\',\n  operator: \'strictEqual\',\n  diff: \'simple\'\n}\n\nNode.js v24.19.0\n').returncode
+
+backend/tests/test_unified_workflow_regression.py:31: AssertionError</failure></testcase><testcase classname="backend.tests.test_unified_workflow_regression" name="test_unified_workflow[tests/stock-report-api.mts]" time="4.323"><failure message="AssertionError: Approved master imports completed {&quot;rack&quot;:{&quot;id&quot;:&quot;2026-12-24-3f6d05a5101cefc2&quot;,&quot;assignments&quot;:251,&quot;items&quot;:48,&quot;rackCodes&quot;:130,&quot;addedRacks&quot;:130,&quot;addedColours&quot;:2,&quot;addedProductColours&quot;:120,&quot;changedMappings&quot;:251,&quot;unchangedMappings&quot;:0},&quot;weight&quot;:{&quot;id&quot;:&quot;2026-12-24-55b5973ab1cde8b6&quot;,&quot;items&quot;:107,&quot;changedWeights&quot;:107,&quot;unchangedWeights&quot;:0,&quot;unit&quot;:&quot;g/PCS&quot;},&quot;colour&quot;:{&quot;id&quot;:&quot;2026-12-24-f4888a27643d0af1&quot;,&quot;items&quot;:107,&quot;options&quot;:597,&quot;mixedAllowed&quot;:89,&quot;mixedDisabled&quot;:18,&quot;newGlobalColours&quot;:4,&quot;changedItem...&#10;[+48 more lines; full report in element text]">source = 'tests/stock-report-api.mts'
+
+    @pytest.mark.parametrize('source', [
+        'tests/unified-workflow.test.ts',
+        'tests/stock-report-api.mts',
+        'tests/unified-workflow-browser.mts',
+        'tests/distributor-order-editor.test.tsx',
+        'tests/company-order-editor.test.tsx',
+        'tests/colour-orders.test.ts',
+        'tests/company-phase1.test.ts',
+        'tests/company-phase2.test.ts',
+        'tests/company-sales.test.ts',
+        'tests/sfa.test.ts',
+        'tests/sales-order-number.test.ts',
+        'tests/company-sales-api.mts',
+        'tests/sales-order-number-api.mts',
+    ])
+    def test_unified_workflow(source):
+        output = ROOT / 'tests' / ('.generated-' + Path(source).stem + '.mjs')
+        try:
+            build = subprocess.run([str(ROOT/'node_modules/.bin/esbuild'), source, '--bundle', '--platform=node', '--format=esm', '--packages=external', '--jsx=automatic', '--loader:.css=empty', f'--outfile={output}'], cwd=ROOT, capture_output=True, text=True)
+            assert build.returncode == 0, build.stdout+build.stderr
+            run = subprocess.run(['node',str(output)],cwd=ROOT,env=os.environ.copy(),capture_output=True,text=True,timeout=260)
+            print(run.stdout)
+&gt;           assert run.returncode == 0, run.stdout+run.stderr
+E           AssertionError: Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}
+E             PASS invalid dates/modes reject atomically
+E             PASS start derives exact snapshot and ignores forged state
+E             PASS anonymous distributor Production deny all six report actions
+E             PASS one open report, duplicate SKU, pending capture/finish reject
+E             PASS bad counts and incomplete foreign duplicate row sets reject atomically
+E             PASS Packing save identity server-enforced, whole SKU saved
+E             PASS intervening real stock/master changes preserve first snapshot; new SKU captures later
+E             PASS edit original uses captured pack and replaces without duplicate
+E             PASS CAS409 leaves all state unchanged
+E             FAIL remove only own SKU then restage, no inventory/log/order changes: AssertionError [ERR_ASSERTION]: /api/state {"error":"Unknown action"}
+E             
+E             400 !== 200
+E             
+E             PASS finish persists two SKUs; completed mutations denied
+E             FAIL last removal cancels empty draft and cancelled mutations reject: AssertionError [ERR_ASSERTION]: /api/state {"error":"Unknown action"}
+E             
+E             400 !== 200
+E             
+E             PASS report limits 100 SKUs 5000 rows and 500 colours reject atomically
+E             node:internal/modules/run_main:107
+E                 triggerUncaughtException(
+E                 ^
+E             
+E             AssertionError [ERR_ASSERTION]: remove only own SKU then restage, no inventory/log/order changes: AssertionError [ERR_ASSERTION]: /api/state {"error":"Unknown action"}
+E             
+E             400 !== 200
+E             
+E             last removal cancels empty draft and cancelled mutations reject: AssertionError [ERR_ASSERTION]: /api/state {"error":"Unknown action"}
+E             
+E             400 !== 200
+E             
+E             
+E             2 !== 0
+E             
+E                 at file:///app/tests/.generated-stock-report-api.mjs:320:10
+E                 at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E               generatedMessage: false,
+E               code: 'ERR_ASSERTION',
+E               actual: 2,
+E               expected: 0,
+E               operator: 'strictEqual',
+E               diff: 'simple'
+E             }
+E             
+E             Node.js v24.19.0
+E             
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['node', '/app/tests/.generated-stock-report-api.mjs'], returncode=1, stdout='Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}\nPASS invalid dates/modes reject atomically\nPASS start derives exact snapshot and ignores forged state\nPASS anonymous distributor Production deny all six report actions\nPASS one open report, duplicate SKU, pending capture/finish reject\nPASS bad counts and incomplete foreign duplicate row sets reject atomically\nPASS Packing save identity serve...AIL remove only own SKU then restage, no inventory/log/order changes: AssertionError [ERR_ASSERTION]: /api/state {"error":"Unknown action"}\n\n400 !== 200\n\nPASS finish persists two SKUs; completed mutations denied\nFAIL last removal cancels empty draft and cancelled mutations reject: AssertionError [ERR_ASSERTION]: /api/state {"error":"Unknown action"}\n\n400 !== 200\n\nPASS report limits 100 SKUs 5000 rows and 500 colours reject atomically\n', stderr='node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: remove only own SKU then restage, no inventory/log/order changes: AssertionError [ERR_ASSERTION]: /api/state {"error":"Unknown action"}\n\n400 !== 200\n\nlast removal cancels empty draft and cancelled mutations reject: AssertionError [ERR_ASSERTION]: /api/state {"error":"Unknown action"}\n\n400 !== 200\n\n\n2 !== 0\n\n    at file:///app/tests/.generated-stock-report-api.mjs:320:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: false,\n  code: \'ERR_ASSERTION\',\n  actual: 2,\n  expected: 0,\n  operator: \'strictEqual\',\n  diff: \'simple\'\n}\n\nNode.js v24.19.0\n').returncode
+
+backend/tests/test_unified_workflow_regression.py:31: AssertionError</failure></testcase><testcase classname="backend.tests.test_unified_workflow_regression" name="test_unified_workflow[tests/unified-workflow-browser.mts]" time="87.304"><failure message="AssertionError: Approved master imports completed {&quot;rack&quot;:{&quot;id&quot;:&quot;2026-12-24-3f6d05a5101cefc2&quot;,&quot;assignments&quot;:251,&quot;items&quot;:48,&quot;rackCodes&quot;:130,&quot;addedRacks&quot;:130,&quot;addedColours&quot;:2,&quot;addedProductColours&quot;:120,&quot;changedMappings&quot;:251,&quot;unchangedMappings&quot;:0},&quot;weight&quot;:{&quot;id&quot;:&quot;2026-12-24-55b5973ab1cde8b6&quot;,&quot;items&quot;:107,&quot;changedWeights&quot;:107,&quot;unchangedWeights&quot;:0,&quot;unit&quot;:&quot;g/PCS&quot;},&quot;colour&quot;:{&quot;id&quot;:&quot;2026-12-24-f4888a27643d0af1&quot;,&quot;items&quot;:107,&quot;options&quot;:597,&quot;mixedAllowed&quot;:89,&quot;mixedDisabled&quot;:18,&quot;newGlobalColours&quot;:4,&quot;changedItem...&#10;[+169 more lines; full report in element text]">source = 'tests/unified-workflow-browser.mts'
+
+    @pytest.mark.parametrize('source', [
+        'tests/unified-workflow.test.ts',
+        'tests/stock-report-api.mts',
+        'tests/unified-workflow-browser.mts',
+        'tests/distributor-order-editor.test.tsx',
+        'tests/company-order-editor.test.tsx',
+        'tests/colour-orders.test.ts',
+        'tests/company-phase1.test.ts',
+        'tests/company-phase2.test.ts',
+        'tests/company-sales.test.ts',
+        'tests/sfa.test.ts',
+        'tests/sales-order-number.test.ts',
+        'tests/company-sales-api.mts',
+        'tests/sales-order-number-api.mts',
+    ])
+    def test_unified_workflow(source):
+        output = ROOT / 'tests' / ('.generated-' + Path(source).stem + '.mjs')
+        try:
+            build = subprocess.run([str(ROOT/'node_modules/.bin/esbuild'), source, '--bundle', '--platform=node', '--format=esm', '--packages=external', '--jsx=automatic', '--loader:.css=empty', f'--outfile={output}'], cwd=ROOT, capture_output=True, text=True)
+            assert build.returncode == 0, build.stdout+build.stderr
+            run = subprocess.run(['node',str(output)],cwd=ROOT,env=os.environ.copy(),capture_output=True,text=True,timeout=260)
+            print(run.stdout)
+&gt;           assert run.returncode == 0, run.stdout+run.stderr
+E           AssertionError: Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}
+E             PASS report preview finished stock15 loose999 excluded
+E             PASS report preview inputs read-only
+E             PASS capture pending inputs and cancel locked
+E             PASS blank counts cannot add or complete
+E             PASS colour shortage and excess immediate
+E             PASS dirty event navigation cancelled
+E             PASS browser unload cancel retains counts
+E             PASS report add pending button disabled
+E             PASS first SKU cart added entry cleared
+E             PASS pending selected SKU blocks complete and export
+E             PASS summary excludes staged SKU
+E             PASS two SKU combined summary
+E             PASS saved two SKUs survive reload
+E             PASS editing own counts restored
+E             PASS edit no duplication original snapshot retained
+E             PASS two SKU report document no overflow 320
+E             PASS two SKU report document no overflow 390
+E             PASS two SKU report document no overflow 1920
+E             PASS remove dismiss retains second SKU
+E             FAIL stock: Locator expected to be visible
+E             Actual value: None
+E             Error: element(s) not found 
+E             Call log:
+E               - Expect "to_be_visible" get_by_test_id("stock-report-notice") with timeout 15000ms
+E               - waiting for get_by_test_id("stock-report-notice")
+E             
+E             Aria snapshot:
+E             - heading "Add SKUs to one stock report" [level=2]
+E             - paragraph: Count a SKU, add it to the report, then select the next—just like a sales order.
+E             - button "Export full report"
+E             - alert: Unknown action
+E             - text: Physical count date
+E             - textbox "Physical count date": 2024-02-29
+E             - text: Counted by
+E             - textbox "Counted by": Admin
+E             - paragraph: Finished-stock racks only. Each SKU keeps its own fixed closing-stock snapshot. Stock balances never change.
+E             - paragraph: Report 515437DB · Open · 2024-02-29
+E             - heading "Add New SKU" [level=2]
+E             - paragraph: Select a SKU, capture closing stock, enter BDL and loose PCS, then add it below.
+E             - text: Product / SKU
+E             - combobox "Product / SKU":
+E               - option "Select SKU" [selected]
+E               - option "TEST_A · TEST Bucket" [disabled]
+E               - option "TEST_B · TEST Stool" [disabled]
+E             - heading "Stock Report" [level=2]
+E             - paragraph: 2 SKUs added
+E             - button "Add New SKU"
+E             - text: Physical PCS
+E             - strong: "42"
+E             - text: Shortage PCS
+E             - strong: "2"
+E             - text: Excess PCS
+E             - strong: "24"
+E             - article:
+E               - heading "TEST_A · TEST Bucket" [level=3]
+E               - paragraph: Closing stock captured 27/12/2026, 10:44:19 pm IST · 10 PCS/BDL
+E               - button "Edit"
+E               - button "Remove"
+E               - text: Blue Closing PCS 15 Physical PCS 13 Variance PCS -2 Shortage Orange Closing PCS 0 Physical PCS 4 Variance PCS +4 Excess Red Closing PCS 5 Physical PCS 5 Variance PCS 0 Matched
+E               - paragraph: Closing 20 PCS · Physical 22 PCS · Shortage 2 PCS · Excess 4 PCS
+E             - article:
+E               - heading "TEST_B · TEST Stool" [level=3]
+E               - paragraph: Closing stock captured 27/12/2026, 10:44:24 pm IST · 20 PCS/BDL
+E               - button "Edit"
+E               - button "Remove"
+E               - text: Blue Closing PCS 0 Physical PCS 20 Variance PCS +20 Excess
+E               - paragraph: Closing 0 PCS · Physical 20 PCS · Shortage 0 PCS · Excess 20 PCS
+E             - button "Complete stock report"
+E             - text: Added SKUs are saved automatically. Add or cancel the current SKU before completing.
+E             - group: Saved stock reports (1)
+E             - group: Earlier single-SKU / rack counts (1)
+E             PASS admin pending entry blocks native final submit
+E             PASS admin add clears entry and creates one cart item
+E             FAIL admin duplicate SKU option disabled
+E             PASS admin own fields preserved on cart edit
+E             PASS admin cancel edit leaves saved cart unchanged
+E             PASS admin busy locks quantities cancel remove select
+E             PASS admin negative quantity non-submittable
+E             PASS admin huge quantity non-submittable no crash
+E             PASS admin edit replaces not duplicates
+E             PASS admin catalogue search finds second SKU
+E             PASS admin catalogue existing SKU enters edit
+E             PASS admin order document no overflow 320
+E             PASS admin order document no overflow 390
+E             PASS admin order document no overflow 1920
+E             PASS admin native form submits with blank new SKU
+E             PASS admin primary BDL lines unchanged
+E             PASS admin remove drops only second cart item
+E             PASS distributor pending entry blocks native final submit
+E             PASS distributor add clears entry and creates one cart item
+E             FAIL distributor duplicate SKU option disabled
+E             PASS distributor own fields preserved on cart edit
+E             PASS distributor cancel edit leaves saved cart unchanged
+E             PASS distributor busy locks quantities cancel remove select
+E             PASS distributor negative quantity non-submittable
+E             PASS distributor huge quantity non-submittable no crash
+E             PASS distributor edit replaces not duplicates
+E             PASS distributor catalogue search finds second SKU
+E             PASS distributor catalogue existing SKU enters edit
+E             PASS distributor order document no overflow 320
+E             PASS distributor order document no overflow 390
+E             PASS distributor order document no overflow 1920
+E             PASS distributor native form submits with blank new SKU
+E             PASS distributor primary BDL lines unchanged
+E             PASS distributor remove drops only second cart item
+E             PASS company pending entry blocks native final submit
+E             FAIL company add clears entry and creates one cart item
+E             FAIL company: Locator.select_option: Timeout 30000ms exceeded.
+E             Call log:
+E               - waiting for get_by_test_id("company-order-sku")
+E                 - locator resolved to &lt;select disabled data-testid="company-order-sku"&gt;…&lt;/select&gt;
+E               - attempting select option action
+E                 2 × waiting for element to be visible and enabled
+E                   - element is not enabled
+E                 - retrying select option action
+E                 - waiting 20ms
+E                 2 × waiting for element to be visible and enabled
+E                   - element is not enabled
+E                 - retrying select option action
+E                   - waiting 100ms
+E                 60 × waiting for element to be visible and enabled
+E                    - element is not enabled
+E                  - retrying select option action
+E                    - waiting 500ms
+E             
+E             PASS secondary pending entry blocks native final submit
+E             FAIL secondary add clears entry and creates one cart item
+E             FAIL secondary: Locator.select_option: Timeout 30000ms exceeded.
+E             Call log:
+E               - waiting for get_by_test_id("secondary-order-sku")
+E                 - locator resolved to &lt;select disabled data-testid="secondary-order-sku"&gt;…&lt;/select&gt;
+E               - attempting select option action
+E                 2 × waiting for element to be visible and enabled
+E                   - element is not enabled
+E                 - retrying select option action
+E                 - waiting 20ms
+E                 2 × waiting for element to be visible and enabled
+E                   - element is not enabled
+E                 - retrying select option action
+E                   - waiting 100ms
+E                 59 × waiting for element to be visible and enabled
+E                    - element is not enabled
+E                  - retrying select option action
+E                    - waiting 500ms
+E             
+E             PASS no uncaught React/browser errors
+E             No error messages found on the page
+E             node:internal/modules/run_main:107
+E                 triggerUncaughtException(
+E                 ^
+E             
+E             AssertionError [ERR_ASSERTION]: isolated browser checks failed
+E             
+E             1 !== 0
+E             
+E                 at file:///app/tests/.generated-unified-workflow-browser.mjs:218:10
+E                 at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E               generatedMessage: false,
+E               code: 'ERR_ASSERTION',
+E               actual: 1,
+E               expected: 0,
+E               operator: 'strictEqual',
+E               diff: 'simple'
+E             }
+E             
+E             Node.js v24.19.0
+E             
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['node', '/app/tests/.generated-unified-workflow-browser.mjs'], returncode=1, stdout='Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}\nPASS report preview finished stock15 loose999 excluded\nPASS report preview inputs read-only\nPASS capture pending inputs and cancel locked\nPASS blank counts cannot add or complete\nPASS colour shortage and excess immediate\nPASS dirty event navigation cancelled\nPASS browser unload cancel retains counts\nPASS report add pending button d...ceeded.\nCall log:\n  - waiting for get_by_test_id("secondary-order-sku")\n    - locator resolved to &lt;select disabled data-testid="secondary-order-sku"&gt;…&lt;/select&gt;\n  - attempting select option action\n    2 × waiting for element to be visible and enabled\n      - element is not enabled\n    - retrying select option action\n    - waiting 20ms\n    2 × waiting for element to be visible and enabled\n      - element is not enabled\n    - retrying select option action\n      - waiting 100ms\n    59 × waiting for element to be visible and enabled\n       - element is not enabled\n     - retrying select option action\n       - waiting 500ms\n\nPASS no uncaught React/browser errors\nNo error messages found on the page\n', stderr="node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: isolated browser checks failed\n\n1 !== 0\n\n    at file:///app/tests/.generated-unified-workflow-browser.mjs:218:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 1,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.19.0\n").returncode
+
+backend/tests/test_unified_workflow_regression.py:31: AssertionError</failure></testcase><testcase classname="backend.tests.test_unified_workflow_regression" name="test_unified_workflow[tests/distributor-order-editor.test.tsx]" time="0.158" /><testcase classname="backend.tests.test_unified_workflow_regression" name="test_unified_workflow[tests/company-order-editor.test.tsx]" time="0.157" /><testcase classname="backend.tests.test_unified_workflow_regression" name="test_unified_workflow[tests/colour-orders.test.ts]" time="0.056" /><testcase classname="backend.tests.test_unified_workflow_regression" name="test_unified_workflow[tests/company-phase1.test.ts]" time="0.053" /><testcase classname="backend.tests.test_unified_workflow_regression" name="test_unified_workflow[tests/company-phase2.test.ts]" time="0.057" /><testcase classname="backend.tests.test_unified_workflow_regression" name="test_unified_workflow[tests/company-sales.test.ts]" time="0.058" /><testcase classname="backend.tests.test_unified_workflow_regression" name="test_unified_workflow[tests/sfa.test.ts]" time="0.060" /><testcase classname="backend.tests.test_unified_workflow_regression" name="test_unified_workflow[tests/sales-order-number.test.ts]" time="0.057" /><testcase classname="backend.tests.test_unified_workflow_regression" name="test_unified_workflow[tests/company-sales-api.mts]" time="4.539" /><testcase classname="backend.tests.test_unified_workflow_regression" name="test_unified_workflow[tests/sales-order-number-api.mts]" time="1.030"><failure message="AssertionError: node:internal/modules/run_main:107&#10;      triggerUncaughtException(&#10;      ^&#10;  &#10;  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:&#10;  + actual - expected&#10;  &#10;    [&#10;  +   'address',&#10;      'city',&#10;  -   'contact',&#10;      'firm',&#10;  +   'gstin',&#10;      'id'&#10;    ]&#10;  &#10;      at file:///app/tests/.generated-sales-order-number-api.mjs:1514:10&#10;      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {&#10;    generatedMessage: true,&#10;[+11 more lines; full report in element text]">source = 'tests/sales-order-number-api.mts'
+
+    @pytest.mark.parametrize('source', [
+        'tests/unified-workflow.test.ts',
+        'tests/stock-report-api.mts',
+        'tests/unified-workflow-browser.mts',
+        'tests/distributor-order-editor.test.tsx',
+        'tests/company-order-editor.test.tsx',
+        'tests/colour-orders.test.ts',
+        'tests/company-phase1.test.ts',
+        'tests/company-phase2.test.ts',
+        'tests/company-sales.test.ts',
+        'tests/sfa.test.ts',
+        'tests/sales-order-number.test.ts',
+        'tests/company-sales-api.mts',
+        'tests/sales-order-number-api.mts',
+    ])
+    def test_unified_workflow(source):
+        output = ROOT / 'tests' / ('.generated-' + Path(source).stem + '.mjs')
+        try:
+            build = subprocess.run([str(ROOT/'node_modules/.bin/esbuild'), source, '--bundle', '--platform=node', '--format=esm', '--packages=external', '--jsx=automatic', '--loader:.css=empty', f'--outfile={output}'], cwd=ROOT, capture_output=True, text=True)
+            assert build.returncode == 0, build.stdout+build.stderr
+            run = subprocess.run(['node',str(output)],cwd=ROOT,env=os.environ.copy(),capture_output=True,text=True,timeout=260)
+            print(run.stdout)
+&gt;           assert run.returncode == 0, run.stdout+run.stderr
+E           AssertionError: node:internal/modules/run_main:107
+E                 triggerUncaughtException(
+E                 ^
+E             
+E             AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+E             + actual - expected
+E             
+E               [
+E             +   'address',
+E                 'city',
+E             -   'contact',
+E                 'firm',
+E             +   'gstin',
+E                 'id'
+E               ]
+E             
+E                 at file:///app/tests/.generated-sales-order-number-api.mjs:1514:10
+E                 at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E               generatedMessage: true,
+E               code: 'ERR_ASSERTION',
+E               actual: [ 'address', 'city', 'firm', 'gstin', 'id' ],
+E               expected: [ 'city', 'contact', 'firm', 'id' ],
+E               operator: 'deepStrictEqual',
+E               diff: 'simple'
+E             }
+E             
+E             Node.js v24.19.0
+E             
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['node', '/app/tests/.generated-sales-order-number-api.mjs'], returncode=1, stdout='', stderr="node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'address',\n    'city',\n-   'contact',\n    'firm',\n+   'gstin',\n    'id'\n  ]\n\n    at file:///app/tests/.generated-sales-order-number-api.mjs:1514:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [ 'address', 'city', 'firm', 'gstin', 'id' ],\n  expected: [ 'city', 'contact', 'firm', 'id' ],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.19.0\n").returncode
+
+backend/tests/test_unified_workflow_regression.py:31: AssertionError</failure></testcase></testsuite></testsuites>

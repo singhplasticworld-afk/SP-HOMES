@@ -1,0 +1,30 @@
+// Pure multi-SKU snapshots, CSV and four-context quantity/pricing parity.
+import assert from 'node:assert/strict';
+import {initial,normalize,apply} from '../lib/operations';
+import {reportRows,reportSummary,exportStockReport} from '../lib/stock-taking-report';
+import {secondaryOrderDraft,commitSecondaryItem,newSecondaryGroup} from '../lib/secondary-order-draft';
+import {commitCompanyOrderItem,newCompanyOrderGroup,companyOrderDraft} from '../lib/company-order-draft';
+import {commitDistributorItem,blankOrderGroup,orderDraft} from '../lib/order-draft';
+const s=normalize(initial());
+const products=[{code:'TEST_A',name:'=TEST A',category:'TEST',pack:10,dealerRate:100,colors:['Blue','Red'],colorApplicabilityConfirmed:true},{code:'TEST_B',name:'TEST B',category:'TEST',pack:20,dealerRate:50,colors:['Blue'],colorApplicabilityConfirmed:true}];
+s.products=products;s.stock=[{code:'TEST_A',color:'Blue',rack:'A-01',pcs:15},{code:'TEST_A',color:'Red',rack:'A-01',pcs:5}];s.loose=[{code:'TEST_A',color:'Blue',pcs:999}];
+normalize(s);const nonCounts=()=>JSON.stringify({...s,stockTakes:undefined});const before=nonCounts();
+apply(s,{type:'stockTakeStart',mode:'sku-report',date:'2024-02-29',counter:'TEST',code:'TEST_A'});
+const t=s.stockTakes![0],frozen=structuredClone(t.rows),first=structuredClone(t.skus![0]);
+assert.equal(t.rows[0].snapshotPcs,15);assert.equal(t.rows[0].pack,10);
+assert.throws(()=>apply(s,{type:'stockTakeFinish',takeId:t.id,counter:'TEST'}));
+apply(s,{type:'stockTakeSave',takeId:t.id,code:'TEST_A',counter:'TEST',commitSku:true,lines:t.rows.map((r,i)=>({id:r.id,bdl:0,loosePcs:i===0?12:9}))});
+apply(s,{type:'stockTakeAdd',takeId:t.id,code:'TEST_B',counter:'TEST'});
+assert.equal(reportRows(t).length,2);assert.deepEqual(reportSummary(reportRows(t)),{closing:20,physical:21,shortage:3,excess:4});
+assert.throws(()=>apply(s,{type:'stockTakeAdd',takeId:t.id,code:'TEST_B',counter:'TEST'}));
+apply(s,{type:'stockTakeSave',takeId:t.id,code:'TEST_B',counter:'TEST',commitSku:true,lines:t.rows.filter(r=>r.code==='TEST_B').map(r=>({id:r.id,bdl:1,loosePcs:0}))});
+assert.equal(t.skus!.length,2);assert.equal(nonCounts(),before);
+assert.deepEqual(t.rows.slice(0,2).map(r=>[r.id,r.snapshotPcs,r.pack]),frozen.map(r=>[r.id,r.snapshotPcs,r.pack]));assert.equal(t.skus![0].capturedAt,first.capturedAt);
+const csv=exportStockReport(t);assert.ok(csv.includes('TEST_A')&&csv.includes('TEST_B')&&csv.includes('"-3"')&&csv.includes('"4"')&&csv.includes('"\'=TEST A"')&&csv.includes(first.capturedAt));
+apply(s,{type:'stockTakeFinish',takeId:t.id,counter:'TEST'});assert.equal(t.status,'Completed');assert.equal(nonCounts(),before);
+const primary={...blankOrderGroup(),code:'TEST_A',quantities:{Blue:'2',Red:'1'}};assert.equal(commitDistributorItem([],primary,products).error,'');assert.deepEqual(orderDraft([primary],products).lines,[{code:'TEST_A',color:'Blue',qty:'2'},{code:'TEST_A',color:'Red',qty:'1'}]);
+const company={...newCompanyOrderGroup(),code:'TEST_A',discount:'5',quantities:{Blue:'2'}};assert.equal(commitCompanyOrderItem([],company,products,'2',10).error,'');const cd=companyOrderDraft([company],products,'2',10);assert.equal(cd.lines[0].pcs,2);assert.equal(cd.lines[0].discount,5);assert.equal(cd.totals.totalPaise,18620);
+const secondary={...newSecondaryGroup(),code:'TEST_A',rate:'12.34',quantities:{Blue:'2',Red:'1'}};const sd=secondaryOrderDraft([secondary],products);assert.equal(sd.error,'');assert.equal(sd.total,37020);assert.equal(sd.lines[0].pack,10);assert.equal(sd.lines[0].bdl,2);
+for(const rate of ['-1','NaN','Infinity','100000000000000000000','0','1.234'])assert.ok(commitSecondaryItem([],{...secondary,rate},products).error);
+for(const qty of ['-1','NaN','Infinity','1.5','100001']){assert.ok(commitSecondaryItem([],{...secondary,quantities:{Blue:qty}},products).error);assert.ok(commitDistributorItem([],{...primary,quantities:{Blue:qty}},products).error);assert.ok(commitCompanyOrderItem([],{...company,quantities:{Blue:qty}},products,'2',10).error);}
+console.log('PASS multi-SKU frozen snapshots, added-only summary, numeric CSV variance and formula safety; primary/company/secondary parity and invalid drafts');

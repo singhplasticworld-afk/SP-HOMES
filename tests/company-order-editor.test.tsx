@@ -38,11 +38,11 @@ const largeGroups=largeProducts.map((p,i)=>({id:"id"+i,code:p.code,discount:"0",
 assert.ok(commitCompanyOrderItem(largeGroups.slice(0,100),largeGroups[100],largeProducts,"0",10).error);
 const props={products,groups:two.groups,entry:blank,onEntry:()=>{},onGroups:()=>{},orderDiscount:"2",cap:10,busy:false,notice:"",onNotice:()=>{}};
 const html=renderToStaticMarkup(createElement(CompanyOrderProducts,props));
-assert.ok(html.indexOf("Add New Product /")<html.indexOf("Order Items /"));
-assert.ok(html.indexOf("Order Items /")<html.indexOf("5 PCS"));
+assert.ok(html.indexOf("Add New Product")<html.indexOf("Order Items"));
+assert.ok(html.indexOf("Order Items")<html.indexOf("5 PCS"));
 assert.ok(html.includes("2 PCS")&&html.includes("3 PCS")&&html.includes("Item discount 5%"));
 assert.ok(html.includes('aria-label="Edit C017"')&&html.includes('aria-label="Remove R506"'));
 const edit=renderToStaticMarkup(createElement(CompanyOrderProducts,{...props,entry:edited}));
-assert.ok(edit.indexOf("Edit Product /")<edit.indexOf("Order Items /"));
-assert.ok(edit.includes("Save Changes")&&edit.includes('aria-label="C017 Blue PCS"'));
+assert.ok(edit.indexOf("Edit Product")<edit.indexOf("Order Items"));
+assert.ok(edit.includes("Save Changes")&&edit.includes('aria-label="C017 Blue quantity PCS"'));
 console.log("Salesman PCS composer: top entry, multi-colour order, discounts, pricing parity, editing, line limits, repeat order and immutable drafts verified.");

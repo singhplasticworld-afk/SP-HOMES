@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="13.082" timestamp="2026-12-27T17:16:31.692125+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_unified_workflow_regression" name="test_unified_workflow[tests/unified-workflow.test.ts]" time="0.069" /><testcase classname="backend.tests.test_unified_workflow_regression" name="test_unified_workflow[tests/unified-workflow-browser.mts]" time="12.978"><failure message="AssertionError: Approved master imports completed {&quot;rack&quot;:{&quot;id&quot;:&quot;2026-12-24-3f6d05a5101cefc2&quot;,&quot;assignments&quot;:251,&quot;items&quot;:48,&quot;rackCodes&quot;:130,&quot;addedRacks&quot;:130,&quot;addedColours&quot;:2,&quot;addedProductColours&quot;:120,&quot;changedMappings&quot;:251,&quot;unchangedMappings&quot;:0},&quot;weight&quot;:{&quot;id&quot;:&quot;2026-12-24-55b5973ab1cde8b6&quot;,&quot;items&quot;:107,&quot;changedWeights&quot;:107,&quot;unchangedWeights&quot;:0,&quot;unit&quot;:&quot;g/PCS&quot;},&quot;colour&quot;:{&quot;id&quot;:&quot;2026-12-24-f4888a27643d0af1&quot;,&quot;items&quot;:107,&quot;options&quot;:597,&quot;mixedAllowed&quot;:89,&quot;mixedDisabled&quot;:18,&quot;newGlobalColours&quot;:4,&quot;changedItem...&#10;[+122 more lines; full report in element text]">source = 'tests/unified-workflow-browser.mts'
+
+    @pytest.mark.parametrize('source', [
+        'tests/unified-workflow.test.ts',
+        'tests/stock-report-api.mts',
+        'tests/unified-workflow-browser.mts',
+        'tests/distributor-order-editor.test.tsx',
+        'tests/company-order-editor.test.tsx',
+        'tests/colour-orders.test.ts',
+        'tests/company-phase1.test.ts',
+        'tests/company-phase2.test.ts',
+        'tests/company-sales.test.ts',
+        'tests/sfa.test.ts',
+        'tests/sales-order-number.test.ts',
+        'tests/company-sales-api.mts',
+        'tests/sales-order-number-api.mts',
+    ])
+    def test_unified_workflow(source):
+        output = ROOT / 'tests' / ('.generated-' + Path(source).stem + '.mjs')
+        try:
+            build = subprocess.run([str(ROOT/'node_modules/.bin/esbuild'), source, '--bundle', '--platform=node', '--format=esm', '--packages=external', '--jsx=automatic', '--loader:.css=empty', f'--outfile={output}'], cwd=ROOT, capture_output=True, text=True)
+            assert build.returncode == 0, build.stdout+build.stderr
+            run = subprocess.run(['node',str(output)],cwd=ROOT,env=os.environ.copy(),capture_output=True,text=True,timeout=260)
+            print(run.stdout)
+&gt;           assert run.returncode == 0, run.stdout+run.stderr
+E           AssertionError: Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}
+E             PASS report preview finished stock15 loose999 excluded
+E             PASS report preview inputs read-only
+E             PASS capture pending inputs and cancel locked
+E             PASS blank counts cannot add or complete
+E             PASS colour shortage and excess immediate
+E             PASS dirty event navigation cancelled
+E             PASS browser unload cancel retains counts
+E             PASS report add pending button disabled
+E             PASS first SKU cart added entry cleared
+E             PASS pending selected SKU blocks complete and export
+E             PASS summary excludes staged SKU
+E             PASS two SKU combined summary
+E             PASS saved two SKUs survive reload
+E             PASS editing own counts restored
+E             PASS edit no duplication original snapshot retained
+E             PASS two SKU report document no overflow 320
+E             PASS two SKU report document no overflow 390
+E             PASS two SKU report document no overflow 1920
+E             PASS remove dismiss retains second SKU
+E             FAIL remove confirmation removes only second SKU
+E             KNOWN DEFECT: stockTakeRemove rejected; staged cancellation/last removal blocked. Continuing independent completion checks.
+E             PASS completed combined report read-only
+E             PASS combined CSV both SKUs timestamps numeric negatives
+E             PASS whole report flow never changes inventory orders logs
+E             PASS New report shows empty entry
+E             PASS history reopens completed two SKUs
+E             PASS legacy visible no legacy start
+E             PASS admin pending entry blocks native final submit
+E             PASS admin add clears entry and creates one cart item
+E             PASS admin duplicate SKU option disabled
+E             PASS admin own fields preserved on cart edit
+E             PASS admin cancel edit leaves saved cart unchanged
+E             PASS admin busy locks quantities cancel remove select
+E             PASS admin negative quantity non-submittable
+E             PASS admin huge quantity non-submittable no crash
+E             PASS admin edit replaces not duplicates
+E             PASS admin catalogue search finds second SKU
+E             PASS admin catalogue existing SKU enters edit
+E             PASS admin order document no overflow 320
+E             PASS admin order document no overflow 390
+E             PASS admin order document no overflow 1920
+E             PASS admin native form submits with blank new SKU
+E             PASS admin primary BDL lines unchanged
+E             PASS admin remove drops only second cart item
+E             PASS distributor pending entry blocks native final submit
+E             PASS distributor add clears entry and creates one cart item
+E             PASS distributor duplicate SKU option disabled
+E             PASS distributor own fields preserved on cart edit
+E             PASS distributor cancel edit leaves saved cart unchanged
+E             PASS distributor busy locks quantities cancel remove select
+E             PASS distributor negative quantity non-submittable
+E             PASS distributor huge quantity non-submittable no crash
+E             PASS distributor edit replaces not duplicates
+E             PASS distributor catalogue search finds second SKU
+E             PASS distributor catalogue existing SKU enters edit
+E             PASS distributor order document no overflow 320
+E             PASS distributor order document no overflow 390
+E             PASS distributor order document no overflow 1920
+E             PASS distributor native form submits with blank new SKU
+E             PASS distributor primary BDL lines unchanged
+E             PASS distributor remove drops only second cart item
+E             PASS company pending entry blocks native final submit
+E             PASS company add clears entry and creates one cart item
+E             PASS company duplicate SKU option disabled
+E             PASS company own fields preserved on cart edit
+E             PASS company cancel edit leaves saved cart unchanged
+E             PASS company busy locks quantities cancel remove select
+E             PASS company negative quantity non-submittable
+E             PASS company huge quantity non-submittable no crash
+E             PASS company discount above cap blocked
+E             PASS company edit replaces not duplicates
+E             PASS company catalogue search finds second SKU
+E             PASS company catalogue existing SKU enters edit
+E             PASS company order document no overflow 320
+E             PASS company order document no overflow 390
+E             PASS company order document no overflow 1920
+E             PASS company native form submits with blank new SKU
+E             PASS company PCS discount total parity
+E             PASS company remove drops only second cart item
+E             PASS secondary pending entry blocks native final submit
+E             PASS secondary add clears entry and creates one cart item
+E             PASS secondary duplicate SKU option disabled
+E             PASS secondary own fields preserved on cart edit
+E             PASS secondary cancel edit leaves saved cart unchanged
+E             PASS secondary busy locks quantities cancel remove select
+E             PASS secondary negative quantity non-submittable
+E             PASS secondary huge quantity non-submittable no crash
+E             PASS secondary negative custom rate blocked
+E             PASS secondary huge custom rate blocked no crash
+E             PASS secondary edit replaces not duplicates
+E             PASS secondary catalogue search finds second SKU
+E             PASS secondary catalogue existing SKU enters edit
+E             PASS secondary order document no overflow 320
+E             PASS secondary order document no overflow 390
+E             PASS secondary order document no overflow 1920
+E             PASS secondary native form submits with blank new SKU
+E             PASS secondary BDL pack retailer rate total parity
+E             PASS secondary remove drops only second cart item
+E             PASS no uncaught React/browser errors
+E             No error messages found on the page
+E             node:internal/modules/run_main:107
+E                 triggerUncaughtException(
+E                 ^
+E             
+E             AssertionError [ERR_ASSERTION]: isolated browser checks failed
+E             
+E             1 !== 0
+E             
+E                 at file:///app/tests/.generated-unified-workflow-browser.mjs:218:10
+E                 at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E               generatedMessage: false,
+E               code: 'ERR_ASSERTION',
+E               actual: 1,
+E               expected: 0,
+E               operator: 'strictEqual',
+E               diff: 'simple'
+E             }
+E             
+E             Node.js v24.19.0
+E             
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['node', '/app/tests/.generated-unified-workflow-browser.mjs'], returncode=1, stdout='Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}\nPASS report preview finished stock15 loose999 excluded\nPASS report preview inputs read-only\nPASS capture pending inputs and cancel locked\nPASS blank counts cannot add or complete\nPASS colour shortage and excess immediate\nPASS dirty event navigation cancelled\nPASS browser unload cancel retains counts\nPASS report add pending button d...ASS secondary negative quantity non-submittable\nPASS secondary huge quantity non-submittable no crash\nPASS secondary negative custom rate blocked\nPASS secondary huge custom rate blocked no crash\nPASS secondary edit replaces not duplicates\nPASS secondary catalogue search finds second SKU\nPASS secondary catalogue existing SKU enters edit\nPASS secondary order document no overflow 320\nPASS secondary order document no overflow 390\nPASS secondary order document no overflow 1920\nPASS secondary native form submits with blank new SKU\nPASS secondary BDL pack retailer rate total parity\nPASS secondary remove drops only second cart item\nPASS no uncaught React/browser errors\nNo error messages found on the page\n', stderr="node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: isolated browser checks failed\n\n1 !== 0\n\n    at file:///app/tests/.generated-unified-workflow-browser.mjs:218:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 1,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.19.0\n").returncode
+
+backend/tests/test_unified_workflow_regression.py:31: AssertionError</failure></testcase></testsuite></testsuites>
