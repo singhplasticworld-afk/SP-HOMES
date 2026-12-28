@@ -402,6 +402,12 @@ input[type=checkbox],input[type=radio]{accent-color:var(--sp-gold-deep)}
 @media(max-width:720px){.cardTable td[data-label=""]{justify-content:flex-start;text-align:left;font-weight:700}.cardTable td input,.cardTable td select{max-width:60%}.cardTable td[data-label="Remarks"] input{max-width:60%}.colourReportGroup .cardTable table{min-width:0}}
 .material-form-grid select,.material-form-grid input{width:100%;max-width:100%;min-width:0}
 .material-form-grid>label{min-width:0;overflow:hidden}
+.packing-item-editor,.packing-material-form{scroll-margin-top:145px}
+.packing-item-editor{margin:16px 0 24px;padding:16px;border:1px solid #d9d4c7;border-radius:12px;background:#faf9f5;outline:0}
+.packing-item-editor h3{font-size:20px;margin:0 0 14px}
+.materials-panel .packing-item-editor .material-form-grid input,.materials-panel .packing-item-editor .material-form-grid select,.materials-panel .packing-material-form .material-form-grid input,.materials-panel .packing-material-form .material-form-grid select{min-height:44px}
+.packing-item-editor .iconButton{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+@media(max-width:720px){.packing-item-editor{padding:12px}.packing-item-editor .distActions button{min-height:44px}}
 /* Global search */
 .globalSearch{position:relative;flex:1;max-width:460px;margin:0 16px}
 .globalSearchToggle{display:none;background:#fff;color:#5d5a50;width:40px;height:40px;place-items:center;border:1px solid var(--sp-border)}

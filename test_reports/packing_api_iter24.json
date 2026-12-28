@@ -1,0 +1,10 @@
+{
+  "results": {
+    "unauthorized packing mutation leaves state unchanged": true,
+    "actual packing phone saves and reload via real Worker D1": true,
+    "invalid stage quantity duplicates unknown product reject atomically": true,
+    "stale revision rejected without material or product changes": true,
+    "assigned material type mutation rejected and existing lines preserved": true
+  },
+  "failures": []
+}

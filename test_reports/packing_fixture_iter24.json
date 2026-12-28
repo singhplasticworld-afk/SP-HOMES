@@ -1,0 +1,160 @@
+{
+  "checks": {
+    "authenticated real state": true,
+    "zero initial materials": true,
+    "390 editor heading": true,
+    "390 editor focused": true,
+    "390 heading below sticky header": true,
+    "390 no page overflow": true,
+    "390 Add Material enabled": true,
+    "390 empty standard save disabled": true,
+    "320 editor heading": true,
+    "320 editor focused": true,
+    "320 heading below sticky header": true,
+    "320 no page overflow": true,
+    "320 Add Material enabled": true,
+    "320 empty standard save disabled": true,
+    "same item repeated edit opens": true,
+    "first material creation opens": true,
+    "return explanation names item": true,
+    "cancel returns selected item": true,
+    "material-master-save-button actual API success 18": true,
+    "material save returns same item": true,
+    "incompatible stage guidance": true,
+    "material-master-save-button actual API success 21": true,
+    "material creation preserves unsaved first line": true,
+    "packing-item-save-standard actual API success 23": true,
+    "real GET persists exact standard": true,
+    "revision advances exactly three": true,
+    "reload reopen retains both lines": true,
+    "packing-item-save-standard actual API success 27": true,
+    "different item selector resets saved lines": true,
+    "table search selection restores saved lines": true,
+    "configured item search filters other item": true,
+    "table different item discards unsaved lines": true,
+    "return loads saved not unsaved quantity": true,
+    "existing material edit read-only code": true,
+    "material-master-save-button actual API success 34": true,
+    "material edit persisted": true,
+    "other product unchanged": true,
+    "orders unchanged by packing edits": true,
+    "stock unchanged by packing edits": true,
+    "loose unchanged by packing edits": true,
+    "logs unchanged by packing edits": true,
+    "dispatch unchanged by packing edits": true,
+    "productionPlans unchanged by packing edits": true,
+    "dispatchPlans unchanged by packing edits": true,
+    "existing standard can clear": true,
+    "packing-item-save-standard actual API success 45": true,
+    "cleared standard persisted": true,
+    "cleared standard now save disabled": true,
+    "no browser runtime errors": true
+  },
+  "failures": [],
+  "page_errors": [],
+  "business_writes": 6,
+  "metrics": {
+    "390": {
+      "heading": {
+        "x": 39,
+        "y": 157.59375,
+        "width": 312,
+        "height": 48
+      },
+      "stickyBottom": 121
+    },
+    "320": {
+      "heading": {
+        "x": 39,
+        "y": 157.59375,
+        "width": 242,
+        "height": 48
+      },
+      "stickyBottom": 121
+    },
+    "material_form_touch_targets": [
+      {
+        "testID": "material-master-code",
+        "label": "Material code",
+        "width": 244,
+        "height": 44
+      },
+      {
+        "testID": "material-master-name",
+        "label": "Material name",
+        "width": 244,
+        "height": 44
+      },
+      {
+        "testID": "material-master-type",
+        "label": "Material type",
+        "width": 244,
+        "height": 44
+      },
+      {
+        "testID": "material-master-size",
+        "label": "Size / Dimensions",
+        "width": 244,
+        "height": 44
+      },
+      {
+        "testID": "material-master-spec",
+        "label": "Other specification (optional)",
+        "width": 244,
+        "height": 44
+      },
+      {
+        "testID": "material-master-supplier",
+        "label": "Supplier (optional)",
+        "width": 244,
+        "height": 44
+      },
+      {
+        "testID": "material-master-weight",
+        "label": "Weight g / PCS (optional)",
+        "width": 244,
+        "height": 44
+      },
+      {
+        "testID": "material-master-stock",
+        "label": "Available stock PCS (manual, optional)",
+        "width": 244,
+        "height": 44
+      },
+      {
+        "testID": "material-master-save-button",
+        "label": "Save Material",
+        "width": 158.046875,
+        "height": 46
+      },
+      {
+        "testID": "material-master-cancel-button",
+        "label": "Cancel",
+        "width": 93.75,
+        "height": 46
+      }
+    ],
+    "line_touch_targets": [
+      {
+        "testID": "packing-line-remove-0",
+        "width": 44,
+        "height": 44
+      },
+      {
+        "testID": "packing-line-stage-0",
+        "width": 218,
+        "height": 44
+      },
+      {
+        "testID": "packing-line-material-0",
+        "width": 218,
+        "height": 44
+      },
+      {
+        "testID": "packing-line-qty-0",
+        "width": 218,
+        "height": 44
+      }
+    ]
+  }
+}

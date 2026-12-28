@@ -1,0 +1,51 @@
+{
+  "checks": {
+    "public admin login": true,
+    "authenticated real state": true,
+    "zero initial materials": true,
+    "390 editor heading": true,
+    "390 editor focused": true,
+    "390 heading below sticky header": true,
+    "390 no page overflow": true,
+    "390 Add Material enabled": true,
+    "390 empty standard save disabled": true,
+    "320 editor heading": true,
+    "320 editor focused": true,
+    "320 heading below sticky header": true,
+    "320 no page overflow": true,
+    "320 Add Material enabled": true,
+    "320 empty standard save disabled": true,
+    "same item repeated edit opens": true,
+    "first material creation opens": true,
+    "return explanation names item": true,
+    "cancel returns selected item": true,
+    "different public selection shows correct heading": true,
+    "public business state revision unchanged": true,
+    "zero public business writes": true,
+    "no browser runtime errors": true,
+    "logout own session": true
+  },
+  "failures": [],
+  "page_errors": [],
+  "business_writes": 0,
+  "metrics": {
+    "390": {
+      "heading": {
+        "x": 39,
+        "y": 157.59375,
+        "width": 312,
+        "height": 48
+      },
+      "stickyBottom": 121
+    },
+    "320": {
+      "heading": {
+        "x": 39,
+        "y": 157.59375,
+        "width": 242,
+        "height": 48
+      },
+      "stickyBottom": 121
+    }
+  }
+}

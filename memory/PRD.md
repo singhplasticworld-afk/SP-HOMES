@@ -6,6 +6,12 @@
 ## Stack
 Next.js (vinext) web app on Cloudflare Workers + D1 (drizzle). Not Expo. Main admin UI: app/operations-client.tsx, styles: app/globals.css.
 
+## Packing Master Set / Edit repair (completed, iteration 24)
+- User reported that tapping Set / Edit in Item-wise Packing did not open a usable edit form. The item selection changed, but the inline form had no visible material rows and Add Material was disabled because the Material Master was empty; repeated taps merely scrolled to the page top.
+- Set / Edit now focuses a labelled editor for the chosen SKU, including on a repeat tap. With no master materials, Add Material opens the material-creation form and explains that saving or cancelling returns to the same selected item. New materials do not erase unsaved item lines. An empty new standard cannot be saved accidentally, but existing saved lines may be changed or cleared. All affected controls have 44px phone touch targets.
+- The existing `/api/state` material and item-standard actions, validation, permissions, revision checks and historical business records remain unchanged. Files: `app/packing-materials.tsx`, new `app/item-packing-editor.tsx`, and scoped `app/globals.css`.
+- Verified in a phone-width public preview with read-only checks and in an isolated real React/Worker/D1 fixture: independently 24/24 public checks, 49/49 editable browser checks and 5/5 material API groups. Final touch measurements at 320px are 44px or greater. Full regression 75 passed, 1 existing expected failure; build, TypeScript and focused lint pass. No live business records were saved. See `test_reports/iteration_24.json` and the retained packing fixture results.
+
 ## Production entry flexibility (completed, iteration 23)
 - Staff can record actual production without a plan, or link it to a released/completed plan and record more than the original target. The saved target and original sales orders remain unchanged. Plan-free BOM output creates an assembly record and requires available parts before production; nothing becomes ready to pack until assembly is complete.
 - Linked output above target expands the corresponding packing revision only for feasible whole BDL. Normal/on-target production preserves any manually revised packing choice; unlinked output remains available to stock-based packing. The linked planner's “Extra ready above plan” shows still-available extra PCS after actual linked packing, rather than cumulative output.
@@ -44,6 +50,7 @@ Next.js (vinext) web app on Cloudflare Workers + D1 (drizzle). Not Expo. Main ad
 - P0: None outstanding for unified sales entry, multi-SKU stock reports, product photos or discount controls.
 - P0: Connected dispatch approval, BDL-only dispatch entry, searchable selections, simplified production planning and colour-master deletion implemented and verified.
 - P0: Production-entry flexibility verified (plan optional, over-plan, packing expansion, BOM safety).
+- P0: Item-wise Packing Master Set / Edit now opens a visible editor and supports adding first material, verified with persisted saves.
 - P1: Allocate ready stock across orders by date on status page
 - P1: Address older monolithic operations-client lint issues separately without changing operational behavior.
 - P1: Confirm iOS/Android physical keyboard appearance and screen-reader announcements for searchable selections on a real device.
