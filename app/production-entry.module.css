@@ -1,0 +1,18 @@
+.form{border:1px solid var(--sp-border);border-radius:12px;padding:20px;margin:20px 0;background:var(--sp-white);min-width:0}
+.fieldset{border:0;padding:0;margin:0;min-width:0;display:flex;flex-direction:column;gap:20px}
+.tabs button{min-height:44px;min-width:44px}
+.form label{min-width:0;display:flex;flex-direction:column;gap:8px}
+.form input,.form select,.form textarea{box-sizing:border-box;width:100%;max-width:100%;min-width:0;min-height:44px;font:inherit}
+.form textarea{border:1px solid var(--sp-border);border-radius:8px;padding:12px;resize:vertical}
+.form button{min-height:44px;white-space:normal}
+.form h3{margin:0 0 12px;font-size:18px}
+.targets{min-width:0}.targets>label{max-width:260px;margin-bottom:16px}
+.colours{border:1px solid var(--sp-border);border-radius:10px;overflow:hidden}
+.colourRow{display:grid;grid-template-columns:minmax(100px,1fr) minmax(100px,1fr) minmax(100px,1fr);gap:20px;padding:16px;align-items:center;border-bottom:1px solid var(--sp-border)}
+.colourRow:last-child{border-bottom:0}.withMix{grid-template-columns:repeat(4,minmax(0,1fr))}
+.colourName{color:var(--sp-ink);overflow-wrap:anywhere}.quantity{display:flex;flex-direction:column;gap:8px;min-width:0;overflow-wrap:anywhere}.quantity>span{font-size:13px;color:var(--sp-muted)}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;background:var(--sp-selected);border:1px solid var(--sp-border);padding:16px;border-radius:10px;margin-bottom:20px}
+.summary>div{display:flex;flex-direction:column;gap:6px;min-width:0;overflow-wrap:anywhere}.summary strong{font-size:22px}.summary span,.summary small{font-size:13px;color:var(--sp-muted)}
+.requirements{display:grid;gap:10px}.requirement{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;padding:14px;border:1px solid var(--sp-border);border-radius:8px;overflow-wrap:anywhere}
+.context{min-width:0}.context>:first-child{margin:0}.actions{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:600px){.form{padding:14px}.fieldset{gap:18px}.colourRow,.withMix{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:14px}.colourName{grid-column:1/-1}.withMix>.quantity:last-child{grid-column:1/-1}.summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.summary>div:last-child{grid-column:1/-1}.actions>button{flex:1 1 120px}.requirement{flex-direction:column}.targets>label{max-width:none}}

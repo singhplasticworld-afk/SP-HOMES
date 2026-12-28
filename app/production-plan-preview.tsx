@@ -1,0 +1,8 @@
+import type {State} from "../lib/operations";
+import {componentName,planReadiness,type ProductionPlan} from "../lib/production-planning";
+import styles from "./production-entry.module.css";
+export default function ProductionPlanPreview({state,preview}:{state:State;preview:Omit<ProductionPlan,"id"|"status"|"reserved">}){
+ const single=preview.rows.reduce((n,r)=>n+r.singleBdl,0),pcs=preview.rows.reduce((n,r)=>n+r.target,0),requirements=planReadiness(state,{...preview,status:"Draft",reserved:[]});
+ return <section data-testid="production-plan-preview"><div className={styles.summary} data-testid="production-target-summary"><div><span>Single BDL</span><strong>{single.toLocaleString("en-IN")}</strong></div><div><span>Mixed BDL</span><strong>{preview.mixedBdl.toLocaleString("en-IN")}</strong></div><div><span>Total manufacture</span><strong>{pcs.toLocaleString("en-IN")} PCS</strong><small>{(single+preview.mixedBdl).toLocaleString("en-IN")} BDL</small></div></div>
+ <h3>Assembly requirements before release</h3>{requirements.length?<div className={styles.requirements}>{requirements.map((r,i)=><div className={styles.requirement} key={r.code+"|"+r.color} data-testid={`production-component-requirement-${i}`}><b>{componentName(state,r.code)} · {r.color}</b><span>{r.pcs} PCS required · {r.available} PCS available</span><strong className={r.short?"redText":""}>{r.short?`${r.short} PCS short`:"Ready"}</strong></div>)}</div>:<p className="hint" data-testid="production-no-components">No assembly components required for this SKU.</p>}</section>;
+}

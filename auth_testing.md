@@ -1,5 +1,11 @@
 # SP HOMES preview authentication regression
 
+## Production-only direct-colour review (iteration 16)
+
+Read `/app/memory/test_credentials.md` before replay. Reuse the generated ephemeral Admin/Dispatch/Production/Packing accounts inside disposable D1 only; no public account login/reset or business writes are required. `yarn build`, then `DISPATCH_BROWSER=1 /root/.venv/bin/python -m pytest backend/tests/test_dispatch_planning_regression.py -p no:cacheprovider -n0 -v -s --junitxml=test_reports/pytest/dispatch_iter16_retest.xml`. The existing Python browser script now retains Dispatch lifecycle assertions and uses direct colour inputs plus the separate shortages tab. Its results write `dispatch_planning_browser_iter16.json`; the API runner still writes its legacy iter15 filename (iteration16 copy preserved).
+
+Iteration16: all15 real Worker/D1 API groups and26 prior suites pass. Browser60/72 assertions pass; all12 failures identify the same39px Production tab touch targets (minimum44px required), not overflow, duplicate IDs or functional failures. Manual, combined/mixed-only/fixed-inner save/reload/edit, draft guards, source removal, exact totals, immutable inventory/orders/pricing, BOM preview and release gating pass. Build/typecheck/focused ESLint pass. Public testing was anonymous `/staff` load only. No application implementation files were changed by the reviewer. See `/app/test_reports/iteration_16.json` for limits and RCA. An initial test-setup BOM rejection was corrected by cancelling only this run's own disposable draft IDs before changing the assembly standard; that400 was expected business validation, not an application defect.
+
 ## Dispatch / production planning review (iteration 15)
 
 Final replay after fixes: all15 API groups and33/33 browser assertions pass; no failures, runtime errors, duplicate test IDs or measured layout overflows. Dirty View Plan dismissal retains notes. Staff approved-detail views pass320/390/1920px. Final26 original suites also pass (`test_reports/pytest/erp_final_baseline.xml`). Build/typecheck/focused12-file ESLint pass with0 findings. See `test_reports/iteration_15_final.json` and `test_reports/pytest/dispatch_retest.xml`; these supersede the initial failure summary below. Account generation remains disposable only; test_credentials.md updated accordingly.

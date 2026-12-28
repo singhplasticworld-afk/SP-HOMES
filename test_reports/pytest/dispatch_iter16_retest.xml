@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="24.411" timestamp="2026-12-28T02:41:31.933226+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_dispatch_planning_regression" name="test_dispatch_planning_routes_and_browser" time="24.377"><failure message="AssertionError: Approved master imports completed {&quot;rack&quot;:{&quot;id&quot;:&quot;2026-12-24-3f6d05a5101cefc2&quot;,&quot;assignments&quot;:251,&quot;items&quot;:48,&quot;rackCodes&quot;:130,&quot;addedRacks&quot;:130,&quot;addedColours&quot;:2,&quot;addedProductColours&quot;:120,&quot;changedMappings&quot;:251,&quot;unchangedMappings&quot;:0},&quot;weight&quot;:{&quot;id&quot;:&quot;2026-12-24-55b5973ab1cde8b6&quot;,&quot;items&quot;:107,&quot;changedWeights&quot;:107,&quot;unchangedWeights&quot;:0,&quot;unit&quot;:&quot;g/PCS&quot;},&quot;colour&quot;:{&quot;id&quot;:&quot;2026-12-24-f4888a27643d0af1&quot;,&quot;items&quot;:107,&quot;options&quot;:597,&quot;mixedAllowed&quot;:89,&quot;mixedDisabled&quot;:18,&quot;newGlobalColours&quot;:4,&quot;changedItem...&#10;[+117 more lines; full report in element text]">def test_dispatch_planning_routes_and_browser():
+        output = ROOT / 'tests/.generated-dispatch-planning-api.mjs'
+        try:
+            build = subprocess.run([str(ROOT/'node_modules/.bin/esbuild'), 'tests/dispatch-planning-api.mts', '--bundle', '--platform=node', '--format=esm', '--packages=external', f'--outfile={output}'], cwd=ROOT, capture_output=True, text=True)
+            assert build.returncode == 0, build.stdout + build.stderr
+            run = subprocess.run(['node', str(output)], cwd=ROOT, env=os.environ.copy(), capture_output=True, text=True, timeout=260)
+            print(run.stdout)
+&gt;           assert run.returncode == 0, run.stdout + run.stderr
+E           AssertionError: Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}
+E             PASS department create login logout disable and old-session invalidation
+E             PASS real permission matrix denies forbidden actions and forged identities
+E             PASS staff projections exclude financial dispatch and manufacturing secrets
+E             PASS draft save reload immutable order inventory active uniqueness and audit snapshots
+E             PASS invalid dispatch fields and quantities reject atomically
+E             PASS reject requires reason then edit resubmit approval; edits reset Submitted and Approved
+E             PASS CAS revision and plan version leave whole state unchanged
+E             PASS actual dispatch stored lines atomic racks matching fulfilment extras unchanged finance idempotence
+E             PASS substitution colour never fulfils original demand; partial allows subsequent linked plan
+E             PASS insufficient specific rack future date and changed order block atomically
+E             PASS pack rack changes detected and cancelled plan locked with unchanged inventory
+E             PASS production demand aggregate approved extras only safe sources mixed review and real staff suggestions
+E             PASS demand subtracts finished loose and unassembled target without double-counting output
+E             PASS linked shortage saves refs blocks covered stale targets edit and explicit manual switch
+E             PASS draft rejected and stale-approved extras excluded from production suggestions
+E             PASS actual order detail opens linked initial remaining lines
+E             PASS dispatch unsaved navigation dismiss preserves edits
+E             PASS dispatch editor 320 no overflow/duplicate IDs/short targets
+E             PASS dispatch editor 390 no overflow/duplicate IDs/short targets
+E             PASS dispatch editor 1920 no overflow/duplicate IDs/short targets
+E             PASS actual edited draft saved immutable order and stock
+E             PASS dispatch reload keeps reference notes source
+E             PASS admin reject disabled without reason
+E             PASS actual UI reject edit resubmit approve lifecycle
+E             PASS Dispatch login defaults planner and only stock/dispatch navigation
+E             PASS Dispatch staff has confirm but no admin decision
+E             PASS staff approved detail 320 no overflow/duplicate IDs/short targets
+E             PASS staff approved detail 390 no overflow/duplicate IDs/short targets
+E             PASS staff approved detail 1920 no overflow/duplicate IDs/short targets
+E             PASS staff actual confirm stored proper partial fulfilment and colour extras
+E             PASS audit includes approval and authenticated staff confirmation
+E             PASS staff share correct delivery ref truck and no internal notes
+E             PASS staff share never contains NaN/undefined financial placeholders
+E             PASS staff UI logout revokes own session
+E             PASS Department Logins option includes Dispatch account
+E             PASS original Connected work shows dispatched plan
+E             PASS Production defaults saved Plans with shortages separated
+E             FAIL production shortages 320 no overflow/duplicate IDs/short targets
+E             FAIL production shortages 390 no overflow/duplicate IDs/short targets
+E             FAIL production shortages 1920 no overflow/duplicate IDs/short targets
+E             PASS shortage UI preloads BDL targets and safe source reference
+E             PASS shortage switches to Plans and disables mixed targets
+E             PASS production direct colour fields and visible stock context
+E             PASS direct colour quantities update PCS preview
+E             PASS clear colour back to zero updates target
+E             FAIL production draft 320 no overflow/duplicate IDs/short targets
+E             FAIL production draft 390 no overflow/duplicate IDs/short targets
+E             FAIL production draft 1920 no overflow/duplicate IDs/short targets
+E             PASS actual production save source refs notes no duplicate shortage
+E             PASS saved production edit retains source refs and notes
+E             PASS production unsaved shell navigation dismiss retains draft
+E             PASS production View Plan guards dirty draft
+E             PASS production-tab-sales-order-shortages dismissal preserves unsaved inputs
+E             PASS production-draft-cancel dismissal preserves unsaved inputs
+E             PASS production-draft-cancel-bottom dismissal preserves unsaved inputs
+E             PASS explicit manual switch enables mixed and removes draft source UI
+E             PASS manual switch persists source removal on existing plan
+E             PASS production reload keeps existing saved record without source refs
+E             PASS new manual plan shows all individual colours and requires positive target
+E             PASS stock history and machine context displayed without expansion
+E             PASS invalid single quantity -1 rejected before save
+E             PASS invalid single quantity 1.5 rejected before save
+E             PASS invalid single quantity 1000001 rejected before save
+E             PASS SKU change dismissal preserves targets and SKU
+E             PASS confirmed SKU change clears targets and applicability
+E             PASS manual draft exact PCS zero omitted and no inventory orders pricing mutation
+E             PASS mixed recipe needs at least two colours
+E             PASS mixed recipe must sum exactly pack
+E             PASS mixed-only target preview allows zero single BDL
+E             PASS combined single and mixed totals accurate
+E             PASS combined single and mixed save persists exact breakup
+E             PASS mixed-only edit save accepts all singles zero
+E             PASS mixed-only reload edit retains recipe without requiring singles
+E             FAIL production mixed-only editor 320 no overflow/duplicate IDs/short targets
+E             FAIL production mixed-only editor 390 no overflow/duplicate IDs/short targets
+E             FAIL production mixed-only editor 1920 no overflow/duplicate IDs/short targets
+E             PASS fixed inner recipe read-only and scaled per BDL
+E             PASS component shortage preview and mapped machine visible while draft save enabled
+E             FAIL fixed recipe requirements and context 320 no overflow/duplicate IDs/short targets
+E             FAIL fixed recipe requirements and context 390 no overflow/duplicate IDs/short targets
+E             FAIL fixed recipe requirements and context 1920 no overflow/duplicate IDs/short targets
+E             PASS fixed mixed-only draft saved actual BOM mapping without business mutation
+E             PASS component shortage blocks release not draft save
+E             PASS fixed mixed-only saved edit stays valid
+E             PASS fixed mixed-only reload preserves recipe mapping requirements
+E             PASS confirmed tab switch discards draft and changes view
+E             PASS no uncaught runtime errors
+E             No error messages found on the page
+E             FAIL actual operations staff browser integrated Worker D1: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             1 !== 0
+E             
+E             node:internal/modules/run_main:107
+E                 triggerUncaughtException(
+E                 ^
+E             
+E             AssertionError [ERR_ASSERTION]: actual operations staff browser integrated Worker D1: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             1 !== 0
+E             
+E             
+E             1 !== 0
+E             
+E                 at file:///app/tests/.generated-dispatch-planning-api.mjs:547:10
+E                 at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E               generatedMessage: false,
+E               code: 'ERR_ASSERTION',
+E               actual: 1,
+E               expected: 0,
+E               operator: 'strictEqual',
+E               diff: 'simple'
+E             }
+E             
+E             Node.js v24.19.0
+E             
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['node', '/app/tests/.generated-dispatch-planning-api.mjs'], returncode=1, stdout='Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}\nPASS department create login logout disable and old-session invalidation\nPASS real permission matrix denies forbidden actions and forged identities\nPASS staff projections exclude financial dispatch and manufacturing secrets\nPASS draft save reload immutable order inventory active uniqueness and audit snapshots\nPASS invalid dispatch fields...argets\nFAIL fixed recipe requirements and context 1920 no overflow/duplicate IDs/short targets\nPASS fixed mixed-only draft saved actual BOM mapping without business mutation\nPASS component shortage blocks release not draft save\nPASS fixed mixed-only saved edit stays valid\nPASS fixed mixed-only reload preserves recipe mapping requirements\nPASS confirmed tab switch discards draft and changes view\nPASS no uncaught runtime errors\nNo error messages found on the page\nFAIL actual operations staff browser integrated Worker D1: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n', stderr="node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: actual operations staff browser integrated Worker D1: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n\n1 !== 0\n\n    at file:///app/tests/.generated-dispatch-planning-api.mjs:547:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 1,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.19.0\n").returncode
+
+backend/tests/test_dispatch_planning_regression.py:15: AssertionError</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,60 @@
+{
+  "summary": "Production-only review completed with tests-only changes. All 26 prior regression suites and 15 real Worker/disposable-D1 API groups pass. Actual Operations/Staff browser assertions: 60/72 pass; 12 layout failures represent one remaining defect: Production tabs are 39px tall rather than the requested minimum 44px. All executed functional flows pass. Build, TypeScript and focused four-file ESLint pass. No public business writes or application implementation changes.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Production Planning / Plans and Sales-order shortages", "issues": ["All five Production tab buttons measure 39px height at 320, 390 and 1920px, below the 44px touch-target requirement. Affects production-tab-plans, production-tab-sales-order-shortages, production-tab-component-stock, production-tab-component-master and production-tab-assembly-bom. Reproduced in shortages, linked draft, mixed-only editor and fixed-recipe editor; no document overflow or duplicate testIDs in these measurements."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/tests/e2e_dispatch_planning_iter15.py",
+    "/app/tests/dispatch-planning-api.mts",
+    "/app/backend/tests/test_dispatch_planning_regression.py",
+    "/app/test_reports/dispatch_planning_browser_iter16.json",
+    "/app/test_reports/dispatch_planning_api_iter16.json",
+    "/app/test_reports/pytest/dispatch_iter16_retest.xml",
+    "/app/test_reports/pytest/dispatch_iter16_retest.log",
+    "/app/test_reports/pytest/baseline_iter16.xml",
+    "/app/test_reports/pytest/unified_iter16.xml",
+    "/app/test_reports/production_default_plans_iter16.jpg",
+    "/app/test_reports/production_saved_plans_iter16.jpg",
+    "/app/test_reports/production_direct_mixed_editor_iter16.jpg",
+    "/app/test_reports/production_fixed_editor_320_iter16.jpg",
+    "/app/test_reports/production_fixed_editor_390_iter16.jpg",
+    "/app/test_reports/production_fixed_editor_1920_iter16.jpg",
+    "/app/test_reports/build_iter16.log",
+    "/app/test_reports/typecheck_iter16.log",
+    "/app/test_reports/lint_production_iter16.log"
+  ],
+  "action_items": [
+    "MEDIUM: Apply a Production-scoped minimum44px height to its tab buttons without changing Dispatch or global shared styles. Keep the failing layout assertions and replay the real Worker/D1 browser suite after fixing.",
+    "Optional coverage expansion: actual Review mixed packing button navigation; Production-staff-specific full browser workflow; simultaneous competing writes beyond stale revision/version checks. Existing actual API groups verify packing classification, role permissions, sources and stale-target revalidation. No claim of these additional browser flows passing is made."
+  ],
+  "critical_code_review_comments": [
+    "RCA: production-planning.tsx renders tabs outside the new draft CSS module. globals.css .tabs button supplies padding/font size but no min-height; production-entry.module.css only sizes .form button, while erp-planning.css .erp-planning/.erp-card rules do not match the parent section.panel. Measured tab heights are39px. Scope any fix to Production rather than Dispatch/shared styles.",
+    "Dispatch application files, lib/operations.ts, other lib/backend/auth API code, memory/test_credentials.md and protected configuration have no diff from the task baseline. Only the two approved existing Production application files have modifications; the three new Production files are present. Reviewer modified tests/documentation/reports only.",
+    "Updated UI-specific test steps preserve old substantive Dispatch assertions: original linked order, quantity/unit/colour editing, unsaved navigation, save/reload, reject/edit/resubmit/approve, separate authenticated Dispatch staff confirmation, exact partial fulfilment/extras/rack stock changes, immutable order financial fields, audit identity, share privacy and logout. API groups also cover approval reset, permissions, stale versions/revisions, rack failures and idempotence.",
+    "Executed Production coverage: default Plans without shortage cards; separate real shortages tab; shortage-to-Plans targets and refs; direct all-colour fields; zero omission; positive requirement; decimal/negative/oversized singles rejection; visible stock/history and machine context; cancel/tab/SKU/View Plan guard dismissal; confirmed SKU/tab discard; source-linked mixed disabled; manual switch removes saved source links; manual, combined and mixed-only save/reload/edit; exact per-colour PCS and summary totals; manual recipe sum and two-colour validation; fixed inner recipe read-only per-inner/per-BDL scaling; real mapped machine/BOM requirements; shortage allows draft save but disables release; draft saves preserve orders, stock, loose inventory, product/pricing and dispatch snapshots.",
+    "All26 requested prior suites pass, including operations.test.ts manufacturing/mould mappings, BOM reservation/release/assembly/completion/cancellation, fixed-inner and packing revisions. Existing order wrapper capture-only callback tests remain MOCKED/CAPTURE-ONLY as in the baseline; actual full-page order/Worker persistence regression also passes. New Production/Dispatch APIs and save callbacks are not mocked.",
+    "Browser suite exits1 solely for12 repeated sizing assertions of one defect, not failed APIs or runtime errors. First run stopped fixed-BOM setup with expected400 because own draft plans were active; corrected fixture sequence cancels only its own two created IDs before changing that fixture's BOM. Complete second run reaches all fixed-recipe checks. No flaky application failures observed.",
+    "Public preview testing was anonymous /staff loading at390px with no horizontal overflow; it did not log in or exercise production saves against public data. Actual save/reload/edit assertions run against real built Worker routes in disposable D1 behind an ephemeral fixture host, not the public database. This is a Vinext/Vite React + Cloudflare Worker/D1 app, not Expo/FastAPI. Native-device behavior and colour-contrast ratios were not independently tested.",
+    "The production_requirements_iter16.jpg screenshot caught the responsive sidebar's transition immediately after desktop-to-phone resizing; use production_fixed_editor_320/390/1920_iter16.jpg for settled meaningful editor evidence. That transient screenshot is not reported as an application defect."
+  ],
+  "updated_files": [
+    "/app/tests/e2e_dispatch_planning_iter15.py",
+    "/app/auth_testing.md",
+    "/app/test_reports/iteration_16.json",
+    "/app/test_reports/dispatch_planning_api_iter16.json",
+    "/app/test_reports/dispatch_planning_browser_iter16.json"
+  ],
+  "success_rate": {"backend": "100%:15/15 real API groups and26/26 prior regression suites", "frontend": "83.3%:60/72 actual browser assertions;12 failures map to one39px-tab sizing defect. All executed functional assertions pass."},
+  "seed_data_creation": "Only generated-password TEST accounts/products/orders/plans/components/machine/mould/mapping records inside disposable in-memory D1. Credentials never printed; fixtures destroyed in finally. Cancelled only this run's own two draft IDs to set up its BOM case. No public login, account/credential changes, business writes, seed/reset scripts, or deletion of existing business records.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Read auth_testing.md and memory/test_credentials.md. Rebuild before Worker tests. Set DISPATCH_BROWSER=1 for full Operations/Staff browser; omit it for15 API groups only. Retain intentional direct-colour/shortage-tab selector updates and all assertions. Latest complete artifacts are dispatch_iter16_retest.xml/log and dispatch_planning_browser_iter16.json. The copied dispatch_planning_api_iter16.json includes15 passing API groups plus one failing integrated-browser group due to tab sizing. Baseline runs are split12+14 suites. Do not mutate public records. App fixes belong to main agent.",
+  "rca_of_issue": "At Production Planning, inspect any [data-testid^=production-tab-] button bounding box: height39 at320/390/1920. Tabs sit outside .form and do not inherit new44px rules. Add a Production-only scoped rule and rerun layout assertions. There are no reproduced backend500s, save/reload integration failures, draft-loss defects or Dispatch regressions in the executed scope.",
+  "flaky_tests": []
+}
