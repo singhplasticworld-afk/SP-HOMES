@@ -1,17 +1,19 @@
 "use client";
-import {useState} from "react";
-import {Plus,Trash2} from "lucide-react";
+import {useEffect,useRef} from "react";
+import {Trash2} from "lucide-react";
 import type {Entry,State} from "../lib/operations";
 import {groupOrders} from "../lib/order-groups";
 import {colourSwatch} from "../lib/colour-preview";
 import {productPhoto} from "../lib/product-photo-source";
 import {dispatchDraftPayload} from "../lib/dispatch-editor";
+import DispatchAddProduct from "./dispatch-add-product";
 import styles from "./dispatch-entry.module.css";
 const n=(value:number)=>value.toLocaleString("en-IN");
 export default function DispatchPlanEditor({state,draft,setDraft,busy,onSave,onClose}:{state:State;draft:Entry;setDraft:(d:Entry)=>void;busy:boolean;onSave:(lines:Entry[])=>void;onClose:()=>void}){
- const [newCode,setNewCode]=useState("");
+ const scrollToAdded=useRef<number|null>(null);
  const group=groupOrders(state.orders,state.stock).find(g=>g.key===draft.orderKey),codes=[...new Set<string>((draft.lines||[]).map((l:Entry)=>String(l.code)))],products=state.products.filter(p=>!codes.includes(p.code));
  const result=dispatchDraftPayload(state,draft),patch=(k:string,value:unknown)=>setDraft({...draft,[k]:value});
+ useEffect(()=>{if(scrollToAdded.current===null)return;document.querySelector(`[data-testid="dispatch-product-title-${scrollToAdded.current}"]`)?.scrollIntoView({behavior:"auto",block:"start"});scrollToAdded.current=null;},[draft.lines]);
  const change=(code:string,color:string,qty:string)=>{const lines:Entry[]=draft.lines||[],index=lines.findIndex(l=>l.code===code&&l.color===color);if(index>=0){patch("lines",lines.map((l,i)=>i===index?{...l,qty}:l));return;}
   if(!qty||qty==="0")return;const placeholder=lines.findIndex(l=>l.code===code&&!l.color);const item={key:crypto.randomUUID(),code,color,qty,unit:"BDL",rack:""};patch("lines",placeholder>=0?lines.map((l,i)=>i===placeholder?item:l):[...lines,item]);};
  const rack=(code:string,color:string,value:string)=>patch("lines",draft.lines.map((l:Entry)=>l.code===code&&l.color===color?{...l,rack:value}:l));
@@ -27,7 +29,7 @@ export default function DispatchPlanEditor({state,draft,setDraft,busy,onSave,onC
     {retired&&<p className={styles.warning} data-testid={`dispatch-retired-${index}-${j}`}>No longer offered. Enter 0 to remove this colour before saving.</p>}
     {pcs>0&&<>{(pcs>pending||pcs>stock)&&<p className={styles.warning} data-testid={`dispatch-shortage-${index}-${j}`}>{pcs>pending?`${n(pcs-pending)} PCS additional/substitute · `:""}{pcs>stock?`${n(pcs-stock)} PCS short in stock`:""}</p>}<details className={styles.rack} data-testid={`dispatch-rack-options-${index}-${j}`}><summary data-testid={`dispatch-rack-toggle-${index}-${j}`}>Rack: {row?.rack||"Automatic across racks"}</summary><label>Pick from rack<select data-testid={`dispatch-line-rack-${index}-${j}`} value={row?.rack||""} onChange={e=>rack(code,color,e.target.value)}><option value="">Automatically across racks</option>{state.racks.map(r=><option key={r}>{r}</option>)}</select></label></details></>}
    </div>})}</div><div className="distAddedTotal" data-testid={`dispatch-product-total-${index}`}><b>{n(total)} BDL · {n(total*p.pack)} PCS planned</b></div></div></article>})}</div>
- <div className={styles.add}><label>Add another product<select data-testid="dispatch-add-product-sku" value={newCode} onChange={e=>setNewCode(e.target.value)}><option value="">Choose product code</option>{products.map(p=><option key={p.code} value={p.code}>{p.code} · {p.name}</option>)}</select></label><button type="button" className="secondary" data-testid="dispatch-add-product" disabled={!newCode||draft.lines.length>=100} onClick={()=>{patch("lines",[...draft.lines,{key:crypto.randomUUID(),code:newCode,color:"",qty:"",unit:"BDL",rack:""}]);setNewCode("");}}><Plus size={17}/> Add product</button></div>
+ <DispatchAddProduct products={products} included={state.products.filter(p=>codes.includes(p.code))} busy={busy} onAdd={code=>{if(codes.includes(code))return;scrollToAdded.current=codes.length;patch("lines",[...draft.lines,{key:crypto.randomUUID(),code,color:"",qty:"",unit:"BDL",rack:""}]);}}/>
  <div className="erp-field-pair"><label>Planned date<input data-testid="dispatch-plan-date" disabled={busy} required type="date" value={draft.date} onChange={e=>patch("date",e.target.value)}/></label><label>Vehicle (optional)<input data-testid="dispatch-plan-vehicle" disabled={busy} maxLength={100} value={draft.vehicle} onChange={e=>patch("vehicle",e.target.value)}/></label></div>
  <label>Delivery reference (optional)<input data-testid="dispatch-plan-delivery-note" disabled={busy} value={draft.deliveryNote} maxLength={100} onChange={e=>patch("deliveryNote",e.target.value)}/></label>
  <label>Dispatch notes (internal)<textarea data-testid="dispatch-plan-notes" maxLength={2000} rows={3} value={draft.notes} onChange={e=>patch("notes",e.target.value)} placeholder="Changes, delivery instructions or reasons for substitutions"/></label>

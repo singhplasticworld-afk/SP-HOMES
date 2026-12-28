@@ -1,0 +1,193 @@
+{
+  "checks": {
+    "linked order preloads grouped products and BDL quantities": true,
+    "no search SKU or PCS unit in dispatch editor": true,
+    "fractional BDL cannot be saved": true,
+    "one-tap search adds optional SKU without native picker": true,
+    "dispatch unsaved navigation dismiss preserves edits": true,
+    "dispatch editor 320 no overflow/duplicate IDs/short targets": true,
+    "dispatch editor 390 no overflow/duplicate IDs/short targets": true,
+    "dispatch editor 1920 no overflow/duplicate IDs/short targets": true,
+    "actual BDL draft saved immutable order and stock": true,
+    "dispatch reload keeps reference notes source": true,
+    "admin reject disabled without reason": true,
+    "actual UI reject edit resubmit approve lifecycle": true,
+    "Dispatch login defaults planner and only stock/dispatch navigation": true,
+    "Dispatch staff has confirm but no admin decision": true,
+    "staff approved detail 320 no overflow/duplicate IDs/short targets": true,
+    "staff approved detail 390 no overflow/duplicate IDs/short targets": true,
+    "staff approved detail 1920 no overflow/duplicate IDs/short targets": true,
+    "staff actual confirm stored proper BDL fulfilment and colour extras": true,
+    "audit includes approval and authenticated staff confirmation": true,
+    "staff share correct delivery ref truck and no internal notes": true,
+    "staff share never contains NaN/undefined financial placeholders": true,
+    "staff UI logout revokes own session": true,
+    "Department Logins option includes Dispatch account": true,
+    "original Connected work shows dispatched plan": true,
+    "Production defaults saved Plans with shortages separated": true,
+    "production shortages 320 no overflow/duplicate IDs/short targets": true,
+    "production shortages 390 no overflow/duplicate IDs/short targets": true,
+    "production shortages 1920 no overflow/duplicate IDs/short targets": true,
+    "shortage UI preloads BDL targets and safe source reference": true,
+    "shortage switches to Plans and disables mixed targets": true,
+    "production direct colour fields and visible stock context": true,
+    "direct colour quantities update PCS preview": true,
+    "clear colour back to zero updates target": true,
+    "production draft 320 no overflow/duplicate IDs/short targets": true,
+    "production draft 390 no overflow/duplicate IDs/short targets": true,
+    "production draft 1920 no overflow/duplicate IDs/short targets": true,
+    "actual production save source refs notes no duplicate shortage": true,
+    "saved production edit retains source refs and notes": true,
+    "production unsaved shell navigation dismiss retains draft": true,
+    "production View Plan guards dirty draft": true,
+    "production-tab-sales-order-shortages dismissal preserves unsaved inputs": true,
+    "production-draft-cancel dismissal preserves unsaved inputs": true,
+    "production-draft-cancel-bottom dismissal preserves unsaved inputs": true,
+    "explicit manual switch enables mixed and removes draft source UI": true,
+    "manual switch persists source removal on existing plan": true,
+    "production reload keeps existing saved record without source refs": true,
+    "typed product code selects production SKU": true,
+    "new manual plan shows all individual colours and requires positive target": true,
+    "stock history and machine context displayed without expansion": true,
+    "invalid single quantity -1 rejected before save": true,
+    "invalid single quantity 1.5 rejected before save": true,
+    "invalid single quantity 1000001 rejected before save": true,
+    "SKU change dismissal preserves targets and SKU": true,
+    "confirmed SKU change clears targets and applicability": true,
+    "search-selected product saved in real production plan without business mutation": true,
+    "mixed recipe needs at least two colours": true,
+    "mixed recipe must sum exactly pack": true,
+    "mixed-only target preview allows zero single BDL": true,
+    "combined single and mixed totals accurate": true,
+    "combined single and mixed save persists exact breakup": true,
+    "mixed-only edit save accepts all singles zero": true,
+    "mixed-only reload edit retains recipe without requiring singles": true,
+    "production mixed-only editor 320 no overflow/duplicate IDs/short targets": true,
+    "production mixed-only editor 390 no overflow/duplicate IDs/short targets": true,
+    "production mixed-only editor 1920 no overflow/duplicate IDs/short targets": true,
+    "fixed inner recipe read-only and scaled per BDL": true,
+    "component shortage preview and mapped machine visible while draft save enabled": true,
+    "fixed recipe requirements and context 320 no overflow/duplicate IDs/short targets": true,
+    "fixed recipe requirements and context 390 no overflow/duplicate IDs/short targets": true,
+    "fixed recipe requirements and context 1920 no overflow/duplicate IDs/short targets": true,
+    "fixed mixed-only draft saved actual BOM mapping without business mutation": true,
+    "component shortage blocks release not draft save": true,
+    "fixed mixed-only saved edit stays valid": true,
+    "fixed mixed-only reload preserves recipe mapping requirements": true,
+    "confirmed tab switch discards draft and changes view": true,
+    "no uncaught runtime errors": true
+  },
+  "failures": [],
+  "page_errors": [],
+  "layouts": [
+    {
+      "label": "dispatch editor 320",
+      "overflow": false,
+      "duplicates": [],
+      "small": []
+    },
+    {
+      "label": "dispatch editor 390",
+      "overflow": false,
+      "duplicates": [],
+      "small": []
+    },
+    {
+      "label": "dispatch editor 1920",
+      "overflow": false,
+      "duplicates": [],
+      "small": []
+    },
+    {
+      "label": "staff approved detail 320",
+      "overflow": false,
+      "duplicates": [],
+      "small": []
+    },
+    {
+      "label": "staff approved detail 390",
+      "overflow": false,
+      "duplicates": [],
+      "small": []
+    },
+    {
+      "label": "staff approved detail 1920",
+      "overflow": false,
+      "duplicates": [],
+      "small": []
+    },
+    {
+      "label": "production shortages 320",
+      "overflow": false,
+      "duplicates": [],
+      "small": []
+    },
+    {
+      "label": "production shortages 390",
+      "overflow": false,
+      "duplicates": [],
+      "small": []
+    },
+    {
+      "label": "production shortages 1920",
+      "overflow": false,
+      "duplicates": [],
+      "small": []
+    },
+    {
+      "label": "production draft 320",
+      "overflow": false,
+      "duplicates": [],
+      "small": []
+    },
+    {
+      "label": "production draft 390",
+      "overflow": false,
+      "duplicates": [],
+      "small": []
+    },
+    {
+      "label": "production draft 1920",
+      "overflow": false,
+      "duplicates": [],
+      "small": []
+    },
+    {
+      "label": "production mixed-only editor 320",
+      "overflow": false,
+      "duplicates": [],
+      "small": []
+    },
+    {
+      "label": "production mixed-only editor 390",
+      "overflow": false,
+      "duplicates": [],
+      "small": []
+    },
+    {
+      "label": "production mixed-only editor 1920",
+      "overflow": false,
+      "duplicates": [],
+      "small": []
+    },
+    {
+      "label": "fixed recipe requirements and context 320",
+      "overflow": false,
+      "duplicates": [],
+      "small": []
+    },
+    {
+      "label": "fixed recipe requirements and context 390",
+      "overflow": false,
+      "duplicates": [],
+      "small": []
+    },
+    {
+      "label": "fixed recipe requirements and context 1920",
+      "overflow": false,
+      "duplicates": [],
+      "small": []
+    }
+  ],
+  "scope": "Actual operations/staff components and real Worker/D1. Disposable accounts and TEST records only. No mocked API/save callbacks."
+}

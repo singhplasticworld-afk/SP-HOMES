@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="32.946" timestamp="2026-12-28T10:13:29.685399+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_dispatch_touch_review" name="test_dispatch_touch_and_long_draft" time="32.912"><failure message="AssertionError: Approved master imports completed {&quot;rack&quot;:{&quot;id&quot;:&quot;2026-12-24-3f6d05a5101cefc2&quot;,&quot;assignments&quot;:251,&quot;items&quot;:48,&quot;rackCodes&quot;:130,&quot;addedRacks&quot;:130,&quot;addedColours&quot;:2,&quot;addedProductColours&quot;:120,&quot;changedMappings&quot;:251,&quot;unchangedMappings&quot;:0},&quot;weight&quot;:{&quot;id&quot;:&quot;2026-12-24-55b5973ab1cde8b6&quot;,&quot;items&quot;:107,&quot;changedWeights&quot;:107,&quot;unchangedWeights&quot;:0,&quot;unit&quot;:&quot;g/PCS&quot;},&quot;colour&quot;:{&quot;id&quot;:&quot;2026-12-24-f4888a27643d0af1&quot;,&quot;items&quot;:107,&quot;options&quot;:597,&quot;mixedAllowed&quot;:89,&quot;mixedDisabled&quot;:18,&quot;newGlobalColours&quot;:4,&quot;changedItem...&#10;[+96 more lines; full report in element text]">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0xfdbf2d124790&gt;
+
+    def test_dispatch_touch_and_long_draft(monkeypatch):
+        monkeypatch.setenv('DISPATCH_BROWSER','1')
+        monkeypatch.setenv('DISPATCH_TOUCH_REVIEW','1')
+&gt;       run_fixture()
+
+backend/tests/test_dispatch_touch_review.py:7: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def test_dispatch_planning_routes_and_browser():
+        output = ROOT / 'tests/.generated-dispatch-planning-api.mjs'
+        try:
+            build = subprocess.run([str(ROOT/'node_modules/.bin/esbuild'), 'tests/dispatch-planning-api.mts', '--bundle', '--platform=node', '--format=esm', '--packages=external', f'--outfile={output}'], cwd=ROOT, capture_output=True, text=True)
+            assert build.returncode == 0, build.stdout + build.stderr
+            run = subprocess.run(['node', str(output)], cwd=ROOT, env=os.environ.copy(), capture_output=True, text=True, timeout=260)
+            print(run.stdout)
+&gt;           assert run.returncode == 0, run.stdout + run.stderr
+E           AssertionError: Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}
+E             PASS department create login logout disable and old-session invalidation
+E             PASS real permission matrix denies forbidden actions and forged identities
+E             PASS staff projections exclude financial dispatch and manufacturing secrets
+E             PASS draft save reload immutable order inventory active uniqueness and audit snapshots
+E             PASS invalid dispatch fields and quantities reject atomically
+E             PASS saved legacy partial PCS plan requires whole-BDL edit before approval and execution
+E             PASS reject requires reason then edit resubmit approval; edits reset Submitted and Approved
+E             PASS CAS revision and plan version leave whole state unchanged
+E             PASS actual dispatch stored lines atomic racks matching fulfilment extras unchanged finance idempotence
+E             PASS substitution colour never fulfils original demand; partial allows subsequent linked plan
+E             PASS insufficient specific rack future date and changed order block atomically
+E             PASS pack rack changes detected and cancelled plan locked with unchanged inventory
+E             PASS production demand aggregate approved extras only safe sources mixed review and real staff suggestions
+E             PASS demand subtracts finished loose and unassembled target without double-counting output
+E             PASS linked shortage saves refs blocks covered stale targets edit and explicit manual switch
+E             PASS draft rejected and stale-approved extras excluded from production suggestions
+E             PASS long order has at least 100 editable rows
+E             PASS zero placeholder draft still permits positive rows
+E             PASS touch emulation active
+E             PASS 390x844 code result above input and tappable
+E             PASS 390x844 code whole result list in viewport
+E             PASS 390x844 one tap adds exactly one card
+E             PASS 390x844 added card scrolled into view
+E             PASS 390x844 colour BDL editable
+E             PASS 390x844 included code explains duplicate
+E             FAIL 390x844 included name explains duplicate
+E             PASS 390x844 middle name finds removed product
+E             PASS 390x844 remove and readd no duplication
+E             PASS 320x667 code result above input and tappable
+E             PASS 320x667 code whole result list in viewport
+E             PASS 320x667 one tap adds exactly one card
+E             PASS 320x667 added card scrolled into view
+E             PASS 320x667 colour BDL editable
+E             PASS 320x667 included code explains duplicate
+E             FAIL 320x667 included name explains duplicate
+E             PASS 320x667 middle name finds removed product
+E             PASS 320x667 remove and readd no duplication
+E             PASS 390x420 code result above input and tappable
+E             PASS 390x420 code whole result list in viewport
+E             PASS 390x420 one tap adds exactly one card
+E             PASS 390x420 added card scrolled into view
+E             PASS 390x420 colour BDL editable
+E             PASS 390x420 included code explains duplicate
+E             FAIL 390x420 included name explains duplicate
+E             PASS 390x420 middle name finds removed product
+E             PASS 390x420 remove and readd no duplication
+E             PASS 320x360 code result above input and tappable
+E             PASS 320x360 code whole result list in viewport
+E             PASS 320x360 one tap adds exactly one card
+E             PASS 320x360 added card scrolled into view
+E             PASS 320x360 colour BDL editable
+E             PASS 320x360 included code explains duplicate
+E             FAIL 320x360 included name explains duplicate
+E             PASS 320x360 middle name finds removed product
+E             PASS 320x360 remove and readd no duplication
+E             PASS no-match state
+E             PASS empty query browse available
+E             PASS browse result above input and tappable
+E             PASS browse whole result list in viewport
+E             PASS other SKU can be added
+E             PASS 101 positive lines blocked
+E             PASS actual Worker save succeeds
+E             PASS positive lines only persisted linked draft
+E             PASS source order and inventory exactly unchanged
+E             PASS approval remains required
+E             PASS no console or page errors
+E             No error messages found on the page
+E             FAIL actual operations staff browser integrated Worker D1: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             1 !== 0
+E             
+E             node:internal/modules/run_main:107
+E                 triggerUncaughtException(
+E                 ^
+E             
+E             AssertionError [ERR_ASSERTION]: actual operations staff browser integrated Worker D1: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             1 !== 0
+E             
+E             
+E             1 !== 0
+E             
+E                 at file:///app/tests/.generated-dispatch-planning-api.mjs:602:10
+E                 at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E               generatedMessage: false,
+E               code: 'ERR_ASSERTION',
+E               actual: 1,
+E               expected: 0,
+E               operator: 'strictEqual',
+E               diff: 'simple'
+E             }
+E             
+E             Node.js v24.19.0
+E             
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['node', '/app/tests/.generated-dispatch-planning-api.mjs'], returncode=1, stdout='Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}\nPASS department create login logout disable and old-session invalidation\nPASS real permission matrix denies forbidden actions and forged identities\nPASS staff projections exclude financial dispatch and manufacturing secrets\nPASS draft save reload immutable order inventory active uniqueness and audit snapshots\nPASS invalid dispatch fields... remove and readd no duplication\nPASS no-match state\nPASS empty query browse available\nPASS browse result above input and tappable\nPASS browse whole result list in viewport\nPASS other SKU can be added\nPASS 101 positive lines blocked\nPASS actual Worker save succeeds\nPASS positive lines only persisted linked draft\nPASS source order and inventory exactly unchanged\nPASS approval remains required\nPASS no console or page errors\nNo error messages found on the page\nFAIL actual operations staff browser integrated Worker D1: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n', stderr="node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: actual operations staff browser integrated Worker D1: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n\n1 !== 0\n\n    at file:///app/tests/.generated-dispatch-planning-api.mjs:602:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 1,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.19.0\n").returncode
+
+backend/tests/test_dispatch_planning_regression.py:15: AssertionError</failure></testcase></testsuite></testsuites>

@@ -148,15 +148,17 @@ async def main():
                 await click('dispatch-start-plan')
                 if await page.get_by_test_id('dispatch-edit-plan').count():
                     await click('dispatch-edit-plan')
-                add=page.get_by_test_id('dispatch-add-product-sku')
-                await open_select(add)
-                check('dispatch optional product clear offered',await page.get_by_test_id('searchable-select-clear').count()==1)
-                await search('310')
-                if await page.get_by_test_id('searchable-select-option-0').count():
-                    await click('searchable-select-option-0')
-                    check('dispatch add product enables without save',await page.get_by_test_id('dispatch-add-product').is_enabled())
+                await page.get_by_test_id('dispatch-add-product-search').fill('P022')
+                if await page.get_by_test_id('dispatch-product-result-0').count():
+                    suggestion=await page.get_by_test_id('dispatch-product-result-0').bounding_box()
+                    entry=await page.get_by_test_id('dispatch-add-product-search').bounding_box()
+                    check('dispatch SKU suggestion visible above phone keyboard field',bool(suggestion and entry and suggestion['y']>=0 and suggestion['y']+suggestion['height']<=entry['y'] and suggestion['y']+suggestion['height']<=844))
+                    await click('dispatch-product-result-0')
+                    product_titles=await page.locator('[data-testid^="dispatch-product-title-"]').all_inner_texts()
+                    check('dispatch product search adds P022 without saving', any('P022' in title for title in product_titles) and await page.get_by_test_id('dispatch-product-added').count()==1)
                 else:
-                    await click('searchable-select-close')
+                    product_titles=await page.locator('[data-testid^="dispatch-product-title-"]').all_inner_texts()
+                    check('dispatch product already included can be changed above',any('P022' in title for title in product_titles))
                 page.once('dialog',lambda d:d.accept())
                 await click('dispatch-editor-close')
             await click('dept-tab-production')

@@ -1,0 +1,72 @@
+{
+  "summary": "Independently verified direct dispatch SKU selection in actual Vinext/React + Worker/D1. P022 one-tap touch selection works at390px and320px. Three remaining UI defects found. Build/typecheck/focused lint pass; repository-wide lint fails. No public business writes; final exact state/revision unchanged.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [{"endpoint": "POST /api/admin-auth", "issue": "One public replay received503 Sign-in temporarily unavailable during a supervisor-managed preview restart. Backend proxy log confirms503; frontend log records tunnel close/restart. Same script and credentials recovered on one retry. Root cause of the unsolicited restart was not established; do not treat as a password defect."}]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "DispatchAddProduct result positioning", "issue": "With touch emulation and keyboard-sized viewport390x420, middle-name query wer Gham and Browse position result list top at-12.8px;320x360 gives-15.9px. First result is partly offscreen. Exact P022 single-result search remains visible/tappable. Reproduced independently in two short viewport sizes. CSS always positions above input using45dvh without constraining against available space/visualViewport offset.", "testID": "dispatch-product-results", "priority": "MEDIUM"},
+      {"component": "DispatchPlanEditor added product scroll", "issue": "P022 is added exactly once, but its heading is outside the viewport after the automatic scroll at320x667,390x420 and320x360.390x844 passes. The effect scrolls the whole multi-colour article with block:center; for a card taller than the viewport the top/title is scrolled above the screen. BDL fields remain editable and removal/readd works.", "testID": "dispatch-product-title-0", "priority": "MEDIUM"},
+      {"component": "DispatchAddProduct duplicate feedback", "issue": "Search for an already-included product by exact name (22 inch Power Ghamela or TEST Stool) reports No matching product instead of Already in this plan. Code search correctly explains the duplicate. Reproduced publicly and in disposable D1 at all four tested dimensions. included contains codes only, and alreadyIncluded searches only those strings.", "testID": "dispatch-product-no-results", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/test_reports/pytest/dispatch_iter20.xml",
+    "/app/test_reports/pytest/dispatch_iter20.log",
+    "/app/test_reports/pytest/dispatch_touch_iter20.xml",
+    "/app/test_reports/pytest/dispatch_touch_iter20.log",
+    "/app/test_reports/dispatch_touch_fixture_iter20.json",
+    "/app/test_reports/dispatch_touch_public_iter20.json",
+    "/app/test_reports/dispatch_touch_public_iter20.log",
+    "/app/test_reports/dispatch_touch_public_transient_iter20.json",
+    "/app/test_reports/select_public_iter20.json",
+    "/app/test_reports/select_public_iter20.log",
+    "/app/test_reports/dispatch_planning_browser_iter20.json",
+    "/app/test_reports/dispatch_touch_public_iter20.jpg",
+    "/app/test_reports/dispatch_touch_fixture_iter20.jpg",
+    "/app/test_reports/browser_iter20/public_login.jpeg",
+    "/app/test_reports/build_iter20.log",
+    "/app/test_reports/typecheck_iter20.log",
+    "/app/test_reports/lint_dispatch_iter20.log",
+    "/app/test_reports/lint_all_iter20.log",
+    "/app/tests/e2e_dispatch_touch_iter20.py",
+    "/app/backend/tests/test_dispatch_touch_review.py"
+  ],
+  "action_items": [
+    "Clamp results to actual space above the field and visible viewport, including visualViewport resize/offset; retain failing short-height middle-name and browse assertions.",
+    "Scroll the new product heading/start into view rather than center the entire tall article, accounting for sticky shell headers.",
+    "Match already-included product names as well as codes when explaining duplicate selections.",
+    "Retest these three issues using existing failing scripts and a physical iPhone with keyboard open. Do not make public business POSTs.",
+    "Repository-wide lint is not clean:409 errors/48 warnings across app/lib/tests. Focused dispatch picker/editor/helper lint passes; keep unrelated cleanup out of the quick fix.",
+    "If preview503/HMR failure recurs, investigate supervisor restart/tunnel ownership and proxy health. Web search confirms HMR websocket proxying may need separate configuration; this alone does not explain auth503. No infrastructure changes made."
+  ],
+  "critical_code_review_comments": [
+    "Actual selected routes passed16 API groups: permissions, staff projections, immutable linked draft, invalid input, legacy PCS adjustment, admin reject/edit/resubmit/approval, revision/version CAS, actual execution, substitutions, stock/rack/pack guards and production demand. Original browser lifecycle and global matching suites passed2/2 pytest items. No application API or save callback was mocked.",
+    "Public global-selector regression passed52/52: roles, stock-taking preview/clear, opening stock, sales-order SKU and production SKU remain functional; keyboard-highlight visibility and accessible active-descendant regression now pass. Exact business state/revision unchanged, zero business writes.",
+    "Disposable touch fixture has106 source order lines and at least100 editable quantities.104 source shades are zeroed without removing rows; picker still adds TEST_B in one genuine tap. TEST_B remove/readd and TEST_C add work. More than100 positive rows disable Save; restoring zeros saves exactly TEST_A10PCS and TEST_B20PCS to a linked Draft. GET verifies original order/stock unchanged and approval absent. Browser failure is duplicate-name feedback, not an API failure.",
+    "Public touch script uses navigator.maxTouchPoints=1, is_mobile/has_touch and real tap without force or result auto-scroll for the reported selection. P022 and middle-name selection, removal/readd, editable quantities and duplicate prevention work at390x844,320x667,390x420,320x360. Viewport reduction simulates keyboard space; it is not a native iOS keyboard test.",
+    "Code review risk not mutation-tested: direct type=search input is inside the Save form with no Enter handler. Verify the phone Search/Enter key cannot unintentionally save an existing valid draft before adding the typed SKU. Never test this on public data.",
+    "Full lint reports409 errors and48 warnings in existing broad code/test files (explicit any, hooks-in-effect/refs, missing keys and others); focused changed picker/editor/helper lint has0 findings. No implementation files were modified by this reviewer."
+  ],
+  "updated_files": [
+    "/app/tests/dispatch-planning-api.mts",
+    "/app/tests/e2e_dispatch_touch_iter20.py",
+    "/app/backend/tests/test_dispatch_touch_review.py",
+    "/app/auth_testing.md",
+    "/app/test_reports/iteration_20.json"
+  ],
+  "success_rate": {
+    "backend": "16/16 actual Worker/D1 API groups pass. Original integrated regression plus matching suite2/2 pytest pass. New touch wrapper fails because of UI assertions, not API/save failures.",
+    "frontend": "Public global selectors52/52; focused public touch43/58 (74.1%); disposable long-draft touch46/50 (92%). Original dispatch/production browser regression all recorded checks pass. Three distinct UI defects account for expanded assertion failures."
+  },
+  "seed_data_creation": "No public seeds, resets, migrations, business writes or credential changes. Existing fixture setup plus TEST_C and104 TEST shades/order rows only in disposable D1, destroyed with generated credentials at teardown. All successful own public sessions logged out. Inherited tests overwrote legacy report/screenshot names; iteration20 copies/logs are preserved.",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Read auth_testing.md and memory/test_credentials.md. System Python has Playwright; venv Python has pytest. Use preview_endpoint, never public Save. Run Worker wrappers sequentially because generated JS path is shared. New touch wrapper deliberately fails duplicate-name feedback; public script deliberately fails three UI defects. The first public touch run stopped on a test assumption that a middle-name query was unique (other Power Ghamela SKUs also match); this selector assumption was corrected without changing application behavior. A subsequent preview restart blocked login once; unchanged retry recovered, zero final console/page errors. Physical iOS/WebKit, actual keyboard and screen reader remain unverified. No max100 forged public API request was made; UI limit and real save of filtered positive rows were tested in disposable D1.",
+  "rca_of_issue": "dispatch-entry.module.css mobile results use absolute bottom placement with fixed45dvh max-height, not measured available space, yielding negative top coordinates in reduced viewports. dispatch-plan-editor.tsx16 centers the whole new article rather than its header, losing the title of a tall multi-colour item. dispatch-add-product.tsx11 can recognize included codes but has no included product-name metadata.",
+  "flaky_tests": [{"test": "public touch replay authentication", "failure_rate": "1 transient503 among3 focused attempts; retry recovered", "details": "First attempt authenticated and tested P022 before a test-only selector assumption stopped it. Second failed during preview restart. Third completed all58 checks with43 passes and15 real UI assertion failures."}]
+}

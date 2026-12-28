@@ -1,0 +1,451 @@
+{
+  "checks": {
+    "long order has at least 100 editable rows": true,
+    "zero placeholder draft still permits positive rows": true,
+    "touch emulation active": true,
+    "390x844 code result above input and tappable": true,
+    "390x844 code whole result list in viewport": true,
+    "390x844 one tap adds exactly one card": true,
+    "390x844 added card scrolled into view": true,
+    "390x844 colour BDL editable": true,
+    "390x844 included code explains duplicate": true,
+    "390x844 included name explains duplicate": true,
+    "390x844 middle name finds removed product": true,
+    "390x844 middle name result above input and tappable": true,
+    "390x844 middle name whole result list in viewport": true,
+    "390x844 remove and readd no duplication": true,
+    "320x667 code result above input and tappable": true,
+    "320x667 code whole result list in viewport": true,
+    "320x667 one tap adds exactly one card": true,
+    "320x667 added card scrolled into view": true,
+    "320x667 colour BDL editable": true,
+    "320x667 included code explains duplicate": true,
+    "320x667 included name explains duplicate": true,
+    "320x667 middle name finds removed product": true,
+    "320x667 middle name result above input and tappable": true,
+    "320x667 middle name whole result list in viewport": true,
+    "320x667 remove and readd no duplication": true,
+    "390x420 code result above input and tappable": true,
+    "390x420 code whole result list in viewport": true,
+    "390x420 one tap adds exactly one card": true,
+    "390x420 added card scrolled into view": true,
+    "390x420 colour BDL editable": true,
+    "390x420 included code explains duplicate": true,
+    "390x420 included name explains duplicate": true,
+    "390x420 middle name finds removed product": true,
+    "390x420 middle name result above input and tappable": true,
+    "390x420 middle name whole result list in viewport": true,
+    "390x420 remove and readd no duplication": true,
+    "320x360 code result above input and tappable": true,
+    "320x360 code whole result list in viewport": true,
+    "320x360 one tap adds exactly one card": true,
+    "320x360 added card scrolled into view": true,
+    "320x360 colour BDL editable": true,
+    "320x360 included code explains duplicate": true,
+    "320x360 included name explains duplicate": true,
+    "320x360 middle name finds removed product": true,
+    "320x360 middle name result above input and tappable": true,
+    "320x360 middle name whole result list in viewport": true,
+    "320x360 remove and readd no duplication": true,
+    "no-match state": true,
+    "empty query browse available": true,
+    "browse result above input and tappable": true,
+    "browse whole result list in viewport": true,
+    "fixture Enter tested on valid unsaved long draft": true,
+    "fixture Search Enter adds without submitting valid draft": true,
+    "other SKU can be added": true,
+    "101 positive lines blocked": true,
+    "actual Worker save succeeds": true,
+    "positive lines only persisted linked draft": true,
+    "source order and inventory exactly unchanged": true,
+    "approval remains required": true,
+    "no console or page errors": true
+  },
+  "failures": [],
+  "errors": [],
+  "business_writes": [
+    "http://127.0.0.1:33105/api/state"
+  ],
+  "metrics": [
+    {
+      "name": "390x844 code",
+      "width": 390,
+      "height": 844,
+      "field": {
+        "x": 83,
+        "y": 395.6875,
+        "width": 253,
+        "height": 52,
+        "top": 395.6875,
+        "right": 336,
+        "bottom": 447.6875,
+        "left": 83
+      },
+      "list": {
+        "x": 41,
+        "y": 335.6875,
+        "width": 308,
+        "height": 52,
+        "top": 335.6875,
+        "right": 349,
+        "bottom": 387.6875,
+        "left": 41
+      },
+      "option": {
+        "x": 42,
+        "y": 336.6875,
+        "width": 306,
+        "height": 50,
+        "top": 336.6875,
+        "right": 348,
+        "bottom": 386.6875,
+        "left": 42
+      },
+      "overflow": false,
+      "touch": 1,
+      "focused": "dispatch-add-product-search",
+      "hit": "dispatch-product-result-0"
+    },
+    {
+      "name": "390x844 heading",
+      "top": 139.6875,
+      "bottom": 158.6875,
+      "stickyBottom": 121,
+      "hit": true
+    },
+    {
+      "name": "390x844 middle name",
+      "width": 390,
+      "height": 844,
+      "field": {
+        "x": 83,
+        "y": 395.6875,
+        "width": 253,
+        "height": 52,
+        "top": 395.6875,
+        "right": 336,
+        "bottom": 447.6875,
+        "left": 83
+      },
+      "list": {
+        "x": 41,
+        "y": 335.6875,
+        "width": 308,
+        "height": 52,
+        "top": 335.6875,
+        "right": 349,
+        "bottom": 387.6875,
+        "left": 41
+      },
+      "option": {
+        "x": 42,
+        "y": 336.6875,
+        "width": 306,
+        "height": 50,
+        "top": 336.6875,
+        "right": 348,
+        "bottom": 386.6875,
+        "left": 42
+      },
+      "overflow": false,
+      "touch": 1,
+      "focused": "dispatch-add-product-search",
+      "hit": "dispatch-product-result-0"
+    },
+    {
+      "name": "320x667 code",
+      "width": 320,
+      "height": 667,
+      "field": {
+        "x": 83,
+        "y": 307.15625,
+        "width": 183,
+        "height": 52,
+        "top": 307.15625,
+        "right": 266,
+        "bottom": 359.15625,
+        "left": 83
+      },
+      "list": {
+        "x": 41,
+        "y": 238.15625,
+        "width": 238,
+        "height": 61,
+        "top": 238.15625,
+        "right": 279,
+        "bottom": 299.15625,
+        "left": 41
+      },
+      "option": {
+        "x": 42,
+        "y": 239.15625,
+        "width": 236,
+        "height": 59,
+        "top": 239.15625,
+        "right": 278,
+        "bottom": 298.15625,
+        "left": 42
+      },
+      "overflow": false,
+      "touch": 1,
+      "focused": "dispatch-add-product-search",
+      "hit": "dispatch-product-result-0"
+    },
+    {
+      "name": "320x667 heading",
+      "top": 140.15625,
+      "bottom": 159.15625,
+      "stickyBottom": 121,
+      "hit": true
+    },
+    {
+      "name": "320x667 middle name",
+      "width": 320,
+      "height": 667,
+      "field": {
+        "x": 83,
+        "y": 307.15625,
+        "width": 183,
+        "height": 52,
+        "top": 307.15625,
+        "right": 266,
+        "bottom": 359.15625,
+        "left": 83
+      },
+      "list": {
+        "x": 41,
+        "y": 238.15625,
+        "width": 238,
+        "height": 61,
+        "top": 238.15625,
+        "right": 279,
+        "bottom": 299.15625,
+        "left": 41
+      },
+      "option": {
+        "x": 42,
+        "y": 239.15625,
+        "width": 236,
+        "height": 59,
+        "top": 239.15625,
+        "right": 278,
+        "bottom": 298.15625,
+        "left": 42
+      },
+      "overflow": false,
+      "touch": 1,
+      "focused": "dispatch-add-product-search",
+      "hit": "dispatch-product-result-0"
+    },
+    {
+      "name": "390x420 code",
+      "width": 390,
+      "height": 420,
+      "field": {
+        "x": 83,
+        "y": 183.6875,
+        "width": 253,
+        "height": 52,
+        "top": 183.6875,
+        "right": 336,
+        "bottom": 235.6875,
+        "left": 83
+      },
+      "list": {
+        "x": 41,
+        "y": 123.6875,
+        "width": 308,
+        "height": 52,
+        "top": 123.6875,
+        "right": 349,
+        "bottom": 175.6875,
+        "left": 41
+      },
+      "option": {
+        "x": 42,
+        "y": 124.6875,
+        "width": 306,
+        "height": 50,
+        "top": 124.6875,
+        "right": 348,
+        "bottom": 174.6875,
+        "left": 42
+      },
+      "overflow": false,
+      "touch": 1,
+      "focused": "dispatch-add-product-search",
+      "hit": "dispatch-product-result-0"
+    },
+    {
+      "name": "390x420 heading",
+      "top": 139.6875,
+      "bottom": 158.6875,
+      "stickyBottom": 121,
+      "hit": true
+    },
+    {
+      "name": "390x420 middle name",
+      "width": 390,
+      "height": 420,
+      "field": {
+        "x": 83,
+        "y": 183.6875,
+        "width": 253,
+        "height": 52,
+        "top": 183.6875,
+        "right": 336,
+        "bottom": 235.6875,
+        "left": 83
+      },
+      "list": {
+        "x": 41,
+        "y": 123.6875,
+        "width": 308,
+        "height": 52,
+        "top": 123.6875,
+        "right": 349,
+        "bottom": 175.6875,
+        "left": 41
+      },
+      "option": {
+        "x": 42,
+        "y": 124.6875,
+        "width": 306,
+        "height": 50,
+        "top": 124.6875,
+        "right": 348,
+        "bottom": 174.6875,
+        "left": 42
+      },
+      "overflow": false,
+      "touch": 1,
+      "focused": "dispatch-add-product-search",
+      "hit": "dispatch-product-result-0"
+    },
+    {
+      "name": "320x360 code",
+      "width": 320,
+      "height": 360,
+      "field": {
+        "x": 83,
+        "y": 154.15625,
+        "width": 183,
+        "height": 52,
+        "top": 154.15625,
+        "right": 266,
+        "bottom": 206.15625,
+        "left": 83
+      },
+      "list": {
+        "x": 41,
+        "y": 85.15625,
+        "width": 238,
+        "height": 61,
+        "top": 85.15625,
+        "right": 279,
+        "bottom": 146.15625,
+        "left": 41
+      },
+      "option": {
+        "x": 42,
+        "y": 86.15625,
+        "width": 236,
+        "height": 59,
+        "top": 86.15625,
+        "right": 278,
+        "bottom": 145.15625,
+        "left": 42
+      },
+      "overflow": false,
+      "touch": 1,
+      "focused": "dispatch-add-product-search",
+      "hit": "dispatch-product-result-0"
+    },
+    {
+      "name": "320x360 heading",
+      "top": 140.15625,
+      "bottom": 159.15625,
+      "stickyBottom": 121,
+      "hit": true
+    },
+    {
+      "name": "320x360 middle name",
+      "width": 320,
+      "height": 360,
+      "field": {
+        "x": 83,
+        "y": 154.15625,
+        "width": 183,
+        "height": 52,
+        "top": 154.15625,
+        "right": 266,
+        "bottom": 206.15625,
+        "left": 83
+      },
+      "list": {
+        "x": 41,
+        "y": 85.15625,
+        "width": 238,
+        "height": 61,
+        "top": 85.15625,
+        "right": 279,
+        "bottom": 146.15625,
+        "left": 41
+      },
+      "option": {
+        "x": 42,
+        "y": 86.15625,
+        "width": 236,
+        "height": 59,
+        "top": 86.15625,
+        "right": 278,
+        "bottom": 145.15625,
+        "left": 42
+      },
+      "overflow": false,
+      "touch": 1,
+      "focused": "dispatch-add-product-search",
+      "hit": "dispatch-product-result-0"
+    },
+    {
+      "name": "browse",
+      "width": 390,
+      "height": 844,
+      "field": {
+        "x": 83,
+        "y": 336.6875,
+        "width": 253,
+        "height": 52,
+        "top": 336.6875,
+        "right": 336,
+        "bottom": 388.6875,
+        "left": 83
+      },
+      "list": {
+        "x": 41,
+        "y": 217.6875,
+        "width": 308,
+        "height": 111,
+        "top": 217.6875,
+        "right": 349,
+        "bottom": 328.6875,
+        "left": 41
+      },
+      "option": {
+        "x": 42,
+        "y": 218.6875,
+        "width": 306,
+        "height": 50,
+        "top": 218.6875,
+        "right": 348,
+        "bottom": 268.6875,
+        "left": 42
+      },
+      "overflow": false,
+      "touch": 1,
+      "focused": "dispatch-browse-products",
+      "hit": "dispatch-product-result-0"
+    }
+  ],
+  "scope": "actual Worker/D1 fixture"
+}

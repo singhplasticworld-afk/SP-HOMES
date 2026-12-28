@@ -15,7 +15,8 @@
     "production demand aggregate approved extras only safe sources mixed review and real staff suggestions": true,
     "demand subtracts finished loose and unassembled target without double-counting output": true,
     "linked shortage saves refs blocks covered stale targets edit and explicit manual switch": true,
-    "draft rejected and stale-approved extras excluded from production suggestions": true
+    "draft rejected and stale-approved extras excluded from production suggestions": true,
+    "actual operations staff browser integrated Worker D1": true
   },
   "failures": []
 }

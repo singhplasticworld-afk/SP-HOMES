@@ -1,0 +1,15 @@
+{
+  "checks": {},
+  "failures": [
+    "Locator.wait_for: Timeout 60000ms exceeded.\nCall log:\n  - waiting for get_by_test_id(\"quick-entry-panel\") to be visible\n"
+  ],
+  "errors": [
+    "WebSocket connection to 'wss://neat-flow-1--4vradnid.preview.emergentagent.com/?token=8ghP75x7bdS0' failed: Error during WebSocket handshake: Unexpected response code: 502",
+    "WebSocket connection to 'wss://127.0.0.1:5173/?token=8ghP75x7bdS0' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED",
+    "[vite] failed to connect to websocket.\nyour current setup:\n  (browser) neat-flow-1--4vradnid.preview.emergentagent.com/ <--[HTTP]--> 127.0.0.1:5173/ (server)\n  (browser) neat-flow-1--4vradnid.preview.emergentagent.com:/ <--[WebSocket (failing)]--> 127.0.0.1:5173/ (server)\nCheck out your Vite / network configuration and https://vite.dev/config/server-options.html#server-hmr .",
+    "Failed to load resource: the server responded with a status of 503 ()"
+  ],
+  "business_writes": [],
+  "metrics": [],
+  "scope": "public unsaved only"
+}

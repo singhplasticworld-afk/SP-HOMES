@@ -1,0 +1,54 @@
+{
+  "summary": "Independent post-fix verification: all three iteration20 UI defects now pass. P022 genuine one-tap selection, visible heading, exact BDL editing, duplicate-name/code feedback and valid-draft Enter pass at four phone/keyboard-sized viewports. Actual Worker/D1 saves and approval lifecycle pass. No public business writes; exact state/revision unchanged. Build/typecheck pass; lint debt remains.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": [], "react_native_issues": []},
+  "test_report_links": [
+    "/app/test_reports/dispatch_touch_public_iter21.json",
+    "/app/test_reports/dispatch_touch_public_iter21.log",
+    "/app/test_reports/dispatch_touch_fixture_iter21.json",
+    "/app/test_reports/pytest/dispatch_touch_iter21.xml",
+    "/app/test_reports/pytest/dispatch_touch_iter21.log",
+    "/app/test_reports/pytest/dispatch_iter21.xml",
+    "/app/test_reports/pytest/dispatch_iter21.log",
+    "/app/test_reports/dispatch_planning_api_iter21.json",
+    "/app/test_reports/dispatch_planning_browser_iter21.json",
+    "/app/test_reports/select_public_iter21.json",
+    "/app/test_reports/select_public_iter21.log",
+    "/app/test_reports/build_iter21.log",
+    "/app/test_reports/typecheck_iter21.log",
+    "/app/test_reports/lint_dispatch_iter21.log",
+    "/app/test_reports/lint_all_iter21.log",
+    "/app/test_reports/dispatch_touch_public_iter21.jpg",
+    "/app/test_reports/dispatch_touch_fixture_iter21.jpg",
+    "/app/test_reports/browser_iter21/public_login.jpeg",
+    "/app/tests/e2e_dispatch_touch_iter20.py",
+    "/app/backend/tests/test_dispatch_touch_review.py"
+  ],
+  "action_items": [
+    "No remaining dispatch functional blocker reproduced. Recommended final physical iPhone/Safari check with actual keyboard open; Chromium touch/reduced-height emulation does not establish native iOS correctness.",
+    "Track existing full-repository lint debt separately:409 errors/48 warnings. Focused picker/editor/helpers lint has0 errors and1 low-priority native-img optimization warning at dispatch-plan-editor.tsx25. Do not claim lint is completely clean."
+  ],
+  "critical_code_review_comments": [
+    "Result bounding tests cover code, middle-name and Browse at390x844,320x667,390x420,320x360. Exact public P022 result and middle-name P022 selection use real touch tap without force; hit-testing confirms unobstructed targets. All result lists remain onscreen; short-height list top is approximately8px rather than negative.",
+    "New P022 heading top is approximately140px, fully visible below the121px sticky header/navigation, and hit-testing reaches the heading. Test assertions were strengthened beyond the inherited y>=0 assertion. BDL tests now verify input1, exact pack-derived PCS and1-BDL product total.",
+    "Enter is tested with Save enabled in both public unsaved draft and disposable >100-row draft. It adds the requested SKU without POST or state/revision changes. Actual fixture save persists exactly TEST_A10PCS and TEST_B20PCS, leaves orders/stock unchanged and creates an unapproved Draft. More than100 positive lines remain blocked while zero placeholders do not consume the limit.",
+    "Actual API groups cover permissions, validation, linked-order immutability, partial PCS adjustment, reject/edit/resubmit/approval, revision/version CAS, rack/stock/pack guards and dispatch execution. Original lifecycle browser checks pass76/76; selected pytest items pass3/3. No application API, D1 persistence or save callback is MOCKED.",
+    "Legacy global searchable-selection public regression passes52/52, including role, opening stock, stock-taking preview/clear, sales-order SKU, dispatch order and production SKU. Boundary coverage uses a temporary synthetic DOM select only. Exact public business state/revision unchanged and zero business writes in both public suites.",
+    "Build and TypeScript pass. Full-repository ESLint still fails409 errors/48 warnings across existing broad files; focused4-file ESLint exits successfully with1 native-image warning, not0 findings. No app implementation edits made."
+  ],
+  "updated_files": [
+    "/app/tests/e2e_dispatch_touch_iter20.py",
+    "/app/auth_testing.md",
+    "/app/test_reports/iteration_21.json"
+  ],
+  "success_rate": {
+    "backend": "100%:16/16 actual Worker/D1 API groups;3/3 selected pytest items across2 sequential runs.",
+    "frontend": "100% final functional assertions: public touch60/60, disposable touch60/60, lifecycle76/76, legacy selection52/52. Full-repository lint remains failing."
+  },
+  "seed_data_creation": "No public seed/reset/migration/business writes or account changes. Fixture-only TEST data and generated-password accounts are destroyed with disposable D1. Public logins read unchanged approved credentials; all own sessions logged out. Inherited fixture initializes its own disposable database only.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "This is Vinext/React/Worker/D1, not Expo/FastAPI. Read auth_testing.md and memory/test_credentials.md. Use preview_endpoint and system Python for public Playwright; venv Python for pytest. DISPATCH_REPORT_ITERATION controls touch artifact naming. Never public Save. Run fixture wrappers sequentially because generated JS path is shared. Report21 supersedes pre-fix iteration20. Physical iOS/WebKit, actual keyboard offsets and screen readers remain untested. No auth503 or console/page errors reproduced this iteration. Inherited lifecycle/global scripts overwrite legacy artifact names; iteration21 copies preserved.",
+  "rca_of_issue": "No remaining dispatch defect reproduced. Prior issues addressed by measured visualViewport-aware result height, scrolling the heading with140px margin rather than centering a tall card, and included-product name/code matching. New Enter handler prevents form submission. Initial reviewer-only failure counted offscreen sticky headers (2551px/2899px bottom) as occluding headings despite successful hit-test; constrained measurement to visible sticky bars and reran both touch suites successfully. Initial test artifact retained as dispatch_touch_public_initial_iter21.json; no functionality changed to force a pass.",
+  "flaky_tests": []
+}
