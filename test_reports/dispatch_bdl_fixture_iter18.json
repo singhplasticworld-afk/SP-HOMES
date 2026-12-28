@@ -8,7 +8,7 @@
     "legacy edit blank and adjustment warning": true,
     "legacy adjusted draft saved": true,
     "saved legacy edit reload retains BDL and PCS": true,
-    "no product search or unit selector": true,
+    "one optional direct product search, no per-line SKU or PCS unit selector": true,
     "invalid BDL -1 blocks save": true,
     "invalid BDL 1.5 blocks save": true,
     "invalid BDL 100000001 blocks save": true,

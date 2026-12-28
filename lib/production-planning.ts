@@ -2,11 +2,12 @@ import {planMachine} from "./manufacturing";
 import type {PackingRevision} from "./production-packing";
 import type {Entry,State} from "./operations";
 import {innerStandard,fixedMix} from "./inner-packing";
+import type {InnerPackingProduct} from "./inner-packing";
 export type Component={code:string,name:string,colors:string[]};
 export type AssemblyLine={componentCode:string,qty:number,colorMode:"same"|"fixed",fixedColor?:string};
 export type ComponentQty={code:string,color:string,pcs:number};
 export type PlanRow={color:string,singleBdl:number,mixedPcs:number,target:number,produced:number,assembled:number};
-export type ProductionPlan={id:string,date:string,code:string,name:string,pack:number,mixedBdl:number,mix:Record<string,number>,rows:PlanRow[],bom:AssemblyLine[],requirements:ComponentQty[],reserved:ComponentQty[],status:"Draft"|"Released"|"Completed"|"Cancelled",remarks:string,mappingId?:string,machineId?:string,mouldId?:string,processStandard?:Entry,packingRevisions?:PackingRevision[],sourceMode?:"shortage",sourceOrderKeys?:string[],sourceOrderRefs?:string[],sourceDispatchPlanIds?:string[]};
+export type ProductionPlan={id:string,date:string,code:string,name:string,pack:number,mixedBdl:number,mix:Record<string,number>,rows:PlanRow[],bom:AssemblyLine[],requirements:ComponentQty[],reserved:ComponentQty[],status:"Draft"|"Released"|"Completed"|"Cancelled",remarks:string,mappingId?:string,machineId?:string,mouldId?:string,processStandard?:Entry,packingRevisions?:PackingRevision[],autoPackingPending?:Record<string,number>,sourceMode?:"shortage",sourceOrderKeys?:string[],sourceOrderRefs?:string[],sourceDispatchPlanIds?:string[]};
 const str=(x:unknown)=>String(x??"").trim();
 const whole=(x:unknown,max=100000000)=>{const n=Number(x);if(!Number.isSafeInteger(n)||n<0||n>max)throw Error("Enter valid whole quantities.");return n};
 const key=(r:{code:string,color:string})=>JSON.stringify([r.code,r.color]);
@@ -39,7 +40,7 @@ export function buildPlan(s:State,a:Entry):Omit<ProductionPlan,"id"|"status"|"re
  const date=str(a.date);if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||Number.isNaN(Date.parse(date)))throw Error("Select plan date.");
  const colors=p.colors.filter((c:string)=>c!=="Mixed Color"),mixedBdl=whole(a.mixedBdl||0,1000000),singles=a.singles||{},inputMix=a.mix||{};
  if(!singles||typeof singles!=="object"||Array.isArray(singles)||Object.keys(singles).some(c=>!colors.includes(c)))throw Error("Invalid single colour quantities.");
- const std=innerStandard(p as any);
+ const std=innerStandard(p as InnerPackingProduct);
  if(mixedBdl&&!p.colors.includes("Mixed Color"))throw Error("Mixed Color is not applicable to this item.");
  if(mixedBdl&&p.innerStandard&&!std)throw Error("Review the inner packing colour recipe before planning mixed bundles.");
  let mix:Record<string,number>={};
@@ -59,13 +60,29 @@ export function planReadiness(s:State,p:Pick<ProductionPlan,"requirements"|"rese
 function getPlan(s:State,id:unknown){const p=s.productionPlans!.find(p=>p.id===id);if(!p)throw Error("Production plan not found.");return p}
 export function releasePlan(s:State,id:unknown){const p=getPlan(s,id);if(p.status!=="Draft")throw Error("Only draft plans can be released.");const product=s.products.find(x=>x.code===p.code);if(!product||p.rows.some(r=>!product.colors.includes(r.color))||p.mixedBdl>0&&!product.colors.includes("Mixed Color"))throw Error("Review the draft: item colour applicability has changed.");const short=planReadiness(s,p).filter(r=>r.short);if(short.length)throw Error("Assembly items short: "+short.map(r=>r.code+" "+r.color+" "+r.short+" PCS").join(", "));stockChange(s,p.requirements,-1);p.reserved=structuredClone(p.requirements);p.status="Released";}
 export function cancelPlan(s:State,id:unknown){const p=getPlan(s,id);if(!["Draft","Released"].includes(p.status))throw Error("Plan is not active.");if(p.rows.some(r=>r.produced>r.assembled))throw Error("Complete pending assembly before cancelling remaining plan.");stockChange(s,p.reserved,1);p.reserved=[];p.status="Cancelled";}
-function done(p:ProductionPlan){if(p.rows.every(r=>r.produced===r.target&&r.assembled===r.target))p.status="Completed"}
+function done(p:ProductionPlan){if(p.rows.every(r=>r.produced>=r.target&&r.assembled>=r.produced))p.status="Completed"}
+function queueExtraPacking(p:ProductionPlan,row:PlanRow,previous:number){const before=Math.floor(Math.max(0,previous-row.target)/p.pack),after=Math.floor(Math.max(0,row.assembled-row.target)/p.pack);if(after>before)(p.autoPackingPending??={})[row.color]=(p.autoPackingPending?.[row.color]||0)+after-before}
+function reserveExtra(s:State,p:ProductionPlan,color:string,pcs:number){if(!p.bom.length)return;
+ const extra=requirementsFor(p.bom,[{color,target:pcs}]),short=extra.filter(r=>componentAvailable(s,r.code,r.color)<r.pcs);
+ if(short.length)throw Error("Assembly parts short for actual production: "+short.map(r=>r.code+" "+r.color+" "+(r.pcs-componentAvailable(s,r.code,r.color))+" PCS").join(", "));
+ stockChange(s,extra,-1);
+ for(const r of extra)for(const list of [p.requirements,p.reserved]){const old=list.find(x=>key(x)===key(r));if(old)old.pcs+=r.pcs;else list.push({...r})}
+}
 export function planProduction(s:State,a:Entry,product:Entry,color:string,pcs:number){
- const active=activePlans(s,product.code);
- if(!a.planId){if(active.length||product.assemblyBom?.length)throw Error("Select a released production plan for this item.");return {plan:undefined,ready:true};}
- const p=getPlan(s,a.planId);if(p.status!=="Released"||p.code!==product.code)throw Error("Release the plan after all assembly items are ready.");
- const row=p.rows.find(r=>r.color===color);if(!row||pcs>row.target-row.produced)throw Error("Production exceeds the remaining colour-wise plan.");
- row.produced+=pcs;if(!p.bom.length)row.assembled+=pcs;done(p);return {plan:p,ready:!p.bom.length};
+ if(!a.planId){
+  const bom=validateBom(s,product,product.assemblyBom||[]);
+  if(!bom.length)return {plan:undefined,ready:true};
+  const p:ProductionPlan={id:crypto.randomUUID(),date:String(a.date||new Date().toISOString().slice(0,10)),code:product.code,name:product.name,pack:product.pack,mixedBdl:0,mix:{},rows:[{color,singleBdl:0,mixedPcs:0,target:0,produced:0,assembled:0}],bom,requirements:[],reserved:[],status:"Released",remarks:"Automatic assembly record for plan-free production",...(a.mappingId?{mappingId:String(a.mappingId)}:{})};
+  reserveExtra(s,p,color,pcs);p.rows[0].produced=pcs;s.productionPlans!.unshift(p);return {plan:p,ready:false};
+ }
+ const p=getPlan(s,a.planId);if(!["Released","Completed"].includes(p.status)||p.code!==product.code)throw Error("Select a released or completed plan for this item.");
+ if(p.pack!==product.pack||!product.colors.includes(color))throw Error("Review current product colour and packing before recording production.");
+ if(!Number.isSafeInteger(pcs)||pcs<1||pcs>100000000||p.rows.some(r=>r.color===color&&r.produced+pcs>100000000))throw Error("Actual production quantity is too large.");
+ const row=p.rows.find(r=>r.color===color),extra=Math.max(0,pcs-Math.max(0,(row?.target||0)-(row?.produced||0)));
+ reserveExtra(s,p,color,extra);
+ const target=row||{color,singleBdl:0,mixedPcs:0,target:0,produced:0,assembled:0};if(!row)p.rows.push(target);
+ target.produced+=pcs;if(!p.bom.length){const previous=target.assembled;target.assembled+=pcs;queueExtraPacking(p,target,previous)}
+ p.status="Released";done(p);return {plan:p,ready:!p.bom.length};
 }
 export function completeAssembly(s:State,a:Entry){
  const p=getPlan(s,a.planId),color=str(a.color),pcs=whole(a.qty);
@@ -74,7 +91,7 @@ export function completeAssembly(s:State,a:Entry){
  if(!row||pcs>row.produced-row.assembled)throw Error("Assembly quantity exceeds unassembled main body stock.");
  const use=requirementsFor(p.bom,[{color,target:pcs}]);if(use.some(r=>(p.reserved.find(x=>key(x)===key(r))?.pcs||0)<r.pcs))throw Error("Reserved parts insufficient.");
  for(const r of use)p.reserved.find(x=>key(x)===key(r))!.pcs-=r.pcs;
- row.assembled+=pcs;done(p);return {plan:p,color,pcs,used:use};
+ const previous=row.assembled;row.assembled+=pcs;queueExtraPacking(p,row,previous);done(p);return {plan:p,color,pcs,used:use};
 }
 export function recordComponent(s:State,a:Entry){
  const c=s.components!.find(c=>c.code===a.code),color=str(a.color),pcs=whole(a.qty),kind=str(a.kind);

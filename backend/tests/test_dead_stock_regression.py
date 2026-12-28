@@ -17,6 +17,8 @@ ROOT = Path(__file__).resolve().parents[2]
     "tests/colour-master.test.ts",
     "tests/colour-master-api.mts",
     "tests/dispatch-bdl.test.ts",
+    "tests/production-flexibility.test.ts",
+    "tests/production-flexibility-api.mts",
 ])
 def test_native_regression(source):
     output = ROOT / "tests" / (".generated-" + Path(source).stem + ".mjs")

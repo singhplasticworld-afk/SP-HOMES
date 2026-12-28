@@ -110,7 +110,7 @@ async def main():
                 key=next(o['value'] for o in options if o['value'] and o not in completed)
             await start(key)
             editor=page.get_by_test_id('dispatch-plan-editor')
-            check('no product search or unit selector',await editor.locator('input[type="search"],select[data-testid*="unit"],input[placeholder*="SKU"]').count()==0 and await editor.get_by_text('Quantity (BDL)',exact=True).count()>0)
+            check('one optional direct product search, no per-line SKU or PCS unit selector',await editor.get_by_test_id('dispatch-add-product-search').count()==1 and await editor.locator('[data-testid^="dispatch-item-"][data-testid$="-search"],select[data-testid*="unit"]').count()==0 and await editor.get_by_text('Quantity (BDL)',exact=True).count()>0)
             qty=page.get_by_test_id('dispatch-line-qty-0-0')
             original_qty=await qty.input_value()
             for value in ['-1','1.5',str(int(await qty.get_attribute('max'))+1)]:

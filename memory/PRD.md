@@ -6,6 +6,13 @@
 ## Stack
 Next.js (vinext) web app on Cloudflare Workers + D1 (drizzle). Not Expo. Main admin UI: app/operations-client.tsx, styles: app/globals.css.
 
+## Production entry flexibility (completed, iteration 23)
+- Staff can record actual production without a plan, or link it to a released/completed plan and record more than the original target. The saved target and original sales orders remain unchanged. Plan-free BOM output creates an assembly record and requires available parts before production; nothing becomes ready to pack until assembly is complete.
+- Linked output above target expands the corresponding packing revision only for feasible whole BDL. Normal/on-target production preserves any manually revised packing choice; unlinked output remains available to stock-based packing. The linked planner's “Extra ready above plan” shows still-available extra PCS after actual linked packing, rather than cumulative output.
+- Input now rejects boolean/container production quantities without changing stock or state revision. Phone notices no longer block the next entry, selectors fit 320/390px screens, and modal Close/process controls are at least 44px high.
+- Verification: actual built Worker/D1 with disposable accounts, 7/7 independent production API groups and 57/57 phone-browser checks, including immediate Next taps while a notice is visible; 16 dispatch API groups/76 dispatch browser checks; full `backend/tests` suite 74 passed, 1 existing expected failure. Build/TypeScript and eight focused production/packing files' ESLint pass. Public `/staff` phone preview loads without business writes. See `test_reports/iteration_23.json`.
+- Follow-up: physical iPhone/Android keyboard behavior remains unverified; legacy `app/operations-client.tsx` lint debt predates this feature and remains separate from the clean focused files.
+
 ## User choices (Dec 2026)
 - Fix: long side menu, dashboard, entry forms, big tables/too many buttons, phone use
 - Menu: folding department sections + department tabs with sub-page chips
@@ -36,7 +43,9 @@ Next.js (vinext) web app on Cloudflare Workers + D1 (drizzle). Not Expo. Main ad
 ## Backlog
 - P0: None outstanding for unified sales entry, multi-SKU stock reports, product photos or discount controls.
 - P0: Connected dispatch approval, BDL-only dispatch entry, searchable selections, simplified production planning and colour-master deletion implemented and verified.
+- P0: Production-entry flexibility verified (plan optional, over-plan, packing expansion, BOM safety).
 - P1: Allocate ready stock across orders by date on status page
+- P1: Address older monolithic operations-client lint issues separately without changing operational behavior.
 - P1: Confirm iOS/Android physical keyboard appearance and screen-reader announcements for searchable selections on a real device.
 - P2: Order status reminders to distributors
 - P2: Search across all pages from header

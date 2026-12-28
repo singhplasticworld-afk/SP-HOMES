@@ -1,0 +1,78 @@
+{
+  "summary": "Independent production-flexibility review of actual Vinext/React + Worker/D1. Build/TypeScript and12 inherited suites pass; dispatch regression passes17 API groups/76 browser checks. Core plan-free, over-plan, BOM and packing saves work. Five unresolved defects found. No public auth/business writes or implementation edits.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/state, type=production", "issue": "Invalid JSON qty:true is accepted with200, persisted as1PCS, and revision increases1. Reproduced with Production staff and verified by GET. Existing positive() applies Number(x) before type validation; numeric whole-quantity validation must reject booleans/containers. Ordinary zero/negative/fractional/null/empty/over-limit values and missing operator/machine/shift/process are correctly rejected atomically."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Operations success toast / subsequent Production Entry", "issue": "Starting the next entry before the prior3.5-second success notice expires leaves Next untappable. Hit-testing its centre at390px returned div.toast rather than the button, with valid inputs and step still2. Reproduced for both30PCS and10PCS entries. Unforced Playwright retry waits for toast expiry and then proceeds; no data loss. Toast z-index80 exceeds modalBackdrop50 and intercepts pointer events.", "testID": "entry-step-next", "priority": "MEDIUM"},
+      {"component": "ProductionPackingPlanner Extra ready above plan", "issue": "After producing40 against target20 and packing all2 linkedBDL, loose stock is correctly7 unlinkedPCS and linked available stock0; card still reports20PCS extra ready. extraReady sums assembled-target without subtracting packed usage. Label it cumulative extra output or calculate currently available extra.", "testID": "packing-extra-ready", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Production-linked Packing Planner", "issues": ["Document horizontally overflows at320px and390px. Screenshot shows the Production Plan select extending beyond the panel/right viewport; it sits outside a form and has no constrained responsive width. Fix the picker sizing without hiding genuine table scrolling."]},
+      {"screen": "Production Entry phone wizard", "issues": ["At320/390px, modal Close measures40x40 and process matrix inputs/selects measure39px high, below44px minimum. Main entry inputs/Next and quantity controls otherwise fit with no page overflow. CSS explicitly sets matrix min-height39px; modal iconButton lacks a44px minimum."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/test_reports/pytest/production_iter22.xml",
+    "/app/test_reports/pytest/production_iter22.log",
+    "/app/test_reports/pytest/dispatch_iter22.xml",
+    "/app/test_reports/pytest/dispatch_iter22.log",
+    "/app/test_reports/pytest/production_review_iter22.xml",
+    "/app/test_reports/pytest/production_review_iter22.log",
+    "/app/test_reports/production_review_api_iter22.json",
+    "/app/test_reports/production_review_browser_iter22.json",
+    "/app/test_reports/dispatch_planning_api_iter22.json",
+    "/app/test_reports/dispatch_planning_browser_iter22.json",
+    "/app/test_reports/build_iter22.log",
+    "/app/test_reports/typecheck_iter22.log",
+    "/app/test_reports/lint_production_iter22.log",
+    "/app/test_reports/production_optional_390_iter22.jpg",
+    "/app/test_reports/production_linked_overflow_320_iter22.jpg",
+    "/app/test_reports/production_linked_overflow_390_iter22.jpg",
+    "/app/test_reports/production_stock_packing_iter22.jpg",
+    "/app/test_reports/public_staff_iter22.jpeg",
+    "/app/tests/production-flexibility-review-api.mts",
+    "/app/tests/e2e_production_flexibility_iter22.py",
+    "/app/backend/tests/test_production_flexibility_review.py"
+  ],
+  "action_items": [
+    "Reject boolean/container production quantities before numeric conversion; retain failing real-route test and verify no revision/inventory mutation.",
+    "Make informational success toasts non-intercepting or dismiss them when opening another modal; preserve the hit-test regression.",
+    "Constrain and style linked/stock planner selectors outside forms for phone widths; ensure44px touch targets, including modal Close and process fields.",
+    "Correct the Extra ready card after linked packing or rename it clearly as cumulative extra produced.",
+    "Focused actual ESLint is not clean:58 errors/6 warnings across eight touched files, largely pre-existing explicit-any/key/prefer-const debt plus unused activePlans import. Do not describe ESLint as passing.",
+    "Rerun independent review after fixes. Physical device/Safari/keyboard behavior and the entire54-test repository suite were not executed in this review."
+  ],
+  "critical_code_review_comments": [
+    "No application API/auth/save callback is MOCKED. Fixture uses actual built Worker/D1 plus Operations/Staff components and searchable-select layer. New generated-password accounts and all writes stay in disposable D1. Public preview only had an anonymous staff-page load, with no overflow/runtime error observed.",
+    "Successful actual phone saves: no plan7PCS while an active released plan exists; linked30PCS against target20; completed-plan further10PCS; automatic2BDL revision; CSV target20/produced40/remaining0/extra20; linked pack40PCS exactly once and unlinked7PCS left for stock-based packing. No production max attribute. Production staff cannot switch role or perform actual packing.",
+    "Real API independently verifies anonymous/staff permissions, private state projections, draft/cancelled plan rejection, staff release refusal, stale CAS unchanged, missing field validation, linked stock conservation and immutable nonempty order pricing, extra BOM reservation, pre-assembly packing rejection, plan-free assembly records, atomic shortages, deferred mixed recipes and manual omitted-colour preservation.",
+    "The two linked-planner44px checks inspect modal controls only and are vacuous with no dialog; they do not certify planner-control sizes. Screenshot additionally shows unstyled native selects outside forms. General contrast and all controls were not exhaustively measured.",
+    "Initial reviewer-only selector failures used exact Product label despite nested option text and concatenated step-button name. Test selectors corrected; those failures are not app defects. Subsequent blocked Next was independently identified as genuine toast hit interception, not validation or a broken handler. Final failing assertions remain intact.",
+    "Only tests/auth documentation/report files were added or edited by this reviewer. Pre-existing dirty application files belong to the implementing agent. Final TypeScript remains clean."
+  ],
+  "updated_files": [
+    "/app/tests/production-flexibility-review-api.mts",
+    "/app/tests/e2e_production_flexibility_iter22.py",
+    "/app/tests/summarize_production_review_iter22.py",
+    "/app/backend/tests/test_production_flexibility_review.py",
+    "/app/auth_testing.md",
+    "/app/test_reports/iteration_22.json"
+  ],
+  "success_rate": {
+    "backend": "Inherited12/12 suites and dispatch1/1 pytest pass; independent real API6/7 groups (85.7%) pass, boolean guard fails. Combined selected pytest13/14 items pass; new review item aggregates API/UI failures.",
+    "frontend": "Independent38/53 assertions (71.7%) pass;15 failures map to touch targets10, toast overlap2, overflow2, stale extra-ready1. Inherited dispatch76/76 pass. Anonymous public staff load passes."
+  },
+  "seed_data_creation": "No public seeds/resets/migrations/business writes, logins or account changes. Disposable fixture-only TEST products/orders/components/plans/staff accounts were created and destroyed with Miniflare; inherited fixture initialization affects its own temporary D1 only. Production browser own staff session logged out.",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Use actual Vinext/React/Worker/D1, not Expo/FastAPI. Read auth_testing.md and memory/test_credentials.md. preview_endpoint required; pytest uses/root/.venv, browser child uses/usr/local/bin/python3. Run fixture wrappers foreground/sequentially after build. New browser runner requires generated credentials from its parent and must never target live business data. Final artifacts intentionally fail for defects, not selector errors. A final test-only logging adjustment records overflow dimensions/offenders on future runs; current screenshots and overflow booleans already establish the defect. No third-party API failure or500 reproduced; authenticated public429 was not exercised.",
+  "rca_of_issue": "operations.ts positive() coerces true via Number(true)=1. globals.css toast z-index80/pointer interception covers modal footer at y784-832 while modalBackdrop is50; notice expires after3500ms. production-packing-planner.tsx extraReady uses cumulative assembled-target despite linked packing already consumed those pieces. Its select is outside a form, missing form input sizing rules and width constraint. globals.css matrix min-height39px and icon padding produce undersized phone targets.",
+  "flaky_tests": []
+}

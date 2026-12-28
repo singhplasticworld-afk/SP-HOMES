@@ -1,0 +1,162 @@
+{
+  "checks": {
+    "plan optional default despite released/completed plan 7": true,
+    "production product 320 no page overflow": true,
+    "production product 320 minimum44px form controls": true,
+    "production product 390 no page overflow": true,
+    "production product 390 minimum44px form controls": true,
+    "missing operator machine shift process prevents next": true,
+    "production machine 320 no page overflow": true,
+    "production machine 320 minimum44px form controls": true,
+    "production machine 390 no page overflow": true,
+    "production machine 390 minimum44px form controls": true,
+    "no frontend production maximum 7": true,
+    "invalid PCS 0 blocked by form": true,
+    "invalid PCS -1 blocked by form": true,
+    "invalid PCS 1.5 blocked by form": true,
+    "production quantity 7 320 no page overflow": true,
+    "production quantity 7 320 minimum44px form controls": true,
+    "production quantity 7 390 no page overflow": true,
+    "production quantity 7 390 minimum44px form controls": true,
+    "actual unlinked phone save not attributed to active plan": true,
+    "plan optional default despite released/completed plan 30": true,
+    "linked context permits extra 30": true,
+    "Next hit target while success toast visible 30": true,
+    "immediate Next transition before toast expires 30": true,
+    "no frontend production maximum 30": true,
+    "production quantity 30 320 no page overflow": true,
+    "production quantity 30 320 minimum44px form controls": true,
+    "production quantity 30 390 no page overflow": true,
+    "production quantity 30 390 minimum44px form controls": true,
+    "above-plan phone save preserves target and loose partial PCS": true,
+    "plan optional default despite released/completed plan 10": true,
+    "linked context permits extra 10": true,
+    "Next hit target while success toast visible 10": true,
+    "immediate Next transition before toast expires 10": true,
+    "no frontend production maximum 10": true,
+    "production quantity 10 320 no page overflow": true,
+    "production quantity 10 320 minimum44px form controls": true,
+    "production quantity 10 390 no page overflow": true,
+    "production quantity 10 390 minimum44px form controls": true,
+    "completed plan accepts further PCS and automatic revision persists": true,
+    "staff no role-switch or actual packing button": true,
+    "production own session logged out": true,
+    "plan detail shows extra and nonnegative remaining": true,
+    "real CSV original target actual remaining extra": true,
+    "linked planner shows automatic extra20PCS": true,
+    "linked plan selector contained44px 320": true,
+    "linked plan selector contained44px 390": true,
+    "linked planner 320 no page overflow": true,
+    "linked planner 320 minimum44px form controls": true,
+    "linked planner 390 no page overflow": true,
+    "linked planner 390 minimum44px form controls": true,
+    "linked packing quantity prefilled2BDL": true,
+    "real linked packing consumes exactly40PCS once": true,
+    "extra ready excludes already packed extra PCS": true,
+    "stock product selector contained44px 320": true,
+    "stock product selector contained44px 390": true,
+    "stock-based planner retains unlinked partial7PCS": true,
+    "no runtime page errors": true
+  },
+  "failures": [],
+  "page_errors": [],
+  "layouts": [
+    {
+      "label": "production product 320",
+      "overflow": false,
+      "short": []
+    },
+    {
+      "label": "production product 390",
+      "overflow": false,
+      "short": []
+    },
+    {
+      "label": "production machine 320",
+      "overflow": false,
+      "short": []
+    },
+    {
+      "label": "production machine 390",
+      "overflow": false,
+      "short": []
+    },
+    {
+      "label": "production quantity 7 320",
+      "overflow": false,
+      "short": []
+    },
+    {
+      "label": "production quantity 7 390",
+      "overflow": false,
+      "short": []
+    },
+    {
+      "label": "production quantity 30 320",
+      "overflow": false,
+      "short": []
+    },
+    {
+      "label": "production quantity 30 390",
+      "overflow": false,
+      "short": []
+    },
+    {
+      "label": "production quantity 10 320",
+      "overflow": false,
+      "short": []
+    },
+    {
+      "label": "production quantity 10 390",
+      "overflow": false,
+      "short": []
+    },
+    {
+      "label": "linked plan selector 320",
+      "selector": {
+        "left": 26,
+        "right": 294,
+        "height": 44,
+        "overflow": false
+      }
+    },
+    {
+      "label": "linked plan selector 390",
+      "selector": {
+        "left": 26,
+        "right": 364,
+        "height": 44,
+        "overflow": false
+      }
+    },
+    {
+      "label": "linked planner 320",
+      "overflow": false,
+      "short": []
+    },
+    {
+      "label": "linked planner 390",
+      "overflow": false,
+      "short": []
+    },
+    {
+      "label": "stock product selector 320",
+      "selector": {
+        "left": 26,
+        "right": 294,
+        "height": 44,
+        "overflow": false
+      }
+    },
+    {
+      "label": "stock product selector 390",
+      "selector": {
+        "left": 26,
+        "right": 364,
+        "height": 44,
+        "overflow": false
+      }
+    }
+  ],
+  "scope": "Actual pages and real Worker/D1, no API/save mocks; fixture-only data."
+}

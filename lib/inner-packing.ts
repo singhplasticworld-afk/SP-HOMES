@@ -1,5 +1,6 @@
 export type InnerStandard={pcsPerInner:number,innersPerBdl:number,mix:Record<string,number>};
-type Product={pack:number,colors:string[],innerStandard?:InnerStandard};
+export type InnerPackingProduct={pack:number,colors:string[],innerStandard?:InnerStandard};
+type Product=InnerPackingProduct;
 export function validateInnerStandard(pack:number,colors:string[],raw:unknown):InnerStandard{
  if(!raw||typeof raw!=="object")throw Error("Enter inner packing standard.");
  const input=raw as InnerStandard,pcsPerInner=Number(input.pcsPerInner),innersPerBdl=Number(input.innersPerBdl);

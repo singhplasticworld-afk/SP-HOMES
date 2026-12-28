@@ -51,6 +51,8 @@
     "empty query browse available": true,
     "browse result above input and tappable": true,
     "browse whole result list in viewport": true,
+    "fixture Enter tested on valid unsaved long draft": true,
+    "fixture Search Enter adds without submitting valid draft": true,
     "other SKU can be added": true,
     "101 positive lines blocked": true,
     "actual Worker save succeeds": true,
@@ -62,7 +64,7 @@
   "failures": [],
   "errors": [],
   "business_writes": [
-    "http://127.0.0.1:32883/api/state"
+    "http://127.0.0.1:33237/api/state"
   ],
   "metrics": [
     {
@@ -103,6 +105,13 @@
       "touch": 1,
       "focused": "dispatch-add-product-search",
       "hit": "dispatch-product-result-0"
+    },
+    {
+      "name": "390x844 heading",
+      "top": 139.6875,
+      "bottom": 158.6875,
+      "stickyBottom": 121,
+      "hit": true
     },
     {
       "name": "390x844 middle name",
@@ -183,6 +192,13 @@
       "hit": "dispatch-product-result-0"
     },
     {
+      "name": "320x667 heading",
+      "top": 140.15625,
+      "bottom": 159.15625,
+      "stickyBottom": 121,
+      "hit": true
+    },
+    {
       "name": "320x667 middle name",
       "width": 320,
       "height": 667,
@@ -261,6 +277,13 @@
       "hit": "dispatch-product-result-0"
     },
     {
+      "name": "390x420 heading",
+      "top": 139.6875,
+      "bottom": 158.6875,
+      "stickyBottom": 121,
+      "hit": true
+    },
+    {
       "name": "390x420 middle name",
       "width": 390,
       "height": 420,
@@ -337,6 +360,13 @@
       "touch": 1,
       "focused": "dispatch-add-product-search",
       "hit": "dispatch-product-result-0"
+    },
+    {
+      "name": "320x360 heading",
+      "top": 140.15625,
+      "bottom": 159.15625,
+      "stickyBottom": 121,
+      "hit": true
     },
     {
       "name": "320x360 middle name",

@@ -289,6 +289,12 @@ input[type=checkbox],input[type=radio]{accent-color:var(--sp-gold-deep)}
 .distributor-billing-details input[readonly],.distributor-billing-details textarea[readonly]{background:#f6f7f9;color:#222c3a}
 .order-billing-address{white-space:pre-line;overflow-wrap:anywhere}
 
+/* Production and packing controls: keep notices informative and phones usable. */
+.toast{pointer-events:none}
+.modalTitle .iconButton{min-width:44px;min-height:44px}
+.process-block td input,.process-block td select{min-height:44px}
+.packing-planner>label{display:block;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.packing-planner>label select{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;min-height:44px;margin-top:6px;padding:10px 12px;border:1px solid #d9d4c7;background:white;color:#292923}
 /* ===== Organised navigation & phone-first layout ===== */
 .navGroup{margin:2px 0}
 .navGroupHead{width:100%;display:flex;align-items:center;gap:12px;background:transparent;color:#f0ece1;padding:11px 12px;min-height:46px;font-size:15px;font-weight:650;text-align:left}

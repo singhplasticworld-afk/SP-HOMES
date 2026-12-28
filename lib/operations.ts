@@ -3,18 +3,21 @@ import {stockTakeActions,type StockTake} from "./stock-taking";
 import {attendanceActions,type Employee,type Attendance} from "./attendance";
 import {emptyManufacturing,saveManufacturing,productionMetrics,type Manufacturing} from "./manufacturing";
 import {legacyMinimumBdl,overallMinimumBdl} from "./stock-minimums";
-import {savePackingRevision,validateLinkedPacking} from "./production-packing";
+import {savePackingRevision,syncExtraProductionPacking,validateLinkedPacking} from "./production-packing";
 import {products,colors} from "./catalog";
 import {catalogueShades,normaliseShade} from "./catalogue-colours";
 import {dealerRates,priceLine} from "./pricing";
 import {orderKey} from "./order-groups";
 import {validateInnerStandard,innerStandard,fixedMix,batchInnerStandard} from "./inner-packing";
+import type {InnerPackingProduct} from "./inner-packing";
 import {type Material,validateMaterial,validateMaterialLines,packingMaterialUsage} from "./packing-materials";
 import {type PackingContractor,contractorSnapshot,optionalDecimal} from "./contractor-packing";
 import {type Component,type ComponentQty,type ProductionPlan,validateComponent,validateBom,buildPlan,activePlans,releasePlan,cancelPlan,planProduction,completeAssembly,recordComponent} from "./production-planning";
 import {dispatchPlanAction} from "./dispatch-plan-actions";
 import {productionLinks} from "./production-demand";
 import {deleteMasterColour} from "./colour-master";
+// Existing persisted operations include many heterogeneous entry shapes.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type Entry={ [key:string]:any };
 export type State={dispatchPlans?:import("./dispatch-plans").DispatchPlan[],productionSuggestions?:import("./production-demand").ProductionSuggestion[],primaryDiscounts?:import("./primary-discounts").PrimaryDiscountSettings,lastSalesOrderSerial?:number,colourMappingImport?:import("./colour-import").ColourMappingImport,weightMappingImport?:import("./weight-import").WeightMappingImport,rackMappingImport?:import("./rack-import").RackMappingImport,catalogueShadeMasterVersion?:number,products:Entry[],colors:string[],racks:string[],loose:Entry[],stock:Entry[],orders:Entry[],logs:Entry[],dispatch:Entry[],materials?:Material[],materialPlan?:Record<string,number>,packingContractor?:PackingContractor,components?:Component[],componentStock?:ComponentQty[],productionPlans?:ProductionPlan[],manufacturing?:Manufacturing,stockTakes?:StockTake[],attendanceEmployees?:Employee[],attendanceRecords?:Attendance[]};
 export const MIXED = "Mixed Color";
@@ -53,16 +56,16 @@ export function normalize(s:State):State{
 }
 export function apply(s:State,a:Entry){
  normalize(s);
- const ensure=(ok:any,msg:string)=>{if(!ok)throw new Error(msg)};
- const str=(x:any)=>String(x??"").trim();
- const positive=(x:any)=>{let n=Number(x);ensure(Number.isSafeInteger(n)&&n>0,"Quantity must be a positive whole number");return n};
+ const ensure=(ok:unknown,msg:string)=>{if(!ok)throw new Error(msg)};
+ const str=(x:unknown)=>String(x??"").trim();
+ const positive=(x:unknown)=>{const n=Number(x);ensure(Number.isSafeInteger(n)&&n>0,"Quantity must be a positive whole number");return n};
  const id=()=>crypto.randomUUID();
  const date=str(a.date)||new Date().toISOString().slice(0,10);
  const log=(type:string,extra:Entry)=>s.logs.unshift({id:id(),date,type,...extra});
  const p=s.products.find(p=>p.code===a.code);
  const color=str(a.color)==="Mixed"?MIXED:str(a.color), rack=str(a.rack);
  const validate=(allowExisting=false)=>{ensure(p,"Select valid product");ensure(p!.colors.includes(color)||allowExisting,"Select applicable product colour");};
- const balance=(arr:Entry[],key:Entry,delta:number)=>{let r=arr.find(v=>Object.keys(key).every(k=>v[k]===key[k]));let n=(r?.pcs||0)+delta;ensure(n>=0,"Insufficient stock");if(r)r.pcs=n;else arr.push({...key,pcs:n});};
+ const balance=(arr:Entry[],key:Entry,delta:number)=>{const r=arr.find(v=>Object.keys(key).every(k=>v[k]===key[k]));const n=(r?.pcs||0)+delta;ensure(n>=0,"Insufficient stock");if(r)r.pcs=n;else arr.push({...key,pcs:n});};
  const qty=()=>{const q=positive(a.qty);return a.unit==="BDL"?q*p!.pack:q};
  const rk=(r:string)=>ensure(s.racks.includes(r),"Select valid rack");
  switch(a.type){
@@ -100,11 +103,11 @@ export function apply(s:State,a:Entry){
  case "productionPlan":{
   const v=buildPlan(s,a),old=s.productionPlans!.find(p=>p.id===a.planId),links=productionLinks(s,a,v,old);if(a.planId){ensure(old?.status==="Draft","Only draft plans can be edited.");Object.assign(old!,v,links)}else s.productionPlans!.unshift({...v,...links,id:id(),status:"Draft",reserved:[]});break;
  }
- case "packingRevision":{savePackingRevision(s,a);break;}
+ case "packingRevision":{savePackingRevision(s,a);const plan=s.productionPlans?.find(p=>p.id===a.planId);if(plan)plan.autoPackingPending={};break;}
  case "releaseProductionPlan":{releasePlan(s,a.planId);break;}
  case "cancelProductionPlan":{cancelPlan(s,a.planId);break;}
  case "assemblyComplete":{
-  ensure(str(a.operator),"Assembly operator required");const r=completeAssembly(s,a);balance(s.loose,{code:r.plan.code,color:r.color},r.pcs);log("Assembly Complete",{code:r.plan.code,color:r.color,pcs:r.pcs,team:str(a.operator),planId:r.plan.id,partsUsed:r.used});break;
+  ensure(str(a.operator),"Assembly operator required");const r=completeAssembly(s,a);balance(s.loose,{code:r.plan.code,color:r.color},r.pcs);syncExtraProductionPacking(s,r.plan);log("Assembly Complete",{code:r.plan.code,color:r.color,pcs:r.pcs,team:str(a.operator),planId:r.plan.id,partsUsed:r.used});break;
  }
  case "productWeights":{
   ensure(Array.isArray(a.weights)&&a.weights.length>0&&a.weights.length<=s.products.length,"Select product weights to update");
@@ -150,9 +153,9 @@ export function apply(s:State,a:Entry){
  }
  case "deleteColor":{deleteMasterColour(s,str(a.color));break;}
  case "rack":case "color":{const name=str(a.name),old=str(a.old);ensure(name.length>0&&name.length<60,"Enter name");ensure(a.type!=="color"||old!==MIXED||name===MIXED,"Mixed Color cannot be renamed");ensure(a.type!=="color"||name!=="Mixed","Use Mixed Color");if(a.type==="color"&&old&&name!==old)ensure(!s.components!.some(c=>c.colors.includes(old))&&!s.productionPlans!.some(p=>["Draft","Released"].includes(p.status)&&p.rows.some(r=>r.color===old)),"Colour is in an assembly component or active production plan.");const arr=a.type==="rack"?s.racks:s.colors;ensure(!arr.includes(name)||name===old,"Already exists");if(old){ensure(arr.includes(old),"Master record not found");arr[arr.indexOf(old)]=name;if(a.type==="rack"){s.stock.forEach(x=>{if(x.rack===old)x.rack=name});for(const r of s.manufacturing!.racks)if(r.rack===old){r.rack=name;r.id=name}for(const l of s.manufacturing!.locations)if(l.rack===old)l.rack=name}else{for(const p of s.products){p.colors=p.colors.map((c:string)=>c===old?name:c);p.minByColor=Object.fromEntries(Object.entries(p.minByColor||{}).map(([c,n])=>[c===old?name:c,n]));p.minByColorBdl=Object.fromEntries(Object.entries(p.minByColorBdl||{}).map(([c,n])=>[c===old?name:c,n]));if(p.innerStandard?.mix)p.innerStandard.mix=Object.fromEntries(Object.entries(p.innerStandard.mix).map(([c,n])=>[c===old?name:c,n]));}for(const l of s.manufacturing!.locations)if(l.color===old){l.color=name;l.id=JSON.stringify([l.sku,name])}for(const x of [...s.stock,...s.loose,...s.orders])if(x.color===old)x.color=name}}else arr.push(name);break;}
- case "production":{validate();const pcs=positive(a.qty);const metrics=productionMetrics(s,a,p!,pcs);ensure(str(a.operator)&&metrics.machine,"Operator and machine required");const planned=planProduction(s,a,p!,color,pcs);if(planned.ready)balance(s.loose,{code:a.code,color},pcs);log("Production",{code:a.code,color,pcs,team:str(a.operator),...metrics,...(planned.plan?{planId:planned.plan.id,awaitingAssembly:!planned.ready}:{})});break;}
- case "packing":{validate(a.mixMode!=="combine"&&s.loose.some(x=>x.code===a.code&&x.color===color&&x.pcs>0)||color!==MIXED&&s.loose.some(x=>x.code===a.code&&x.color===color&&x.pcs>0));rk(rack);const pcs=qty();const materialsUsed=packingMaterialUsage(p!,pcs,s.materials!,a.materialActual??{});const contractor=a.contractorPacking===true||!str(a.team)?contractorSnapshot(s,p!):undefined;let mix:Entry[]|undefined;const std=innerStandard(p as any);ensure(!p!.innerStandard||std,"Review inner packing standard: saved recipe includes unavailable colour or invalid packing.");let batchStd=std;const adjusted=a.adjustInnerMix===true;const adjustmentReason=str(a.adjustmentReason);
- if(adjusted){ensure(std&&color===MIXED&&a.mixMode==="combine","Temporary ratio applies only to mixed inner packing.");batchStd=batchInnerStandard(p as any,a.batchMix);ensure(batchStd,"Temporary colour breakup must have two or more colours and equal fixed PCS per Inner.");ensure(adjustmentReason.length>0&&adjustmentReason.length<=250,"Enter a reason for changing the mixing ratio.");}
+ case "production":{validate();ensure(typeof a.qty==="number"||typeof a.qty==="string"&&/^\d+$/.test(a.qty.trim()),"Enter a whole PCS production quantity.");const pcs=positive(a.qty);ensure(pcs<=100000000,"Actual production quantity too large");const metrics=productionMetrics(s,a,p!,pcs);ensure(str(a.operator)&&metrics.machine,"Operator and machine required");const planned=planProduction(s,a,p!,color,pcs);if(planned.ready){balance(s.loose,{code:a.code,color},pcs);if(planned.plan)syncExtraProductionPacking(s,planned.plan)}log("Production",{code:a.code,color,pcs,team:str(a.operator),...metrics,...(planned.plan?{planId:planned.plan.id,awaitingAssembly:!planned.ready}:{})});break;}
+ case "packing":{validate(a.mixMode!=="combine"&&s.loose.some(x=>x.code===a.code&&x.color===color&&x.pcs>0)||color!==MIXED&&s.loose.some(x=>x.code===a.code&&x.color===color&&x.pcs>0));rk(rack);const pcs=qty();const materialsUsed=packingMaterialUsage(p!,pcs,s.materials!,a.materialActual??{});const contractor=a.contractorPacking===true||!str(a.team)?contractorSnapshot(s,p!):undefined;let mix:Entry[]|undefined;const std=innerStandard(p as InnerPackingProduct|undefined);ensure(!p!.innerStandard||std,"Review inner packing standard: saved recipe includes unavailable colour or invalid packing.");let batchStd=std;const adjusted=a.adjustInnerMix===true;const adjustmentReason=str(a.adjustmentReason);
+ if(adjusted){ensure(std&&color===MIXED&&a.mixMode==="combine","Temporary ratio applies only to mixed inner packing.");batchStd=batchInnerStandard(p as InnerPackingProduct|undefined,a.batchMix);ensure(batchStd,"Temporary colour breakup must have two or more colours and equal fixed PCS per Inner.");ensure(adjustmentReason.length>0&&adjustmentReason.length<=250,"Enter a reason for changing the mixing ratio.");}
  if(std){ensure(a.unit==="BDL","Inner packing items must be packed in complete master BDL.");if(color===MIXED&&a.mixMode!=="combine")ensure(a.confirmInnerMix===true,"Confirm already mixed stock follows the fixed inner standard.");}
  if(color===MIXED&&a.mixMode==="combine"){
   ensure(a.unit==="BDL","Mixed bundles must be packed in BDL");

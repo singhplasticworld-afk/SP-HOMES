@@ -45,7 +45,7 @@ export default function ProductionWorkflow({state,go,canPack,date}:{state:State,
    </aside>
   </div>
   <div className="production-flow-handoff">
-   <Boxes size={25}/><div><h2>Handover to Packing Department</h2><p>Production completes and saves the packing plan. The Packing Department records actual packing and prepares the final packing report.</p></div>
+   <Boxes size={25}/><div><h2>Handover to Packing Department</h2><p>Linked extra production increases a feasible packing revision. Output entered without a plan is available in Stock-based Packing. Packing records actual bundles and prepares the final report.</p></div>
    {canPack&&<button type="button" className="secondary" onClick={()=>go("packing")}>Open Packing <ChevronRight size={17}/></button>}
   </div>
  </section>;

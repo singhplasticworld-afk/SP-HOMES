@@ -1,0 +1,54 @@
+{
+  "summary": "Independent fix verification on actual Vinext/React + built Worker/D1: all five iteration22 defects pass. Selected pytest14/14, production API7/7 and browser57/57, dispatch API16/16 and browser76/76 pass. Build/typecheck pass. No application code changes or public business writes.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": [], "react_native_issues": []},
+  "test_report_links": [
+    "/app/test_reports/pytest/production_review_iter23.xml",
+    "/app/test_reports/pytest/production_review_iter23.log",
+    "/app/test_reports/pytest/production_regression_iter23.xml",
+    "/app/test_reports/pytest/production_regression_iter23.log",
+    "/app/test_reports/pytest/dispatch_iter23.xml",
+    "/app/test_reports/pytest/dispatch_iter23.log",
+    "/app/test_reports/production_review_api_iter23.json",
+    "/app/test_reports/production_review_browser_iter23.json",
+    "/app/test_reports/dispatch_planning_api_iter23.json",
+    "/app/test_reports/dispatch_planning_browser_iter23.json",
+    "/app/test_reports/build_iter23.log",
+    "/app/test_reports/typecheck_iter23.log",
+    "/app/test_reports/lint_changed_iter23.log",
+    "/app/test_reports/lint_focused_iter23.log",
+    "/app/test_reports/lint_legacy_baseline_iter23.log",
+    "/app/test_reports/public_staff_iter23.jpeg",
+    "/app/backend/tests/test_production_flexibility_review.py",
+    "/app/tests/production-flexibility-review-api.mts",
+    "/app/tests/e2e_production_flexibility_iter22.py"
+  ],
+  "action_items": [
+    "Remove now-unused activePlans import from app/operations-client.tsx:39 (one new lint warning).",
+    "Track legacy operations-client lint separately:40 errors/5 warnings already present in HEAD; current file has40 errors/6 warnings. Do not claim all changed-file lint passes.",
+    "Physical iPhone/Safari and real keyboard behavior remain unverified; no full repository suite or repository-wide lint rerun in this review."
+  ],
+  "critical_code_review_comments": [
+    "No unresolved functional defect or failing API observed in requested scope. No application API/auth/save callback is MOCKED; real built Worker routes and disposable D1 back all production/dispatch browser saves.",
+    "Production qty true returns400 with revision delta0; arrays [],[1] and objects {},{value:1} also reject with exact full GET state/revision unchanged. Ordinary invalid quantities, required operator/machine/shift/process, staff permissions and stale CAS pass.",
+    "Two consecutive entries directly hit-test Next and use unforced1000ms clicks while prior success toast remains visible; quantity step appears before toast expiry. This is not merely a forced-click or expiry-wait pass.",
+    "Actual phone workflows save unlinked7PCS despite an active plan, linked30PCS against target20, and another10PCS on the completed plan. Partial extra creates no revision; completed whole extra creates2BDL. Linked packing consumes40PCS exactly once, leaves7 unlinkedPCS, and Extra ready becomes0PCS.",
+    "BOM shortage leaves exact persisted state/revision unchanged; no ready loose output or packing before assembly. Plan-free BOM production creates an automatic assembly record; completed assembly makes stock and whole-BDL revision available. On-target output preserves manual packing omission; only extra whole BDL increases revision. Original targets/order pricing remain immutable.",
+    "Both planner selectors measure44px high and stay within x26..294 at320px and x26..364 at390px. Production dialog visible controls, including Close/process matrix, meet44px at both widths. No measured page overflow/runtime error. Planner generic modal-control assertions are vacuous without an open dialog; additional explicit selector measurements provide non-vacuous planner coverage.",
+    "Eight-file focused ESLint is clean; adding operations-client fails40 errors/6 warnings. Direct HEAD stdin comparison confirms identical40 legacy errors/5 warnings, plus new unused activePlans warning. Existing errors include explicit-any, missing React keys and unescaped apostrophe.",
+    "Public coverage is anonymous staff-page load only at320/390px; screenshot/console show no error. No public login, production/packing save or persistent account creation. Native Expo assumptions do not apply to this web app."
+  ],
+  "updated_files": [
+    "/app/tests/production-flexibility-review-api.mts",
+    "/app/tests/e2e_production_flexibility_iter22.py",
+    "/app/auth_testing.md",
+    "/app/test_reports/iteration_23.json"
+  ],
+  "success_rate": {"backend": "100%:14/14 selected pytest items;7/7 independent production API groups;16/16 dispatch API groups", "frontend": "100%:57/57 production browser checks;76/76 dispatch browser checks;anonymous public staff loading/layout passes"},
+  "seed_data_creation": "TEST products, orders, components, plans and generated-password staff/admin accounts existed only in disposable Miniflare D1 and were destroyed at teardown. No public seed/reset/migration/business write or credential change.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Read auth_testing.md and memory/test_credentials.md. Actual app is Vinext/Worker/D1. Build before fixture tests; run wrappers foreground/sequentially. Browser child uses system Python; pytest uses/root/.venv. Existing runners overwrite legacy iter22/15/16 JSON/screenshot paths; iter23 copies/logs/JUnit preserve this run. Reviewer strengthened only tests for containers, explicit selector bounds and toast-visible unforced Next taps. Full suite74-pass claim from implementation agent was not independently rerun; this review ran14 selected items.",
+  "rca_of_issue": "Verified fixes: production-specific type guard precedes Number conversion; toast pointer-events:none removes hit interception; extra-ready is capped by remaining available linked PCS; planner select width/min-width constraints prevent overflow; later CSS overrides enforce44px Close/process fields. Remaining nonfunctional lint warning: production plan UI stopped using activePlans but its import remains.",
+  "flaky_tests": []
+}

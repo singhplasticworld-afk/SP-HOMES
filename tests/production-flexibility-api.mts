@@ -1,0 +1,42 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import {randomBytes,pbkdf2Sync} from "node:crypto";
+import {Miniflare} from "miniflare";
+import {initial,type State} from "../lib/operations";
+
+const base=process.env.preview_endpoint!;assert.ok(base,"preview_endpoint required");
+const root=path.resolve("dist/server"),files=["index.js",...fs.readdirSync(root,{recursive:true,encoding:"utf8"}).filter(f=>f!=="index.js"&&/\.(m?js)$/.test(f))];
+const salt=randomBytes(32).toString("hex"),password="TEST_"+randomBytes(12).toString("hex"),hash=pbkdf2Sync(password,salt,100000,32,"sha256").toString("hex");
+const mf=new Miniflare({modules:files.map(f=>({type:"ESModule" as const,path:path.join(root,f)})),modulesRoot:root,compatibilityDate:"2026-05-15",compatibilityFlags:["nodejs_compat"],d1Databases:["DB"],r2Buckets:["BUCKET"],bindings:{ADMIN_INITIAL_PASSWORD_HASH:salt+":"+hash}});
+try{
+ const db=await mf.getD1Database("DB");
+ for(const f of fs.readdirSync("drizzle").filter(f=>f.endsWith(".sql")).sort())for(const sql of fs.readFileSync("drizzle/"+f,"utf8").split("--> statement-breakpoint"))if(sql.trim())await db.prepare(sql).run();
+ await db.prepare("INSERT INTO operations_state VALUES(1,42,?)").bind(JSON.stringify(initial())).run();
+ const call=async(route:string,body?:unknown,cookie="",expected=200)=>{const r=await mf.dispatchFetch(base+route,{headers:{Origin:base,...(cookie?{Cookie:cookie}:{}),...(body!==undefined?{"Content-Type":"application/json"}:{})},...(body!==undefined?{method:"POST",body:JSON.stringify(body)}:{})});const data=await r.json() as {state?:State;revision:number;error?:string};assert.equal(r.status,expected,route+": "+JSON.stringify(data).slice(0,450));return {data,cookie:r.headers.get("set-cookie")?.split(";")[0]||""};};
+ const admin=(await call("/api/admin-auth",{action:"login",username:"sphomes_admin",password})).cookie;
+ const read=async()=>{const data=(await call("/api/state",undefined,admin)).data;assert.ok(data.state);return {...data,state:data.state};};
+ const send=async(body:Record<string,unknown>,expected=200)=>call("/api/state",{...body,revision:(await read()).revision},admin,expected);
+ const baseEntry={code:"G513",color:"Blue",date:"2026-12-28",operator:"TEST",machine:"TEST_MACHINE",shift:"Day",processReason:"TEST process settings unavailable"};
+ const initialState=await read(),originalOrders=initialState.state.orders;
+ await send({...baseEntry,type:"production",qty:7});let state=(await read()).state;
+ assert.equal(state.loose.find(r=>r.code==="G513"&&r.color==="Blue")?.pcs,7);assert.equal(state.productionPlans?.length||0,0);
+ await send({type:"productionPlan",code:"G513",date:baseEntry.date,singles:{Blue:1}});let plan=(await read()).state.productionPlans![0];await send({type:"releaseProductionPlan",planId:plan.id});
+ await send({...baseEntry,type:"production",planId:plan.id,qty:30});state=(await read()).state;plan=state.productionPlans![0];
+ assert.equal(plan.rows[0].target,20);assert.equal(plan.rows[0].produced,30);assert.equal(plan.packingRevisions?.length||0,0);
+ await send({...baseEntry,type:"production",planId:plan.id,qty:10});state=(await read()).state;plan=state.productionPlans![0];
+ assert.equal(plan.rows[0].target,20);assert.equal(plan.rows[0].produced,40);assert.equal(plan.packingRevisions?.length,1);
+ assert.equal(plan.packingRevisions?.[0].singles.Blue,2);assert.equal(state.loose.find(r=>r.code==="G513"&&r.color==="Blue")?.pcs,47);
+ await send({type:"component",component:{code:"TEST_HANDLE",name:"Test handle",colors:["Common"]}});
+ await send({type:"assemblyBom",code:"G513",lines:[{componentCode:"TEST_HANDLE",colorMode:"fixed",fixedColor:"Common",qty:1}]});
+ await send({type:"componentEntry",kind:"Opening Stock",code:"TEST_HANDLE",color:"Common",qty:20});
+ const before=await read();await send({...baseEntry,type:"production",qty:21},400);assert.deepEqual(await read(),before,"parts shortage must not partially create an assembly record");
+ await send({...baseEntry,type:"production",qty:20});state=(await read()).state;const generated=state.productionPlans![0];
+ assert.equal(generated.status,"Released");assert.equal(generated.rows[0].target,0);assert.equal(generated.rows[0].produced,20);
+ assert.equal(state.componentStock?.find(r=>r.code==="TEST_HANDLE")?.pcs,0);assert.equal(state.loose.find(r=>r.code==="G513"&&r.color==="Blue")?.pcs,47);
+ await send({...baseEntry,type:"assemblyComplete",planId:generated.id,qty:20});state=(await read()).state;
+ assert.equal(state.productionPlans![0].status,"Completed");assert.equal(state.productionPlans![0].packingRevisions?.[0].singles.Blue,1);
+ assert.equal(state.loose.find(r=>r.code==="G513"&&r.color==="Blue")?.pcs,67);
+ assert.deepEqual(state.orders,originalOrders,"production must not rewrite sales-order history");
+ console.log("PASS Worker/D1 plan-free output, over-plan PCS, automatic packing revision, BOM assembly safeguards and atomic shortage");
+}finally{await mf.dispose();}

@@ -1,0 +1,13 @@
+{
+  "results": {
+    "disposable staff auth, permissions and private projections": true,
+    "invalid quantity and missing operator machine shift process reject atomically": true,
+    "boolean quantity is rejected rather than converted to one PCS": true,
+    "draft cancelled and stale revision cannot bypass approval": true,
+    "active plan optional, completed overproduction and linked packing preserve exact stock and order history": true,
+    "BOM extra parts reserved first, no ready output before assembly, shortage atomic": true,
+    "mixed deferred revisions and manual omitted colour remain correct after GET": true,
+    "actual production phone form and packing browser Worker D1": true
+  },
+  "failures": []
+}

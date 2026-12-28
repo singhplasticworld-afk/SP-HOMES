@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="16.188" timestamp="2026-12-28T11:20:07.477344+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_production_flexibility_review" name="test_production_flexibility_real_worker_browser" time="16.154"><failure message="AssertionError: Approved master imports completed {&quot;rack&quot;:{&quot;id&quot;:&quot;2026-12-24-3f6d05a5101cefc2&quot;,&quot;assignments&quot;:251,&quot;items&quot;:48,&quot;rackCodes&quot;:130,&quot;addedRacks&quot;:130,&quot;addedColours&quot;:2,&quot;addedProductColours&quot;:120,&quot;changedMappings&quot;:251,&quot;unchangedMappings&quot;:0},&quot;weight&quot;:{&quot;id&quot;:&quot;2026-12-24-55b5973ab1cde8b6&quot;,&quot;items&quot;:107,&quot;changedWeights&quot;:107,&quot;unchangedWeights&quot;:0,&quot;unit&quot;:&quot;g/PCS&quot;},&quot;colour&quot;:{&quot;id&quot;:&quot;2026-12-24-f4888a27643d0af1&quot;,&quot;items&quot;:107,&quot;options&quot;:597,&quot;mixedAllowed&quot;:89,&quot;mixedDisabled&quot;:18,&quot;newGlobalColours&quot;:4,&quot;changedItem...&#10;[+101 more lines; full report in element text]">def test_production_flexibility_real_worker_browser():
+        output = ROOT / 'tests/.generated-production-review.mjs'
+        try:
+            build = subprocess.run([str(ROOT/'node_modules/.bin/esbuild'), 'tests/production-flexibility-review-api.mts', '--bundle', '--platform=node', '--format=esm', '--packages=external', f'--outfile={output}'], cwd=ROOT, capture_output=True, text=True)
+            assert build.returncode == 0, build.stdout + build.stderr
+            run = subprocess.run(['node', str(output)], cwd=ROOT, env=os.environ.copy(), capture_output=True, text=True, timeout=260)
+            print(run.stdout)
+&gt;           assert run.returncode == 0, run.stdout + run.stderr
+E           AssertionError: Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}
+E             PASS disposable staff auth, permissions and private projections
+E             PASS invalid quantity and missing operator machine shift process reject atomically
+E             Boolean qty response=200; persisted production PCS=1; revision delta=1
+E             FAIL boolean quantity is rejected rather than converted to one PCS: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             200 !== 400
+E             
+E             PASS draft cancelled and stale revision cannot bypass approval
+E             PASS active plan optional, completed overproduction and linked packing preserve exact stock and order history
+E             PASS BOM extra parts reserved first, no ready output before assembly, shortage atomic
+E             PASS mixed deferred revisions and manual omitted colour remain correct after GET
+E             PASS plan optional default despite released/completed plan 7
+E             PASS production product 320 no page overflow
+E             FAIL production product 320 minimum44px form controls
+E             PASS production product 390 no page overflow
+E             FAIL production product 390 minimum44px form controls
+E             PASS missing operator machine shift process prevents next
+E             PASS production machine 320 no page overflow
+E             FAIL production machine 320 minimum44px form controls
+E             PASS production machine 390 no page overflow
+E             FAIL production machine 390 minimum44px form controls
+E             PASS no frontend production maximum 7
+E             PASS invalid PCS 0 blocked by form
+E             PASS invalid PCS -1 blocked by form
+E             PASS invalid PCS 1.5 blocked by form
+E             PASS production quantity 7 320 no page overflow
+E             FAIL production quantity 7 320 minimum44px form controls
+E             PASS production quantity 7 390 no page overflow
+E             FAIL production quantity 7 390 minimum44px form controls
+E             PASS actual unlinked phone save not attributed to active plan
+E             PASS plan optional default despite released/completed plan 30
+E             PASS linked context permits extra 30
+E             Next transition diagnostic {"invalid": [], "hit": {"rect": {"x": 142, "y": 784, "width": 232, "height": 48, "top": 784, "right": 374, "bottom": 832, "left": 142}, "hit": "&lt;div class=\"toast\"&gt;&lt;svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-circle-check\" aria-hidden=\"true\"&gt;&lt;circle cx=\"12\" cy=\"12\" r=\"10\"&gt;&lt;/circle&gt;&lt;path ", "step": "2Machine"}}
+E             FAIL save toast does not cover next-entry controls 30
+E             PASS quantity transition succeeds on unforced retry 30
+E             PASS no frontend production maximum 30
+E             PASS production quantity 30 320 no page overflow
+E             FAIL production quantity 30 320 minimum44px form controls
+E             PASS production quantity 30 390 no page overflow
+E             FAIL production quantity 30 390 minimum44px form controls
+E             PASS above-plan phone save preserves target and loose partial PCS
+E             PASS plan optional default despite released/completed plan 10
+E             PASS linked context permits extra 10
+E             Next transition diagnostic {"invalid": [], "hit": {"rect": {"x": 142, "y": 784, "width": 232, "height": 48, "top": 784, "right": 374, "bottom": 832, "left": 142}, "hit": "&lt;div class=\"toast\"&gt;&lt;svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-circle-check\" aria-hidden=\"true\"&gt;&lt;circle cx=\"12\" cy=\"12\" r=\"10\"&gt;&lt;/circle&gt;&lt;path ", "step": "2Machine"}}
+E             FAIL save toast does not cover next-entry controls 10
+E             PASS quantity transition succeeds on unforced retry 10
+E             PASS no frontend production maximum 10
+E             PASS production quantity 10 320 no page overflow
+E             FAIL production quantity 10 320 minimum44px form controls
+E             PASS production quantity 10 390 no page overflow
+E             FAIL production quantity 10 390 minimum44px form controls
+E             PASS completed plan accepts further PCS and automatic revision persists
+E             PASS staff no role-switch or actual packing button
+E             PASS production own session logged out
+E             PASS plan detail shows extra and nonnegative remaining
+E             PASS real CSV original target actual remaining extra
+E             PASS linked planner shows automatic extra20PCS
+E             FAIL linked planner 320 no page overflow
+E             PASS linked planner 320 minimum44px form controls
+E             FAIL linked planner 390 no page overflow
+E             PASS linked planner 390 minimum44px form controls
+E             PASS linked packing quantity prefilled2BDL
+E             PASS real linked packing consumes exactly40PCS once
+E             Post-packing Extra ready above plan displays 20 PCS
+E             FAIL extra ready excludes already packed extra PCS
+E             PASS stock-based planner retains unlinked partial7PCS
+E             PASS no runtime page errors
+E             No error messages found on the page
+E             FAIL actual production phone form and packing browser Worker D1: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             1 !== 0
+E             
+E             node:internal/modules/run_main:107
+E                 triggerUncaughtException(
+E                 ^
+E             
+E             AssertionError [ERR_ASSERTION]: boolean quantity is rejected rather than converted to one PCS: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             200 !== 400
+E             
+E             actual production phone form and packing browser Worker D1: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             1 !== 0
+E             
+E             
+E             2 !== 0
+E             
+E                 at file:///app/tests/.generated-production-review.mjs:397:10
+E                 at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E               generatedMessage: false,
+E               code: 'ERR_ASSERTION',
+E               actual: 2,
+E               expected: 0,
+E               operator: 'strictEqual',
+E               diff: 'simple'
+E             }
+E             
+E             Node.js v24.19.0
+E             
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['node', '/app/tests/.generated-production-review.mjs'], returncode=1, stdout='Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}\nPASS disposable staff auth, permissions and private projections\nPASS invalid quantity and missing operator machine shift process reject atomically\nBoolean qty response=200; persisted production PCS=1; revision delta=1\nFAIL boolean quantity is rejected rather than converted to one PCS: AssertionError [ERR_ASSERTION]: Expected values to be stri...nked packing quantity prefilled2BDL\nPASS real linked packing consumes exactly40PCS once\nPost-packing Extra ready above plan displays 20 PCS\nFAIL extra ready excludes already packed extra PCS\nPASS stock-based planner retains unlinked partial7PCS\nPASS no runtime page errors\nNo error messages found on the page\nFAIL actual production phone form and packing browser Worker D1: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n', stderr="node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: boolean quantity is rejected rather than converted to one PCS: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n200 !== 400\n\nactual production phone form and packing browser Worker D1: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n\n2 !== 0\n\n    at file:///app/tests/.generated-production-review.mjs:397:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 2,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.19.0\n").returncode
+
+backend/tests/test_production_flexibility_review.py:15: AssertionError</failure></testcase></testsuite></testsuites>
