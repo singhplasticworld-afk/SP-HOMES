@@ -35,10 +35,18 @@ Next.js (vinext) web app on Cloudflare Workers + D1 (drizzle). Not Expo. Main ad
 
 ## Backlog
 - P0: None outstanding for unified sales entry, multi-SKU stock reports, product photos or discount controls.
-- P0: Connected dispatch approval, BDL-only dispatch entry, simplified production planning and colour-master deletion implemented and verified.
+- P0: Connected dispatch approval, BDL-only dispatch entry, searchable selections, simplified production planning and colour-master deletion implemented and verified.
 - P1: Allocate ready stock across orders by date on status page
+- P1: Confirm iOS/Android physical keyboard appearance and screen-reader announcements for searchable selections on a real device.
 - P2: Order status reminders to distributors
 - P2: Search across all pages from header
+
+## Searchable selections throughout the app (completed, iteration 19)
+- Request: when selecting a saved item, SKU, product or other choice, tapping a dropdown should bring up the keyboard so staff can type a name or product code. User chose **match any part of the name or code**.
+- One shared client search sheet augments existing native single-select dropdowns globally from RootLayout (115 selects in 32 application files). Tapping or keyboard-opening an enabled dropdown opens a phone-friendly sheet and immediately focuses a search field; case-insensitive, accent-insensitive substring matching covers visible labels and option values. Optional empty selections can be cleared, disabled choices are excluded, and large lists show the first 120 with a prompt to keep typing. The original select receives the change event, so all existing dependent fields, validation, roles, safeguards and backend actions stay intact; programmatic/native `select_option` remains compatible.
+- Phone and desktop layout responds to visual viewport resizing and safe-area insets; results have at least 44px touch targets. Keyboard arrows keep the highlighted option fully scrolled into view (including fractional-pixel borders), Enter selects, Escape/cancel preserve current value, Tab stays inside the sheet. The editable combobox links to its listbox and highlighted result via ARIA IDs/active-descendant.
+- Files: `app/searchable-select-layer.tsx`, `app/searchable-select.module.css`, `lib/select-search.ts`, `app/layout.tsx`; unit test `tests/select-search.test.ts`; retained public browser regression `tests/e2e_select_search_iter19.py`; disposable full-page fixture now mounts the same search layer and actually saves a Production plan with a product code selected by typing.
+- Verification: build, TypeScript and focused lint pass; 50 baseline business tests pass with 1 prior expected failure. Public browser replay passes **53/53 checks** across role, Product, Stock Taking, distributor, Sales Order, Dispatch and Production selectors; it confirms typed selection, unsaved-form preservation, 320/390/1920px layouts, keyboard scrolling and ARIA relationships, with exact business state/revision unchanged and no public business writes. Disposable real Worker/D1 + browser flow passes **77 checks**, including a typed product selection persisted in a Production plan. Actual physical phone keyboard appearance and screen-reader speech still need on-device validation; web preview proves immediate focus, not native device behavior. `test_reports/iteration_19.json` is the initial pre-fix finding; retained test replay passes after fixing scroll and ARIA.
 
 ## Sales-order-style BDL-only Dispatch Planning (completed, iteration 18)
 - Request: linked Dispatch page should look like Sales Order entry, let staff adjust colours/quantities, take dispatch quantities in whole BDL only, and remove per-item Search SKU. User chose to **adjust any existing partial-PCS draft before saving** rather than silently rounding it.
@@ -84,7 +92,7 @@ Next.js (vinext) web app on Cloudflare Workers + D1 (drizzle). Not Expo. Main ad
 
 ## Preview setup (27 Dec 2026)
 - Preview-only launchers so supervisor runs the web app: frontend/package.json ("expo" script -> scripts/preview-server.mjs: vite on 127.0.0.1:5173 + proxy on 3000) and backend/server.py (proxy for /api on 8001). Not used in production.
-- Local preview admin: sphomes_admin / PreviewAdmin2026! (gitignored .dev.vars)
+- Preview test-account credentials are maintained only in `memory/test_credentials.md`.
 
 ## Preview login repair (27 Dec 2026)
 - Fixed a fork-specific preview address mismatch: the API service was validating the old APP_URL while the page service used the current EXPO_PACKAGER_PROXY_URL.

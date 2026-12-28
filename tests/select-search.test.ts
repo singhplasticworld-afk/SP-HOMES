@@ -1,0 +1,11 @@
+import assert from "node:assert/strict";
+import {matchingChoices,normalizeSelectionText} from "../lib/select-search";
+const choices=[{value:"G513",label:"G513 · Blue Bucket"},{value:"C310",label:"C310 — Marble Beige Seat"},{value:"STOCK-A01",label:"Rack A-01"},{value:"DISABLED",label:"Blue Lid",disabled:true}];
+assert.equal(normalizeSelectionText("  Béige   SEAT "),"beige seat");
+assert.deepEqual(matchingChoices(choices,"13").map(x=>x.value),["G513"]);
+assert.deepEqual(matchingChoices(choices,"marble").map(x=>x.value),["C310"]);
+assert.deepEqual(matchingChoices(choices,"beige SEAT").map(x=>x.value),["C310"]);
+assert.deepEqual(matchingChoices(choices,"A01").map(x=>x.value),["STOCK-A01"]);
+assert.deepEqual(matchingChoices(choices,"Lid"),[]);
+assert.equal(matchingChoices(choices,"").length,3);
+console.log("PASS searchable selections match any part of names/codes without disabled choices");

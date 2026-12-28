@@ -1,0 +1,56 @@
+{
+  "summary": "Reviewed global searchable selectors in actual Vinext/React + Cloudflare Worker/D1 app. Build, TypeScript and focused lint pass.32 selected pytest suites pass; public unsaved UI50/51 checks pass. One confirmed keyboard visibility bug and one related accessibility code-review finding remain. No application implementation changed.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "SearchableSelectLayer keyboard navigation", "issue": "ArrowDown changes the highlighted index without scrolling the results. With150 choices at390x844,16 ArrowDown presses highlight TEST Choice16 at y978–1028 while the visible list ends at830; scrollTop stays0. Enter then selects the invisible item. Reproduced twice, including anonymously on the login page with a temporary synthetic select. Mouse/touch selection and short-list keyboard selection pass.", "testID": "searchable-select-input", "priority": "MEDIUM"},
+      {"component": "SearchableSelectLayer accessible keyboard state", "issue": "Code review: keyboard highlight is CSS-only. Focus stays on the search input, which has no aria-activedescendant/aria-controls connection to result options; options have no corresponding IDs. aria-selected reports the committed value, not the arrow-highlighted choice. Screen-reader announcement was not device-tested.", "testID": "searchable-select-input", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/tests/e2e_select_search_iter19.py",
+    "/app/backend/tests/test_select_search_regression.py",
+    "/app/test_reports/select_public_iter19.json",
+    "/app/test_reports/select_public_iter19.log",
+    "/app/test_reports/select_sheet_320_iter19.jpg",
+    "/app/test_reports/browser_iter19_keyboard/automation_output",
+    "/app/test_reports/pytest/select_core_iter19.xml",
+    "/app/test_reports/pytest/select_workflow_iter19.xml",
+    "/app/test_reports/pytest/select_other_iter19.xml",
+    "/app/test_reports/build_iter19.log",
+    "/app/test_reports/typecheck_iter19.log",
+    "/app/test_reports/lint_select_iter19.log"
+  ],
+  "action_items": [
+    "Scroll the highlighted result into view after ArrowUp/Down, preferably block nearest within the results list. Preserve the existing failing regression and rerun it.",
+    "Connect input/listbox/active option with appropriate accessible IDs, aria-controls and aria-activedescendant; verify the focused result is announced by a screen reader.",
+    "Verify immediate keyboard appearance on physical iOS/Android and real visualViewport resizing; browser focus and viewport reduction alone do not prove native keyboard behavior.",
+    "For a complete new-feature mutation regression, mount SearchableSelectLayer in disposable full-page fixtures. Existing fixtures omit RootLayout, so their successful saves test compatibility, not saves driven through the new search sheet.",
+    "Provide PREVIEW_API_URL only if rerunning the unrelated origin regression; full backend/tests collection currently errors on the missing variable. No product API failure observed."
+  ],
+  "critical_code_review_comments": [
+    "RCA app/searchable-select-layer.tsx:56: ArrowUp/Down only calls setHighlight. There is no result ref or scrollIntoView effect; list overflow-y:auto in the stylesheet cannot follow a CSS highlight automatically.",
+    "Global layer mounted once in RootLayout and document capture handlers cover115 native select occurrences across32 app files. This count is static coverage, not115 separately executed UI flows. Native programmatic select_option remains functional.",
+    "Public pass coverage: role substring/case search and Enter; no-match/Escape; required Opening Stock product cannot clear; middle product-code/name match and dependent colours; close/backdrop retain unsaved staff/product; optional Stock Taking SKU select/preview/clear; distributor manual-selection dependent fields; Sales Orders SKU editor; Dispatch order chooser and optional add-product selection; Production plan SKU dependent fields, search cancellation and rejected navigation preserve notes. No business forms were submitted.",
+    "Sheet bounds and visible input/button minimum44px targets pass320x667,390x844,1920x1080 and390x420; no document horizontal overflow. Tab/Shift+Tab trapping passes. Disabled option and optgroup excluded,150-match first120 prompt, and ArrowDown/Up/Enter pass against synthetic DOM options. Real data was not altered to manufacture boundary cases.",
+    "All32 selected suites pass:15 core pricing/product/stock/dispatch/search,14 unified order/report/business workflow and3 product photo/colour review. Actual Worker/D1 mutation tests use disposable databases; existing wrapper callbacks are MOCKED/CAPTURE-ONLY where inherited. Existing true saved-order browser suites use actual Worker routes but omit the global layer. No API integration used by this feature is mocked.",
+    "Four public attempts were needed to refine tests only: nested-label accessible-name mismatch, footer-covered select click, and selecting an already-linked dispatch plan. Final helper centers controls before clicks, and opens existing plan edit when needed. These are test setup issues, not claimed application fixes. All four sessions logged out and all recorded zero business writes. Final exact state/revision match passed.",
+    "Limits: no physical device or screen-reader run; no independent test of all115 controls, staff-account filters or every Product/Colour master dialog; no fresh selector-driven save into disposable D1; no new full contrast audit. Existing stock dirty-count guards pass inherited component regressions, but were not newly exercised with the global layer on a dirty captured report. Whole-directory collection also encountered an unrelated missing PREVIEW_API_URL variable; the32 targeted suites were collected and executed successfully."
+  ],
+  "updated_files": [
+    "/app/tests/e2e_select_search_iter19.py",
+    "/app/backend/tests/test_select_search_regression.py",
+    "/app/auth_testing.md",
+    "/app/test_reports/iteration_19.json"
+  ],
+  "success_rate": {"backend": "100%:32/32 selected pytest suites; complete directory collection blocked by missing PREVIEW_API_URL in unrelated origin tests.", "frontend": "98.0%:50/51 public UI checks; independent keyboard visibility reproduction also fails as expected."},
+  "seed_data_creation": "Only existing disposable D1 test fixtures. No public seed/reset/migration, business writes, persistent record changes or credential changes. A temporary synthetic DOM select was removed. All four own public sessions logged out.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Use preview_endpoint and read auth_testing.md plus memory/test_credentials.md. System Python has Playwright; venv Python has pytest. Public script intentionally exits1 until keyboard scrolling is fixed. Do not weaken its failing assertion. Run core, unified and photo/colour pytest groups separately, foreground and sequentially, with JUnit files. Do not run live seed/reset/business saves. Existing previous iteration business browser runners overwrite legacy-named artifacts; iteration19 JUnit/log outputs are preserved independently.",
+  "rca_of_issue": "Keyboard navigation updates highlight state only; it neither moves focus nor scrolls the overflow list. Its CSS active state is not exposed as an accessible active-descendant. Result selection itself works, but users can confirm an offscreen unannounced choice.",
+  "flaky_tests": []
+}

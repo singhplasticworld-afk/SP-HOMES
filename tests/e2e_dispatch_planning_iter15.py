@@ -102,7 +102,10 @@ async def main():
             check('fractional BDL cannot be saved', await page.get_by_test_id('dispatch-save-draft').is_disabled())
             await page.get_by_test_id('dispatch-line-qty-0-0').fill('1')
             await click(page,'dispatch-remove-product-1')
-            await page.get_by_test_id('dispatch-add-product-sku').select_option('TEST_B')
+            await click(page,'dispatch-add-product-sku')
+            await page.get_by_test_id('searchable-select-input').fill('test_b')
+            await click(page,'searchable-select-option-0')
+            check('search sheet updates dispatch add-product choice',await page.get_by_test_id('dispatch-add-product-sku').input_value()=='TEST_B')
             await click(page,'dispatch-add-product')
             check('optional add product without SKU search', 'TEST_B' in await page.get_by_test_id('dispatch-product-title-1').inner_text() and await page.locator('input[placeholder="SKU or product name"]').count()==0)
             await click(page,'dispatch-remove-product-1')
@@ -272,7 +275,10 @@ async def main():
         try:
             await click(page,'production-new-plan')
             await page.get_by_test_id('production-plan-search').fill('Bucket')
-            await page.get_by_test_id('production-plan-sku').select_option('TEST_A')
+            await click(page,'production-plan-sku')
+            await page.get_by_test_id('searchable-select-input').fill('test_a')
+            await click(page,'searchable-select-option-0')
+            check('typed product code selects production SKU',await page.get_by_test_id('production-plan-sku').input_value()=='TEST_A')
             check('new manual plan shows all individual colours and requires positive target', await page.get_by_test_id('production-qty-Blue').count()==1 and await page.get_by_test_id('production-qty-Red').count()==1 and await page.get_by_test_id('production-qty-Mixed Color').count()==0 and await page.get_by_test_id('production-save-plan').is_disabled())
             check('stock history and machine context displayed without expansion', 'Last Production Plan' in await page.get_by_test_id('production-context').inner_text() and 'TEST_BROWSER UNSAVED' in await page.get_by_test_id('production-context').inner_text() and await page.get_by_test_id('production-machine-details').evaluate('e=>e.tagName')=='SECTION')
             for value in ['-1','1.5','1000001']:
@@ -295,7 +301,7 @@ async def main():
             state = await saved(page,'production-save-plan')
             manual = state['productionPlans'][0]
             immutable=['stock','loose','orders','products','primaryDiscounts','dispatchPlans','dispatch']
-            check('manual draft exact PCS zero omitted and no inventory orders pricing mutation', manual['rows']==[{'color':'Blue','singleBdl':2,'mixedPcs':0,'target':20,'produced':0,'assembled':0}] and all(state.get(k)==before.get(k) for k in immutable))
+            check('search-selected product saved in real production plan without business mutation', manual['code']=='TEST_A' and manual['rows']==[{'color':'Blue','singleBdl':2,'mixedPcs':0,'target':20,'produced':0,'assembled':0}] and all(state.get(k)==before.get(k) for k in immutable))
             await click(page,'production-view-'+manual['id'])
             await click(page,'production-edit-'+manual['id'])
             await page.get_by_test_id('production-qty-Blue').fill('0')
