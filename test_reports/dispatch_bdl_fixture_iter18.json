@@ -1,0 +1,126 @@
+{
+  "checks": {
+    "order chooser excludes completed orders": true,
+    "partial pending order preloads blank not rounded": true,
+    "explicit zero resolves partial warning but empty plan blocked": true,
+    "explicit removal plus substitute permits whole BDL draft": true,
+    "legacy saved partial submit disabled": true,
+    "legacy edit blank and adjustment warning": true,
+    "legacy adjusted draft saved": true,
+    "saved legacy edit reload retains BDL and PCS": true,
+    "no product search or unit selector": true,
+    "invalid BDL -1 blocks save": true,
+    "invalid BDL 1.5 blocks save": true,
+    "invalid BDL 100000001 blocks save": true,
+    "maximum whole BDL accepted client-side": true,
+    "rack selection updates row context": true,
+    "320px editor no overflow duplicate IDs or small targets": true,
+    "320px colour text has readable width": true,
+    "320px any product images load": true,
+    "390px editor no overflow duplicate IDs or small targets": true,
+    "390px colour text has readable width": true,
+    "390px any product images load": true,
+    "1920px editor no overflow duplicate IDs or small targets": true,
+    "1920px colour text has readable width": true,
+    "1920px any product images load": true,
+    "cancel dismissal retains draft": true,
+    "confirmed close removes draft": true,
+    "original order stock prices preserved": true,
+    "Dispatch staff can change colour quantity remove item and notes": true,
+    "Dispatch staff saved draft still requires approval": true,
+    "staff changes persist without order stock mutation": true,
+    "no uncaught runtime errors": true
+  },
+  "failures": [],
+  "page_errors": [],
+  "business_writes": 1,
+  "metrics": [
+    {
+      "width": 320,
+      "overflow": false,
+      "duplicates": [],
+      "small": [],
+      "colourWidths": [
+        {
+          "text": "BlueOrder: 2 BDL \u00b7 Stock: 3 BDL",
+          "width": 173,
+          "height": 34.59375
+        },
+        {
+          "text": "RedOrder: 0 BDL \u00b7 Stock: 3 BDL",
+          "width": 173,
+          "height": 34.59375
+        },
+        {
+          "text": "Mixed ColorOrder: 0 BDL \u00b7 Stock: 0 BDL",
+          "width": 173,
+          "height": 34.59375
+        },
+        {
+          "text": "BlueOrder: 1 BDL \u00b7 Stock: 1 BDL + 10 PCS",
+          "width": 173,
+          "height": 50.1875
+        }
+      ],
+      "images": []
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "duplicates": [],
+      "small": [],
+      "colourWidths": [
+        {
+          "text": "BlueOrder: 2 BDL \u00b7 Stock: 3 BDL",
+          "width": 98,
+          "height": 50.1875
+        },
+        {
+          "text": "RedOrder: 0 BDL \u00b7 Stock: 3 BDL",
+          "width": 98,
+          "height": 50.1875
+        },
+        {
+          "text": "Mixed ColorOrder: 0 BDL \u00b7 Stock: 0 BDL",
+          "width": 98,
+          "height": 50.1875
+        },
+        {
+          "text": "BlueOrder: 1 BDL \u00b7 Stock: 1 BDL + 10 PCS",
+          "width": 98,
+          "height": 65.78125
+        }
+      ],
+      "images": []
+    },
+    {
+      "width": 1920,
+      "overflow": false,
+      "duplicates": [],
+      "small": [],
+      "colourWidths": [
+        {
+          "text": "BlueOrder: 2 BDL \u00b7 Stock: 3 BDL",
+          "width": 165.515625,
+          "height": 38.59375
+        },
+        {
+          "text": "RedOrder: 0 BDL \u00b7 Stock: 3 BDL",
+          "width": 165.515625,
+          "height": 38.59375
+        },
+        {
+          "text": "Mixed ColorOrder: 0 BDL \u00b7 Stock: 0 BDL",
+          "width": 165.515625,
+          "height": 38.59375
+        },
+        {
+          "text": "BlueOrder: 1 BDL \u00b7 Stock: 1 BDL + 10 PCS",
+          "width": 225.515625,
+          "height": 38.59375
+        }
+      ],
+      "images": []
+    }
+  ]
+}

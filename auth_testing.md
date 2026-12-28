@@ -1,5 +1,11 @@
 # SP HOMES preview authentication regression
 
+## Whole-BDL dispatch review (iteration 18)
+
+Read `/app/memory/test_credentials.md`. Build first with `yarn build`. Standard lifecycle: `DISPATCH_BROWSER=1 /root/.venv/bin/python -m pytest backend/tests/test_dispatch_planning_regression.py -p no:cacheprovider -n0 -v -s --junitxml=test_reports/pytest/dispatch_iter18.xml`. Expanded actual Worker/D1 + Operations/Staff browser review: `/root/.venv/bin/python -m pytest backend/tests/test_dispatch_bdl_review.py -p no:cacheprovider -n0 -v -s --junitxml=test_reports/pytest/dispatch_review_iter18.xml`. Both wrappers use the same generated JS filename, so run sequentially. All writes/generated accounts are disposable D1 only. Expanded review intentionally fails for completed orders in the chooser and 320px colour text compressed to28px; do not weaken those checks. All17 API groups pass; expanded browser28/30, original browser75/75.
+
+Public unsaved-only replay: `/usr/local/bin/python3 tests/e2e_dispatch_bdl_review_iter18.py` using `preview_endpoint` and without `DISPATCH_REVIEW`. It reads the existing admin credentials, logs in once, opens a pending order, checks quantities/absence of SKU search/images/layout/cancel, verifies exact unchanged business state/revision, then logs out. It must never save publicly. Iteration18 public19/19 checks pass; screenshot/metrics still expose the320px readability issue. Native devices and full contrast measurements not tested. Dispatch APIs and these browser suites are NOT MOCKED; inherited order-wrapper baseline callbacks remain **MOCKED/CAPTURE-ONLY**. See `test_reports/iteration_18.json`.
+
 ## Colour retirement review (iteration 17)
 
 Read `/app/memory/test_credentials.md` before replay. Public read-only mobile check: `/usr/local/bin/python3 tests/e2e_colour_readonly_iter17.py` with `preview_endpoint`. It reads credentials at runtime, waits for hydration, performs one form login, opens Manage products → Colours, checks Edit and blocked Delete Blue, cancels, verifies exact unchanged business state/revision before and after reload, and logs out its own session. Do not confirm any live colour deletion. Python Playwright is installed in the system Python, not `/root/.venv/bin/python`.

@@ -3,7 +3,7 @@ import {dispatchDate,dispatchReadiness,dispatchText,orderItems,orderSignature,pa
 type Actor={name:string;role:string};
 const actorOf=(a:Entry):Actor=>{const actor=a.erpActor;if(!actor||typeof actor.name!=="string"||!["Admin","Dispatch"].includes(actor.role))throw Error("Authenticated dispatch access is required.");return actor;};
 function audit(plan:DispatchPlan,event:string,actor:Actor,reason?:string){const at=new Date().toISOString();plan.updatedAt=at;plan.history.push({at,actor:actor.name,role:actor.role,event,version:plan.version,status:plan.status,notes:plan.notes,lines:structuredClone(plan.lines),date:plan.date,vehicle:plan.vehicle,deliveryNote:plan.deliveryNote,...(reason?{reason}:{})});}
-function validateCurrent(state:State,p:DispatchPlan){if(!orderItems(state,p.orderKey).length)throw Error("Linked sales order no longer exists.");if(dispatchReadiness(state,p).lines.some(l=>l.invalid))throw Error("Product, colour, pack size or rack changed. Edit and resubmit this plan.");}
+function validateCurrent(state:State,p:DispatchPlan){if(!orderItems(state,p.orderKey).length)throw Error("Linked sales order no longer exists.");const lines=dispatchReadiness(state,p).lines;if(lines.some(l=>l.partial))throw Error("Saved plan contains partial PCS. Edit it to whole BDL and resubmit for approval.");if(lines.some(l=>l.invalid))throw Error("Product, colour, pack size or rack changed. Edit and resubmit this plan.");}
 export function dispatchPlanAction(state:State,a:Entry){
  const actor=actorOf(a),plans=state.dispatchPlans??=[],old=plans.find(p=>p.id===a.planId);
  if(a.type==="saveDispatchPlan"){

@@ -35,10 +35,18 @@ Next.js (vinext) web app on Cloudflare Workers + D1 (drizzle). Not Expo. Main ad
 
 ## Backlog
 - P0: None outstanding for unified sales entry, multi-SKU stock reports, product photos or discount controls.
-- P0: Connected dispatch approval, simplified production planning and colour-master deletion implemented and verified.
+- P0: Connected dispatch approval, BDL-only dispatch entry, simplified production planning and colour-master deletion implemented and verified.
 - P1: Allocate ready stock across orders by date on status page
 - P2: Order status reminders to distributors
 - P2: Search across all pages from header
+
+## Sales-order-style BDL-only Dispatch Planning (completed, iteration 18)
+- Request: linked Dispatch page should look like Sales Order entry, let staff adjust colours/quantities, take dispatch quantities in whole BDL only, and remove per-item Search SKU. User chose to **adjust any existing partial-PCS draft before saving** rather than silently rounding it.
+- Linked sales orders prefill grouped product cards. Each card shows product photo/name, packing, every applicable colour, pending/stock context, editable BDL quantity and calculated PCS. Enter 0 to omit a colour or enter BDL on another colour to substitute; add/remove a product using one optional SKU dropdown without search. Rack selection remains available in the relevant colour row; planned date, vehicle, delivery reference and internal notes follow the cards on phones.
+- The shared `/api/state` plan save now rejects PCS units and validates positive whole BDL at the backend, converting to PCS using the current pack for internal accounting. Legacy pending order quantities and saved plans containing partial PCS display blank input/clear warnings and require explicit whole BDL or removal. Old partial plans cannot be submitted, approved or executed until edited/re-approved; historical records are not rewritten. The unchanged original order, admin approval/audit, staff roles, stock checks and exact-version approval all remain enforced.
+- Dispatch chooser now offers pending orders and currently linked active plans, omitting fully completed unlinked orders. Linked plan register lists whole BDL before any partial historical PCS. 320px editor uses a scoped two-row colour layout for readable shade/context text; the Sales Order page remains unchanged.
+- Main files: `app/{dispatch-plan-editor,dispatch-planning,dispatch-plan-detail}.tsx`, `app/dispatch-entry.module.css`, `lib/{dispatch-editor,dispatch-plans,dispatch-plan-actions}.ts`. New regression: `tests/dispatch-bdl.test.ts` and expanded real Worker/D1 + Operations/Staff phone tests in `tests/dispatch-planning-api.mts`, `tests/e2e_dispatch_planning_iter15.py`, `tests/e2e_dispatch_bdl_review_iter18.py`.
+- Verification: build and TypeScript pass; 50 business regression tests pass with 1 previously expected failure; 17 real dispatch/production API groups and original75/75 browser checks pass. Independent review's two findings (narrow320px labels, completed-order chooser) were fixed and its retained expanded disposable-D1 browser suite passed. Public preview photo/BDL cards tested read-only; no public orders, stock, plans or credentials changed. Focused ESLint has no errors and one direct-image optimization advisory.
 
 ## Production-only rework (completed, iteration 16)
 - Latest feedback: user preferred the previous Production page. After clarifying scope, explicitly selected **Keep dispatch; rework Production only**. No checkpoint rollback or code reset was performed. This forward UI rework supersedes only the Production layout described in iteration15 below.

@@ -16,9 +16,9 @@ export function parseDispatchLines(state:State,raw:unknown):DispatchPlanLine[]{
   if(!input||typeof input!=="object")throw Error("Invalid dispatch line.");
   const p=state.products.find(p=>p.code===input.code),color=String(input.color||""),unit=input.unit;
   if(!p||!p.colors.includes(color))throw Error("Select an applicable SKU and colour.");
-  if(unit!=="BDL"&&unit!=="PCS")throw Error("Choose BDL or PCS.");
+  if(unit!=="BDL")throw Error("Dispatch plans accept whole BDL only. Adjust any partial PCS first.");
   if(!["string","number"].includes(typeof input.qty)||!/^\d+$/.test(String(input.qty))||!Number.isSafeInteger(Number(input.qty))||Number(input.qty)<=0)throw Error("Dispatch quantities must be positive whole numbers.");
-  const pcs=Number(input.qty)*(unit==="BDL"?p.pack:1);
+  const pcs=Number(input.qty)*p.pack;
   if(!Number.isSafeInteger(pcs)||pcs>1e9||!Number.isSafeInteger(p.pack)||p.pack<1)throw Error("Dispatch quantity is too large or packing is invalid.");
   const rack=String(input.rack||"");if(rack&&!state.racks.includes(rack))throw Error("Select a valid rack or automatic allocation.");
   const key=JSON.stringify([p.code,color]);if(seen.has(key))throw Error("Each SKU and colour must appear only once. Edit its existing quantity.");seen.add(key);
@@ -29,8 +29,9 @@ export function dispatchReadiness(state:State,plan:DispatchPlan){
  const items=orderItems(state,plan.orderKey),changed=plan.status==="Approved"&&plan.orderSignature!==orderSignature(state,plan.orderKey);
  const lines=plan.lines.map(line=>{
   const product=state.products.find(p=>p.code===line.code),available=state.stock.filter(s=>s.code===line.code&&s.color===line.color&&(!line.rack||s.rack===line.rack)).reduce((n,s)=>n+Math.max(0,s.pcs),0),pending=items.filter(o=>o.code===line.code&&o.color===line.color).reduce((n,o)=>n+o.remaining,0);
-  return {...line,available,pending,short:Math.max(0,line.pcs-available),extra:Math.max(0,line.pcs-pending),invalid:!product||!product.colors.includes(line.color)||product.pack!==line.pack||!!line.rack&&!state.racks.includes(line.rack)};
+  const partial=!Number.isSafeInteger(line.pack)||line.pack<1||line.pcs%line.pack!==0;
+  return {...line,available,pending,short:Math.max(0,line.pcs-available),extra:Math.max(0,line.pcs-pending),partial,invalid:partial||!product||!product.colors.includes(line.color)||product.pack!==line.pack||!!line.rack&&!state.racks.includes(line.rack)};
  });
  return {lines,changed,ready:!changed&&lines.length>0&&lines.every(l=>!l.short&&!l.invalid),originalPending:items.reduce((n,o)=>n+o.remaining,0)};
 }
-export function draftLinesFromOrder(state:State,key:string){const by=new Map<string,Entry>();for(const o of orderItems(state,key)){if(!(o.remaining>0))continue;const k=JSON.stringify([o.code,o.color]),row=by.get(k)||{code:o.code,color:o.color,qty:0,unit:"PCS",rack:""};row.qty+=o.remaining;by.set(k,row);}return [...by.values()];}
+export function draftLinesFromOrder(state:State,key:string){const by=new Map<string,Entry>();for(const o of orderItems(state,key)){if(!(o.remaining>0))continue;const k=JSON.stringify([o.code,o.color]),row=by.get(k)||{code:o.code,color:o.color,pcs:0,rack:""};row.pcs+=o.remaining;by.set(k,row);}return [...by.values()].map(row=>{const pack=state.products.find(p=>p.code===row.code)?.pack,whole=pack>0&&row.pcs%pack===0;return {code:row.code,color:row.color,qty:whole?String(row.pcs/pack):"",unit:"BDL",rack:row.rack,...(!whole?{legacyPcs:row.pcs}:{})};});}

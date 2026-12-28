@@ -1,0 +1,7 @@
+.products{display:grid;gap:14px;margin:20px 0}.products>article{margin:0;min-width:0}.products button{display:flex;align-items:center;justify-content:center;gap:6px}
+.body{padding:14px;min-width:0}.shade{border-bottom:1px solid #e9e5db}.shade:last-child{border-bottom:0}.shade :global(.colourOrderRow){border:0}
+.products :global(.colourOrderRow) input[type=number]{min-height:46px}
+.warning{color:#934627;font-size:13px;line-height:1.4;padding:0 10px 8px;margin:0}.rack{padding:0 10px 8px}.rack summary{font-size:13px;color:#476482;min-height:44px;display:flex;align-items:center}.rack label{font-size:13px;margin:4px 0 0}
+.add{display:flex;align-items:end;gap:12px;margin:16px 0 24px}.add label{flex:1;margin:0;min-width:0}.add button{flex:none;display:flex;align-items:center;gap:6px}
+@media(max-width:600px){.body{padding:10px}.add{flex-direction:column;align-items:stretch}.products :global(.distAddedHeader){gap:8px}.products :global(.distAddedHeader)>div:first-child{min-width:0}.products :global(.distAddedHeader) button{font-size:13px;padding:8px}.products :global(.distAddedHeader) img{width:42px;height:42px}}
+@media(max-width:360px){.products :global(.colourOrderRow){grid-template-columns:minmax(0,1fr) 80px 46px;gap:4px;padding:8px 7px}.products :global(.colourOrderRow) :global(.colourOrderLabel){grid-column:1/-1;width:100%}.products :global(.colourOrderLabel)>span{flex:1}.products :global(.colourOrderRow) input[type=number]{grid-column:2;grid-row:2}.products :global(.colourOrderRow) :global(.colourOrderPCS){grid-column:3;grid-row:2}}

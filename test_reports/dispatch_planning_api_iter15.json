@@ -5,6 +5,7 @@
     "staff projections exclude financial dispatch and manufacturing secrets": true,
     "draft save reload immutable order inventory active uniqueness and audit snapshots": true,
     "invalid dispatch fields and quantities reject atomically": true,
+    "saved legacy partial PCS plan requires whole-BDL edit before approval and execution": true,
     "reject requires reason then edit resubmit approval; edits reset Submitted and Approved": true,
     "CAS revision and plan version leave whole state unchanged": true,
     "actual dispatch stored lines atomic racks matching fulfilment extras unchanged finance idempotence": true,

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="13.061" timestamp="2026-12-28T08:56:40.952463+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_dispatch_bdl_review" name="test_dispatch_bdl_review" time="13.027"><failure message="AssertionError: Approved master imports completed {&quot;rack&quot;:{&quot;id&quot;:&quot;2026-12-24-3f6d05a5101cefc2&quot;,&quot;assignments&quot;:251,&quot;items&quot;:48,&quot;rackCodes&quot;:130,&quot;addedRacks&quot;:130,&quot;addedColours&quot;:2,&quot;addedProductColours&quot;:120,&quot;changedMappings&quot;:251,&quot;unchangedMappings&quot;:0},&quot;weight&quot;:{&quot;id&quot;:&quot;2026-12-24-55b5973ab1cde8b6&quot;,&quot;items&quot;:107,&quot;changedWeights&quot;:107,&quot;unchangedWeights&quot;:0,&quot;unit&quot;:&quot;g/PCS&quot;},&quot;colour&quot;:{&quot;id&quot;:&quot;2026-12-24-f4888a27643d0af1&quot;,&quot;items&quot;:107,&quot;options&quot;:597,&quot;mixedAllowed&quot;:89,&quot;mixedDisabled&quot;:18,&quot;newGlobalColours&quot;:4,&quot;changedItem...&#10;[+77 more lines; full report in element text]">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0xfa7d5f8d34d0&gt;
+
+    def test_dispatch_bdl_review(monkeypatch):
+        monkeypatch.setenv('DISPATCH_BROWSER', '1')
+        monkeypatch.setenv('DISPATCH_REVIEW', '1')
+&gt;       run_fixture()
+
+backend/tests/test_dispatch_bdl_review.py:8: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def test_dispatch_planning_routes_and_browser():
+        output = ROOT / 'tests/.generated-dispatch-planning-api.mjs'
+        try:
+            build = subprocess.run([str(ROOT/'node_modules/.bin/esbuild'), 'tests/dispatch-planning-api.mts', '--bundle', '--platform=node', '--format=esm', '--packages=external', f'--outfile={output}'], cwd=ROOT, capture_output=True, text=True)
+            assert build.returncode == 0, build.stdout + build.stderr
+            run = subprocess.run(['node', str(output)], cwd=ROOT, env=os.environ.copy(), capture_output=True, text=True, timeout=260)
+            print(run.stdout)
+&gt;           assert run.returncode == 0, run.stdout + run.stderr
+E           AssertionError: Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}
+E             PASS department create login logout disable and old-session invalidation
+E             PASS real permission matrix denies forbidden actions and forged identities
+E             PASS staff projections exclude financial dispatch and manufacturing secrets
+E             PASS draft save reload immutable order inventory active uniqueness and audit snapshots
+E             PASS invalid dispatch fields and quantities reject atomically
+E             PASS saved legacy partial PCS plan requires whole-BDL edit before approval and execution
+E             PASS reject requires reason then edit resubmit approval; edits reset Submitted and Approved
+E             PASS CAS revision and plan version leave whole state unchanged
+E             PASS actual dispatch stored lines atomic racks matching fulfilment extras unchanged finance idempotence
+E             PASS substitution colour never fulfils original demand; partial allows subsequent linked plan
+E             PASS insufficient specific rack future date and changed order block atomically
+E             PASS pack rack changes detected and cancelled plan locked with unchanged inventory
+E             PASS production demand aggregate approved extras only safe sources mixed review and real staff suggestions
+E             PASS demand subtracts finished loose and unassembled target without double-counting output
+E             PASS linked shortage saves refs blocks covered stale targets edit and explicit manual switch
+E             PASS draft rejected and stale-approved extras excluded from production suggestions
+E             PASS review PCS forged roles boundaries and legacy status gates are atomic
+E             FAIL order chooser excludes completed orders
+E             PASS partial pending order preloads blank not rounded
+E             PASS explicit zero resolves partial warning but empty plan blocked
+E             PASS explicit removal plus substitute permits whole BDL draft
+E             PASS legacy saved partial submit disabled
+E             PASS legacy edit blank and adjustment warning
+E             PASS legacy adjusted draft saved
+E             PASS saved legacy edit reload retains BDL and PCS
+E             PASS no product search or unit selector
+E             PASS invalid BDL -1 blocks save
+E             PASS invalid BDL 1.5 blocks save
+E             PASS invalid BDL 100000001 blocks save
+E             PASS maximum whole BDL accepted client-side
+E             PASS rack selection updates row context
+E             PASS 320px editor no overflow duplicate IDs or small targets
+E             FAIL 320px colour text has readable width
+E             PASS 320px any product images load
+E             PASS 390px editor no overflow duplicate IDs or small targets
+E             PASS 390px colour text has readable width
+E             PASS 390px any product images load
+E             PASS 1920px editor no overflow duplicate IDs or small targets
+E             PASS 1920px colour text has readable width
+E             PASS 1920px any product images load
+E             PASS cancel dismissal retains draft
+E             PASS confirmed close removes draft
+E             PASS original order stock prices preserved
+E             PASS Dispatch staff can change colour quantity remove item and notes
+E             PASS Dispatch staff saved draft still requires approval
+E             PASS staff changes persist without order stock mutation
+E             PASS no uncaught runtime errors
+E             No error messages found on the page
+E             FAIL actual operations staff browser integrated Worker D1: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             1 !== 0
+E             
+E             node:internal/modules/run_main:107
+E                 triggerUncaughtException(
+E                 ^
+E             
+E             AssertionError [ERR_ASSERTION]: actual operations staff browser integrated Worker D1: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             1 !== 0
+E             
+E             
+E             1 !== 0
+E             
+E                 at file:///app/tests/.generated-dispatch-planning-api.mjs:595:10
+E                 at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E               generatedMessage: false,
+E               code: 'ERR_ASSERTION',
+E               actual: 1,
+E               expected: 0,
+E               operator: 'strictEqual',
+E               diff: 'simple'
+E             }
+E             
+E             Node.js v24.19.0
+E             
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['node', '/app/tests/.generated-dispatch-planning-api.mjs'], returncode=1, stdout='Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}\nPASS department create login logout disable and old-session invalidation\nPASS real permission matrix denies forbidden actions and forged identities\nPASS staff projections exclude financial dispatch and manufacturing secrets\nPASS draft save reload immutable order inventory active uniqueness and audit snapshots\nPASS invalid dispatch fields... IDs or small targets\nPASS 1920px colour text has readable width\nPASS 1920px any product images load\nPASS cancel dismissal retains draft\nPASS confirmed close removes draft\nPASS original order stock prices preserved\nPASS Dispatch staff can change colour quantity remove item and notes\nPASS Dispatch staff saved draft still requires approval\nPASS staff changes persist without order stock mutation\nPASS no uncaught runtime errors\nNo error messages found on the page\nFAIL actual operations staff browser integrated Worker D1: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n', stderr="node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: actual operations staff browser integrated Worker D1: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n\n1 !== 0\n\n    at file:///app/tests/.generated-dispatch-planning-api.mjs:595:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 1,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.19.0\n").returncode
+
+backend/tests/test_dispatch_planning_regression.py:15: AssertionError</failure></testcase></testsuite></testsuites>

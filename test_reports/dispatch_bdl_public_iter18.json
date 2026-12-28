@@ -1,0 +1,319 @@
+{
+  "checks": {
+    "admin public login": true,
+    "order chooser excludes completed orders": true,
+    "no product search or unit selector": true,
+    "invalid BDL -1 blocks save": true,
+    "invalid BDL 1.5 blocks save": true,
+    "invalid BDL 14285715 blocks save": true,
+    "maximum whole BDL accepted client-side": true,
+    "320px editor no overflow duplicate IDs or small targets": true,
+    "320px any product images load": true,
+    "390px editor no overflow duplicate IDs or small targets": true,
+    "390px any product images load": true,
+    "1920px editor no overflow duplicate IDs or small targets": true,
+    "1920px any product images load": true,
+    "cancel dismissal retains draft": true,
+    "confirmed close removes draft": true,
+    "original order stock prices preserved": true,
+    "zero public business writes and unchanged revision": true,
+    "no uncaught runtime errors": true,
+    "public own session logout": true
+  },
+  "failures": [],
+  "page_errors": [],
+  "business_writes": 0,
+  "metrics": [
+    {
+      "width": 320,
+      "overflow": false,
+      "duplicates": [],
+      "small": [],
+      "colourWidths": [
+        {
+          "text": "BlueOrder: 1 BDL \u00b7 Stock: 0 BDL",
+          "width": 28,
+          "height": 143.15625
+        },
+        {
+          "text": "OrangeOrder: 1 BDL \u00b7 Stock: 0 BDL",
+          "width": 28,
+          "height": 143.15625
+        },
+        {
+          "text": "GreenOrder: 0 BDL \u00b7 Stock: 0 BDL",
+          "width": 28,
+          "height": 143.15625
+        },
+        {
+          "text": "Mixed ColorOrder: 0 BDL \u00b7 Stock: 0 BDL",
+          "width": 28,
+          "height": 173.15625
+        },
+        {
+          "text": "BlueOrder: 1 BDL \u00b7 Stock: 0 BDL",
+          "width": 28,
+          "height": 143.15625
+        },
+        {
+          "text": "OrangeOrder: 1 BDL \u00b7 Stock: 0 BDL",
+          "width": 28,
+          "height": 143.15625
+        },
+        {
+          "text": "Firoza GreenOrder: 1 BDL \u00b7 Stock: 0 BDL",
+          "width": 28,
+          "height": 173.15625
+        },
+        {
+          "text": "PinkOrder: 0 BDL \u00b7 Stock: 0 BDL",
+          "width": 28,
+          "height": 143.15625
+        },
+        {
+          "text": "SilverOrder: 0 BDL \u00b7 Stock: 0 BDL",
+          "width": 28,
+          "height": 143.15625
+        },
+        {
+          "text": "M.BEIGHOrder: 0 BDL \u00b7 Stock: 0 BDL",
+          "width": 28,
+          "height": 158.15625
+        },
+        {
+          "text": "M.WHITEOrder: 0 BDL \u00b7 Stock: 0 BDL",
+          "width": 28,
+          "height": 158.15625
+        },
+        {
+          "text": "Mixed ColorOrder: 0 BDL \u00b7 Stock: 0 BDL",
+          "width": 28,
+          "height": 173.15625
+        },
+        {
+          "text": "BlueOrder: 1 BDL \u00b7 Stock: 0 BDL",
+          "width": 28,
+          "height": 143.15625
+        },
+        {
+          "text": "OrangeOrder: 0 BDL \u00b7 Stock: 0 BDL",
+          "width": 28,
+          "height": 143.15625
+        },
+        {
+          "text": "Mixed ColorOrder: 0 BDL \u00b7 Stock: 0 BDL",
+          "width": 28,
+          "height": 173.15625
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/M015.jpeg",
+          "loaded": true
+        },
+        {
+          "src": "/products/C310.jpeg",
+          "loaded": true
+        },
+        {
+          "src": "/products/POT01.jpeg",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "duplicates": [],
+      "small": [],
+      "colourWidths": [
+        {
+          "text": "BlueOrder: 1 BDL \u00b7 Stock: 0 BDL",
+          "width": 98,
+          "height": 50.1875
+        },
+        {
+          "text": "OrangeOrder: 1 BDL \u00b7 Stock: 0 BDL",
+          "width": 98,
+          "height": 50.1875
+        },
+        {
+          "text": "GreenOrder: 0 BDL \u00b7 Stock: 0 BDL",
+          "width": 98,
+          "height": 50.1875
+        },
+        {
+          "text": "Mixed ColorOrder: 0 BDL \u00b7 Stock: 0 BDL",
+          "width": 98,
+          "height": 50.1875
+        },
+        {
+          "text": "BlueOrder: 1 BDL \u00b7 Stock: 0 BDL",
+          "width": 98,
+          "height": 50.1875
+        },
+        {
+          "text": "OrangeOrder: 1 BDL \u00b7 Stock: 0 BDL",
+          "width": 98,
+          "height": 50.1875
+        },
+        {
+          "text": "Firoza GreenOrder: 1 BDL \u00b7 Stock: 0 BDL",
+          "width": 98,
+          "height": 50.1875
+        },
+        {
+          "text": "PinkOrder: 0 BDL \u00b7 Stock: 0 BDL",
+          "width": 98,
+          "height": 50.1875
+        },
+        {
+          "text": "SilverOrder: 0 BDL \u00b7 Stock: 0 BDL",
+          "width": 98,
+          "height": 50.1875
+        },
+        {
+          "text": "M.BEIGHOrder: 0 BDL \u00b7 Stock: 0 BDL",
+          "width": 98,
+          "height": 50.1875
+        },
+        {
+          "text": "M.WHITEOrder: 0 BDL \u00b7 Stock: 0 BDL",
+          "width": 98,
+          "height": 50.1875
+        },
+        {
+          "text": "Mixed ColorOrder: 0 BDL \u00b7 Stock: 0 BDL",
+          "width": 98,
+          "height": 50.1875
+        },
+        {
+          "text": "BlueOrder: 1 BDL \u00b7 Stock: 0 BDL",
+          "width": 98,
+          "height": 50.1875
+        },
+        {
+          "text": "OrangeOrder: 0 BDL \u00b7 Stock: 0 BDL",
+          "width": 98,
+          "height": 50.1875
+        },
+        {
+          "text": "Mixed ColorOrder: 0 BDL \u00b7 Stock: 0 BDL",
+          "width": 98,
+          "height": 50.1875
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/M015.jpeg",
+          "loaded": true
+        },
+        {
+          "src": "/products/C310.jpeg",
+          "loaded": true
+        },
+        {
+          "src": "/products/POT01.jpeg",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "overflow": false,
+      "duplicates": [],
+      "small": [],
+      "colourWidths": [
+        {
+          "text": "BlueOrder: 1 BDL \u00b7 Stock: 0 BDL",
+          "width": 165.515625,
+          "height": 38.59375
+        },
+        {
+          "text": "OrangeOrder: 1 BDL \u00b7 Stock: 0 BDL",
+          "width": 165.515625,
+          "height": 38.59375
+        },
+        {
+          "text": "GreenOrder: 0 BDL \u00b7 Stock: 0 BDL",
+          "width": 165.515625,
+          "height": 38.59375
+        },
+        {
+          "text": "Mixed ColorOrder: 0 BDL \u00b7 Stock: 0 BDL",
+          "width": 165.515625,
+          "height": 38.59375
+        },
+        {
+          "text": "BlueOrder: 1 BDL \u00b7 Stock: 0 BDL",
+          "width": 165.515625,
+          "height": 38.59375
+        },
+        {
+          "text": "OrangeOrder: 1 BDL \u00b7 Stock: 0 BDL",
+          "width": 165.515625,
+          "height": 38.59375
+        },
+        {
+          "text": "Firoza GreenOrder: 1 BDL \u00b7 Stock: 0 BDL",
+          "width": 165.515625,
+          "height": 38.59375
+        },
+        {
+          "text": "PinkOrder: 0 BDL \u00b7 Stock: 0 BDL",
+          "width": 165.515625,
+          "height": 38.59375
+        },
+        {
+          "text": "SilverOrder: 0 BDL \u00b7 Stock: 0 BDL",
+          "width": 165.515625,
+          "height": 38.59375
+        },
+        {
+          "text": "M.BEIGHOrder: 0 BDL \u00b7 Stock: 0 BDL",
+          "width": 165.515625,
+          "height": 38.59375
+        },
+        {
+          "text": "M.WHITEOrder: 0 BDL \u00b7 Stock: 0 BDL",
+          "width": 165.515625,
+          "height": 38.59375
+        },
+        {
+          "text": "Mixed ColorOrder: 0 BDL \u00b7 Stock: 0 BDL",
+          "width": 165.515625,
+          "height": 38.59375
+        },
+        {
+          "text": "BlueOrder: 1 BDL \u00b7 Stock: 0 BDL",
+          "width": 165.515625,
+          "height": 38.59375
+        },
+        {
+          "text": "OrangeOrder: 0 BDL \u00b7 Stock: 0 BDL",
+          "width": 165.515625,
+          "height": 38.59375
+        },
+        {
+          "text": "Mixed ColorOrder: 0 BDL \u00b7 Stock: 0 BDL",
+          "width": 165.515625,
+          "height": 38.59375
+        }
+      ],
+      "images": [
+        {
+          "src": "/products/M015.jpeg",
+          "loaded": true
+        },
+        {
+          "src": "/products/C310.jpeg",
+          "loaded": true
+        },
+        {
+          "src": "/products/POT01.jpeg",
+          "loaded": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "summary": "Reviewed actual Vinext/React + Cloudflare Worker/D1 dispatch BDL rework. Build and TypeScript pass; focused lint has zero errors and one image warning. All24 selected prior regression suites,17 actual API groups,75 original integrated browser checks and19 public unsaved checks pass. Expanded disposable browser28/30 passes, retaining two UI findings: completed-order selection and severely wrapped320px colour labels. No application functionality changed.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "DispatchPlanning sales-order chooser", "issue": "Fully dispatched orders are offered as new-plan sources. Disposable TEST_DONE with0 remaining appears as TEST_DONE · TEST_PRIVATE_PARTY ·0 PCS pending. The chooser maps all grouped orders, not just pending sources. Original sales-order Dispatch Order correctly hides for completed orders, making entry points inconsistent. Reproduced twice; no completed public orders were available in this run.", "testID": "dispatch-order-select", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Dispatch editor at320px", "issues": ["MEDIUM: Colour text has only28px width; Blue wraps as Blu/e, Red as Re/d and Mixed Color as several two/three-letter fragments. Order/stock context becomes143–190px tall per colour. Reproduced in both disposable fixture and public preview. No horizontal overflow, but readability is poor. At390px text width98px is readable;1920px also passes. Evidence: dispatch_bdl_public_320_iter18.jpg and dispatch_bdl_fixture_320_iter18.jpg."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/tests/e2e_dispatch_bdl_review_iter18.py",
+    "/app/tests/dispatch-planning-api.mts",
+    "/app/backend/tests/test_dispatch_bdl_review.py",
+    "/app/backend/tests/test_dispatch_planning_regression.py",
+    "/app/test_reports/dispatch_bdl_fixture_iter18.json",
+    "/app/test_reports/dispatch_bdl_public_iter18.json",
+    "/app/test_reports/dispatch_bdl_api_iter18.json",
+    "/app/test_reports/dispatch_planning_browser_iter16.json",
+    "/app/test_reports/dispatch_bdl_public_iter18.log",
+    "/app/test_reports/dispatch_bdl_public_320_iter18.jpg",
+    "/app/test_reports/dispatch_bdl_public_390_iter18.jpg",
+    "/app/test_reports/dispatch_bdl_fixture_320_iter18.jpg",
+    "/app/test_reports/pytest/dispatch_iter18.xml",
+    "/app/test_reports/pytest/dispatch_review_iter18.xml",
+    "/app/test_reports/pytest/dispatch_review_iter18.log",
+    "/app/test_reports/pytest/baseline_iter18.xml",
+    "/app/test_reports/build_iter18.log",
+    "/app/test_reports/typecheck_iter18.log",
+    "/app/test_reports/lint_dispatch_iter18.log"
+  ],
+  "action_items": [
+    "MEDIUM: Add dispatch-scoped narrow-screen colour-row layout in dispatch-entry.module.css. Preserve the unchanged sales-order layout. Give colour/context sufficient width, e.g. stack context or quantity/PCS below the label at320px; verify screenshots, not only overflow.",
+    "LOW: Filter new-plan sales-order options to pendingPcs>0; preserve opening already-linked plans separately. Confirm whether fully fulfilled references should intentionally support additional dispatch before changing API business rules.",
+    "LOW: Existing ESLint no-img-element warning in dispatch-plan-editor.tsx:23 remains; optional image optimization follow-up, not a failed image flow.",
+    "Replay backend/tests/test_dispatch_bdl_review.py after UI fixes; leave its two currently failing assertions intact. Standard lifecycle and original sales-order baseline must remain green."
+  ],
+  "critical_code_review_comments": [
+    "320px RCA: inherited globals.css mobile .colourOrderRow grid reserves78px for quantity and55px for PCS, plus gaps/padding. Dispatch adds panel/card/body insets and a19px swatch plus8px gap. Only28px remains for the colour text. overflow-wrap:anywhere hides document overflow by splitting words; an overflow-only regression missed this.",
+    "Chooser RCA: app/dispatch-planning.tsx:13 builds groups from all state.orders, and line22 filters by search/current selection only, never pendingPcs. lib/order-groups.ts correctly computes0 pending, so this is presentation filtering, not a database calculation error.",
+    "Actual API route authorization replaces caller erpActor with authenticated identity. Both Admin and Dispatch PCS submissions with forged role/actor reject atomically. BDL100000000 for pack10 persists1000000000 PCS; one above the limit rejects unchanged. Legacy partial Draft/Submitted/Approved plans respectively cannot submit/approve/execute, with state and revision unchanged.",
+    "Actual browser covers partial pending15 PCS with blank input/warning; explicit0 omission plus substitute; saved partial adjustment to2 BDL, reload/edit20 PCS; negative/fractional/over-max validation; rack selection; optional add/remove; admin rejection/edit/reset/resubmit/approval; Dispatch staff edits persisted without original order/stock mutation and cannot approve; confirmed approved execution deducts correct racks and only matching demand. All executed dispatch flows otherwise pass.",
+    "Public preview rendered three real product photos successfully,15 colour rows, no per-item SKU search and no unit selector. No duplicate IDs, overflow or sub44px editor controls at320/390/1920. One successful public admin login/logout; exact business state and revision unchanged, zero public /api/state POSTs, no uncaught runtime errors.",
+    "The first expanded browser attempt timed out after force-clicking Close under a sticky header and accidentally navigating to Stock Taking. Corrected test helper scrolls to viewport center and waits200ms, matching the existing helper. Replay confirms close/dismiss/accept works; this is not reported as an app navigation defect. The old failure screenshot is stale and excluded from evidence links.",
+    "No dispatch API or actual integrated browser response was mocked. Inherited baseline editor-wrapper callbacks are MOCKED/CAPTURE-ONLY; actual saved-order Worker/browser baseline also passes. No full contrast-ratio audit, screen reader/native-device testing, managed-upload transport retest or simultaneous dispatch race beyond existing CAS/version guards was performed."
+  ],
+  "updated_files": [
+    "/app/tests/dispatch-planning-api.mts",
+    "/app/tests/e2e_dispatch_bdl_review_iter18.py",
+    "/app/backend/tests/test_dispatch_bdl_review.py",
+    "/app/auth_testing.md",
+    "/app/test_reports/iteration_18.json"
+  ],
+  "success_rate": {"backend": "100%:17/17 dispatch/production API groups;24/24 selected prior pytest suites. Standard dispatch wrapper passes. Expanded wrapper fails only because of its two UI assertions, not API failures.", "frontend": "Original integrated75/75; public19/19 automated checks; expanded disposable28/30 (93.3%). Public320px readability separately confirmed by screenshots and measured28px text width."},
+  "seed_data_creation": "Only TEST-prefixed records and generated-password accounts inside disposable in-memory D1, destroyed in finally. No public seed/reset/migration, record mutation/deletion or persistent credential changes. Own public session logged out. All business mutation tests used disposable D1.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Read auth_testing.md and memory/test_credentials.md. Use preview_endpoint for public tests. Rebuild first for built Worker tests. System Python has Playwright; venv Python has pytest. Run standard and expanded dispatch wrappers sequentially because they share a generated JS path. Expanded runner uses DISPATCH_REVIEW=1 internally to prepare legacy/completed TEST orders and select the new browser script. Its fixture HTTP host is dynamically allocated only for explicitly requested disposable regression tests. Public script defaults read-only/unsaved and no DISPATCH_REVIEW; do not run public saves. Existing legacy-named standard browser/report artifacts were overwritten by their standard runners; iteration17 report remains untouched.",
+  "rca_of_issue": "Two remaining UI issues: dispatch fixed mobile grid plus nested padding compresses colour names to28px at320px; pending-order chooser omits a pendingPcs>0 filter. Both have retained failing expanded-browser assertions. All quantity conversion, approval, immutable-source and stock safeguards tested passed.",
+  "flaky_tests": []
+}
