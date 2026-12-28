@@ -60,7 +60,7 @@ export function ProcessHistory({state}:{state:State}){
  const record=rows.find(l=>l.id===selected);
  return <section className="panel">
   <div className="panelHeading"><div><h2>Process Records</h2><p>Save up to five PLC screen photos with no machine or item registration.</p></div></div>
-  <PLCPhotoRecords/>
+  <PLCPhotoRecords state={state}/>
   <details className="distLine"><summary>Older production-linked process reports</summary><p className="hint">Existing production records and standards remain available below; this photo feature does not change production entry.</p>
    <div className="toolbar"><input placeholder="Search date / item / machine / operator / batch" aria-label="Search process records" value={query} onChange={e=>{setQuery(e.target.value);setSelected("")}}/></div>
    <div className="tablewrap"><table><thead><tr><th>Date</th><th>Item</th><th>Machine</th><th>Operator</th><th>Shift</th><th>Good PCS</th><th>Process status</th><th>Record</th></tr></thead><tbody>{rows.map(l=><tr key={l.id}><td>{l.date}</td><td>{l.code} · {l.color}</td><td>{l.machine}</td><td>{l.team}</td><td>{l.shift||"—"}</td><td>{l.pcs}</td><td><span className={"pill "+(l.processStatus==="Matches standard"?"greenPill":l.processStatus==="Changed"?"amberPill":"bluePill")}>{l.processStatus||"Legacy"}</span></td><td><button className="smallButton" onClick={()=>setSelected(l.id===selected?"":l.id)}>{selected===l.id?"Close":"View report"}</button></td></tr>)}</tbody></table>{!rows.length&&<p className="hint">No matching production records.</p>}</div>{record&&<div className="distLine"><h3>{record.code} · {record.date} · {record.machine}</h3><ProcessRecord record={record}/></div>}

@@ -1,0 +1,701 @@
+{
+  "checks": {
+    "real authenticated state loaded": true,
+    "photo-first process records loads": true,
+    "five slots immediately visible without new-record click": true,
+    "optional product weights without machine mapping registration": true,
+    "exact named page1": true,
+    "exact named page2": true,
+    "exact named page3": true,
+    "exact named page4": true,
+    "exact named page5": true,
+    "no incremental Add page gate": true,
+    "save disabled with no photos": true,
+    "camera uses rear environment capture": true,
+    "camera accepts JPG PNG WebP": true,
+    "preview decoded successfully": true,
+    "single photo alone enables Save 1 page": true,
+    "missing master weight warning and save disabled": true,
+    "standard weight fetched read only72": true,
+    "rejected3 times master72 is216g and0.216kg": true,
+    "all metrics inputs retain three decimals and zero": true,
+    "valid rejection metrics allow save": true,
+    "fractional rejectedPCS blocks save": true,
+    "page2 valid preview": true,
+    "2 photos enable Save without registration": true,
+    "page3 valid preview": true,
+    "3 photos enable Save without registration": true,
+    "page4 valid preview": true,
+    "4 photos enable Save without registration": true,
+    "page5 valid preview": true,
+    "5 photos enable Save without registration": true,
+    "maximum five hides add-page": true,
+    "five pages save count": true,
+    "390x844 no horizontal overflow": true,
+    "390x844 previews contained": true,
+    "390x844 controls minimum44px": true,
+    "390x844 page1 caption and camera reachable": true,
+    "390x844 page2 caption and camera reachable": true,
+    "390x844 page3 caption and camera reachable": true,
+    "390x844 page4 caption and camera reachable": true,
+    "390x844 page5 caption and camera reachable": true,
+    "390x844 remove updates count": true,
+    "320x667 no horizontal overflow": true,
+    "320x667 previews contained": true,
+    "320x667 controls minimum44px": true,
+    "320x667 page1 caption and camera reachable": true,
+    "320x667 page2 caption and camera reachable": true,
+    "320x667 page3 caption and camera reachable": true,
+    "320x667 page4 caption and camera reachable": true,
+    "320x667 page5 caption and camera reachable": true,
+    "320x667 remove updates count": true,
+    "390x420 no horizontal overflow": true,
+    "390x420 previews contained": true,
+    "390x420 controls minimum44px": true,
+    "390x420 page1 caption and camera reachable": true,
+    "390x420 page2 caption and camera reachable": true,
+    "390x420 page3 caption and camera reachable": true,
+    "390x420 page4 caption and camera reachable": true,
+    "390x420 page5 caption and camera reachable": true,
+    "390x420 remove updates count": true,
+    "320x360 no horizontal overflow": true,
+    "320x360 previews contained": true,
+    "320x360 controls minimum44px": true,
+    "320x360 page1 caption and camera reachable": true,
+    "320x360 page2 caption and camera reachable": true,
+    "320x360 page3 caption and camera reachable": true,
+    "320x360 page4 caption and camera reachable": true,
+    "320x360 page5 caption and camera reachable": true,
+    "320x360 remove updates count": true,
+    "bad photo retains previous preview and count": true,
+    "sparse page3 alone is valid and first four not mandatory": true,
+    "real uploadForm reaches unavailable storage503": true,
+    "503 clear message and sparse photo metrics retained": true,
+    "saved sparse gallery retains Page3 TEMP label": true,
+    "saved gallery displays captured metrics": true,
+    "saved gallery exact page1 name": true,
+    "saved gallery exact page2 name": true,
+    "saved gallery exact page3 name": true,
+    "saved gallery exact page4 name": true,
+    "saved gallery exact page5 name": true,
+    "share only creates link not WhatsApp popup": true,
+    "WhatsApp uses wa.me with private viewer URL": true,
+    "WhatsApp photo-only summary has no blank code machine": true,
+    "stop share removes WhatsApp controls": true,
+    "Standards photo CTA visible before Add Set": true,
+    "Standards CTA goes directly to five slots and optional weights": true,
+    "manual sheet remains optional": true,
+    "existing manual setpoint editor opens": true,
+    "master CTA needs no selected mapping": true,
+    "existing production entry retains three steps": true,
+    "business state revision logs stock unchanged": true,
+    "no browser runtime errors": true
+  },
+  "failures": [],
+  "page_errors": [],
+  "mutations": 3,
+  "metrics": {
+    "390x844": [
+      {
+        "id": "plc-preview-1",
+        "w": 262,
+        "h": 174.65625,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 262,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-1",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-2",
+        "w": 262,
+        "h": 174.65625,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 262,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-2",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-3",
+        "w": 262,
+        "h": 174.65625,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 262,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-3",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-4",
+        "w": 262,
+        "h": 174.65625,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 262,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-4",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-5",
+        "w": 262,
+        "h": 174.65625,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 262,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-5",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-weight-product",
+        "w": 254,
+        "h": 44,
+        "x": 68,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-product-weight",
+        "w": 228,
+        "h": 44,
+        "x": 81,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-rejected-pcs",
+        "w": 228,
+        "h": 44,
+        "x": 81,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-runner-weight",
+        "w": 228,
+        "h": 44,
+        "x": 81,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-lumps-weight",
+        "w": 228,
+        "h": 44,
+        "x": 81,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-save-record",
+        "w": 153.953125,
+        "h": 44,
+        "x": 51,
+        "fit": "fill"
+      }
+    ],
+    "320x667": [
+      {
+        "id": "plc-preview-1",
+        "w": 192,
+        "h": 128,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 192,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-1",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-2",
+        "w": 192,
+        "h": 128,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 192,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-2",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-3",
+        "w": 192,
+        "h": 128,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 192,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-3",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-4",
+        "w": 192,
+        "h": 128,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 192,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-4",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-5",
+        "w": 192,
+        "h": 128,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 192,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-5",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-weight-product",
+        "w": 184,
+        "h": 44,
+        "x": 68,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-product-weight",
+        "w": 158,
+        "h": 44,
+        "x": 81,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-rejected-pcs",
+        "w": 158,
+        "h": 44,
+        "x": 81,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-runner-weight",
+        "w": 158,
+        "h": 44,
+        "x": 81,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-lumps-weight",
+        "w": 158,
+        "h": 44,
+        "x": 81,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-save-record",
+        "w": 153.953125,
+        "h": 44,
+        "x": 51,
+        "fit": "fill"
+      }
+    ],
+    "390x420": [
+      {
+        "id": "plc-preview-1",
+        "w": 262,
+        "h": 174.65625,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 262,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-1",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-2",
+        "w": 262,
+        "h": 174.65625,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 262,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-2",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-3",
+        "w": 262,
+        "h": 174.65625,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 262,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-3",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-4",
+        "w": 262,
+        "h": 174.65625,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 262,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-4",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-5",
+        "w": 262,
+        "h": 174.65625,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 262,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-5",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-weight-product",
+        "w": 254,
+        "h": 44,
+        "x": 68,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-product-weight",
+        "w": 228,
+        "h": 44,
+        "x": 81,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-rejected-pcs",
+        "w": 228,
+        "h": 44,
+        "x": 81,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-runner-weight",
+        "w": 228,
+        "h": 44,
+        "x": 81,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-lumps-weight",
+        "w": 228,
+        "h": 44,
+        "x": 81,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-save-record",
+        "w": 153.953125,
+        "h": 44,
+        "x": 51,
+        "fit": "fill"
+      }
+    ],
+    "320x360": [
+      {
+        "id": "plc-preview-1",
+        "w": 192,
+        "h": 128,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 192,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-1",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-2",
+        "w": 192,
+        "h": 128,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 192,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-2",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-3",
+        "w": 192,
+        "h": 128,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 192,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-3",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-4",
+        "w": 192,
+        "h": 128,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 192,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-4",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-5",
+        "w": 192,
+        "h": 128,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 192,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-5",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-weight-product",
+        "w": 184,
+        "h": 44,
+        "x": 68,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-product-weight",
+        "w": 158,
+        "h": 44,
+        "x": 81,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-rejected-pcs",
+        "w": 158,
+        "h": 44,
+        "x": 81,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-runner-weight",
+        "w": 158,
+        "h": 44,
+        "x": 81,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-lumps-weight",
+        "w": 158,
+        "h": 44,
+        "x": 81,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-save-record",
+        "w": 153.953125,
+        "h": 44,
+        "x": 51,
+        "fit": "fill"
+      }
+    ],
+    "saved_sparse_summary": "Product weight\n73.125 g/PCS\nStd weight\n72 g/PCS\nRejected PCS\n3 PCS\nRejected weight\n216 g (0.216 kg)\nTotal runner weight\n1.234 kg\nTotal lumps generated\n0 kg",
+    "production_steps": [
+      "1Product",
+      "2Machine",
+      "3Quantity"
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+export const PLC_PAGE_NAMES=["INJECTION PAGE","CLAMP PAGE","TEMP PAGE","EJECTOR PAGE","OPTIONAL PAGE"] as const;
+export const plcPageLabel=(pageNumber:number)=>`Page ${pageNumber} — ${PLC_PAGE_NAMES[pageNumber-1]||"PLC PAGE"}`;

@@ -5,6 +5,8 @@ import {manufacturing} from "./manufacturing";
 import {PHOTO_OWNER,PhotoError} from "./product-photo-storage";
 
 export type PLCPage={path:string;contentType:string;size:number};
+export type PLCMetrics={productWeightG:number|null;stdWeightG:number|null;rejectedPcs:number|null;rejectedWeightG:number|null;runnerWeightKg:number|null;lumpsWeightKg:number|null};
+export type PLCStoredPage=PLCPage&{pageNumber?:number};
 export type PLCRow={id:string;owner_id:string;code:string;product_name:string;mapping_id:string;machine:string;mould:string;created_at:string;created_by:string;pages_json:string;shared_until?:string|null};
 const validId=(id:unknown):id is string=>typeof id==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id);
 export async function plcActor(req:Request){
@@ -32,8 +34,10 @@ export async function plcRecord(id:unknown){
  await ensurePLCTables();
  return env.DB!.prepare("SELECT * FROM plc_photo_records WHERE id=? AND owner_id=? AND pages_json<>'[]'").bind(id,PHOTO_OWNER).first<PLCRow>();
 }
-export const plcPages=(row:PLCRow):PLCPage[]=>JSON.parse(row.pages_json) as PLCPage[];
-export const publicPLCRecord=(row:PLCRow)=>({id:row.id,code:row.code,productName:row.product_name,mappingId:row.mapping_id,machine:row.machine,mould:row.mould,createdAt:row.created_at,createdBy:row.created_by,pageCount:plcPages(row).length,sharedUntil:row.shared_until||null});
+const plcContents=(row:PLCRow):PLCStoredPage[]|{pages:PLCStoredPage[];metrics:PLCMetrics|null}=>JSON.parse(row.pages_json) as PLCStoredPage[]|{pages:PLCStoredPage[];metrics:PLCMetrics|null};
+export const plcPages=(row:PLCRow):PLCStoredPage[]=>{const contents=plcContents(row);return Array.isArray(contents)?contents:contents.pages};
+export const plcMetrics=(row:PLCRow):PLCMetrics|null=>{const contents=plcContents(row);return Array.isArray(contents)?null:contents.metrics||null};
+export const publicPLCRecord=(row:PLCRow)=>({id:row.id,code:row.code,productName:row.product_name,mappingId:row.mapping_id,machine:row.machine,mould:row.mould,createdAt:row.created_at,createdBy:row.created_by,pageCount:plcPages(row).length,pageNumbers:plcPages(row).map((page,index)=>page.pageNumber||index+1),metrics:plcMetrics(row),sharedUntil:row.shared_until||null});
 export async function plcRecords(){
  await ensurePLCTables();
  const now=new Date().toISOString();
@@ -54,15 +58,38 @@ export async function plcMetadata(code:string,mappingId:string,machineName:strin
   return {productName:String(product.name),machine:String(machine?.name||mapping.machineId),mould:String(mould?.name||mapping.mouldId)};
  }
  const machine=machineName.trim();
- if(!machine||machine.length>120)throw new PhotoError(400,"Select a mapping or name the PLC machine.");
+ if(machine.length>120)throw new PhotoError(400,"Machine name is too long.");
  return {productName:String(product.name),machine,mould:""};
+}
+const decimal=(raw:FormDataEntryValue|null,label:string,max:number)=>{
+ if(raw===null||String(raw).trim()==="")return null;
+ if(typeof raw!=="string"||!/^\d+(?:\.\d{1,3})?$/.test(raw.trim()))throw new PhotoError(400,`${label} must be a positive number with up to three decimal places.`);
+ const n=Number(raw);if(!Number.isFinite(n)||n<0||n>max)throw new PhotoError(400,`${label} is out of range.`);
+ return n;
+};
+export async function plcRecordedMetrics(form:FormData,code:string):Promise<PLCMetrics|null>{
+ const productWeightG=decimal(form.get("productWeightG"),"Product weight",1000000);
+ if(productWeightG===0)throw new PhotoError(400,"Product weight must be greater than zero when entered.");
+ const runnerWeightKg=decimal(form.get("runnerWeightKg"),"Runner weight",1000000);
+ const lumpsWeightKg=decimal(form.get("lumpsWeightKg"),"Lumps generated",1000000);
+ const rejectedRaw=form.get("rejectedPcs");let rejectedPcs:number|null=null;
+ if(rejectedRaw!==null&&String(rejectedRaw).trim()!==""){
+  if(typeof rejectedRaw!=="string"||!/^\d+$/.test(rejectedRaw.trim())||!Number.isSafeInteger(Number(rejectedRaw))||Number(rejectedRaw)>1000000)throw new PhotoError(400,"Rejected PCS must be a whole number from 0 to 1,000,000.");
+  rejectedPcs=Number(rejectedRaw);
+ }
+ let stdWeightG:number|null=null;
+ if(code){const {state}=await getState(),product=state.products.find(p=>p.code===code);if(!product)throw new PhotoError(400,"Select a valid product for standard weight.");const weight=Number(product.stdWeightG);if(Number.isFinite(weight)&&weight>0&&weight<=1000000)stdWeightG=weight}
+ if(rejectedPcs!==null&&rejectedPcs>0&&stdWeightG===null)throw new PhotoError(400,"Set this product’s standard weight in Product Master to calculate rejected weight.");
+ if(!code&&productWeightG===null&&runnerWeightKg===null&&lumpsWeightKg===null&&rejectedPcs===null)return null;
+ const rejectedWeightG=rejectedPcs===0?0:stdWeightG!==null&&rejectedPcs!==null?Math.round(stdWeightG*rejectedPcs*1000)/1000:null;
+ return {productWeightG,stdWeightG,rejectedPcs,rejectedWeightG,runnerWeightKg,lumpsWeightKg};
 }
 export async function savePLCRecord(row:PLCRow){
  await ensurePLCTables();
  await env.DB!.prepare("INSERT INTO plc_photo_records(id,owner_id,code,product_name,mapping_id,machine,mould,created_at,created_by,pages_json) VALUES(?,?,?,?,?,?,?,?,?,?)").bind(row.id,row.owner_id,row.code,row.product_name,row.mapping_id,row.machine,row.mould,row.created_at,row.created_by,row.pages_json).run();
 }
-export async function updatePLCPages(id:string,pages:PLCPage[]){
- const result=await env.DB!.prepare("UPDATE plc_photo_records SET pages_json=? WHERE id=? AND owner_id=?").bind(JSON.stringify(pages),id,PHOTO_OWNER).run();
+export async function updatePLCPages(id:string,pages:PLCStoredPage[],metrics:PLCMetrics|null=null){
+ const result=await env.DB!.prepare("UPDATE plc_photo_records SET pages_json=? WHERE id=? AND owner_id=?").bind(JSON.stringify({pages,metrics}),id,PHOTO_OWNER).run();
  if(!result.meta.changes)throw new PhotoError(502,"Could not save the PLC photo page. Please retry.");
 }
 export async function discardEmptyPLCRecord(id:string){

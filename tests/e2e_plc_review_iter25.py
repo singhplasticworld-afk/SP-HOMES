@@ -1,4 +1,4 @@
-# Photo-only five-slot PLC form: public unsaved-only; isolated real Worker503 and sharing.
+# Named PLC pages and optional weights: public unsaved-only; isolated real Worker503 and sharing.
 import asyncio
 import json
 import os
@@ -36,6 +36,12 @@ async def main():
                 await click('nav-group-'+group)
             await click('nav-'+target)
             await page.wait_for_function('document.querySelector(".sidebar").getBoundingClientRect().right<=0')
+        async def choose_product(code):
+            await click('plc-weight-product')
+            await page.wait_for_timeout(200)
+            await page.get_by_test_id('searchable-select-input').fill(code)
+            await page.get_by_test_id('searchable-select-results').get_by_role('option').filter(has_text=code).first.click(force=True)
+            await page.get_by_test_id('searchable-select-dialog').wait_for(state='detached')
         try:
             if fixture:
                 await page.context.add_cookies([{'name':'sp_admin','value':os.environ['PLC_ADMIN_COOKIE'].split('=',1)[1],'url':base}])
@@ -58,25 +64,41 @@ async def main():
             await page.get_by_test_id('plc-loading-records').wait_for(state='detached')
             check('photo-first process records loads',await page.get_by_test_id('plc-photo-records').is_visible())
             check('five slots immediately visible without new-record click',await page.get_by_test_id('plc-capture-form').is_visible() and await page.get_by_test_id('plc-page-5').count()==1)
-            check('no product machine mapping or typed inputs',await page.get_by_test_id('plc-capture-form').locator('select,input:not([type=file]),textarea').count()==0)
+            check('optional product weights without machine mapping registration',await page.get_by_test_id('plc-weight-product').count()==1 and await page.get_by_test_id('plc-product').count()==0 and await page.get_by_test_id('plc-machine').count()==0 and await page.get_by_test_id('plc-mapping').count()==0)
+            labels=['INJECTION PAGE','CLAMP PAGE','TEMP PAGE','EJECTOR PAGE','OPTIONAL PAGE']
+            for i,label in enumerate(labels,1):
+                check(f'exact named page{i}',await page.get_by_test_id(f'plc-page-title-{i}').inner_text()==f'Page {i} — {label}')
             check('no incremental Add page gate',await page.get_by_test_id('plc-add-page').count()==0)
             check('save disabled with no photos',await page.get_by_test_id('plc-save-record').is_disabled())
             check('camera uses rear environment capture',await page.get_by_test_id('plc-page-input-1').get_attribute('capture')=='environment')
             check('camera accepts JPG PNG WebP',await page.get_by_test_id('plc-page-input-1').get_attribute('accept')=='image/jpeg,image/png,image/webp')
             await page.get_by_test_id('plc-photo-records').scroll_into_view_if_needed()
-            await page.screenshot(path=str(OUT/('plc_empty_fixture_iter26.jpg' if fixture else 'plc_empty_public_iter26.jpg')),quality=40,full_page=False)
+            await page.screenshot(path=str(OUT/('plc_empty_fixture_iter27.jpg' if fixture else 'plc_empty_public_iter27.jpg')),quality=40,full_page=False)
             await page.get_by_test_id('plc-page-input-1').set_input_files('/app/tests/fixtures/product-photos/TEST_real.png')
             await page.get_by_test_id('plc-preview-1').wait_for()
             await page.wait_for_timeout(300)
             check('preview decoded successfully',await page.get_by_test_id('plc-preview-1').evaluate('(e)=>e.complete&&e.naturalWidth>0'))
             check('single photo alone enables Save 1 page',await page.get_by_test_id('plc-save-record').is_enabled() and await page.get_by_test_id('plc-save-record').inner_text()=='Save 1 page')
+            await page.get_by_test_id('plc-rejected-pcs').fill('3')
+            check('missing master weight warning and save disabled',await page.get_by_test_id('plc-missing-standard').is_visible() and await page.get_by_test_id('plc-save-record').is_disabled())
+            await choose_product('TEST_PLC' if fixture else 'C310')
+            check('standard weight fetched read only72', '72 g/PCS' in await page.get_by_test_id('plc-standard-weight').inner_text() and await page.get_by_test_id('plc-standard-weight').locator('input').count()==0)
+            check('rejected3 times master72 is216g and0.216kg','216 g (0.216 kg)' in await page.get_by_test_id('plc-rejected-weight').inner_text())
+            await page.get_by_test_id('plc-product-weight').fill('73.125')
+            await page.get_by_test_id('plc-runner-weight').fill('1.234')
+            await page.get_by_test_id('plc-lumps-weight').fill('0')
+            check('all metrics inputs retain three decimals and zero',await page.get_by_test_id('plc-product-weight').input_value()=='73.125' and await page.get_by_test_id('plc-runner-weight').input_value()=='1.234' and await page.get_by_test_id('plc-lumps-weight').input_value()=='0')
+            check('valid rejection metrics allow save',await page.get_by_test_id('plc-save-record').is_enabled())
+            await page.get_by_test_id('plc-rejected-pcs').fill('1.5')
+            check('fractional rejectedPCS blocks save',await page.get_by_test_id('plc-save-record').is_disabled())
+            await page.get_by_test_id('plc-rejected-pcs').fill('3')
             for i in range(2,6):
                 ext=['jpg','webp','png','jpg'][i-2]
                 await page.get_by_test_id(f'plc-page-input-{i}').set_input_files(f'/app/tests/fixtures/product-photos/TEST_real.{ext}')
                 await page.get_by_test_id(f'plc-preview-{i}').wait_for()
                 await page.wait_for_timeout(150)
                 check(f'page{i} valid preview',await page.get_by_test_id(f'plc-preview-{i}').evaluate('(e)=>e.complete&&e.naturalWidth>0'))
-                check(f'{i} photos enable Save without metadata',await page.get_by_test_id('plc-save-record').is_enabled() and await page.get_by_test_id('plc-save-record').inner_text()==f'Save {i} pages')
+                check(f'{i} photos enable Save without registration',await page.get_by_test_id('plc-save-record').is_enabled() and await page.get_by_test_id('plc-save-record').inner_text()==f'Save {i} pages')
             check('maximum five hides add-page',await page.get_by_test_id('plc-add-page').count()==0)
             check('five pages save count',await page.get_by_test_id('plc-save-record').inner_text()=='Save 5 pages')
             for width,height in [(390,844),(320,667),(390,420),(320,360)]:
@@ -90,7 +112,7 @@ async def main():
                 for i in range(1,6):
                     slot=page.get_by_test_id(f'plc-page-{i}')
                     await slot.scroll_into_view_if_needed()
-                    check(key+f' page{i} caption and camera reachable',await slot.get_by_text(f'Page {i}',exact=True).is_visible() and await slot.locator('.plc-camera').is_visible() and await page.get_by_test_id(f'plc-page-input-{i}').get_attribute('capture')=='environment')
+                    check(key+f' page{i} caption and camera reachable',await page.get_by_test_id(f'plc-page-title-{i}').inner_text()==f'Page {i} — {labels[i-1]}' and await slot.locator('.plc-camera').is_visible() and await page.get_by_test_id(f'plc-page-input-{i}').get_attribute('capture')=='environment')
                 await click('plc-remove-page-5')
                 check(key+' remove updates count',await page.get_by_test_id('plc-save-record').inner_text()=='Save 4 pages')
                 await page.get_by_test_id('plc-page-input-5').set_input_files('/app/tests/fixtures/product-photos/TEST_real.png')
@@ -99,12 +121,26 @@ async def main():
             await page.get_by_test_id('plc-page-input-1').set_input_files({'name':'TEST_bad.jpg','mimeType':'image/jpeg','buffer':b'not an image'})
             await page.get_by_test_id('plc-record-error').wait_for()
             check('bad photo retains previous preview and count',await page.get_by_test_id('plc-preview-1').evaluate('(e)=>e.naturalWidth>0') and await page.get_by_test_id('plc-save-record').inner_text()=='Save 5 pages')
+            for i in [1,2,4,5]:
+                await click(f'plc-remove-page-{i}')
+            check('sparse page3 alone is valid and first four not mandatory',await page.get_by_test_id('plc-save-record').is_enabled() and await page.get_by_test_id('plc-save-record').inner_text()=='Save 1 page' and await page.get_by_test_id('plc-preview-3').count()==1)
+            await page.get_by_test_id('plc-weight-fields').scroll_into_view_if_needed()
+            await page.screenshot(path=str(OUT/('plc_weights_fixture_iter27.jpg' if fixture else 'plc_weights_public_iter27.jpg')),quality=40,full_page=False)
             if fixture:
                 async with page.expect_response(lambda r:'/api/plc-records' in r.url and r.request.method=='POST') as response:
                     await click('plc-save-record')
                 check('real uploadForm reaches unavailable storage503', (await response.value).status==503)
-                check('503 clear message and photos retained','not ready' in await page.get_by_test_id('plc-record-error').inner_text() and await page.get_by_test_id('plc-preview-5').count()==1)
+                check('503 clear message and sparse photo metrics retained','not ready' in await page.get_by_test_id('plc-record-error').inner_text() and await page.get_by_test_id('plc-preview-3').count()==1 and await page.get_by_test_id('plc-rejected-pcs').input_value()=='3')
                 rid=os.environ['PLC_RECORD_ID']
+                sparse=os.environ['PLC_SPARSE_RECORD_ID']
+                await click('plc-view-'+sparse)
+                check('saved sparse gallery retains Page3 TEMP label',await page.get_by_test_id('plc-record-'+sparse).locator('figcaption').inner_text()=='Page 3 — TEMP PAGE')
+                check('saved gallery displays captured metrics','216 g' in await page.get_by_test_id('plc-record-'+sparse).get_by_test_id('plc-weight-summary').inner_text())
+                metrics['saved_sparse_summary']=await page.get_by_test_id('plc-record-'+sparse).get_by_test_id('plc-weight-summary').inner_text()
+                allrid=os.environ['PLC_ALL_RECORD_ID']
+                await click('plc-view-'+allrid)
+                for i,label in enumerate(labels,1):
+                    check(f'saved gallery exact page{i} name',await page.get_by_test_id('plc-record-'+allrid).locator('figcaption').nth(i-1).inner_text()==f'Page {i} — {label}')
                 await click('plc-share-'+rid)
                 check('share only creates link not WhatsApp popup',len(page.context.pages)==1)
                 check('WhatsApp uses wa.me with private viewer URL','https://wa.me/' in await page.get_by_test_id('plc-whatsapp-'+rid).get_attribute('href') and '%2Fapi%2Fplc-share%2F' in await page.get_by_test_id('plc-whatsapp-'+rid).get_attribute('href'))
@@ -114,14 +150,14 @@ async def main():
                 await click('plc-stop-share-'+rid)
                 check('stop share removes WhatsApp controls',await page.get_by_test_id('plc-whatsapp-'+rid).count()==0)
             await page.get_by_test_id('plc-capture-form').evaluate('(e)=>e.scrollIntoView({block:"start"})')
-            await page.screenshot(path=str(OUT/('plc_fixture_iter26.jpg' if fixture else 'plc_public_iter26.jpg')),quality=40,full_page=False)
+            await page.screenshot(path=str(OUT/('plc_fixture_iter27.jpg' if fixture else 'plc_public_iter27.jpg')),quality=40,full_page=False)
             await nav('masters','manufacturing')
             tab=page.get_by_role('button',name='Process Standards',exact=True)
             await tab.evaluate('(e)=>e.scrollIntoView({block:"center",behavior:"instant"})')
             await tab.click(force=True)
             check('Standards photo CTA visible before Add Set',await page.get_by_test_id('master-plc-photo-button').is_visible() and await page.get_by_text('Manual setpoint sheet (optional)',exact=True).count()==0)
             await click('master-plc-photo-button')
-            check('Standards CTA goes directly to photo-only five slots',await page.get_by_test_id('plc-capture-form').is_visible() and await page.get_by_test_id('plc-page-5').count()==1 and await page.get_by_test_id('plc-capture-form').locator('select,input:not([type=file]),textarea').count()==0)
+            check('Standards CTA goes directly to five slots and optional weights',await page.get_by_test_id('plc-capture-form').is_visible() and await page.get_by_test_id('plc-page-5').count()==1 and await page.get_by_test_id('plc-weight-product').count()==1)
             await nav('masters','manufacturing')
             tab=page.get_by_role('button',name='Process Standards',exact=True)
             await tab.scroll_into_view_if_needed()
@@ -130,7 +166,7 @@ async def main():
             check('manual sheet remains optional',await page.get_by_text('Manual setpoint sheet (optional)',exact=True).is_visible())
             await page.get_by_text('Manual setpoint sheet (optional)',exact=True).click(force=True)
             check('existing manual setpoint editor opens',await page.get_by_role('heading',name='Machine setpoint sheet',exact=True).is_visible())
-            await page.screenshot(path=str(OUT/('plc_manual_fixture_iter26.jpg' if fixture else 'plc_manual_public_iter26.jpg')),quality=40,full_page=False)
+            await page.screenshot(path=str(OUT/('plc_manual_fixture_iter27.jpg' if fixture else 'plc_manual_public_iter27.jpg')),quality=40,full_page=False)
             await click('master-plc-photo-button')
             check('master CTA needs no selected mapping',await page.get_by_test_id('plc-photo-records').is_visible())
             await nav('production','production')
@@ -147,11 +183,11 @@ async def main():
         except Exception as e:
             failures.append(str(e))
             print('FAIL',str(e))
-            await page.screenshot(path=str(OUT/('plc_fixture_failure_iter26.jpg' if fixture else 'plc_public_failure_iter26.jpg')),quality=40,full_page=False)
+            await page.screenshot(path=str(OUT/('plc_fixture_failure_iter27.jpg' if fixture else 'plc_public_failure_iter27.jpg')),quality=40,full_page=False)
         finally:
             if not fixture and any(c['name']=='sp_admin' for c in await page.context.cookies()):
                 check('logout own public session',(await api('/api/admin-auth',{'action':'logout'}))['status']==200)
-            (OUT/('plc_fixture_iter26.json' if fixture else 'plc_public_iter26.json')).write_text(json.dumps({'checks':checks,'failures':failures,'page_errors':errors,'mutations':len(writes),'metrics':metrics},indent=2))
+            (OUT/('plc_fixture_iter27.json' if fixture else 'plc_public_iter27.json')).write_text(json.dumps({'checks':checks,'failures':failures,'page_errors':errors,'mutations':len(writes),'metrics':metrics},indent=2))
             await browser.close()
     if failures:
         raise SystemExit(1)

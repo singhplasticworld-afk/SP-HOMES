@@ -1,0 +1,53 @@
+{
+  "summary": "Independent named-page/optional-weight review: public80/80 and isolated90/90 phone assertions pass; real Worker/D1 API/service19/19 groups plus browser group pass;14 inherited pytest regressions pass. Build/final TypeScript/focused lint pass. One low-priority summary display omission; successful photo storage remains UNVERIFIED. No public business writes or application source edits.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [{"component": "PLCWeightSummary and private shared viewer recorded weights", "issue": "Capture correctly displays216 g (0.216 kg), but saved gallery and shared viewer display rejected weight only as216 g. Add the kg equivalent consistently if the requested g-and-kg display applies to recorded summaries, too. Confirmed from rendered gallery text and actual shared-viewer HTML.", "testID": "plc-weight-summary", "priority": "LOW"}],
+    "integration_issues": [{"flow": "Successful PLC image upload/save -> reload -> original/shared image bytes", "issue": "UNVERIFIED: disposable Worker has no managed storage credential. Genuine image uploads and metadata-fixture image reads return actual503, not mocked success. Clear UI error, retained sparse photo/metrics and empty-row cleanup pass. No public PLC/business record created. Existing preview storage availability was supplied in main-agent context, not independently rechecked this run.", "affected_testIDs": ["plc-save-record", "plc-record-error", "plc-saved-page-<id>-0"]}],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/tests/plc-photo-review-api.mts",
+    "/app/tests/plc-metadata-service-fixture.ts",
+    "/app/tests/e2e_plc_review_iter25.py",
+    "/app/backend/tests/test_plc_photo_review.py",
+    "/app/test_reports/plc_api_iter27.json",
+    "/app/test_reports/plc_public_iter27.json",
+    "/app/test_reports/plc_fixture_iter27.json",
+    "/app/test_reports/plc_shared_sparse_iter27.html",
+    "/app/test_reports/pytest/plc_iter27.xml",
+    "/app/test_reports/pytest/plc_iter27.log",
+    "/app/test_reports/pytest/plc_regression_iter27.xml",
+    "/app/test_reports/pytest/plc_regression_iter27.log",
+    "/app/test_reports/build_iter27.log",
+    "/app/test_reports/typecheck_final_iter27.log",
+    "/app/test_reports/lint_plc_iter27.log",
+    "/app/test_reports/plc_weights_public_iter27.jpg",
+    "/app/test_reports/plc_weights_fixture_iter27.jpg"
+  ],
+  "action_items": [
+    "LOW: show rejected kg equivalent alongside grams in saved gallery and shared viewer for consistency with capture; main agent can self-test this presentation-only adjustment.",
+    "Do not claim successful photo storage. Use an authorized disposable managed-storage slot with exact-object cleanup for successful1–5-page save/reload/original/shared bytes and partial-upload persistence tests; no live business writes or key disclosure.",
+    "Physical phone camera, Safari/native file picking, real keyboard and WhatsApp app handoff need manual checks. No message sent."
+  ],
+  "critical_code_review_comments": [
+    "Server ignores forged stdWeightG/rejectedWeightG. Actual plcRecordedMetrics reads authoritative getState master72, computes3PCS=216g; after fixture master80.123, a new service calculation yields240.369g while persisted historical record stays72/216. Actual updatePLCPages persists JSON object pages+metrics in real D1; legacy array returns pageNumbers[1],metrics null.",
+    "Real POST routes reject invalid precision/sign/range/integer metrics and duplicate/unsorted/out-of-range/count-mismatched pageNumbers with400 and unchanged record count. Sparse Page3 and optional/no-SKU valid photos reach real storage503, proving registration is not required, not proving upload success.",
+    "Capture all five exact names and saved gallery all five captions verified. Sparse gallery/private shared HTML retain Page3 TEMP rather than relabelling Page1. Shared viewer escapes TEST PLC <screen>, renders only selected captured metrics, and does not leak other record values.",
+    "Admin/Production permitted; anonymous/Packing/Dispatch forbidden. Seven-day expiry, replacement/revocation, one-active-link concurrency, malformed/null JSON400, invalid private page404 and legacy duplicate-share upgrade pass.",
+    "390x844,320x667,390x420,320x360 controls meet44px with contained previews/no horizontal overflow. Read-only master weight and rejected g/kg calculation pass. No browser runtime errors. Photo-only and sparse single-page save gating pass; first four are not mandatory.",
+    "Saved summary app/plc-weight-fields.tsx28 and shared viewer app/api/plc-share/[token]/route.ts21 format rejectedWeightG only in g; neither adds kg conversion used by capture at plc-weight-fields.tsx18.",
+    "Partial-upload207 behavior and possible orphan when managed PUT succeeds but D1 update fails remain unexecuted storage reliability risks inherited from prior review. Automatic persisted actor/time after a successful real upload is unverified; fixtures do not prove stamping.",
+    "Build/final tsc pass; focused9-file ESLint0 errors/two justified raw-img warnings. No whole-repository lint or native-device coverage claimed.14 inherited pricing/operations/production/photo pytest items pass. Actual stack is Vinext/React plus Cloudflare Worker/D1, not Expo/FastAPI."
+  ],
+  "updated_files": ["/app/tests/plc-photo-review-api.mts", "/app/tests/plc-metadata-service-fixture.ts", "/app/tests/e2e_plc_review_iter25.py", "/app/auth_testing.md", "/app/test_reports/iteration_27.json"],
+  "success_rate": {"backend": "100% of executed API/service groups19/19; browser group also passes.15/15 selected pytest items including PLC wrapper and14 regressions.", "frontend": "100% of executed assertions: public80/80, isolated90/90. Summary kg omission observed outside pass assertions; successful storage-dependent flows unverified."},
+  "seed_data_creation": "Two TEST products, TEST manufacturing references, generated-password admin/staff accounts and3 NOT_UPLOADED metadata records exist only in disposable in-memory D1 destroyed in finally. Fixture master edit restored before exact-state check. No public records/accounts/passwords/managed objects changed. One public login session logged out; its mutations1 is only logout, business mutations0.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Read auth_testing.md and memory/test_credentials.md first. Reuse updated legacy-named tests; outputs iteration27. Public script unsaved-only, never Save/Share. Service fixture bundles real metadata functions into a separate non-deployed Worker sharing disposable D1, not a mock. Managed storage remains genuine503; metadata fixtures are NOT uploaded photos. Initial review test-only FormData bridge/type mismatch produced502 and prevented sparse setup; fixed by serializing multipart into bytes/content-type, final all pass. That was harness failure, not app defect or flakiness. Final TypeScript pass after test changes. Prior screenshot filenames were inherited; latest weights screenshots and JSON/JUnit are iteration27.",
+  "rca_of_issue": "Low-priority display omission: capture calculates grams and kg inline, but summary/shared-viewer renderers only format rejectedWeightG with g. No backend calculation/persistence defect reproduced. Environmental credential gap causes fixture storage503 before managed writes, empty row removed and drafts retained correctly.",
+  "flaky_tests": [],
+  "test_credentials": "Preview admin credentials present and work; never printed by tests. Generated Production/Packing/Dispatch fixture credentials are disposable. No managed storage credential is available to the isolated fixture; no live staff login was supplied or tested."
+}

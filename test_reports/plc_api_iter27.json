@@ -1,0 +1,26 @@
+{
+  "results": {
+    "anonymous Packing Dispatch denied list upload share and original": true,
+    "same-origin mutations enforced": true,
+    "invalid count size signature MIME product mapping reject without records": true,
+    "metadata-free genuine JPG PNG WebP and one-to-five pages reach real unavailable storage without residual records": true,
+    "invalid sparse duplicate unsorted pageNumbers400 before record writes": true,
+    "metrics reject invalid integer precision sign limits and missing master before writes": true,
+    "real metadata service snapshots authoritative master and D1 object preserves sparse page3 and legacy arrays": true,
+    "Admin Production list exposes photo-only metadata and production role state stays filtered": true,
+    "unshared invalid token record and invalid image pages return404": true,
+    "share produces seven-day photo-only viewer limited to selected record, D1 stores no plaintext": true,
+    "replacement revokes previous token and revoke invalidates new link": true,
+    "expired link404 and unrelated record share unaffected": true,
+    "original and shared metadata-fixture image reads expose unavailable storage, not fabricated bytes": true,
+    "concurrent replacement leaves exactly one active link per record": true,
+    "malformed share JSON is a client400 for POST and DELETE": true,
+    "null share payload is a client400 rather than gateway failure": true,
+    "non-decimal original page is404 before storage access": true,
+    "all validation sharing and unavailable-storage attempts preserve exact state revision logs stock": true,
+    "isolated actual operations phone UI and real503 integration": true,
+    "upgrade from legacy duplicate shares keeps records accessible": true
+  },
+  "failures": [],
+  "storage": "UNAVAILABLE: no managed credential bound; no upload success claimed; metadata-only share fixtures NOT uploaded"
+}

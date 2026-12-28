@@ -1,0 +1,1 @@
+export const rejectedWeightDisplay=(grams:number)=>`${grams.toLocaleString("en-IN",{maximumFractionDigits:3})} g (${(grams/1000).toLocaleString("en-IN",{maximumFractionDigits:6})} kg)`;
