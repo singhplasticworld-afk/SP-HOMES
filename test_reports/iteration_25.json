@@ -1,0 +1,76 @@
+{
+  "summary": "Independent PLC-photo review: build/final TypeScript/new-feature lint pass; 14 existing regression pytest items pass. Actual disposable Worker/D1 API groups11/14 pass; public unsaved-only phone35/39 and isolated phone37/41 checks pass. Four defects remain, including concurrent share replacement. Successful real-storage upload/read E2E is UNVERIFIED, not mocked. No public business records changed.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "POST /api/plc-records/share", "issue": "Concurrent replacement is not atomic. Four concurrent authorized requests for one record leave3 active share rows and3 HTTP200 public viewer URLs; expected exactly1 current link. Reproduced twice in disposable D1. Previously issued links can survive a replacement.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "POST /api/plc-records/share (also DELETE parser)", "issue": "Malformed JSON body '{' returns502 instead400. Executed POST reproduction; shared authorizedId parser is also used by DELETE. req.json SyntaxError falls through photoErrorResponse's gateway fallback."},
+      {"endpoint": "GET /api/plc-records/[id]/photo/[page]", "issue": "Page0x0 is accepted as page0 and reaches storage503 in isolated fixture, rather than404. Number(page) accepts non-decimal formats without the public viewer's digit validation."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "Successful PLC save -> persisted photos -> reload -> private/shared image display", "issue": "BLOCKED/UNVERIFIED: isolated D1 has no managed-storage credential. Real storage adapter returns503 for genuine JPG/PNG/WebP, five-page uploads, and fixture-image reads. UI correctly displays unavailable message and retains photos. No public upload attempted, so live storage health is UNKNOWN; do not describe this as a confirmed public outage or successful storage test.", "affected_testIDs": ["plc-save-record", "plc-record-error", "plc-saved-page-<id>-0"]}
+    ],
+    "design_issues": [
+      {"screen": "PLC camera form at390x844,320x667,390x420,320x360", "issues": ["Item selector plc-product measures40px high, below44px minimum. Existing .panel .material-form-grid select specificity overrides .plc-capture select. Other measured camera, remove, machine and save controls meet44px; previews use contain and have no horizontal clipping/overflow."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/tests/plc-photo-review-api.mts",
+    "/app/tests/e2e_plc_review_iter25.py",
+    "/app/backend/tests/test_plc_photo_review.py",
+    "/app/test_reports/plc_api_iter25.json",
+    "/app/test_reports/plc_fixture_iter25.json",
+    "/app/test_reports/plc_public_iter25.json",
+    "/app/test_reports/plc_public_iter25.log",
+    "/app/test_reports/pytest/plc_iter25.xml",
+    "/app/test_reports/pytest/plc_iter25.log",
+    "/app/test_reports/pytest/plc_regression_iter25.xml",
+    "/app/test_reports/pytest/plc_regression_iter25.log",
+    "/app/test_reports/build_iter25.log",
+    "/app/test_reports/typecheck_iter25.log",
+    "/app/test_reports/lint_plc_iter25.log",
+    "/app/test_reports/lint_plc_integration_iter25.log",
+    "/app/test_reports/plc_public_iter25.jpg",
+    "/app/test_reports/plc_fixture_iter25.jpg"
+  ],
+  "action_items": [
+    "HIGH: make per-record share replacement atomic and enforce at most one current token per record; replay concurrent fixture and assert one public200 URL, all others404.",
+    "Provide an authorized disposable managed-storage slot with safe exact-object cleanup, without reading/printing keys. Then test successful1–5-page uploadForm saves, D1 metadata plus exact original stored bytes, Admin/Production reads, anonymous/Packing/Dispatch denial, saved thumbnails/reload, public share image bytes and cross-record isolation. No successful managed upload has been verified in this review.",
+    "Catch malformed share JSON as400; validate private image page indices as decimal integers before Number conversion/storage lookup.",
+    "Scope PLC item-selector CSS to minimum44px; replay four viewport assertions.",
+    "Address code-review reliability risks: uploaded objects lack compensation if a later page upload or D1 save fails; saved img elements have no per-image loading/error/retry state. Neither partial-storage cleanup nor successful thumbnails could be exercised without isolated storage.",
+    "Physical phone camera, iOS/Safari keyboard and WhatsApp application handoff remain manual checks. No message was sent during testing."
+  ],
+  "critical_code_review_comments": [
+    "Root cause of share race: lib/plc-photo-records.ts58–59 does DELETE and INSERT as separate awaited statements; schema permits multiple token_hash rows per record_id. Observed concurrent viewer statuses [404,200,200,200] with3 active rows. Sequential replacement, revocation and expiry all pass.",
+    "app/api/plc-records/share/route.ts9 does not catch JSON parse errors; generic photoErrorResponse converts them to502. app/api/plc-records/[id]/photo/[page]/route.ts7 validates Number conversion but not decimal syntax.",
+    "app/api/plc-records/route.ts35–40 writes pages sequentially before saving D1. There is no compensating object-delete path if a later upload/save fails. Static finding only; no storage transport was mocked to fabricate failure or success.",
+    "Executed validation rejects no photos,6 photos,empty/5MB+ files,invalid signatures,MIME mismatch,SVG,unknown product/mapping,unapproved mapping,missing/overlong machine without D1 record writes. All are rejected before any adapter PUT in code. Admin/Production list metadata contains no storage paths/keys; unauthorized/Packing/Dispatch list/upload/share/original attempts403; same-origin mutations enforced.",
+    "Sequential seven-day share lifecycle, public selected-record HTML escaping/no-store/referrer controls, malformed/unknown/expired/revoked/replaced tokens404 and public invalid pages404 pass. DB contains hashes, not returned bearer plaintext. These are real D1/auth/Worker tests with metadata-only records, NOT uploaded photos; byte-level cross-record access remains unverified.",
+    "Public five-image previews, add/remove/max5,gating,item/manual-machine entry,invalid decode preserving prior image,manual sheet optional and master photo navigation pass. Isolated selected mapping CTA,real uploadForm503 error retention,share preparation without popup,wa.me URL generation and Stop sharing pass. Real production staff UI was not separately exercised; staff role APIs were.",
+    "Business GET state/revision/logs/stock remain exactly unchanged after public unsaved workflow and isolated sharing/validation attempts. Existing production entry logic is unchanged in inspected diff; inherited operations/production/packing and pricing/product-photo suites14/14 pass. No claim of full production browser regression.",
+    "Feature9-file ESLint0errors/2 intentional raw-image warnings; manufacturing/process integration lint clean, operations-client retains documented40errors/5warnings. Initial build/tsc passed; new test-file typing errors were corrected and final tsc passes. No application source was changed by reviewer."
+  ],
+  "updated_files": [
+    "/app/tests/plc-photo-review-api.mts",
+    "/app/tests/e2e_plc_review_iter25.py",
+    "/app/backend/tests/test_plc_photo_review.py",
+    "/app/auth_testing.md",
+    "/app/test_reports/iteration_25.json"
+  ],
+  "success_rate": {
+    "backend": "API groups11/14 (78.6%); existing regressions14/14. PLC pytest wrapper intentionally fails for retained defects and UI target audit.",
+    "frontend": "Public35/39 (89.7%); isolated37/41 (90.2%). Four repeated touch-size failures per run represent one design defect. Successful storage-dependent flows unverified."
+  },
+  "seed_data_creation": "TEST_PLC product/machine/mould/mappings, two explicitly NOT_UPLOADED metadata fixtures and generated admin/Production/Packing/Dispatch accounts exist only in disposable in-memory D1 destroyed in finally. No public business writes, seed/reset scripts, account modifications, or managed object writes. Two own public login sessions were logged out.",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Read auth_testing.md and memory/test_credentials.md. Use existing generated-password disposable-D1 wrapper after build; new tests are real Worker/auth/D1, NOT MOCKED storage or API. No live key was read/printed. Public script must remain unsaved-only; final JSON mutations1 includes its own auth logout, while business-mutation check was zero. First browser run clicked sidebar during its CSS animation; adding a500ms test wait resolved it without app changes. One anonymous tool API check used an invalid relative request URL; corrected same-origin browser fetch passed403/404. Stale *_failure screenshots are initial setup artifacts, not current defects. Final PLC JUnit intentionally fails; preserve assertions. Full14 existing regression items pass. No physical device or successful managed storage claim.",
+  "rca_of_issue": "Confirmed four defects: non-atomic DELETE/INSERT share replacement allows3 concurrent links; uncaught share JSON syntax error maps to502; private page Number conversion admits0x0; broad higher-specificity material-grid CSS forces PLC product select40px. Storage gap is environmental/coverage, not diagnosed public storage failure: isolated fixture has no managed credential, all valid requests reach real adapter503 before object PUT and no PLC row is inserted.",
+  "flaky_tests": []
+}

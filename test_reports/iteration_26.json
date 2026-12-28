@@ -1,0 +1,74 @@
+{
+  "summary": "Updated obsolete iteration25 assertions to latest photo-only requirement. Public68/68 and isolated71/71 phone checks pass;14 inherited pytest regressions pass. Real Worker/D1 API14/16 groups pass (plus passing UI group). Two API edge defects remain. Build/TypeScript/focused lint pass. No public business writes; real-storage successful save/read E2E remains UNVERIFIED, not mocked.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "PLC routes using ensurePLCTables, reproduced GET /api/plc-records", "issue": "Conditional upgrade failure: existing duplicate shares from the prior non-atomic implementation make CREATE UNIQUE INDEX fail, so authenticated list returns502. Reproduced with two explicit TEST duplicate shares for one disposable fixture record after dropping the new index. Fresh-schema concurrent share replacement passes; no claim preview currently contains duplicates.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "POST and DELETE /api/plc-records/share", "issue": "Authenticated JSON null returns502 instead a client400 for both methods. authorizedId casts parsed JSON then reads body.id without checking non-null object shape. Malformed syntax '{' correctly returns400."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "Successful1–5-page save -> persisted actor/time -> reload -> original/shared bytes", "issue": "UNVERIFIED: isolated fixture has no managed storage credential. Genuine metadata-free JPG/PNG/WebP and1–5-page requests reach real adapter503; no residual PLC row, clear UI error and preserved previews verified. No public uploads attempted. Metadata-only share fixtures are NOT successful storage uploads; no storage/API mocks used.", "affected_testIDs": ["plc-save-record", "plc-record-error", "plc-saved-page-<id>-0"]}
+    ],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/tests/plc-photo-review-api.mts",
+    "/app/tests/e2e_plc_review_iter25.py",
+    "/app/backend/tests/test_plc_photo_review.py",
+    "/app/test_reports/plc_api_iter26.json",
+    "/app/test_reports/plc_public_iter26.json",
+    "/app/test_reports/plc_fixture_iter26.json",
+    "/app/test_reports/plc_public_iter26.log",
+    "/app/test_reports/pytest/plc_iter26.xml",
+    "/app/test_reports/pytest/plc_iter26.log",
+    "/app/test_reports/pytest/plc_regression_iter26.xml",
+    "/app/test_reports/pytest/plc_regression_iter26.log",
+    "/app/test_reports/build_iter26.log",
+    "/app/test_reports/typecheck_iter26.log",
+    "/app/test_reports/lint_plc_iter26.log",
+    "/app/test_reports/plc_empty_public_iter26.jpg",
+    "/app/test_reports/plc_public_iter26.jpg",
+    "/app/test_reports/plc_manual_public_iter26.jpg",
+    "/app/test_reports/plc_empty_fixture_iter26.jpg",
+    "/app/test_reports/plc_fixture_iter26.jpg",
+    "/app/test_reports/plc_manual_fixture_iter26.jpg"
+  ],
+  "action_items": [
+    "HIGH conditional upgrade: handle legacy duplicate per-record shares before adding uniqueness, using an explicit migration with an intentional link-revocation policy. Replay retained duplicate-upgrade fixture; do not alter public records during testing.",
+    "Validate share JSON is a non-null object before accessing id; return400 for null on POST and DELETE. Preserve current malformed-syntax400 behavior.",
+    "Provide authorized disposable managed-storage access with exact-object cleanup to verify genuine upload success, persisted automatic Admin/Production actor/time,1–5-page save/reload/private/shared bytes, partial-upload persistence and retry. Do not substitute metadata fixture or503 for success.",
+    "Physical camera, Safari/native file picking, real soft keyboard and WhatsApp application handoff remain manual checks. No message was sent."
+  ],
+  "critical_code_review_comments": [
+    "lib/plc-photo-records.ts19 creates a UNIQUE(record_id) index on every ensure call but has no migration for duplicates the prior version permitted. Disposable legacy duplicate fixture demonstrates list502; any other route calling ensure is similarly at risk until uniqueness can be installed.",
+    "app/api/plc-records/share/route.ts9–11 catches req.json syntax errors only. JSON null is accepted by parsing and property access throws; photoErrorResponse maps generic exceptions to502. Both methods reproduced.",
+    "Fresh-schema share upsert fixes race:4 concurrent200 responses produce1 active row and viewer statuses404,404,404,200. Replacement, revocation,7-day expiry, anonymous/Packing/Dispatch denial, same-origin checks and nondecimal private pages pass.",
+    "Photo-only UI opens5 numbered slots immediately, has no product/machine/mapping or typed fields/Add-next-page gate, and Save enables for each valid count1–5. Standards CTA visible before Add/Set navigates directly without mapping. Existing manual editor opens and Production retains Product/Machine/Quantity steps.",
+    "390x844,320x667,390x420,320x360: camera/remove/Save controls at least44px, all5 captions/camera labels reachable, contain previews and no horizontal overflow. No runtime errors. Production business GET state/revision/logs/stock remain exactly unchanged in both public and disposable workflows.",
+    "Partial persistence is improved (each successful page is recorded and207 warning preserves saved pages), but a managed PUT succeeding before updatePLCPages fails can still leave an orphan object. Static reliability risk only; not runtime-tested without authorized storage. Successful image retry not exercised.",
+    "Automatic created_at/created_by assignment is present in POST source, but successful persisted values were not independently exercised because upload503 discards the empty row. Metadata-only fixture list tests are not evidence of automatic stamping.",
+    "Build, final TypeScript and11-file focused ESLint pass with2 intentional raw img warnings. No whole-repository lint success claimed. No application source changed by reviewer; inherited large operations-client module remains existing maintenance debt."
+  ],
+  "updated_files": [
+    "/app/tests/plc-photo-review-api.mts",
+    "/app/tests/e2e_plc_review_iter25.py",
+    "/app/backend/tests/test_plc_photo_review.py",
+    "/app/auth_testing.md",
+    "/app/test_reports/iteration_26.json"
+  ],
+  "success_rate": {
+    "backend": "API14/16 (87.5%); including passing UI group15/17. Inherited regressions14/14. PLC pytest wrapper intentionally fails for2 retained API defects.",
+    "frontend": "Public68/68 and isolated71/71 (100% executed assertions). Successful storage-dependent flows unverified."
+  },
+  "seed_data_creation": "TEST products/manufacturing references, generated-password Admin/Production/Packing/Dispatch accounts,2 explicitly NOT_UPLOADED metadata rows and TEST duplicate shares exist only in disposable in-memory D1 destroyed in finally. No public business records/accounts/passwords or managed objects changed. Two public own login sessions logged out; JSON public mutations1 represents own logout only, business mutations0.",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Read auth_testing.md and credentials first. Reuse legacy-named tests now updated to photo-only requirement, outputs iteration26. No API/auth/storage mocks. Public script never clicks Save/Share and exact state unchanged. Initial production-step inner_text assertion was whitespace-sensitive, corrected to normalized per-li text; both final runs pass, not an app defect. Two public sessions were used and both logged out. Fresh-schema previous4 defects fixed. Retained PLC JUnit intentionally fails for null payload and legacy duplicate upgrade; keep assertions. API fixtures lack managed key; do not read/print or bind live key, and never write public records. Legacy duplicate-upgrade check only mutates its own disposable rows/index and restores index in finally.",
+  "rca_of_issue": "Null: authorizedId req.json returns null then body.id throws TypeError mapped to generic502, affecting POST/DELETE. Upgrade: ensurePLCTables CREATE UNIQUE INDEX(record_id) runs against existing duplicates, raises SQLite constraint error, generic gateway502; test reproduces list failure with explicit legacy duplicate fixture. Neither is a public outage claim. Managed-storage gap remains environmental503, not a successful upload or diagnosed preview outage.",
+  "flaky_tests": []
+}

@@ -6,6 +6,12 @@
 ## Stack
 Next.js (vinext) web app on Cloudflare Workers + D1 (drizzle). Not Expo. Main admin UI: app/operations-client.tsx, styles: app/globals.css.
 
+## PLC screen photos — photo-only Process Records (current, iteration 26)
+- User clarified: no PLC registration, product selection, machine mapping or manual setpoints. Process Records immediately shows five numbered phone-camera slots; one to five pages may be saved. Upload time and authorized uploader are recorded automatically. No production-entry UI, quantities, stock, planning or packing calculations were changed; user will specify Production changes later. The former manual process sheet remains optional for historical master records.
+- Photos are private and stored via the existing Emergent object storage adapter, with separate D1 metadata. Admin and Production staff can view records. If staff choose Share, a seven-day private viewer link is generated; they may send it on WhatsApp or revoke it. Link tokens are hashed at rest, one current link per record. Public viewing reveals only that record's photos and upload time; it requires possession of the unguessable link.
+- Safety: validates 1–5 genuine JPG/PNG/WebP pages and size/signature; server refuses unauthorized and cross-origin writes. Uploads save each successfully stored page to the record, preserving partial progress if later pages fail. No real PLC data is read from or sent to the machine; these are camera photos only.
+- Verification: independent iteration26 public read-only 68/68 and isolated Worker/D1 phone 71/71, across four phone sizes; final disposable PLC suite replays share concurrency, legacy duplicate-link upgrades, null JSON, photo-only forms and role privacy with no failures. Full ERP regression **76 passed, 1 existing expected failure**; build, TypeScript and focused feature lint pass. Existing authenticated product-photo storage read returned HTTP 200 in public preview. Successful *new PLC-photo upload/reload* is still unverified: isolated fixture has no managed storage credential, and public business writes were intentionally not made. Check the first real phone photo upload and shared photo view when a record is captured. See `test_reports/iteration_26.json` and `auth_testing.md` for tests and limitations.
+
 ## Packing Master Set / Edit repair (completed, iteration 24)
 - User reported that tapping Set / Edit in Item-wise Packing did not open a usable edit form. The item selection changed, but the inline form had no visible material rows and Add Material was disabled because the Material Master was empty; repeated taps merely scrolled to the page top.
 - Set / Edit now focuses a labelled editor for the chosen SKU, including on a repeat tap. With no master materials, Add Material opens the material-creation form and explains that saving or cancelling returns to the same selected item. New materials do not erase unsaved item lines. An empty new standard cannot be saved accidentally, but existing saved lines may be changed or cleared. All affected controls have 44px phone touch targets.
@@ -51,9 +57,11 @@ Next.js (vinext) web app on Cloudflare Workers + D1 (drizzle). Not Expo. Main ad
 - P0: Connected dispatch approval, BDL-only dispatch entry, searchable selections, simplified production planning and colour-master deletion implemented and verified.
 - P0: Production-entry flexibility verified (plan optional, over-plan, packing expansion, BOM safety).
 - P0: Item-wise Packing Master Set / Edit now opens a visible editor and supports adding first material, verified with persisted saves.
+- P0: Process Records now provides photo-only PLC capture and optional WhatsApp viewing links; Production remains unchanged per user.
 - P1: Allocate ready stock across orders by date on status page
 - P1: Address older monolithic operations-client lint issues separately without changing operational behavior.
 - P1: Confirm iOS/Android physical keyboard appearance and screen-reader announcements for searchable selections on a real device.
+- P1: Verify the first real PLC camera photo upload and WhatsApp image view on a phone; isolated tests cannot access managed storage and public records were not altered for testing.
 - P2: Order status reminders to distributors
 - P2: Search across all pages from header
 

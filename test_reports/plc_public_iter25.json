@@ -1,0 +1,593 @@
+{
+  "checks": {
+    "public existing-admin login": true,
+    "real authenticated state loaded": true,
+    "photo-first process records loads": true,
+    "save disabled with no photos": true,
+    "camera uses rear environment capture": true,
+    "camera accepts JPG PNG WebP": true,
+    "preview decoded successfully": true,
+    "photo alone cannot save without item machine": true,
+    "photo item without machine cannot save": true,
+    "item machine one photo enables save": true,
+    "page2 valid preview": true,
+    "page3 valid preview": true,
+    "page4 valid preview": true,
+    "page5 valid preview": true,
+    "maximum five hides add-page": true,
+    "five pages save count": true,
+    "390x844 no horizontal overflow": true,
+    "390x844 previews contained": true,
+    "390x844 controls minimum44px": false,
+    "390x844 remove updates count": true,
+    "320x667 no horizontal overflow": true,
+    "320x667 previews contained": true,
+    "320x667 controls minimum44px": false,
+    "320x667 remove updates count": true,
+    "390x420 no horizontal overflow": true,
+    "390x420 previews contained": true,
+    "390x420 controls minimum44px": false,
+    "390x420 remove updates count": true,
+    "320x360 no horizontal overflow": true,
+    "320x360 previews contained": true,
+    "320x360 controls minimum44px": false,
+    "320x360 remove updates count": true,
+    "bad photo retains previous preview and count": true,
+    "manual sheet remains optional": true,
+    "master CTA opens process records": true,
+    "business state revision logs stock unchanged": true,
+    "zero public business mutations": true,
+    "no browser runtime errors": true,
+    "logout own public session": true
+  },
+  "failures": [
+    "390x844 controls minimum44px",
+    "320x667 controls minimum44px",
+    "390x420 controls minimum44px",
+    "320x360 controls minimum44px"
+  ],
+  "page_errors": [],
+  "mutations": 1,
+  "metrics": {
+    "390x844": [
+      {
+        "id": "plc-mapping",
+        "w": 288,
+        "h": 44,
+        "x": 51,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-product",
+        "w": 288,
+        "h": 40,
+        "x": 51,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-machine-name",
+        "w": 288,
+        "h": 44,
+        "x": 51,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-1",
+        "w": 262,
+        "h": 174.65625,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 262,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-1",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-2",
+        "w": 262,
+        "h": 174.65625,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 262,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-2",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-3",
+        "w": 262,
+        "h": 174.65625,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 262,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-3",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-4",
+        "w": 262,
+        "h": 174.65625,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 262,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-4",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-5",
+        "w": 262,
+        "h": 174.65625,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 262,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-5",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-save-record",
+        "w": 153.953125,
+        "h": 44,
+        "x": 51,
+        "fit": "fill"
+      }
+    ],
+    "320x667": [
+      {
+        "id": "plc-mapping",
+        "w": 218,
+        "h": 44,
+        "x": 51,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-product",
+        "w": 218,
+        "h": 40,
+        "x": 51,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-machine-name",
+        "w": 218,
+        "h": 44,
+        "x": 51,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-1",
+        "w": 192,
+        "h": 128,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 192,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-1",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-2",
+        "w": 192,
+        "h": 128,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 192,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-2",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-3",
+        "w": 192,
+        "h": 128,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 192,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-3",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-4",
+        "w": 192,
+        "h": 128,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 192,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-4",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-5",
+        "w": 192,
+        "h": 128,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 192,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-5",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-save-record",
+        "w": 153.953125,
+        "h": 44,
+        "x": 51,
+        "fit": "fill"
+      }
+    ],
+    "390x420": [
+      {
+        "id": "plc-mapping",
+        "w": 288,
+        "h": 44,
+        "x": 51,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-product",
+        "w": 288,
+        "h": 40,
+        "x": 51,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-machine-name",
+        "w": 288,
+        "h": 44,
+        "x": 51,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-1",
+        "w": 262,
+        "h": 174.65625,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 262,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-1",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-2",
+        "w": 262,
+        "h": 174.65625,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 262,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-2",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-3",
+        "w": 262,
+        "h": 174.65625,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 262,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-3",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-4",
+        "w": 262,
+        "h": 174.65625,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 262,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-4",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-5",
+        "w": 262,
+        "h": 174.65625,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 262,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-5",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-save-record",
+        "w": 153.953125,
+        "h": 44,
+        "x": 51,
+        "fit": "fill"
+      }
+    ],
+    "320x360": [
+      {
+        "id": "plc-mapping",
+        "w": 218,
+        "h": 44,
+        "x": 51,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-product",
+        "w": 218,
+        "h": 40,
+        "x": 51,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-machine-name",
+        "w": 218,
+        "h": 44,
+        "x": 51,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-1",
+        "w": 192,
+        "h": 128,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 192,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-1",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-2",
+        "w": 192,
+        "h": 128,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 192,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-2",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-3",
+        "w": 192,
+        "h": 128,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 192,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-3",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-4",
+        "w": 192,
+        "h": 128,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 192,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-4",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-preview-5",
+        "w": 192,
+        "h": 128,
+        "x": 64,
+        "fit": "contain"
+      },
+      {
+        "id": "secondary plc-camera",
+        "w": 192,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-remove-page-5",
+        "w": 132.96875,
+        "h": 44,
+        "x": 64,
+        "fit": "fill"
+      },
+      {
+        "id": "plc-save-record",
+        "w": 153.953125,
+        "h": 44,
+        "x": 51,
+        "fit": "fill"
+      }
+    ]
+  }
+}

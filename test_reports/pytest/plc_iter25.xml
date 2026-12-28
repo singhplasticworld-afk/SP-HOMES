@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="16.515" timestamp="2026-12-28T16:27:21.047262+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_plc_photo_review" name="test_plc_photos_worker_d1_browser" time="16.481"><failure message="AssertionError: Approved master imports completed {&quot;rack&quot;:{&quot;id&quot;:&quot;2026-12-24-3f6d05a5101cefc2&quot;,&quot;assignments&quot;:251,&quot;items&quot;:48,&quot;rackCodes&quot;:130,&quot;addedRacks&quot;:130,&quot;addedColours&quot;:2,&quot;addedProductColours&quot;:120,&quot;changedMappings&quot;:251,&quot;unchangedMappings&quot;:0},&quot;weight&quot;:{&quot;id&quot;:&quot;2026-12-24-55b5973ab1cde8b6&quot;,&quot;items&quot;:107,&quot;changedWeights&quot;:107,&quot;unchangedWeights&quot;:0,&quot;unit&quot;:&quot;g/PCS&quot;},&quot;colour&quot;:{&quot;id&quot;:&quot;2026-12-24-f4888a27643d0af1&quot;,&quot;items&quot;:107,&quot;options&quot;:597,&quot;mixedAllowed&quot;:89,&quot;mixedDisabled&quot;:18,&quot;newGlobalColours&quot;:4,&quot;changedItem...&#10;[+107 more lines; full report in element text]">def test_plc_photos_worker_d1_browser():
+        output = ROOT / 'tests/.generated-plc-review.mjs'
+        try:
+            build = subprocess.run([str(ROOT/'node_modules/.bin/esbuild'), 'tests/plc-photo-review-api.mts', '--bundle', '--platform=node', '--format=esm', '--packages=external', f'--outfile={output}'], cwd=ROOT, capture_output=True, text=True)
+            assert build.returncode == 0, build.stdout + build.stderr
+            run = subprocess.run(['node', str(output)], cwd=ROOT, env=os.environ.copy(), capture_output=True, text=True, timeout=260)
+            print(run.stdout)
+&gt;           assert run.returncode == 0, run.stdout + run.stderr
+E           AssertionError: Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}
+E             PASS anonymous Packing Dispatch denied list upload share and original
+E             PASS same-origin mutations enforced
+E             PASS invalid count size signature MIME product mapping reject without records
+E             PASS genuine JPG PNG WebP and five-page requests reach unavailable real storage with no D1 writes
+E             PASS Admin Production list exposes metadata only and production role state stays filtered
+E             PASS unshared invalid token record and invalid image pages return404
+E             PASS share produces seven-day bearer viewer limited to selected record, D1 stores no plaintext
+E             PASS replacement revokes previous token and revoke invalidates new link
+E             PASS expired link404 and unrelated record share unaffected
+E             PASS original and shared metadata-fixture image reads expose unavailable storage, not fabricated bytes
+E             Concurrent shares: {"activeD1Rows":3,"viewerStatuses":[404,200,200,200]}
+E             FAIL concurrent replacement leaves exactly one active link per record: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             3 !== 1
+E             
+E             FAIL malformed share JSON is a client400, not gateway502: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             502 !== 400
+E             
+E             FAIL non-decimal original page is404 before storage access: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             503 !== 404
+E             
+E             PASS all validation sharing and unavailable-storage attempts preserve exact state revision logs stock
+E             PASS real authenticated state loaded
+E             PASS photo-first process records loads
+E             PASS save disabled with no photos
+E             PASS camera uses rear environment capture
+E             PASS camera accepts JPG PNG WebP
+E             PASS preview decoded successfully
+E             PASS photo alone cannot save without item machine
+E             PASS photo item without machine cannot save
+E             PASS item machine one photo enables save
+E             PASS page2 valid preview
+E             PASS page3 valid preview
+E             PASS page4 valid preview
+E             PASS page5 valid preview
+E             PASS maximum five hides add-page
+E             PASS five pages save count
+E             PASS 390x844 no horizontal overflow
+E             PASS 390x844 previews contained
+E             FAIL 390x844 controls minimum44px
+E             PASS 390x844 remove updates count
+E             PASS 320x667 no horizontal overflow
+E             PASS 320x667 previews contained
+E             FAIL 320x667 controls minimum44px
+E             PASS 320x667 remove updates count
+E             PASS 390x420 no horizontal overflow
+E             PASS 390x420 previews contained
+E             FAIL 390x420 controls minimum44px
+E             PASS 390x420 remove updates count
+E             PASS 320x360 no horizontal overflow
+E             PASS 320x360 previews contained
+E             FAIL 320x360 controls minimum44px
+E             PASS 320x360 remove updates count
+E             PASS bad photo retains previous preview and count
+E             PASS real uploadForm reaches unavailable storage503
+E             PASS 503 clear message and photos retained
+E             PASS share only creates link not WhatsApp popup
+E             PASS WhatsApp uses wa.me with private viewer URL
+E             PASS stop share removes WhatsApp controls
+E             PASS manual sheet remains optional
+E             PASS master CTA opens selected mapping capture
+E             PASS business state revision logs stock unchanged
+E             PASS no browser runtime errors
+E             No error messages found on the page
+E             FAIL isolated actual operations phone UI and real503 integration: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             1 !== 0
+E             
+E             node:internal/modules/run_main:107
+E                 triggerUncaughtException(
+E                 ^
+E             
+E             AssertionError [ERR_ASSERTION]: concurrent replacement leaves exactly one active link per record: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             3 !== 1
+E             
+E             malformed share JSON is a client400, not gateway502: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             502 !== 400
+E             
+E             non-decimal original page is404 before storage access: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             503 !== 404
+E             
+E             isolated actual operations phone UI and real503 integration: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             1 !== 0
+E             
+E             
+E             4 !== 0
+E             
+E                 at file:///app/tests/.generated-plc-review.mjs:388:10
+E                 at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E               generatedMessage: false,
+E               code: 'ERR_ASSERTION',
+E               actual: 4,
+E               expected: 0,
+E               operator: 'strictEqual',
+E               diff: 'simple'
+E             }
+E             
+E             Node.js v24.19.0
+E             
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['node', '/app/tests/.generated-plc-review.mjs'], returncode=1, stdout='Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}\nPASS anonymous Packing Dispatch denied list upload share and original\nPASS same-origin mutations enforced\nPASS invalid count size signature MIME product mapping reject without records\nPASS genuine JPG PNG WebP and five-page requests reach unavailable real storage with no D1 writes\nPASS Admin Production list exposes metadata only and production role...nNo error messages found on the page\nFAIL isolated actual operations phone UI and real503 integration: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n', stderr="node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: concurrent replacement leaves exactly one active link per record: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n3 !== 1\n\nmalformed share JSON is a client400, not gateway502: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n502 !== 400\n\nnon-decimal original page is404 before storage access: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n503 !== 404\n\nisolated actual operations phone UI and real503 integration: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n\n4 !== 0\n\n    at file:///app/tests/.generated-plc-review.mjs:388:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 4,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.19.0\n").returncode
+
+backend/tests/test_plc_photo_review.py:15: AssertionError</failure></testcase></testsuite></testsuites>

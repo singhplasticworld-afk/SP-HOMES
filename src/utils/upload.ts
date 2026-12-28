@@ -1,7 +1,11 @@
 // Browser upload adapter for this existing Vinext app. Keep the multipart
 // boundary browser-generated; managed credentials never enter this module.
-export async function uploadForm(url:string,file:Blob,name:string,signal?:AbortSignal){
- const form=new FormData();form.append("file",file,name);
+export async function uploadForm(url:string,file:Blob|{blob:Blob,name:string}[],nameOrFields:string|Record<string,string>,signal?:AbortSignal){
+ const form=new FormData();
+ if(Array.isArray(file)){
+  for(const item of file)form.append("file",item.blob,item.name);
+  for(const [key,value] of Object.entries(nameOrFields as Record<string,string>))form.append(key,value);
+ }else form.append("file",file,nameOrFields as string);
  return fetch(url,{method:"POST",body:form,signal,credentials:"same-origin"});
 }
 

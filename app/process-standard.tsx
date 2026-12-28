@@ -2,6 +2,7 @@
 import {useState} from "react";
 import type {Entry,State} from "../lib/operations";
 import {processGroups,parameterList,standardParameters,differences,equalParameter,monitorFields,type Values} from "../lib/process-parameters";
+import PLCPhotoRecords from "./plc-photo-records";
 const filled=(v:unknown)=>v!==undefined&&v!==null&&v!=="";
 const norm=(v:unknown)=>filled(v)?String(v):"";
 const display=(v:unknown)=>filled(v)?String(v):"—";
@@ -31,7 +32,7 @@ export function StandardEditor({draft,onChange}:{draft:Entry;onChange:(v:Entry)=
  return <section className="process-form"><div className="panelHeading"><div><h3>Machine setpoint sheet</h3><p>White input boxes = machine set values. Blank = not applicable / not verified.</p></div></div><button type="button" className="secondary" disabled={!draft.mappingId||busy} onClick={importReference}>{busy?"Loading…":"Load 13LTR B BODY PDF reference"}</button>{draft.referenceSource&&<p className="hint">Reference: {draft.referenceSource}. Verify the selected SKU, machine, mould, all values, standard cycle and cavities before saving. Green/live and red fields were not imported.</p>}{error&&<p className="warning">{error}</p>}
  <Matrix values={values} onChange={v=>onChange({...draft,parameters:v})}/><p className="hint">These are recorded setpoints, not machine-control commands. Confirm compatibility and trial approval before use.</p></section>;
 }
-export function ProcessRun({form,std,update}:{form:Entry;std?:Entry;update:(k:string,v:any)=>void}){
+export function ProcessRun({form,std,update}:{form:Entry;std?:Entry;update:(k:string,v:unknown)=>void}){
  const standard=standardParameters(std),actual:Values=form.processActual||{},configured=Object.keys(standard).length,complete=Object.keys(standard).filter(k=>filled(actual[k])).length,changed=differences(standard,actual);
  const change=(v:Values)=>{update("processActual",v);update("processVerified",false)};
  return <section className="process-form"><h3>Process parameter report</h3>
@@ -57,5 +58,12 @@ export function ProcessHistory({state}:{state:State}){
  const [query,setQuery]=useState(""),[selected,setSelected]=useState("");
  const rows=state.logs.filter(l=>l.type==="Production"&&[l.code,l.color,l.date,l.machine,l.team,l.shift,l.batchRef,l.processStatus].join(" ").toLowerCase().includes(query.toLowerCase()));
  const record=rows.find(l=>l.id===selected);
- return <section className="panel"><div className="panelHeading"><div><h2>Process Records</h2><p>Recorded settings and the standard version used for each production entry.</p></div></div><div className="toolbar"><input placeholder="Search date / item / machine / operator / batch" aria-label="Search process records" value={query} onChange={e=>{setQuery(e.target.value);setSelected("")}}/></div><div className="tablewrap"><table><thead><tr><th>Date</th><th>Item</th><th>Machine</th><th>Operator</th><th>Shift</th><th>Good PCS</th><th>Process status</th><th>Record</th></tr></thead><tbody>{rows.map(l=><tr key={l.id}><td>{l.date}</td><td>{l.code} · {l.color}</td><td>{l.machine}</td><td>{l.team}</td><td>{l.shift||"—"}</td><td>{l.pcs}</td><td><span className={"pill "+(l.processStatus==="Matches standard"?"greenPill":l.processStatus==="Changed"?"amberPill":"bluePill")}>{l.processStatus||"Legacy"}</span></td><td><button className="smallButton" onClick={()=>setSelected(l.id===selected?"":l.id)}>{selected===l.id?"Close":"View report"}</button></td></tr>)}</tbody></table>{!rows.length&&<p className="hint">No matching production records.</p>}</div>{record&&<div className="distLine"><h3>{record.code} · {record.date} · {record.machine}</h3><ProcessRecord record={record}/></div>}</section>
+ return <section className="panel">
+  <div className="panelHeading"><div><h2>Process Records</h2><p>Save up to five PLC screen photos with no machine or item registration.</p></div></div>
+  <PLCPhotoRecords/>
+  <details className="distLine"><summary>Older production-linked process reports</summary><p className="hint">Existing production records and standards remain available below; this photo feature does not change production entry.</p>
+   <div className="toolbar"><input placeholder="Search date / item / machine / operator / batch" aria-label="Search process records" value={query} onChange={e=>{setQuery(e.target.value);setSelected("")}}/></div>
+   <div className="tablewrap"><table><thead><tr><th>Date</th><th>Item</th><th>Machine</th><th>Operator</th><th>Shift</th><th>Good PCS</th><th>Process status</th><th>Record</th></tr></thead><tbody>{rows.map(l=><tr key={l.id}><td>{l.date}</td><td>{l.code} · {l.color}</td><td>{l.machine}</td><td>{l.team}</td><td>{l.shift||"—"}</td><td>{l.pcs}</td><td><span className={"pill "+(l.processStatus==="Matches standard"?"greenPill":l.processStatus==="Changed"?"amberPill":"bluePill")}>{l.processStatus||"Legacy"}</span></td><td><button className="smallButton" onClick={()=>setSelected(l.id===selected?"":l.id)}>{selected===l.id?"Close":"View report"}</button></td></tr>)}</tbody></table>{!rows.length&&<p className="hint">No matching production records.</p>}</div>{record&&<div className="distLine"><h3>{record.code} · {record.date} · {record.machine}</h3><ProcessRecord record={record}/></div>}
+  </details>
+ </section>
 }

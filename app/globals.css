@@ -407,6 +407,20 @@ input[type=checkbox],input[type=radio]{accent-color:var(--sp-gold-deep)}
 .packing-item-editor h3{font-size:20px;margin:0 0 14px}
 .materials-panel .packing-item-editor .material-form-grid input,.materials-panel .packing-item-editor .material-form-grid select,.materials-panel .packing-material-form .material-form-grid input,.materials-panel .packing-material-form .material-form-grid select{min-height:44px}
 .packing-item-editor .iconButton{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+/* PLC photo records: photos keep their complete HMI screen visible on phones. */
+.plc-records{margin:24px 0 32px;padding:18px;border:1px solid var(--sp-border,#d9d4c7);border-radius:12px;background:#faf9f5}
+.plc-records h3,.plc-records h4{margin:4px 0 10px}.plc-records .panelHeading{gap:14px;flex-wrap:wrap}
+.plc-records .panelHeading p{margin:6px 0;color:#625f55}.plc-records .distLine{margin:14px 0}
+.plc-capture label{display:block;margin:12px 0}.plc-capture select,.plc-capture input:not([type=file]){display:block;min-height:44px;width:100%;min-width:0;margin-top:6px}
+.plc-records .plc-capture .material-form-grid select,.plc-records .plc-capture .material-form-grid input{min-height:44px}
+.plc-page-grid,.plc-saved-pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.plc-page,.plc-saved-pages figure{min-width:0;padding:12px;border:1px solid #dfdbd1;border-radius:10px;background:#fff;margin:0}
+.plc-page img,.plc-saved-pages img{display:block;width:100%;max-height:400px;object-fit:contain;background:#f4f2ed;margin:10px 0;border-radius:6px}
+.plc-page .plc-camera{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;text-align:center;cursor:pointer}.plc-page input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.plc-page figcaption,.plc-saved-pages figcaption{text-align:center;color:#666;font-size:13px}.plc-saved-pages figure{margin:8px 0}
+.plc-record-card .distActions,.plc-share-box{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.plc-share-box a,.plc-share-box button{min-height:44px}
+.plc-standard-cta{margin:18px 0;padding:16px}.plc-standard-cta button{min-height:48px}
+@media(max-width:720px){.plc-records{padding:12px}.plc-records button,.plc-records .plc-camera{min-height:44px}.plc-record-card .distActions button{flex:1}}
 @media(max-width:720px){.packing-item-editor{padding:12px}.packing-item-editor .distActions button{min-height:44px}}
 /* Global search */
 .globalSearch{position:relative;flex:1;max-width:460px;margin:0 16px}

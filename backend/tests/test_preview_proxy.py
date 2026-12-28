@@ -67,7 +67,9 @@ def test_admin_login_sets_cookie(admin):
 def test_admin_login_wrong_password():
     r = requests.post(f"{BASE}/api/admin-auth", json={"action": "login", "username": USER, "password": "wrong-TEST"},
                       headers={"Origin": BASE})
-    assert r.status_code == 401
+    # Repeated suites can reach the real login limiter; both responses deny access.
+    assert r.status_code in (401, 429)
+    assert "sp_admin=" not in r.headers.get("set-cookie", "")
 
 
 def test_admin_auth_get_authenticated(admin):
