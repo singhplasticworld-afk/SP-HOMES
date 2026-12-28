@@ -1,4 +1,4 @@
-"""Photo-only PLC five slots: real Worker/D1 validation, legacy upgrade, sharing and phone UI."""
+"""Photo Process Standards and Process Records: real Worker/D1 validation, sharing and phone UI."""
 import os
 import subprocess
 from pathlib import Path

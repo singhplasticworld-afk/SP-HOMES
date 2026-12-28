@@ -1,0 +1,59 @@
+{
+  "summary": "Updated obsolete Standards CTA regression and expanded real Worker/D1 Standard validation, access, metadata, sharing and mobile checks.27/27 API/service groups and15 inherited regression pytest items pass. Final phone checks: isolated140/141, public122/124. One genuine low-priority19px history tap target; one public empty-table test false positive. Build/TypeScript/focused lint pass. No public business writes; successful object storage remains unverified.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [{"flow": "Successful Standard/Process Record image save, reload and original/shared byte roundtrip", "issue": "UNVERIFIED: genuine isolated uploads and metadata-fixture reads return503 from the real adapter because no managed credential is bound. Clear error, retained photos/three values and cleanup verified. Metadata fixtures are NOT_UPLOADED; no successful upload or partial-save claim. No public upload attempted.", "affected_testIDs": ["plc-standard-save", "plc-save-record", "plc-record-error"]}],
+    "design_issues": [{"screen": "Manufacturing Masters > Process Standards", "issues": ["LOW: Previous numeric standards summary tap target is314x19px at390x844 (public and isolated), below required44px height. Other measured capture/select/remove/save controls meet44px at390x844 and320x360. Add scoped summary padding/min-height."]}],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/tests/plc-photo-review-api.mts",
+    "/app/tests/plc-metadata-service-fixture.ts",
+    "/app/tests/e2e_plc_review_iter25.py",
+    "/app/backend/tests/test_plc_photo_review.py",
+    "/app/test_reports/plc_api_iter28.json",
+    "/app/test_reports/plc_fixture_iter28.json",
+    "/app/test_reports/plc_public_iter28.json",
+    "/app/test_reports/plc_public_iter28.log",
+    "/app/test_reports/plc_standard_shared_iter28.html",
+    "/app/test_reports/plc_history_public_iter28.jpg",
+    "/app/test_reports/plc_history_fixture_iter28.jpg",
+    "/app/test_reports/plc_standard_public_iter28.jpg",
+    "/app/test_reports/plc_standard_fixture_iter28.jpg",
+    "/app/test_reports/pytest/plc_iter28.xml",
+    "/app/test_reports/pytest/plc_iter28.log",
+    "/app/test_reports/pytest/plc_regression_iter28.xml",
+    "/app/test_reports/pytest/plc_regression_iter28.log",
+    "/app/test_reports/build_iter28.log",
+    "/app/test_reports/typecheck_final_iter28.log",
+    "/app/test_reports/lint_plc_iter28.log"
+  ],
+  "action_items": [
+    "LOW: give previous-numeric-standards > summary at least44px touch height; main agent can self-test this scoped CSS change.",
+    "Correct public empty-history assertion: open=true and visible empty message is valid even when the zero-row mobile table has height0. This is TEST FALSE POSITIVE, not broken history expansion. Further selector iterations stopped after three attempts.",
+    "Rerun retained PLC pytest wrapper and public unsaved-only checks after those two small changes; final wrapper is red for actual summary touch height, not a backend failure.",
+    "Successful genuine1–5-photo storage/save/reload/bytes/partial-save verification needs an authorized disposable managed-storage slot with exact-object cleanup. Do not substitute metadata fixtures or503 for upload success; no public writes.",
+    "Physical camera, Safari file picking/keyboard and WhatsApp application handoff need manual checks; no message sent."
+  ],
+  "critical_code_review_comments": [
+    "app/manufacturing-master.tsx41 renders an unstyled summary inside distLine; outer card padding does not enlarge the summary hit area. DOM measurements confirm19px height on both real public and disposable pages.",
+    "POST standard validates Admin, existing product, required positive productWeightG/cycleSec and nonnegative runnerWeightG, max1000000 and <=3 decimals before record/storage writes. Forged image MIME, >5 photos and invalid sparse/duplicate/unsorted pageNumbers reject; zero runner and numerical boundaries reach actual503 with no residual row.",
+    "Actual updatePLCPages metadata service persists kind=standard, three measurements, null rejection metrics and sparse Page3. Admin GET kind=standard lists it with product snapshot; default Admin/Production GET excludes it. Anonymous/Production/Packing/Dispatch standard create/list/photo/share/revoke deny403. No paths leak.",
+    "Standard public HTML has exactly3 measurement rows with g/PCS, g/cycle and seconds, escaped product name and Page3 TEMP caption; seven-day expiry and revoke pass. UI saved summary and WhatsApp text use those same3 values and no rejection fields. Viewer HTML success is not image-byte success.",
+    "Old numeric fixture remains read-only in collapsed history, expands with original values, and exact business state/revision/logs/stock/Product Master weight remain unchanged. Existing process record validation/sharing and Production Product/Machine/Quantity entry pass;15 inherited pricing/operations/product-photo/production pytest items also pass.",
+    "Build, final TypeScript and focused8-file lint pass; lint retains2 intentional raw-img warnings. No whole-repository lint, physical-phone or successful storage claim. Existing large operations-client maintenance debt predates this feature."
+  ],
+  "updated_files": ["/app/tests/plc-photo-review-api.mts", "/app/tests/plc-metadata-service-fixture.ts", "/app/tests/e2e_plc_review_iter25.py", "/app/backend/tests/test_plc_photo_review.py", "/app/auth_testing.md", "/app/test_reports/iteration_28.json"],
+  "success_rate": {
+    "backend": "100% API/service groups27/27;15/15 inherited pytest regressions. Combined PLC wrapper fails its UI group (27/28 overall groups pass).",
+    "frontend": "Isolated140/141 (99.3%); public122/124 (98.4%). Public failures:1 real touch-size defect plus1 diagnosed empty-table TEST FALSE POSITIVE. Successful storage flows unverified."
+  },
+  "seed_data_creation": "Generated-password admin/Production/Packing/Dispatch accounts,2 TEST products, manufacturing references,1 old numeric standard and4 explicitly NOT_UPLOADED photo metadata records exist only inside disposable D1 destroyed in finally. No public business records/accounts/passwords or managed objects changed. Three own public login sessions all logged out; mutation count1 in final public JSON is logout only, business writes0.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Read auth_testing.md and memory/test_credentials.md. Reuse legacy-named scripts updated for photo Standards; latest JSON/JUnit outputs iteration28, some inherited Process Record screenshots still use iter27 filenames. Do not save/share publicly. Final PLC pytest red deliberately retains real history-summary19px issue; public also retains diagnosed false-positive table visibility when history count0. No further repeated selector scripts after third diagnostic run. Core form/access/validation/share tests pass with no runtime errors. Real adapter503 is environmental, not a mock or proven public outage. Source application files were not changed by reviewer.",
+  "rca_of_issue": "Actual defect: native summary receives no scoped minimum height or padding, leaving default19px line-box hit area (manufacturing-master.tsx41). Reproduce390x844: Masters > Manufacturing > Process Standards, inspect previous-numeric-standards summary rect. Test-only failure: public history count0 expands with open=true, but zero-row table has height0; assertion wrongly requires table visible. Fixture history count1 has343px table height and expansion passes. Managed-storage503 occurs before upload because no isolated key; empty PLC row is discarded and unsaved draft retained.",
+  "flaky_tests": [],
+  "test_credentials": "Required preview credentials present and valid; never logged by tests. Isolated generated credentials are ephemeral. No reusable live staff credential supplied or tested."
+}

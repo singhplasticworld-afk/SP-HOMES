@@ -18,9 +18,11 @@
     "null share payload is a client400 rather than gateway failure": true,
     "non-decimal original page is404 before storage access": true,
     "all validation sharing and unavailable-storage attempts preserve exact state revision logs stock": true,
-    "isolated actual operations phone UI and real503 integration": true,
+    "isolated actual operations phone UI and real503 integration": false,
     "upgrade from legacy duplicate shares keeps records accessible": true
   },
-  "failures": [],
+  "failures": [
+    "isolated actual operations phone UI and real503 integration: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n"
+  ],
   "storage": "UNAVAILABLE: no managed credential bound; no upload success claimed; metadata-only share fixtures NOT uploaded"
 }

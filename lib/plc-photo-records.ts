@@ -6,6 +6,8 @@ import {PHOTO_OWNER,PhotoError} from "./product-photo-storage";
 
 export type PLCPage={path:string;contentType:string;size:number};
 export type PLCMetrics={productWeightG:number|null;stdWeightG:number|null;rejectedPcs:number|null;rejectedWeightG:number|null;runnerWeightKg:number|null;lumpsWeightKg:number|null};
+export type PLCStandard={productWeightG:number;runnerWeightG:number;cycleSec:number};
+export type PLCRecordKind="record"|"standard";
 export type PLCStoredPage=PLCPage&{pageNumber?:number};
 export type PLCRow={id:string;owner_id:string;code:string;product_name:string;mapping_id:string;machine:string;mould:string;created_at:string;created_by:string;pages_json:string;shared_until?:string|null};
 const validId=(id:unknown):id is string=>typeof id==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id);
@@ -34,14 +36,18 @@ export async function plcRecord(id:unknown){
  await ensurePLCTables();
  return env.DB!.prepare("SELECT * FROM plc_photo_records WHERE id=? AND owner_id=? AND pages_json<>'[]'").bind(id,PHOTO_OWNER).first<PLCRow>();
 }
-const plcContents=(row:PLCRow):PLCStoredPage[]|{pages:PLCStoredPage[];metrics:PLCMetrics|null}=>JSON.parse(row.pages_json) as PLCStoredPage[]|{pages:PLCStoredPage[];metrics:PLCMetrics|null};
+type PLCContents={pages:PLCStoredPage[];metrics:PLCMetrics|null;kind?:PLCRecordKind;standard?:PLCStandard|null};
+const plcContents=(row:PLCRow):PLCStoredPage[]|PLCContents=>JSON.parse(row.pages_json) as PLCStoredPage[]|PLCContents;
 export const plcPages=(row:PLCRow):PLCStoredPage[]=>{const contents=plcContents(row);return Array.isArray(contents)?contents:contents.pages};
 export const plcMetrics=(row:PLCRow):PLCMetrics|null=>{const contents=plcContents(row);return Array.isArray(contents)?null:contents.metrics||null};
-export const publicPLCRecord=(row:PLCRow)=>({id:row.id,code:row.code,productName:row.product_name,mappingId:row.mapping_id,machine:row.machine,mould:row.mould,createdAt:row.created_at,createdBy:row.created_by,pageCount:plcPages(row).length,pageNumbers:plcPages(row).map((page,index)=>page.pageNumber||index+1),metrics:plcMetrics(row),sharedUntil:row.shared_until||null});
-export async function plcRecords(){
+export const plcKind=(row:PLCRow):PLCRecordKind=>{const contents=plcContents(row);return Array.isArray(contents)?"record":contents.kind==="standard"?"standard":"record"};
+export const plcStandard=(row:PLCRow):PLCStandard|null=>{const contents=plcContents(row);return Array.isArray(contents)?null:contents.standard||null};
+export const plcContentsJSON=(pages:PLCStoredPage[],metrics:PLCMetrics|null,kind:PLCRecordKind="record",standard:PLCStandard|null=null)=>JSON.stringify(kind==="standard"?{pages,metrics:null,kind,standard}:{pages,metrics});
+export const publicPLCRecord=(row:PLCRow)=>({id:row.id,code:row.code,productName:row.product_name,mappingId:row.mapping_id,machine:row.machine,mould:row.mould,createdAt:row.created_at,createdBy:row.created_by,pageCount:plcPages(row).length,pageNumbers:plcPages(row).map((page,index)=>page.pageNumber||index+1),metrics:plcMetrics(row),kind:plcKind(row),standard:plcStandard(row),sharedUntil:row.shared_until||null});
+export async function plcRecords(kind:PLCRecordKind="record"){
  await ensurePLCTables();
  const now=new Date().toISOString();
- const result=await env.DB!.prepare("SELECT r.*,(SELECT MAX(expires_at) FROM plc_photo_shares WHERE record_id=r.id AND expires_at>?) AS shared_until FROM plc_photo_records r WHERE r.owner_id=? AND r.pages_json<>'[]' ORDER BY r.created_at DESC LIMIT 100").bind(now,PHOTO_OWNER).all<PLCRow>();
+ const result=await env.DB!.prepare("SELECT r.*,(SELECT MAX(expires_at) FROM plc_photo_shares WHERE record_id=r.id AND expires_at>?) AS shared_until FROM plc_photo_records r WHERE r.owner_id=? AND r.pages_json<>'[]' AND COALESCE(json_extract(r.pages_json,'$.kind'),'record')=? ORDER BY r.created_at DESC LIMIT 100").bind(now,PHOTO_OWNER,kind).all<PLCRow>();
  return result.results.map(publicPLCRecord);
 }
 export async function plcMetadata(code:string,mappingId:string,machineName:string){
@@ -84,12 +90,21 @@ export async function plcRecordedMetrics(form:FormData,code:string):Promise<PLCM
  const rejectedWeightG=rejectedPcs===0?0:stdWeightG!==null&&rejectedPcs!==null?Math.round(stdWeightG*rejectedPcs*1000)/1000:null;
  return {productWeightG,stdWeightG,rejectedPcs,rejectedWeightG,runnerWeightKg,lumpsWeightKg};
 }
+export function plcStandardValues(form:FormData):PLCStandard{
+ const productWeightG=decimal(form.get("standardProductWeightG"),"Standard product weight",1000000);
+ const runnerWeightG=decimal(form.get("standardRunnerWeightG"),"Standard runner weight",1000000);
+ const cycleSec=decimal(form.get("standardCycleSec"),"Standard cycle time",1000000);
+ if(productWeightG===null||productWeightG<=0)throw new PhotoError(400,"Enter product weight in g/PCS greater than zero.");
+ if(runnerWeightG===null)throw new PhotoError(400,"Enter runner weight in g per cycle; use 0 if none.");
+ if(cycleSec===null||cycleSec<=0)throw new PhotoError(400,"Enter cycle time in seconds greater than zero.");
+ return {productWeightG,runnerWeightG,cycleSec};
+}
 export async function savePLCRecord(row:PLCRow){
  await ensurePLCTables();
  await env.DB!.prepare("INSERT INTO plc_photo_records(id,owner_id,code,product_name,mapping_id,machine,mould,created_at,created_by,pages_json) VALUES(?,?,?,?,?,?,?,?,?,?)").bind(row.id,row.owner_id,row.code,row.product_name,row.mapping_id,row.machine,row.mould,row.created_at,row.created_by,row.pages_json).run();
 }
-export async function updatePLCPages(id:string,pages:PLCStoredPage[],metrics:PLCMetrics|null=null){
- const result=await env.DB!.prepare("UPDATE plc_photo_records SET pages_json=? WHERE id=? AND owner_id=?").bind(JSON.stringify({pages,metrics}),id,PHOTO_OWNER).run();
+export async function updatePLCPages(id:string,pages:PLCStoredPage[],metrics:PLCMetrics|null=null,kind:PLCRecordKind="record",standard:PLCStandard|null=null){
+ const result=await env.DB!.prepare("UPDATE plc_photo_records SET pages_json=? WHERE id=? AND owner_id=?").bind(plcContentsJSON(pages,metrics,kind,standard),id,PHOTO_OWNER).run();
  if(!result.meta.changes)throw new PhotoError(502,"Could not save the PLC photo page. Please retry.");
 }
 export async function discardEmptyPLCRecord(id:string){

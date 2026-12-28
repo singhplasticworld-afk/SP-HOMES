@@ -82,16 +82,12 @@
     "WhatsApp uses wa.me with private viewer URL": true,
     "WhatsApp photo-only summary has no blank code machine": true,
     "stop share removes WhatsApp controls": true,
-    "Standards photo CTA visible before Add Set": true,
-    "Standards CTA goes directly to five slots and optional weights": true,
-    "manual sheet remains optional": true,
-    "existing manual setpoint editor opens": true,
-    "master CTA needs no selected mapping": true,
-    "existing production entry retains three steps": true,
-    "business state revision logs stock unchanged": true,
-    "no browser runtime errors": true
+    "Standards photo CTA visible before Add Set": false
   },
-  "failures": [],
+  "failures": [
+    "Standards photo CTA visible before Add Set",
+    "Locator.evaluate: Timeout 30000ms exceeded.\nCall log:\n  - waiting for get_by_test_id(\"master-plc-photo-button\")\n"
+  ],
   "page_errors": [],
   "mutations": 3,
   "metrics": {
@@ -691,11 +687,6 @@
         "fit": "fill"
       }
     ],
-    "saved_sparse_summary": "Product weight\n73.125 g/PCS\nStd weight\n72 g/PCS\nRejected PCS\n3 PCS\nRejected weight\n216 g (0.216 kg)\nTotal runner weight\n1.234 kg\nTotal lumps generated\n0 kg",
-    "production_steps": [
-      "1Product",
-      "2Machine",
-      "3Quantity"
-    ]
+    "saved_sparse_summary": "Product weight\n73.125 g/PCS\nStd weight\n72 g/PCS\nRejected PCS\n3 PCS\nRejected weight\n216 g (0.216 kg)\nTotal runner weight\n1.234 kg\nTotal lumps generated\n0 kg"
   }
 }

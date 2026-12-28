@@ -6,6 +6,11 @@
 ## Stack
 Next.js (vinext) web app on Cloudflare Workers + D1 (drizzle). Not Expo. Main admin UI: app/operations-client.tsx, styles: app/globals.css.
 
+## Photo-first Process Standards (completed, iteration 28)
+- User explicitly replaced **new** long numeric standard entry with the same five named camera pages used by Process Records: Injection, Clamp, Temp, Ejector and Optional. A product is selected **above** the pages. **Below** them are exactly three required measurements: product weight in g/PCS, runner weight in g per cycle (0 allowed) and cycle time in seconds. At least one photo is needed; photo upload remains limited to five with sparse page labels preserved. No PLC/machine registration or further manual process settings are required.
+- Admin saves a new immutable photo standard for the chosen product. Previous numeric standards remain in a collapsed read-only history and keep their original references for existing production plans; new photo standards are stored separately as `kind: standard` in the private PLC-photo records metadata, not written into legacy numeric master fields or Product Master standard weight. No Production entry, stock, orders or packing data are changed. Admin-only list, create, private photo access and share creation/revocation are enforced server-side; optional WhatsApp sharing uses the same private expiring viewer link and displays only the three standard values and photos.
+- Verification: independent iteration28 27/27 isolated Worker/D1 API/service groups, 140/141 isolated and 122/124 public phone assertions before two minor review findings; the old-history summary touch target was enlarged to 44px and an empty-history test now accepts its visible empty message. Retained isolated review wrapper passes; public read-only script now passes every check across four phone sizes with **zero public writes**. Full ERP regression **76 passed, 1 existing expected failure**, build, TypeScript and focused lint pass (two existing raw-photo image advisories). Isolated disposable fixture lacks managed storage credentials, so successful first real photo-standard upload/reload and physical camera/WhatsApp handoff still require a real-device check; no live business record was created for testing. See `test_reports/iteration_28.json` and `auth_testing.md` for details.
+
 ## PLC page names and weight log (completed, iteration 27)
 - The five camera slots and saved/shared pages are named **Page 1 — INJECTION PAGE**, **Page 2 — CLAMP PAGE**, **Page 3 — TEMP PAGE**, **Page 4 — EJECTOR PAGE**, **Page 5 — OPTIONAL PAGE**. The earlier choice to save any one to five photos remains in effect because the user did not answer whether pages 1–4 must become mandatory. Sparse uploads keep their original page labels (e.g. only Page 3 remains Temp).
 - Optional weight log alongside photo capture: actual Product weight in g/PCS; optional item choice fetches the read-only Std weight in g/PCS from Product Master (not PLC registration); whole Rejected PCS automatically calculate rejected weight = master std g/PCS × rejected PCS, displayed in g and kg. Total runner weight and total lumps generated are entered in kg. Entering rejected PCS above zero requires a valid master standard weight; zero rejects show zero weight even without a master value. Server recalculates from authoritative master at save and snapshots the result; forged std weight is ignored. The values appear in saved cards, time-limited WhatsApp text and the private share viewer. None of these fields changes Production inventory or entries.
@@ -64,10 +69,12 @@ Next.js (vinext) web app on Cloudflare Workers + D1 (drizzle). Not Expo. Main ad
 - P0: Item-wise Packing Master Set / Edit now opens a visible editor and supports adding first material, verified with persisted saves.
 - P0: Process Records now provides photo-only PLC capture and optional WhatsApp viewing links; Production remains unchanged per user.
 - P0: Named PLC pages and optional weight/rejection log with master-backed standard and computed rejected weight verified; no PLC machine registration.
+- P0: Process Standards now use the five camera pages plus only product weight, runner weight and cycle time; older numeric standards retained read-only.
 - P1: Allocate ready stock across orders by date on status page
 - P1: Address older monolithic operations-client lint issues separately without changing operational behavior.
 - P1: Confirm iOS/Android physical keyboard appearance and screen-reader announcements for searchable selections on a real device.
 - P1: Verify the first real PLC camera photo upload and WhatsApp image view on a phone; isolated tests cannot access managed storage and public records were not altered for testing.
+- P1: Verify the first actual photo Process Standard upload and shared page on a phone; disposable tests cannot access managed object storage.
 - P2: Order status reminders to distributors
 - P2: Search across all pages from header
 
