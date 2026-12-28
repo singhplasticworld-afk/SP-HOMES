@@ -1,5 +1,11 @@
 # SP HOMES preview authentication regression
 
+## Colour retirement review (iteration 17)
+
+Read `/app/memory/test_credentials.md` before replay. Public read-only mobile check: `/usr/local/bin/python3 tests/e2e_colour_readonly_iter17.py` with `preview_endpoint`. It reads credentials at runtime, waits for hydration, performs one form login, opens Manage products → Colours, checks Edit and blocked Delete Blue, cancels, verifies exact unchanged business state/revision before and after reload, and logs out its own session. Do not confirm any live colour deletion. Python Playwright is installed in the system Python, not `/root/.venv/bin/python`.
+
+Rebuild before isolated tests: `yarn build && yarn tsc --noEmit`. Native retirement suites are included in `backend/tests/test_dead_stock_regression.py`. New `backend/tests/test_colour_review_regression.py` runs the expanded real Worker/D1 dependency and concurrent-CAS matrix; all fixture writes/deletions and generated-password staff accounts are confined to disposable in-memory D1. Preserve its failing legacy non-applicable recipe assertion until the main agent fixes the guard. No public business writes or persistent account changes occurred. Results: `test_reports/iteration_17.json` and `colour_public_iter17.json`. Existing order-wrapper callback checks remain **MOCKED/CAPTURE-ONLY**; actual Worker retirement APIs and public UI are not mocked.
+
 ## Production-only direct-colour review (iteration 16)
 
 Read `/app/memory/test_credentials.md` before replay. Reuse the generated ephemeral Admin/Dispatch/Production/Packing accounts inside disposable D1 only; no public account login/reset or business writes are required. `yarn build`, then `DISPATCH_BROWSER=1 /root/.venv/bin/python -m pytest backend/tests/test_dispatch_planning_regression.py -p no:cacheprovider -n0 -v -s --junitxml=test_reports/pytest/dispatch_iter16_retest.xml`. The existing Python browser script now retains Dispatch lifecycle assertions and uses direct colour inputs plus the separate shortages tab. Its results write `dispatch_planning_browser_iter16.json`; the API runner still writes its legacy iter15 filename (iteration16 copy preserved).

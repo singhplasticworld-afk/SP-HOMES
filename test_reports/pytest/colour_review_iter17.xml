@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="2.139" timestamp="2026-12-28T07:00:14.183184+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_colour_review_regression" name="test_colour_review_routes" time="2.106"><failure message="AssertionError: Approved master imports completed {&quot;rack&quot;:{&quot;id&quot;:&quot;2026-12-24-3f6d05a5101cefc2&quot;,&quot;assignments&quot;:251,&quot;items&quot;:48,&quot;rackCodes&quot;:130,&quot;addedRacks&quot;:130,&quot;addedColours&quot;:2,&quot;addedProductColours&quot;:120,&quot;changedMappings&quot;:251,&quot;unchangedMappings&quot;:0},&quot;weight&quot;:{&quot;id&quot;:&quot;2026-12-24-55b5973ab1cde8b6&quot;,&quot;items&quot;:107,&quot;changedWeights&quot;:107,&quot;unchangedWeights&quot;:0,&quot;unit&quot;:&quot;g/PCS&quot;},&quot;colour&quot;:{&quot;id&quot;:&quot;2026-12-24-f4888a27643d0af1&quot;,&quot;items&quot;:107,&quot;options&quot;:597,&quot;mixedAllowed&quot;:89,&quot;mixedDisabled&quot;:18,&quot;newGlobalColours&quot;:4,&quot;changedItem...&#10;[+29 more lines; full report in element text]">def test_colour_review_routes():
+        output = ROOT / 'tests/.generated-colour-review.mjs'
+        try:
+            build = subprocess.run([str(ROOT/'node_modules/.bin/esbuild'), 'tests/colour-master-review-api.mts', '--bundle', '--platform=node', '--format=esm', '--packages=external', f'--outfile={output}'], cwd=ROOT, capture_output=True, text=True)
+            assert build.returncode == 0, build.stdout + build.stderr
+            run = subprocess.run(['node',str(output)],cwd=ROOT,env=os.environ.copy(),capture_output=True,text=True,timeout=200)
+            print(run.stdout)
+&gt;           assert run.returncode == 0, run.stdout + run.stderr
+E           AssertionError: Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}
+E             PASS pending orders
+E             PASS production Draft rows
+E             PASS production Draft mix
+E             PASS production Draft requirements
+E             PASS production Draft reserved
+E             PASS production Released rows
+E             PASS production Released mix
+E             PASS production Released requirements
+E             PASS production Released reserved
+E             PASS dispatch Draft
+E             PASS dispatch Submitted
+E             PASS dispatch Rejected
+E             PASS dispatch Approved
+E             PASS applicable inner recipe
+E             PASS fixed component BOM
+E             PASS component stock
+E             FAIL legacy non-applicable inner recipe: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             200 !== 400
+E             
+E             PASS safe delete preserves all historical arrays and retired inventory
+E             PASS simultaneous CAS deletes commit at most one mutation
+E             PASS catalogue shade stays retired after repeated normalization and imports
+E             PASS Production cannot delete or forge Admin
+E             PASS Packing cannot delete or forge Admin
+E             PASS Dispatch cannot delete or forge Admin
+E             
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['node', '/app/tests/.generated-colour-review.mjs'], returncode=1, stdout='Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}\nPASS pending orders\nPASS production Draft rows\nPASS production Draft mix\nPASS production Draft requirements\nPASS production Draft reserved\nPASS production Released rows\nPASS production Released mix\nPASS production Released requirements\nPASS production Released reserved\nPASS dispatch Draft\nPASS dispatch Submitted\nPASS dispatch Rejected\nPASS dispatch Approved\nPASS applicable inner recipe\nPASS fixed component BOM\nPASS component stock\nFAIL legacy non-applicable inner recipe: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n200 !== 400\n\nPASS safe delete preserves all historical arrays and retired inventory\nPASS simultaneous CAS deletes commit at most one mutation\nPASS catalogue shade stays retired after repeated normalization and imports\nPASS Production cannot delete or forge Admin\nPASS Packing cannot delete or forge Admin\nPASS Dispatch cannot delete or forge Admin\n', stderr='').returncode
+
+backend/tests/test_colour_review_regression.py:15: AssertionError</failure></testcase></testsuite></testsuites>

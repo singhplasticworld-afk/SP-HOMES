@@ -31,7 +31,7 @@ export function ProductMasterFields({value,colors,products,onChange,busy,onPhoto
   <fieldset><legend data-testid="product-colors-heading">Applicable colours ({chosen.length} selected)</legend>
    <input data-testid="product-color-search" aria-label="Find a colour" placeholder="Find a colour" value={search} onChange={e=>setSearch(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")e.preventDefault();}}/>
    <div className={styles.colors}>{colors.filter(c=>c.toLowerCase().includes(search.toLowerCase())).map(c=><label key={c}><input data-testid={`product-color-${encodeURIComponent(c)}`} type="checkbox" checked={chosen.includes(c)} onChange={e=>onChange("colors",e.target.checked?[...chosen,c]:chosen.filter(x=>x!==c))}/>{c}</label>)}</div>
-   <p className={styles.muted} data-testid="product-color-help">Select at least one. Add new colour names under Product Masters → Colours. Colours linked to stock or orders cannot be removed.</p>
+   <p className={styles.muted} data-testid="product-color-help">Select at least one. Add or retire shared colours under Product Masters → Colours. Removing a colour here may be blocked when stock or order history exists.</p>
   </fieldset>
   <details><summary data-testid="product-optional-toggle">Weight and minimum stock (optional)</summary><div>
    <label>Standard weight (g/PCS)<input data-testid="product-standard-weight" type="number" min="0.001" max="1000000" step=".001" value={value.stdWeightG??""} onChange={e=>onChange("stdWeightG",e.target.value)}/></label>

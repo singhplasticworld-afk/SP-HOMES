@@ -1,0 +1,70 @@
+{
+  "summary": "Colour deletion review completed on the actual Vinext/React + Cloudflare Worker/D1 app. Build, final TypeScript, focused ESLint, all 26 prior suites, both existing retirement suites and the Dispatch API regression pass. Expanded actual disposable-D1 matrix passes 22/23 groups; one reproducible legacy recipe guard bypass remains. Public 390x844 authenticated browser checks pass 23/23, with zero business POSTs and exact state/revision preservation.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {
+        "endpoint": "POST /api/state {type:deleteColor}",
+        "issue": "MEDIUM: A saved inner packing recipe referencing the colour does not block deletion when that product's current applicable colours already exclude it. The real Worker returns 200 and retires the colour instead of the required 400. Approved colour imports explicitly preserve such legacy recipe conflicts, so this is a supported persisted-state scenario. Reproduced twice in disposable D1; retained failing regression: legacy non-applicable inner recipe."
+      }
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/tests/e2e_colour_readonly_iter17.py",
+    "/app/tests/colour-master-review-api.mts",
+    "/app/backend/tests/test_colour_review_regression.py",
+    "/app/tests/colour-master.test.ts",
+    "/app/tests/colour-master-api.mts",
+    "/app/test_reports/colour_public_iter17.json",
+    "/app/test_reports/colour_public_iter17.log",
+    "/app/test_reports/colour_review_api_iter17.json",
+    "/app/test_reports/colour_blocked_mobile_iter17.jpg",
+    "/app/test_reports/pytest/colour_iter17.xml",
+    "/app/test_reports/pytest/colour_review_iter17.xml",
+    "/app/test_reports/pytest/colour_review_iter17.log",
+    "/app/test_reports/pytest/baseline_iter17.xml",
+    "/app/test_reports/pytest/unified_iter17.xml",
+    "/app/test_reports/build_iter17.log",
+    "/app/test_reports/typecheck_iter17.log",
+    "/app/test_reports/lint_colour_iter17.log"
+  ],
+  "action_items": [
+    "MEDIUM: In lib/colour-master.ts, inspect all state.products for innerStandard.mix references rather than only products whose colors currently include the colour. Keep deletion blocked until each referencing recipe is reviewed or disabled. The shared helper supplies the same impact information to UI and API.",
+    "Replay backend/tests/test_colour_review_regression.py after fixing; do not weaken its legacy non-applicable recipe assertion. Rebuild first because real-route tests execute dist/server.",
+    "Optional follow-up coverage: successful delete through the actual confirmation button and server error/CAS recovery UI inside a disposable browser fixture; successful live deletion was intentionally not performed. Native devices, full contrast ratios and keyboard focus trapping were not tested."
+  ],
+  "critical_code_review_comments": [
+    "RCA: lib/colour-master.ts:4 restricts products to p.colors.includes(color); line13 searches inner packing recipes only in that restricted array. A legacy recipe outside present applicability escapes the guard. lib/colour-import.ts:23,32 intentionally retains and flags these recipes, establishing a realistic source of that state. BOM checks correctly inspect every product instead.",
+    "The shared helper means the same legacy scenario also lacks its recipe warning in confirmation by inspection; that particular UI state was not exercised in a browser and is not separately counted as a reproduced frontend failure.",
+    "All six ordinary guard types reject without any persisted state or revision mutation. Expanded coverage tests Draft/Released production references through rows/mix/requirements/reserved, four active dispatch statuses, fixed BOM, ordinary recipe and component stock; Production/Packing/Dispatch role forgery is denied. True simultaneous delete requests yield exactly one200 and one409 with one revision increment.",
+    "Successful disposable deletion preserves completed orders, dispatch, logs, finished/loose inventory, stock-count records, completed production and dispatched plans. Existing retirement tests verify discount removal/version increment, removal from products/new orders, retired stock closing rows and Mixed/unknown refusal. Repeated GET/import/normalization also leaves an actual catalogue shade retired.",
+    "Public browser evidence: all edit/delete targets are63.5x44px; blocked Blue sheet is390x361px, bottom844, with no horizontal/internal overflow, clear pending-order and active-production reasons, disabled confirm and visible44px buttons. Edit opens Blue's existing name; cancel, reload, unchanged state/revision and logout succeed. No uncaught browser errors or visible error messages.",
+    "No application functionality was changed by this reviewer. Existing master tab buttons lack testIDs, so the readonly script uses the exact Colours button role for that navigation only. This is a web application, not React Native; Expo-specific checks do not apply.",
+    "Baseline order-editor wrapper callback assertions remain MOCKED/CAPTURE-ONLY, as before. Actual saved-order Worker regressions, retirement APIs, CAS tests and public browser interactions are NOT MOCKED. Existing photo API fixtures do not represent new managed-storage uploads; storage transport was not retested for this colour task."
+  ],
+  "updated_files": [
+    "/app/tests/e2e_colour_readonly_iter17.py",
+    "/app/tests/colour-master-review-api.mts",
+    "/app/backend/tests/test_colour_review_regression.py",
+    "/app/auth_testing.md",
+    "/app/test_reports/iteration_17.json",
+    "/app/test_reports/colour_public_iter17.json",
+    "/app/test_reports/colour_review_api_iter17.json"
+  ],
+  "success_rate": {
+    "backend": "26/26 prior suites,2/2 existing retirement suites,1/1 Dispatch API suite;22/23 expanded retirement API groups. Aggregate pytest wrappers29/30 pass; the added wrapper fails solely for the recipe bypass.",
+    "frontend": "100%:23/23 public read-only authenticated mobile assertions. Broader isolated stock/report/order browser regressions also pass; no claim of colour confirmation success-button browser coverage."
+  },
+  "seed_data_creation": "Only TEST-prefixed fixture records and generated-password accounts inside disposable in-memory D1, destroyed in finally. Staff usernames are lowercased to satisfy normal account normalization. No seed/reset/migration scripts run against public data; no live colours deleted, no public business writes, no persistent accounts/passwords changed. One public admin session logged out; exact public business state/revision unchanged before/after reload.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Read auth_testing.md and memory/test_credentials.md. Use preview_endpoint, not hardcoded/internal URLs. System /usr/local/bin/python3 contains Python Playwright; venv Python contains pytest but not Playwright. Initial UI launch failed only at import before any authentication; rerunning with system Python passed. Expanded fixture initially used uppercase usernames, corrected to normalized lowercase; all three role checks now pass. Final API matrix has23 groups, only legacy recipe fails. Do not fix business logic in tests or mutate live colours. Successful deletion and concurrency tests use actual built Worker routes with disposable D1 only. Existing regression runners may overwrite their legacy-named report artifacts.",
+  "rca_of_issue": "Reproduce in isolated D1: add TEST_RetireReview to global colors, retain a product innerStandard.mix containing that colour and Blue, but set that product colors to Blue/Mixed Color only (equivalent to a preserved import conflict). With no pending/active dependencies, submit authenticated admin deleteColor at the current revision. Actual200 removes the master colour; expected400 with inner recipe blocker and no state/revision mutation. Change the recipe check to scan all products, then rebuild and replay the deliberately failing matrix assertion.",
+  "flaky_tests": []
+}

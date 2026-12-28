@@ -1,0 +1,215 @@
+{
+  "checks": {
+    "admin form login": true,
+    "authenticated state load": true,
+    "all colour cards render": true,
+    "Mixed Color protected in UI": true,
+    "Blue edit and delete visible": true,
+    "all edit/delete touch targets at least 44px": true,
+    "colour master no horizontal overflow": true,
+    "edit still opens existing name": true,
+    "confirmation names Blue": true,
+    "confirmation explains future removal and preserved history": true,
+    "Blue clear dependency reasons": true,
+    "Blue confirm disabled": true,
+    "compact bottom sheet within phone": true,
+    "colour-delete-cancel visible 44px target": true,
+    "colour-delete-confirm visible 44px target": true,
+    "cancel retains Blue": true,
+    "business state and revision unchanged": true,
+    "reload retains authenticated session": true,
+    "reload business state unchanged": true,
+    "zero public business POSTs": true,
+    "no uncaught browser errors": true,
+    "logout own session": true,
+    "anonymous state forbidden": true
+  },
+  "failures": [],
+  "page_errors": [],
+  "business_writes": [],
+  "metrics": {
+    "card_buttons": [
+      {
+        "id": "colour-edit-0",
+        "width": 63.5,
+        "height": 44
+      },
+      {
+        "id": "colour-delete-0",
+        "width": 63.5,
+        "height": 44
+      },
+      {
+        "id": "colour-edit-1",
+        "width": 63.5,
+        "height": 44
+      },
+      {
+        "id": "colour-delete-1",
+        "width": 63.5,
+        "height": 44
+      },
+      {
+        "id": "colour-edit-2",
+        "width": 63.5,
+        "height": 44
+      },
+      {
+        "id": "colour-delete-2",
+        "width": 63.5,
+        "height": 44
+      },
+      {
+        "id": "colour-edit-3",
+        "width": 63.5,
+        "height": 44
+      },
+      {
+        "id": "colour-delete-3",
+        "width": 63.5,
+        "height": 44
+      },
+      {
+        "id": "colour-edit-4",
+        "width": 63.5,
+        "height": 44
+      },
+      {
+        "id": "colour-delete-4",
+        "width": 63.5,
+        "height": 44
+      },
+      {
+        "id": "colour-edit-5",
+        "width": 63.5,
+        "height": 44
+      },
+      {
+        "id": "colour-delete-5",
+        "width": 63.5,
+        "height": 44
+      },
+      {
+        "id": "colour-edit-6",
+        "width": 63.5,
+        "height": 44
+      },
+      {
+        "id": "colour-delete-6",
+        "width": 63.5,
+        "height": 44
+      },
+      {
+        "id": "colour-edit-7",
+        "width": 63.5,
+        "height": 44
+      },
+      {
+        "id": "colour-delete-7",
+        "width": 63.5,
+        "height": 44
+      },
+      {
+        "id": "colour-edit-8",
+        "width": 63.5,
+        "height": 44
+      },
+      {
+        "id": "colour-delete-8",
+        "width": 63.5,
+        "height": 44
+      },
+      {
+        "id": "colour-edit-9",
+        "width": 63.5,
+        "height": 44
+      },
+      {
+        "id": "colour-delete-9",
+        "width": 63.5,
+        "height": 44
+      },
+      {
+        "id": "colour-edit-11",
+        "width": 63.5,
+        "height": 44
+      },
+      {
+        "id": "colour-delete-11",
+        "width": 63.5,
+        "height": 44
+      },
+      {
+        "id": "colour-edit-12",
+        "width": 63.5,
+        "height": 44
+      },
+      {
+        "id": "colour-delete-12",
+        "width": 63.5,
+        "height": 44
+      },
+      {
+        "id": "colour-edit-13",
+        "width": 63.5,
+        "height": 44
+      },
+      {
+        "id": "colour-delete-13",
+        "width": 63.5,
+        "height": 44
+      },
+      {
+        "id": "colour-edit-14",
+        "width": 63.5,
+        "height": 44
+      },
+      {
+        "id": "colour-delete-14",
+        "width": 63.5,
+        "height": 44
+      },
+      {
+        "id": "colour-edit-15",
+        "width": 63.5,
+        "height": 44
+      },
+      {
+        "id": "colour-delete-15",
+        "width": 63.5,
+        "height": 44
+      },
+      {
+        "id": "colour-edit-16",
+        "width": 63.5,
+        "height": 44
+      },
+      {
+        "id": "colour-delete-16",
+        "width": 63.5,
+        "height": 44
+      },
+      {
+        "id": "colour-edit-17",
+        "width": 63.5,
+        "height": 44
+      },
+      {
+        "id": "colour-delete-17",
+        "width": 63.5,
+        "height": 44
+      }
+    ],
+    "dialog": {
+      "x": 0,
+      "y": 483,
+      "width": 390,
+      "height": 361,
+      "bottom": 844,
+      "client": 390,
+      "scroll": 390,
+      "scrollHeight": 361,
+      "clientHeight": 361
+    }
+  }
+}

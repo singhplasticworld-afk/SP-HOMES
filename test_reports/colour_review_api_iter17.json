@@ -1,0 +1,28 @@
+{
+  "checks": {
+    "pending orders": true,
+    "production Draft rows": true,
+    "production Draft mix": true,
+    "production Draft requirements": true,
+    "production Draft reserved": true,
+    "production Released rows": true,
+    "production Released mix": true,
+    "production Released requirements": true,
+    "production Released reserved": true,
+    "dispatch Draft": true,
+    "dispatch Submitted": true,
+    "dispatch Rejected": true,
+    "dispatch Approved": true,
+    "applicable inner recipe": true,
+    "fixed component BOM": true,
+    "component stock": true,
+    "legacy non-applicable inner recipe": true,
+    "safe delete preserves all historical arrays and retired inventory": true,
+    "simultaneous CAS deletes commit at most one mutation": true,
+    "catalogue shade stays retired after repeated normalization and imports": true,
+    "Production cannot delete or forge Admin": true,
+    "Packing cannot delete or forge Admin": true,
+    "Dispatch cannot delete or forge Admin": true
+  },
+  "failures": []
+}
