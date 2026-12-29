@@ -55,6 +55,9 @@ async def main():
             await mapping()
             for width,height in [(390,844),(320,667)]:
                 await page.set_viewport_size({'width':width,'height':height})
+                if not before['data']['state']['manufacturing']['moulds']:
+                    check(f'{width} section2 empty master disabled',await page.get_by_test_id('machine-mould-select').is_disabled())
+                    check(f'{width} section2 disabled picker has no panel',await page.get_by_test_id('machine-mould-select-options').count()==0 and await page.get_by_test_id('searchable-select-dialog').count()==0)
                 for code in ['C310','G513']:
                     search=page.get_by_test_id('sku-mould-search')
                     await search.fill(code)
@@ -71,6 +74,11 @@ async def main():
                     check(f'{width} {code} search blurred',not await search.evaluate('(e)=>document.activeElement===e'))
                     check(f'{width} {code} no horizontal overflow',await page.evaluate('document.documentElement.scrollWidth<=innerWidth'))
                     check(f'{width} {code} editor gold border',await page.get_by_test_id('sku-mould-form').evaluate('(e)=>getComputedStyle(e).borderTopColor==="rgb(172, 128, 0)" && getComputedStyle(e).borderTopWidth==="2px"'))
+                    if before['data']['state']['manufacturing']['moulds']:
+                        await click('sku-mould-select')
+                        positions=await page.evaluate('''()=>{const option=document.querySelector('[data-testid="sku-mould-select-options"]').getBoundingClientRect(),trigger=document.querySelector('[data-testid="sku-mould-select"]').getBoundingClientRect();return {optionBottom:option.bottom,triggerTop:trigger.top,optionTop:option.top,optionHeight:option.height}}''')
+                        check(f'{width} {code} mould choices open upward without focus',positions['optionBottom']<=positions['triggerTop']+2 and positions['optionHeight']>44 and not await page.get_by_test_id('sku-mould-select-search').evaluate('(e)=>e===document.activeElement'))
+                        await click('sku-mould-select')
                     if not before['data']['state']['manufacturing']['moulds']:
                         check(f'{width} {code} empty master disabled',await page.get_by_test_id('sku-mould-select').is_disabled() and await page.get_by_test_id('sku-mould-save').is_disabled())
                         check(f'{width} {code} setup action visible',await page.get_by_test_id('sku-mould-open-master').is_visible())

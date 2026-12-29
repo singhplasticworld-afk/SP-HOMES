@@ -1,0 +1,48 @@
+{
+  "summary": "Independent mapping drop-up verification: public read-only Chromium mobile 118/118 assertions at 390x844 and 320x667; real disposable Worker/D1 pytest 3/3, including 47/47 writable UI and 63/63 empty-master assertions. Original below-trigger/global-sheet problem did not reproduce. One minor 320px selected-badge wrapping issue remains. NO MOCKED APIs; no application files changed.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [{
+      "screen": "Manufacturing Mapping, section 2, 320x667",
+      "issues": ["LOW: reopening the selected long mould option wraps the Selected badge into 'Sele' / 'cted'. Screenshot: test_reports/mapping_dropup_public_320_iter31.jpg. Selection and search remain functional."]
+    }],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/tests/e2e_mapping_dropup_iter31.py",
+    "/app/backend/tests/test_mould_mapping_review.py",
+    "/app/test_reports/pytest/mapping_independent_iter31.xml",
+    "/app/test_reports/pytest/mapping_independent_iter31.log",
+    "/app/test_reports/mapping_dropup_public_iter31.json",
+    "/app/test_reports/mapping_dropup_public_iter31.log",
+    "/app/test_reports/mapping_dropup_public_390_iter31.jpg",
+    "/app/test_reports/mapping_dropup_public_320_iter31.jpg",
+    "/app/test_reports/mapping_dropup_public_initial_iter31.json",
+    "/app/test_reports/mapping_fixture_iter29.json",
+    "/app/test_reports/mapping_selection_fixture_iter30.json"
+  ],
+  "action_items": [
+    "Optional minor polish: keep the Selected badge unbroken at 320px for long mould names; main agent can self-test this scoped CSS change.",
+    "Confirm on physical iPhone Safari: tapping Choose mould opens upward without keyboard; tapping search opens keyboard and leaves choices reachable while visualViewport changes. Browser emulation cannot prove physical soft-keyboard behavior."
+  ],
+  "critical_code_review_comments": [],
+  "updated_files": [
+    "/app/tests/e2e_mapping_dropup_iter31.py (new independent public read-only regression)",
+    "/app/tests/e2e_mapping_selection_iter30.py (added three lines checking section2 empty-master disabled/no-panel path)",
+    "/app/auth_testing.md (iteration31 replay instructions)",
+    "/app/test_reports/iteration_31.json",
+    "/app/test_reports/mapping_dropup_public_iter31.json and .log, mapping_dropup_public_initial_iter31.json and .log",
+    "/app/test_reports/mapping_dropup_public_390_iter31.jpg, mapping_dropup_public_320_iter31.jpg, mapping_dropup_public_failure_iter31.jpg",
+    "/app/test_reports/pytest/mapping_independent_iter31.xml and .log",
+    "/app/test_reports/browser_iter31/ (initial public load screenshot/logs)",
+    "Inherited runners refreshed legacy artifacts: mapping_api_iter29.json, mapping_fixture_iter29.json, mapping_fixture_390_iter29.jpg, mapping_fixture_320_iter29.jpg, mapping_history_label_iter29.jpg, mapping_history_production_iter29.jpg, mapping_selection_fixture_iter30.json, mapping_selection_fixture_390_iter30.jpg, mapping_selection_fixture_320_iter30.jpg"
+  ],
+  "success_rate": {"backend": "100% (3/3 pytest items)", "frontend": "100% automated assertions (public118/118, writable47/47, empty63/63); one low visual issue"},
+  "seed_data_creation": "No public business records/accounts created or modified. Existing retained fixture initializes only disposable in-memory D1 and creates TEST moulds/machines and generated-password sessions destroyed by Miniflare teardown. Fixture mapping edits preserve exact stock/orders and other business arrays. Two public login sessions both logged out; zero public business writes.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Actual stack Vinext/Vite React + Worker/D1, not Expo. Public URL from preview_endpoint. Read memory/test_credentials.md; never public Save. All three pickers open above triggers, remain within viewport, put search below choices, avoid automatic input focus and never create searchable-select-dialog. Partial case-insensitive search/no-results, selection/close, reopen retention, preferred clearing, section2 outside/Escape dismissal and no overflow pass at both widths. Fixture verifies one mould/SKU, two machines/mould, real saves/reload, legacy/history preservation, anonymous and staff403, invalid400 and stale409. Empty masters disable item and section2 pickers and offer setup action. No app changes or failing API flows observed. Full unrelated suite/build not rerun by this reviewer. Physical iOS keyboard/Safari/VoiceOver and long-list keyboard scroll remain unverified.",
+  "rca_of_issue": "Original bug: mapping used shared global bottom sheet in the keyboard area. Current mapping-specific inline panel renders before its trigger, does not autofocus search, and scrolls on open/visualViewport resize; public geometry confirms panel bottom523.59 <= trigger top530.59 at390px and bottom443.59 <= top450.59 at320px. Low visual issue RCA: .list button is flex with gap7px while its Selected span is shrinkable and permits wrapping; a long mould label compresses the badge at320px. Initial independent test failure was test-only: scroll_into_view_if_needed plus force click put an SKU button under sticky navigation and switched to Godown. Corrected only test helper to center targets before clicks; one replay passed118/118. Initial artifact retained, not counted as app failure or flakiness."
+}

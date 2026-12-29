@@ -1,0 +1,109 @@
+{
+  "checks": {
+    "public admin login": true,
+    "real state loaded": true,
+    "390 section2 opens above trigger": true,
+    "390 section2 panel fully visible": true,
+    "390 section2 search below choices": true,
+    "390 section2 no automatic input focus": true,
+    "390 section2 global dialog absent": true,
+    "390 section2 no horizontal overflow": true,
+    "390 section2 option targets minimum44": true,
+    "390 section2 substring case insensitive search": true,
+    "390 section2 no match feedback": true,
+    "390 section2 selection closes and updates trigger": true,
+    "390 section2 reveals machines": true,
+    "390 section2 reopen opens above trigger": true,
+    "390 section2 reopen panel fully visible": true,
+    "390 section2 reopen search below choices": true,
+    "390 section2 reopen no automatic input focus": true,
+    "390 section2 reopen global dialog absent": true,
+    "390 section2 reopen no horizontal overflow": true,
+    "390 section2 reopen option targets minimum44": true,
+    "390 section2 selected retained": true,
+    "390 Escape dismisses": true,
+    "390 outside tap dismisses": true,
+    "390 preferred opens above trigger": true,
+    "390 preferred panel fully visible": true,
+    "390 preferred search below choices": true,
+    "390 preferred no automatic input focus": true,
+    "390 preferred global dialog absent": true,
+    "390 preferred no horizontal overflow": true,
+    "390 preferred option targets minimum44": true,
+    "390 preferred substring search": true,
+    "390 preferred trigger updates": true,
+    "390 preferred reopen opens above trigger": true,
+    "390 preferred reopen panel fully visible": true,
+    "390 preferred reopen search below choices": true,
+    "390 preferred reopen no automatic input focus": true,
+    "390 preferred reopen global dialog absent": true,
+    "390 preferred reopen no horizontal overflow": true,
+    "390 preferred reopen option targets minimum44": true,
+    "390 preferred retained": true,
+    "390 preferred clear": true,
+    "logout own session": true
+  },
+  "failures": [
+    "Locator.scroll_into_view_if_needed: Timeout 30000ms exceeded.\nCall log:\n  - waiting for get_by_test_id(\"sku-mould-select\")\n"
+  ],
+  "business_writes": [],
+  "page_errors": [],
+  "metrics": {
+    "390 section2": {
+      "panel": {
+        "x": 39,
+        "y": 416.59375,
+        "width": 312,
+        "height": 107
+      },
+      "trigger": {
+        "x": 39,
+        "y": 530.59375,
+        "width": 312,
+        "height": 44
+      }
+    },
+    "390 section2 reopen": {
+      "panel": {
+        "x": 39,
+        "y": 416.59375,
+        "width": 312,
+        "height": 107
+      },
+      "trigger": {
+        "x": 39,
+        "y": 530.59375,
+        "width": 312,
+        "height": 58
+      }
+    },
+    "390 preferred": {
+      "panel": {
+        "x": 39,
+        "y": 400.59375,
+        "width": 312,
+        "height": 138
+      },
+      "trigger": {
+        "x": 39,
+        "y": 545.59375,
+        "width": 312,
+        "height": 44
+      }
+    },
+    "390 preferred reopen": {
+      "panel": {
+        "x": 39,
+        "y": 400.59375,
+        "width": 312,
+        "height": 138
+      },
+      "trigger": {
+        "x": 39,
+        "y": 545.59375,
+        "width": 312,
+        "height": 44
+      }
+    }
+  }
+}

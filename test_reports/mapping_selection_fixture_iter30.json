@@ -1,6 +1,8 @@
 {
   "checks": {
     "real authenticated state": true,
+    "390 section2 empty master disabled": true,
+    "390 section2 disabled picker has no panel": true,
     "390 C310 selected summary": true,
     "390 C310 result list removed": true,
     "390 C310 sku-mould-select automatically in viewport": true,
@@ -28,6 +30,8 @@
     "390 empty search feedback": true,
     "390 editing search clears previous selection": true,
     "390 setup opens Mould Master draft": true,
+    "320 section2 empty master disabled": true,
+    "320 section2 disabled picker has no panel": true,
     "320 C310 selected summary": true,
     "320 C310 result list removed": true,
     "320 C310 sku-mould-select automatically in viewport": true,
@@ -67,121 +71,121 @@
     "390-C310": {
       "sku-mould-form": {
         "x": 39,
-        "y": 291.59375,
+        "y": 280.59375,
         "width": 312,
-        "height": 390,
-        "bottom": 681.59375
+        "height": 412,
+        "bottom": 692.59375
       },
       "sku-mould-select": {
         "x": 53,
-        "y": 430.59375,
+        "y": 431.59375,
         "width": 284,
-        "height": 46,
-        "bottom": 476.59375
+        "height": 44,
+        "bottom": 475.59375
       },
       "sku-mould-selected-product": {
         "x": 53,
-        "y": 323.59375,
+        "y": 312.59375,
         "width": 268.875,
         "height": 19,
-        "bottom": 342.59375
+        "bottom": 331.59375
       },
       "sku-mould-change-item": {
         "x": 53,
-        "y": 350.59375,
+        "y": 339.59375,
         "width": 147.859375,
         "height": 44,
-        "bottom": 394.59375
+        "bottom": 383.59375
       }
     },
     "390-G513": {
       "sku-mould-form": {
         "x": 39,
-        "y": 291.59375,
+        "y": 280.59375,
         "width": 312,
-        "height": 390,
-        "bottom": 681.59375
+        "height": 412,
+        "bottom": 692.59375
       },
       "sku-mould-select": {
         "x": 53,
-        "y": 430.59375,
+        "y": 431.59375,
         "width": 284,
-        "height": 46,
-        "bottom": 476.59375
+        "height": 44,
+        "bottom": 475.59375
       },
       "sku-mould-selected-product": {
         "x": 53,
-        "y": 323.59375,
+        "y": 312.59375,
         "width": 216.953125,
         "height": 19,
-        "bottom": 342.59375
+        "bottom": 331.59375
       },
       "sku-mould-change-item": {
         "x": 53,
-        "y": 350.59375,
+        "y": 339.59375,
         "width": 147.859375,
         "height": 44,
-        "bottom": 394.59375
+        "bottom": 383.59375
       }
     },
     "320-C310": {
       "sku-mould-form": {
         "x": 39,
-        "y": 183.59375,
+        "y": 172.59375,
         "width": 242,
-        "height": 430,
-        "bottom": 613.59375
+        "height": 452,
+        "bottom": 624.59375
       },
       "sku-mould-select": {
         "x": 53,
-        "y": 341.59375,
+        "y": 342.59375,
         "width": 214,
-        "height": 46,
-        "bottom": 387.59375
+        "height": 44,
+        "bottom": 386.59375
       },
       "sku-mould-selected-product": {
         "x": 53,
-        "y": 215.59375,
+        "y": 204.59375,
         "width": 214,
         "height": 38,
-        "bottom": 253.59375
+        "bottom": 242.59375
       },
       "sku-mould-change-item": {
         "x": 53,
-        "y": 261.59375,
+        "y": 250.59375,
         "width": 147.859375,
         "height": 44,
-        "bottom": 305.59375
+        "bottom": 294.59375
       }
     },
     "320-G513": {
       "sku-mould-form": {
         "x": 39,
-        "y": 183.59375,
+        "y": 172.59375,
         "width": 242,
-        "height": 430,
-        "bottom": 613.59375
+        "height": 452,
+        "bottom": 624.59375
       },
       "sku-mould-select": {
         "x": 53,
-        "y": 341.59375,
+        "y": 342.59375,
         "width": 214,
-        "height": 46,
-        "bottom": 387.59375
+        "height": 44,
+        "bottom": 386.59375
       },
       "sku-mould-selected-product": {
         "x": 53,
-        "y": 215.59375,
+        "y": 204.59375,
         "width": 214,
         "height": 38,
-        "bottom": 253.59375
+        "bottom": 242.59375
       },
       "sku-mould-change-item": {
         "x": 53,
-        "y": 261.59375,
+        "y": 250.59375,
         "width": 147.859375,
         "height": 44,
-        "bottom": 305.59375
+        "bottom": 294.59375
       }
     }
   }

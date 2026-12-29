@@ -1,0 +1,9 @@
+{
+  "feature": "Upward-opening mobile mould mapping choices",
+  "status": "verified in phone-width preview and real disposable Worker/D1",
+  "change": "Mapping item mould, machine mould and preferred machine choices open above their fields without automatically opening the keyboard; search stays below visible options.",
+  "verification": "Independent public 118/118 at 390px and 320px; isolated writable UI 47/47, empty-master 63/63 and real Worker/D1 pytest 3/3. Final public self-test 118/118 after visual polish; zero public business writes.",
+  "review_finding_fixed": "Long selected mould's Selected badge no longer wraps at 320px; final screenshot visually inspected.",
+  "artifacts": ["test_reports/iteration_31.json", "test_reports/pytest/mapping_dropup_iter31.xml", "test_reports/mapping_dropup_public_320_iter31.jpg"],
+  "remaining": "The actual iPhone Safari embedded-preview keyboard layout must be confirmed on the user's device."
+}

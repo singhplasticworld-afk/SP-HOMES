@@ -7,13 +7,19 @@
     "item selection replaces long result list with mould editor": true,
     "selected mould picker immediately reachable on phone": true,
     "one mould selector not multiselect": true,
-    "sku-mould-save real save 7": true,
-    "sku-mould-save real save 8": true,
+    "sku-mould-select opens upward": true,
+    "sku-mould-select does not open keyboard automatically": true,
+    "sku-mould-save real save 9": true,
+    "sku-mould-save real save 10": true,
     "two item saves leave machine mappings unchanged": true,
+    "machine-mould-select opens upward": true,
+    "machine-mould-select does not open keyboard automatically": true,
     "approval initially required": true,
     "two machines selected": true,
+    "mould-preferred-machine opens upward": true,
+    "mould-preferred-machine does not open keyboard automatically": true,
     "explicit approval enables save": true,
-    "mould-machines-save real save 13": true,
+    "mould-machines-save real save 19": true,
     "save clears approval": true,
     "reopen keeps machine list and preferred": true,
     "reload retains single mould": true,
@@ -21,7 +27,7 @@
     "reload retains both machines and preferred": true,
     "overview displays both shared SKUs and machines": true,
     "cancel replacement leaves revision state unchanged": true,
-    "sku-mould-save real save 21": true,
+    "sku-mould-save real save 27": true,
     "confirm replacement persists exactly one assignment": true,
     "machine changes clear technical approval": true,
     "390 no horizontal overflow": true,
@@ -62,7 +68,7 @@
       {
         "id": "sku-mould-select",
         "w": 284,
-        "h": 46,
+        "h": 58,
         "x": 53
       },
       {
@@ -74,7 +80,7 @@
       {
         "id": "machine-mould-select",
         "w": 312,
-        "h": 46,
+        "h": 58,
         "x": 39
       },
       {
@@ -104,11 +110,11 @@
       {
         "id": "mould-preferred-machine",
         "w": 312,
-        "h": 46,
+        "h": 44,
         "x": 39
       },
       {
-        "id": "ge",
+        "id": "be",
         "w": 312,
         "h": 93,
         "x": 39
@@ -136,7 +142,7 @@
       {
         "id": "sku-mould-select",
         "w": 214,
-        "h": 46,
+        "h": 77,
         "x": 53
       },
       {
@@ -148,7 +154,7 @@
       {
         "id": "machine-mould-select",
         "w": 242,
-        "h": 46,
+        "h": 58,
         "x": 39
       },
       {
@@ -178,11 +184,11 @@
       {
         "id": "mould-preferred-machine",
         "w": 242,
-        "h": 46,
+        "h": 44,
         "x": 39
       },
       {
-        "id": "ge",
+        "id": "be",
         "w": 242,
         "h": 93,
         "x": 39

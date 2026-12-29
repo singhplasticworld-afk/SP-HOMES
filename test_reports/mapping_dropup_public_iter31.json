@@ -1,0 +1,295 @@
+{
+  "checks": {
+    "public admin login": true,
+    "real state loaded": true,
+    "390 section2 opens above trigger": true,
+    "390 section2 panel fully visible": true,
+    "390 section2 search below choices": true,
+    "390 section2 no automatic input focus": true,
+    "390 section2 global dialog absent": true,
+    "390 section2 no horizontal overflow": true,
+    "390 section2 option targets minimum44": true,
+    "390 section2 substring case insensitive search": true,
+    "390 section2 no match feedback": true,
+    "390 section2 selection closes and updates trigger": true,
+    "390 section2 reveals machines": true,
+    "390 section2 reopen opens above trigger": true,
+    "390 section2 reopen panel fully visible": true,
+    "390 section2 reopen search below choices": true,
+    "390 section2 reopen no automatic input focus": true,
+    "390 section2 reopen global dialog absent": true,
+    "390 section2 reopen no horizontal overflow": true,
+    "390 section2 reopen option targets minimum44": true,
+    "390 section2 selected retained": true,
+    "390 Escape dismisses": true,
+    "390 outside tap dismisses": true,
+    "390 preferred opens above trigger": true,
+    "390 preferred panel fully visible": true,
+    "390 preferred search below choices": true,
+    "390 preferred no automatic input focus": true,
+    "390 preferred global dialog absent": true,
+    "390 preferred no horizontal overflow": true,
+    "390 preferred option targets minimum44": true,
+    "390 preferred substring search": true,
+    "390 preferred trigger updates": true,
+    "390 preferred reopen opens above trigger": true,
+    "390 preferred reopen panel fully visible": true,
+    "390 preferred reopen search below choices": true,
+    "390 preferred reopen no automatic input focus": true,
+    "390 preferred reopen global dialog absent": true,
+    "390 preferred reopen no horizontal overflow": true,
+    "390 preferred reopen option targets minimum44": true,
+    "390 preferred retained": true,
+    "390 preferred clear": true,
+    "390 item opens above trigger": true,
+    "390 item panel fully visible": true,
+    "390 item search below choices": true,
+    "390 item no automatic input focus": true,
+    "390 item global dialog absent": true,
+    "390 item no horizontal overflow": true,
+    "390 item option targets minimum44": true,
+    "390 item substring search": true,
+    "390 item trigger updates": true,
+    "390 item reopen opens above trigger": true,
+    "390 item reopen panel fully visible": true,
+    "390 item reopen search below choices": true,
+    "390 item reopen no automatic input focus": true,
+    "390 item reopen global dialog absent": true,
+    "390 item reopen no horizontal overflow": true,
+    "390 item reopen option targets minimum44": true,
+    "390 item selected retained": true,
+    "320 section2 opens above trigger": true,
+    "320 section2 panel fully visible": true,
+    "320 section2 search below choices": true,
+    "320 section2 no automatic input focus": true,
+    "320 section2 global dialog absent": true,
+    "320 section2 no horizontal overflow": true,
+    "320 section2 option targets minimum44": true,
+    "320 section2 substring case insensitive search": true,
+    "320 section2 no match feedback": true,
+    "320 section2 selection closes and updates trigger": true,
+    "320 section2 reveals machines": true,
+    "320 section2 reopen opens above trigger": true,
+    "320 section2 reopen panel fully visible": true,
+    "320 section2 reopen search below choices": true,
+    "320 section2 reopen no automatic input focus": true,
+    "320 section2 reopen global dialog absent": true,
+    "320 section2 reopen no horizontal overflow": true,
+    "320 section2 reopen option targets minimum44": true,
+    "320 section2 selected retained": true,
+    "320 Escape dismisses": true,
+    "320 outside tap dismisses": true,
+    "320 preferred opens above trigger": true,
+    "320 preferred panel fully visible": true,
+    "320 preferred search below choices": true,
+    "320 preferred no automatic input focus": true,
+    "320 preferred global dialog absent": true,
+    "320 preferred no horizontal overflow": true,
+    "320 preferred option targets minimum44": true,
+    "320 preferred substring search": true,
+    "320 preferred trigger updates": true,
+    "320 preferred reopen opens above trigger": true,
+    "320 preferred reopen panel fully visible": true,
+    "320 preferred reopen search below choices": true,
+    "320 preferred reopen no automatic input focus": true,
+    "320 preferred reopen global dialog absent": true,
+    "320 preferred reopen no horizontal overflow": true,
+    "320 preferred reopen option targets minimum44": true,
+    "320 preferred retained": true,
+    "320 preferred clear": true,
+    "320 item opens above trigger": true,
+    "320 item panel fully visible": true,
+    "320 item search below choices": true,
+    "320 item no automatic input focus": true,
+    "320 item global dialog absent": true,
+    "320 item no horizontal overflow": true,
+    "320 item option targets minimum44": true,
+    "320 item substring search": true,
+    "320 item trigger updates": true,
+    "320 item reopen opens above trigger": true,
+    "320 item reopen panel fully visible": true,
+    "320 item reopen search below choices": true,
+    "320 item reopen no automatic input focus": true,
+    "320 item reopen global dialog absent": true,
+    "320 item reopen no horizontal overflow": true,
+    "320 item reopen option targets minimum44": true,
+    "320 item selected retained": true,
+    "public exact state and revision unchanged after reload": true,
+    "zero public business writes": true,
+    "no runtime errors": true,
+    "logout own session": true
+  },
+  "failures": [],
+  "business_writes": [],
+  "page_errors": [],
+  "metrics": {
+    "390 section2": {
+      "panel": {
+        "x": 39,
+        "y": 416.59375,
+        "width": 312,
+        "height": 107
+      },
+      "trigger": {
+        "x": 39,
+        "y": 530.59375,
+        "width": 312,
+        "height": 44
+      }
+    },
+    "390 section2 reopen": {
+      "panel": {
+        "x": 39,
+        "y": 416.59375,
+        "width": 312,
+        "height": 107
+      },
+      "trigger": {
+        "x": 39,
+        "y": 530.59375,
+        "width": 312,
+        "height": 58
+      }
+    },
+    "390 preferred": {
+      "panel": {
+        "x": 39,
+        "y": 400.59375,
+        "width": 312,
+        "height": 138
+      },
+      "trigger": {
+        "x": 39,
+        "y": 545.59375,
+        "width": 312,
+        "height": 44
+      }
+    },
+    "390 preferred reopen": {
+      "panel": {
+        "x": 39,
+        "y": 400.59375,
+        "width": 312,
+        "height": 138
+      },
+      "trigger": {
+        "x": 39,
+        "y": 545.59375,
+        "width": 312,
+        "height": 44
+      }
+    },
+    "390 item": {
+      "panel": {
+        "x": 53,
+        "y": 416.59375,
+        "width": 284,
+        "height": 107
+      },
+      "trigger": {
+        "x": 53,
+        "y": 530.59375,
+        "width": 284,
+        "height": 58
+      }
+    },
+    "390 item reopen": {
+      "panel": {
+        "x": 53,
+        "y": 416.59375,
+        "width": 284,
+        "height": 107
+      },
+      "trigger": {
+        "x": 53,
+        "y": 530.59375,
+        "width": 284,
+        "height": 58
+      }
+    },
+    "320 section2": {
+      "panel": {
+        "x": 39,
+        "y": 318.59375,
+        "width": 242,
+        "height": 125
+      },
+      "trigger": {
+        "x": 39,
+        "y": 450.59375,
+        "width": 242,
+        "height": 58
+      }
+    },
+    "320 section2 reopen": {
+      "panel": {
+        "x": 39,
+        "y": 318.59375,
+        "width": 242,
+        "height": 125
+      },
+      "trigger": {
+        "x": 39,
+        "y": 450.59375,
+        "width": 242,
+        "height": 58
+      }
+    },
+    "320 preferred": {
+      "panel": {
+        "x": 39,
+        "y": 312.59375,
+        "width": 242,
+        "height": 138
+      },
+      "trigger": {
+        "x": 39,
+        "y": 457.59375,
+        "width": 242,
+        "height": 44
+      }
+    },
+    "320 preferred reopen": {
+      "panel": {
+        "x": 39,
+        "y": 312.59375,
+        "width": 242,
+        "height": 138
+      },
+      "trigger": {
+        "x": 39,
+        "y": 457.59375,
+        "width": 242,
+        "height": 44
+      }
+    },
+    "320 item": {
+      "panel": {
+        "x": 53,
+        "y": 309.59375,
+        "width": 214,
+        "height": 143
+      },
+      "trigger": {
+        "x": 53,
+        "y": 459.59375,
+        "width": 214,
+        "height": 77
+      }
+    },
+    "320 item reopen": {
+      "panel": {
+        "x": 53,
+        "y": 309.59375,
+        "width": 214,
+        "height": 143
+      },
+      "trigger": {
+        "x": 53,
+        "y": 459.59375,
+        "width": 214,
+        "height": 77
+      }
+    }
+  }
+}
