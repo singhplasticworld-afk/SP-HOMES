@@ -2,6 +2,7 @@ import {allocateSalesOrderRef} from "./sales-order-number";
 import {stockTakeActions,type StockTake} from "./stock-taking";
 import {attendanceActions,type Employee,type Attendance} from "./attendance";
 import {emptyManufacturing,saveManufacturing,productionMetrics,type Manufacturing} from "./manufacturing";
+import {mouldRepairAction,type MouldRepair} from "./mould-repairs";
 import {legacyMinimumBdl,overallMinimumBdl} from "./stock-minimums";
 import {savePackingRevision,syncExtraProductionPacking,validateLinkedPacking} from "./production-packing";
 import {products,colors} from "./catalog";
@@ -19,12 +20,12 @@ import {deleteMasterColour} from "./colour-master";
 // Existing persisted operations include many heterogeneous entry shapes.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type Entry={ [key:string]:any };
-export type State={dispatchPlans?:import("./dispatch-plans").DispatchPlan[],productionSuggestions?:import("./production-demand").ProductionSuggestion[],primaryDiscounts?:import("./primary-discounts").PrimaryDiscountSettings,lastSalesOrderSerial?:number,colourMappingImport?:import("./colour-import").ColourMappingImport,weightMappingImport?:import("./weight-import").WeightMappingImport,rackMappingImport?:import("./rack-import").RackMappingImport,catalogueShadeMasterVersion?:number,products:Entry[],colors:string[],racks:string[],loose:Entry[],stock:Entry[],orders:Entry[],logs:Entry[],dispatch:Entry[],materials?:Material[],materialPlan?:Record<string,number>,packingContractor?:PackingContractor,components?:Component[],componentStock?:ComponentQty[],productionPlans?:ProductionPlan[],manufacturing?:Manufacturing,stockTakes?:StockTake[],attendanceEmployees?:Employee[],attendanceRecords?:Attendance[]};
+export type State={dispatchPlans?:import("./dispatch-plans").DispatchPlan[],productionSuggestions?:import("./production-demand").ProductionSuggestion[],primaryDiscounts?:import("./primary-discounts").PrimaryDiscountSettings,lastSalesOrderSerial?:number,colourMappingImport?:import("./colour-import").ColourMappingImport,weightMappingImport?:import("./weight-import").WeightMappingImport,rackMappingImport?:import("./rack-import").RackMappingImport,catalogueShadeMasterVersion?:number,products:Entry[],colors:string[],racks:string[],loose:Entry[],stock:Entry[],orders:Entry[],logs:Entry[],dispatch:Entry[],materials?:Material[],materialPlan?:Record<string,number>,packingContractor?:PackingContractor,components?:Component[],componentStock?:ComponentQty[],productionPlans?:ProductionPlan[],manufacturing?:Manufacturing,mouldRepairs?:MouldRepair[],stockTakes?:StockTake[],attendanceEmployees?:Employee[],attendanceRecords?:Attendance[]};
 export const MIXED = "Mixed Color";
 export const initial=():State=>({products:structuredClone(products),colors:[...colors],racks:["A-01","A-02","A-03","B-01","B-02","B-03","C-01","C-02"],loose:[],stock:[],orders:[],logs:[],dispatch:[],materials:[],materialPlan:{}});
 // Adapt existing persisted state without dropping stock or duplicating balances.
 export function normalize(s:State):State{
- s.dispatchPlans??=[];s.stockTakes??=[];s.attendanceEmployees??=[];s.attendanceRecords??=[];s.manufacturing??=emptyManufacturing();s.materials??=[];s.materialPlan??={};s.components??=[];s.componentStock??=[];s.productionPlans??=[];
+ s.dispatchPlans??=[];s.stockTakes??=[];s.attendanceEmployees??=[];s.attendanceRecords??=[];s.manufacturing??=emptyManufacturing();s.mouldRepairs??=[];s.materials??=[];s.materialPlan??={};s.components??=[];s.componentStock??=[];s.productionPlans??=[];
  const canonical=(c:string)=>c==="Mixed"?MIXED:c;
  s.colors=[...new Set([...s.colors.map(canonical),MIXED])];
  // Register shades once without relabelling existing inventory or enabling unconfirmed SKUs.
@@ -90,6 +91,7 @@ export function apply(s:State,a:Entry){
   break;
  }
  case "manufacturingMaster":{saveManufacturing(s,a);break;}
+ case "mouldRepairStart":case "mouldRepairFinish":{mouldRepairAction(s,a);break;}
  case "component":{
   const component=validateComponent(s,a.component||{}),old=s.components!.find(x=>x.code===component.code);
   if(old){ensure(a.editing===true,"Component code already exists.");ensure(old.colors.every(c=>component.colors.includes(c)),"Existing component colours cannot be removed.");Object.assign(old,component)}else s.components!.push(component);break;

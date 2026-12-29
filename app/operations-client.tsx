@@ -23,6 +23,8 @@ import CompanySalesManager from "./company-sales-manager";
 import DistributorAccounts from "./distributors/accounts";
 import SfaManager from "./sfa/manager";
 import StaffAccounts from "./staff-accounts";
+import MouldManagement from "./mould-management";
+import {Wrench} from "lucide-react";
 import StockTaking from "./stock-taking-report";
 import ProductionAttendance from "./attendance";
 import type {Department} from "../lib/staff-permissions";
@@ -48,7 +50,9 @@ import {LayoutDashboard,Factory,Package,Warehouse,ArrowLeftRight,ClipboardList,T
 const n=(v:number)=>v.toLocaleString("en-IN");
 const today=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 const nav=[["dashboard","Overview","Today at a glance",LayoutDashboard],["orders","Sales Orders","Create and track distributor orders",ClipboardList],["discounts","Discounts","Distributor discount rules",Settings],["sales-outstanding","Outstanding Orders","Pending orders vs Tally invoices",ClipboardList],["sfa","Secondary Sales","Field sales and distribution",Users],["production-workflow","Production Workflow","Step-by-step production flow",Factory],["production-plan","Production Planning","Plan what to make next",ClipboardList],["production","Production","Daily production register",Factory],["process-records","Process Records","Machine setting records",ClipboardList],["attendance","Attendance","Production staff attendance",Users],["packing-plan","Packing Planner","Mixed and single BDL plan",ClipboardList],["packing","Packing","Pack loose production into BDL",Package],["packing-report","Packing Report","Final packing report",ClipboardList],["material-consumption","Material Used","Packing material consumption",Boxes],["contractor","Contractor Packing","Contractor work and payments",Users],["stock","Finished Stock","Godown stock by rack and colour",Warehouse],["stock-taking","Stock Taking","Physical stock count",ClipboardList],["transfer","Rack Transfer","Move stock between racks",ArrowLeftRight],["dispatch","Dispatch","Send orders out of the godown",Truck],["masters","Product Masters","Products, colours, racks and minimums",Settings],["manufacturing","Manufacturing Masters","Machines, moulds and racks",Factory],["materials","Packing Materials","Packing material master",Boxes],["distributors","Distributor Logins","Distributor accounts",Users],["salesman-logins","Salesman Logins","Salesman accounts",Users],["staff-accounts","Department Logins","Staff login accounts",Users]] as const;
-const productionPages=["production-workflow","production-plan","production","process-records","packing-plan","attendance"];
+type WorkflowNavItem=readonly [string,string,string,typeof Factory];
+const repairNav:WorkflowNavItem=["mould-repairs","Mould Repairs","Problems and Tool Room repair list",Wrench];
+const productionPages=["production-workflow","production-plan","production","mould-repairs","process-records","packing-plan","attendance"];
 const workflowNavGroups=(role:string)=>{
  const productionRole=["Admin","Production"].includes(role);
  const groups:[string,string[]][]=[
@@ -59,12 +63,13 @@ const workflowNavGroups=(role:string)=>{
   ["Godown",["stock","stock-taking","transfer","dispatch"]],
   ["Masters",["masters","manufacturing","materials","distributors","salesman-logins","staff-accounts"]]
  ];
- return groups.map(([label,keys])=>({label,items:keys.flatMap(key=>nav.filter(item=>item[0]===key))}));
+ return groups.map(([label,keys])=>({label,items:keys.flatMap((key):WorkflowNavItem[]=>key==="mould-repairs"?[repairNav]:nav.filter(item=>item[0]===key))}));
 };
 const groupIcons:Record<string,any>={Overview:LayoutDashboard,Sales:ClipboardList,Production:Factory,Packing:Package,Godown:Warehouse,Masters:Settings};
 const roles:Record<string,string[]>={Admin:nav.map(x=>x[0]),Dispatch:["dispatch","stock"],Production:["dashboard",...productionPages,"manufacturing","stock"],Packing:["dashboard","packing-plan","packing","packing-report","material-consumption","stock","stock-taking"],Godown:["dashboard","packing","packing-plan","packing-report","material-consumption","stock","stock-taking","transfer","orders","dispatch","sales-outstanding"],Sales:["dashboard","stock","orders","sales-outstanding"]};
 const colorMap:Record<string,string>={Blue:"#2976c8",Orange:colourSwatch("Orange"),Green:colourSwatch("Green"),Pink:"#e36b9f",Silver:"#a4adb8","Marble B":"#7c9db6",Black:"#172238",White:"#e9edf2",Red:"#d64b49",Yellow:"#e6bd23",Mixed:"#9b77d5","Mixed Color":colourSwatch("Mixed Color")};
 function csv(name:string,rows:(string|number)[][]){const data=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""').replace(/^([=+@-])/,"'$1")+'"').join(",")).join("\r\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\uFEFF"+data],{type:"text/csv;charset=utf-8"}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
+roles.Admin.push(repairNav[0]);
 function Color({value}:{value:string}){return <span className="color"><i style={{background:colorMap[value]||colourSwatch(value)}}/>{value}</span>}
 function App({department,staffName,staffLogout,adminPasswordSession}:{department?:Department;staffName?:string;staffLogout?:()=>void;adminPasswordSession?:boolean}={}){const [technicalSku,setTechnicalSku]=useState(""),[assemblyProduct,setAssemblyProduct]=useState(""),[plannerReset,setPlannerReset]=useState(0),[plannerProduct,setPlannerProduct]=useState(""),[plannerPlanId,setPlannerPlanId]=useState(""),[materialProduct,setMaterialProduct]=useState(""),[s,setS]=useState<State|null>(null),[rev,setRev]=useState(0),[page,setPage]=useState(department==="Production"?"production-workflow":"dashboard"),[role,setRole]=useState<string>(department||"Admin"),[query,setQuery]=useState(""),[filter,setFilter]=useState("All"),[rackFilter,setRackFilter]=useState("All"),[colorFilter,setColorFilter]=useState("All"),[masterTab,setMasterTab]=useState("Products"),[orderFilter,setOrderFilter]=useState("Pending"),[menu,setMenu]=useState(false),[form,setForm]=useState<Entry|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState(""),[openGroup,setOpenGroup]=useState<string|null>(null),[step,setStep]=useState(1),[statusLink,setStatusLink]=useState(""),[shareSheet,setShareSheet]=useState<{title:string,text:string,contact?:string}|null>(null),[copied,setCopied]=useState(false);
  const [dispatchOrderKey,setDispatchOrderKey]=useState("");
@@ -110,7 +115,7 @@ function App({department,staffName,staffLogout,adminPasswordSession}:{department
  const match=(x:Entry)=>[x.code,prod(x.code)?.name,x.name,x.color,x.rack,x.category,x.party,x.ref,x.team,x.type,x.machine].join(" ").toLowerCase().includes(query.toLowerCase());
  const packText=(pcs:number,pack:number)=>pack? n(Math.floor(pcs/pack))+" BDL"+(pcs%pack?" + "+n(pcs%pack)+" PCS":""):n(pcs)+" PCS";
  const openMinimums=(code:string)=>{const p=prod(code);if(!p)return;open("minimums",{code,levels:p.colors.map((color:string)=>({color,unit:"BDL",qty:colorMinimumBdl(p,color)}))})};
- const current=nav.find(x=>x[0]===page)!;
+ const current=[...nav,repairNav].find(x=>x[0]===page)!;
  const title=page==="dashboard"?"Factory overview":current[1];
  const fp=form&&prod(form.code);
  const isMixed=form?.type==="packing"&&form?.color==="Mixed Color";
@@ -170,6 +175,7 @@ function App({department,staffName,staffLogout,adminPasswordSession}:{department
  {page==="production"&&<>{stats([{label:"Today Produced",value:sum(logs.filter(x=>x.type==="Production"&&x.date===today())),detail:"PCS",icon:Factory,color:"blue"},{label:"Awaiting Packing",value:sum(loose),detail:"Loose PCS",icon:Package,color:"amber"},{label:"Production Entries",value:logs.filter(x=>x.type==="Production").length,detail:"All days",icon:ClipboardList,color:"purple"}])}<section className="panel"><div className="panelHeading"><h2>Production Register</h2></div>{toolbar("Search product, operator or machine")}{table(["Date","Product code","Colour","Machine","Operator","PCS"],logs.filter(x=>x.type==="Production"&&match(x)).map(x=>[x.date,productCell(x.code),<Color value={x.color}/>,x.machine,x.team,<>{n(x.pcs)}{x.awaitingAssembly&&<small> · Main body (assembly required)</small>}</>]))}</section></>}
  {page==="attendance"&&<ProductionAttendance state={s} save={saveMaterial} admin={role==="Admin"} staffName={staffName}/>} {page==="stock-taking"&&<StockTaking state={s} save={saveMaterial} staffName={staffName}/>} {page==="process-records"&&<ProcessHistory state={s}/>}{page==="manufacturing"&&<ManufacturingMaster key={technicalSku||"manufacturing"} state={s} save={saveMaterial} admin={role==="Admin"} initialSku={technicalSku}/>}
  {page==="production-plan"&&<ProductionPlanning key={assemblyProduct||"production-plan"} state={s} save={saveMaterial} admin={role==="Admin"} canPlan={role==="Admin"||role==="Production"} initialProduct={assemblyProduct} openProduction={p=>open("production",p)} openPacking={code=>{go("packing-plan");setPlannerProduct(code);}}/>}
+ {page==="mould-repairs"&&<MouldManagement state={s} save={saveMaterial} refresh={refresh}/>}
  {page==="packing-report"&&<FinalPackingReport state={s}/>}
  {page==="material-consumption"&&<section className="panel"><MaterialConsumption state={s}/></section>}
  {page==="contractor"&&role==="Admin"&&<ContractorPacking state={s} save={saveMaterial} openWeights={()=>{go("masters");setMasterTab("Product Weights")}}/>}

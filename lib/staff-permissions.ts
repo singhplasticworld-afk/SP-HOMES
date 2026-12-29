@@ -3,7 +3,7 @@ import {productionSuggestions} from "./production-demand";
 export type Department="Production"|"Packing"|"Dispatch";
 export const departments:Department[]=["Production","Packing","Dispatch"];
 export function isDepartment(x:unknown):x is Department{return typeof x==="string"&&departments.includes(x as Department)}
-const actions:Record<Department,string[]>={Dispatch:["saveDispatchPlan","submitDispatchPlan","cancelDispatchPlan","executeDispatchPlan"],Production:["production","productionPlan","componentEntry","assemblyComplete","attendanceSave","packingRevision"],Packing:["packing","packingRevision","stockTakeStart","stockTakeAdd","stockTakeSync","stockTakeSave","stockTakeFinish","stockTakeRemove"]};
+const actions:Record<Department,string[]>={Dispatch:["saveDispatchPlan","submitDispatchPlan","cancelDispatchPlan","executeDispatchPlan"],Production:["production","productionPlan","componentEntry","assemblyComplete","attendanceSave","packingRevision","mouldRepairStart","mouldRepairFinish"],Packing:["packing","packingRevision","stockTakeStart","stockTakeAdd","stockTakeSync","stockTakeSave","stockTakeFinish","stockTakeRemove"]};
 export function allowedStaffAction(role:Department,action:Entry){
  // Staff may create draft plans, production/assembly output and packing revisions, but cannot release, cancel, amend masters or enter opening stock.
  return !!actions[role]?.includes(action?.type)&&!(action.type==="componentEntry"&&action.kind!=="Production");
@@ -25,6 +25,6 @@ export function departmentState(s:State,role:Department):State{
  });
  const manufacturing=s.manufacturing?{...s.manufacturing,machines:s.manufacturing.machines.map(machine=>{const result={...machine};delete result.hourlyCost;return result;}),...(role==="Packing"?{standards:[]}: {})}:undefined;
  const productionPlans=s.productionPlans?.map(p=>role==="Packing"?{...p,processStandard:undefined}:p);
- const departmentData={...s};delete departmentData.primaryDiscounts;delete departmentData.dispatchPlans;
+ const departmentData={...s};delete departmentData.primaryDiscounts;delete departmentData.dispatchPlans;if(role!=="Production")delete departmentData.mouldRepairs;
  return {...departmentData,products,logs,manufacturing,productionPlans,productionSuggestions:productionSuggestions(s),orders:[...orders.values()],dispatch:[],attendanceEmployees:role==="Production"?s.attendanceEmployees:[],attendanceRecords:role==="Production"?s.attendanceRecords:[],stockTakes:role==="Packing"?s.stockTakes:[],packingContractor:s.packingContractor?{name:s.packingContractor.name}:undefined};
 }

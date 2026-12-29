@@ -3,6 +3,7 @@ import {env} from "cloudflare:workers";
 export const PHOTO_OWNER="sp-homes-factory";
 export const PHOTO_PREFIX="sp-homes-operations/product-photos/"+PHOTO_OWNER+"/";
 export const PLC_PREFIX="sp-homes-operations/plc-records/"+PHOTO_OWNER+"/";
+export const MOULD_REPAIR_PREFIX="sp-homes-operations/mould-repairs/"+PHOTO_OWNER+"/";
 export class PhotoError extends Error{constructor(public status:number,message:string){super(message)}}
 const config=(name:string)=>(env as unknown as Record<string,string|undefined>)[name]||process.env[name];
 function storage(){
@@ -29,6 +30,14 @@ export async function putPLCPhoto(path:string,data:Uint8Array,contentType:string
  const response=await check(await fetch(url+path,{method:"PUT",body:data as BodyInit,headers:{"X-Storage-Key":key,"Content-Type":contentType},signal:AbortSignal.timeout(55000)}));
  const result=await response.json() as {path:string;size:number};
  if(result.path!==path||result.size!==data.byteLength)throw new PhotoError(502,"PLC photo storage returned an invalid response.");
+ return result;
+}
+export async function putMouldRepairPhoto(path:string,data:Uint8Array,contentType:string){
+ if(!path.startsWith(MOULD_REPAIR_PREFIX))throw new PhotoError(400,"Invalid mould photo path.");
+ const {key,url}=storage();
+ const response=await check(await fetch(url+path,{method:"PUT",body:data as BodyInit,headers:{"X-Storage-Key":key,"Content-Type":contentType},signal:AbortSignal.timeout(55000)}));
+ const result=await response.json() as {path:string;size:number};
+ if(result.path!==path||result.size!==data.byteLength)throw new PhotoError(502,"Mould photo storage returned an invalid response.");
  return result;
 }
 export async function getProductPhoto(path:string){

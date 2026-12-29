@@ -1,0 +1,9 @@
+{
+  "feature": "Mould repair lifecycle, private photos, Tool Room PDF",
+  "status": "verified after independent issues addressed",
+  "coverage": "All Production staff and Admin status actions; Packing/Dispatch/anonymous denied; one open repair per mould; optional up to three photos; active mould gate for plan/production; history; PDF with actual photos, Hindi/Tamil notes and full long IDs.",
+  "checks": ["TypeScript/build/focused lint passed", "independent real Worker/D1 and managed storage review passed", "PDF text/image extraction passed", "320/390px public preview read-only and phone layout checked", "Full regression: 85 passed, 1 expected xfailed"],
+  "artifacts": ["test_reports/iteration_32.json", "test_reports/iteration_33.json", "test_reports/pytest/mould_repairs_iter32_fixed.xml", "test_reports/pytest/mould_pdf_edges_iter33_fixed.xml", "test_reports/pytest/mould_management_full_verified.xml"],
+  "device_check": "Native iPhone PDF share sheet and camera/file picker remain to be checked on-device.",
+  "storage_limitation": "Managed object storage has no documented DELETE API. Rare stored-but-unlinked images after a permanent D1 failure or repair closure mid-upload are logged and inaccessible in the app; provider-assisted cleanup would be needed."
+}

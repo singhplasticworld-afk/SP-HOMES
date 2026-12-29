@@ -1,0 +1,90 @@
+{
+  "summary": "Independent Mould Management review on actual Vinext/Worker/D1. Build and TypeScript pass. Real isolated API lifecycle/authorization/production pause-resume and managed upload/private byte-exact PNG download pass. Admin no-photo PDF and Production real compressed-photo upload, persistence/reload, photo PDF download and Active/history pass. Core isolated browser 20/21 checks pass; public read-only 11/11 pass with exact unchanged state/revision. Retained findings: 28px remove control, PDF Unicode loss, PDF long-ID truncation, focused lint error and missing abandoned-photo cleanup.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {
+        "endpoint": "POST /api/mould-repair-photos",
+        "issue": "Storage upload and metadata creation happen before a repair is committed. No delete/expiry/unlinked-photo cleanup route exists, so abandoned uploads or failed state saves retain billed objects indefinitely. Four newly created TEST objects remain after disposable D1 teardown; exact paths are recorded in mould_storage_iter32.json and mould_browser_storage_iter32.json. No existing objects were touched."
+      }
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "Repair photo removal",
+        "issue": "Measured remove button 28x28px, below 44x44 mobile target. Reproduced in both isolated browser runs.",
+        "testID": "mould-photo-remove-0",
+        "priority": "LOW"
+      }
+    ],
+    "integration_issues": [
+      {
+        "flow": "Repair list PDF text",
+        "issue": "PDF silently removes all non-ASCII problem/name/actor text. A permitted Hindi repair instruction becomes blank; mixed English/Hindi retains only English. Real generated PDF and pdftotext reproduction retained; PDF fidelity pytest fails.",
+        "affected_testIDs": ["mould-prepare-pdf", "mould-share-pdf"]
+      },
+      {
+        "flow": "Repair list PDF mould identification",
+        "issue": "Valid 100-character mould identifier is truncated and overflows the page. Header uses slice(0,78) rather than wrapping; extracted PDF contains only a partial identifier. SKU list also uses slice(0,110), which can omit linked items (code-review finding). Long-ID fidelity pytest fails.",
+        "affected_testIDs": ["mould-prepare-pdf", "mould-share-pdf"]
+      }
+    ],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_mould_repairs_review.py",
+    "/app/tests/mould-repairs-review-api.mts",
+    "/app/tests/mould-repair-review-browser.mts",
+    "/app/tests/e2e_mould_repairs_review.py",
+    "/app/tests/e2e_mould_public_iter32.py",
+    "/app/tests/mould-repair-pdf-review.mts",
+    "/app/test_reports/pytest/mould_review_iter32.xml",
+    "/app/test_reports/pytest/mould_browser_retest_iter32.xml",
+    "/app/test_reports/pytest/mould_pdf_fidelity_iter32.xml",
+    "/app/test_reports/mould_browser_iter32.json",
+    "/app/test_reports/mould_public_iter32.json",
+    "/app/test_reports/mould_storage_iter32.json",
+    "/app/test_reports/mould_browser_storage_iter32.json",
+    "/app/test_reports/mould_photo_iter32.pdf",
+    "/app/test_reports/mould_pdf_images_iter32.txt",
+    "/app/test_reports/mould_pdf_fidelity_iter32.pdf",
+    "/app/test_reports/lint_mould_iter32.log"
+  ],
+  "action_items": [
+    "Preserve accepted non-ASCII problem text in the actual PDF, using appropriate embedded font/shaping or a rendered-text solution.",
+    "Wrap full mould identifiers/names and SKU lists in PDF rather than silently slicing; ensure no horizontal clipping.",
+    "Increase remove-photo hit area to at least 44x44px.",
+    "Fix focused ESLint react-hooks/set-state-in-effect error at app/mould-management.tsx:19; current focused lint is NOT passing (1 error, 3 intentional private-img warnings).",
+    "Provide a safe orphan-upload expiration/cleanup policy. Clean only the four explicitly recorded TEST storage paths when a supported storage-delete mechanism is available.",
+    "Rerun retained browser/PDF tests after fixes. Confirm native OS file-sharing and actual iPhone Safari separately."
+  ],
+  "critical_code_review_comments": [
+    "src/utils/mould-repair-pdf.ts:3 destroys every non-ASCII character despite unrestricted Unicode problem input; reproduced with real generated file.",
+    "src/utils/mould-repair-pdf.ts:27,29 truncate valid identification/SKU data instead of wrapping. Long header also extends off page.",
+    "app/mould-management.module.css .preview button explicitly overrides the generic 44px button minimum with 28px.",
+    "app/mould-management.tsx:19 synchronously calls setPdfFile inside an effect; focused lint fails react-hooks/set-state-in-effect.",
+    "Photo role policy is correctly collaborative: Admin and all authenticated Production staff can read linked repairs; Packing, Dispatch and anonymous users are denied. Unlinked image GET is 404 even for Admin. Forged actor values do not grant roles.",
+    "No functional/API/auth/storage mocks were used. Actual managed key was consumed without printing or opening environment files. Public data was read-only."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_mould_repairs_review.py",
+    "/app/tests/mould-repairs-review-api.mts",
+    "/app/tests/mould-repair-review-browser.mts",
+    "/app/tests/e2e_mould_repairs_review.py",
+    "/app/tests/e2e_mould_public_iter32.py",
+    "/app/tests/mould-repair-pdf-review.mts",
+    "/app/auth_testing.md",
+    "/app/test_reports/iteration_32.json"
+  ],
+  "success_rate": {
+    "backend": "100% of executed real API fixture assertions; no failed endpoint. Not a full-repository regression.",
+    "frontend": "95.2% isolated core (20/21 including 4 inherited checks); 100% public read-only (11/11); separate PDF text-edge checks 0/2."
+  },
+  "seed_data_creation": "No public seed/reset/business mutations. Generated TEST moulds, machine/mappings/plans and role accounts existed only in disposable D1. Four new real managed-storage objects remain (2 PNGs of 78 bytes, 2 JPEGs of 762 bytes); recorded by exact IDs/paths. Disposable D1/accounts destroyed. One public Admin session logged out; no protected account changed.",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Replay commands and safety restrictions are in auth_testing.md iteration32. Fixture runners require preview_endpoint and optionally consume shell EMERGENT_STORAGE_KEY; replay creates real managed objects if available, so avoid unnecessary repeated uploads. Real storage upload200 and private read200 were verified, not mocked. Download fallback PDF0/1photo both verified; PDF photo contains actual embedded JPEG confirmed by pdfimages. UI prepared3 valid previews and rejected4; only1 photo was committed per real browser repair. Physical file-share/Safari/camera and large multi-page photographic reports were not tested. No application source was modified. Initial history-image false failure was test lazy-loading timing; scroll/decode correction passes. Final browser remains red only for 28px remove target. Build/typecheck pass; focused lint fails1 error.",
+  "rca_of_issue": "For Unicode, PDF plain() regex /[^\\x20-\\x7e]/g replaces accepted Hindi/Unicode with spaces before drawing. For long IDs, header.slice(0,78) discards suffix and unwrapped pdf.text can leave page bounds; wrap against available width and preserve all data. For touch sizing, .preview button sets width/height/min-height28 and wins cascade over .card button44. For orphan storage, upload commits independently of the later revision-checked state action and there is no recovery/deletion lifecycle."
+}

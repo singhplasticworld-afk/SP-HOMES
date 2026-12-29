@@ -1,0 +1,14 @@
+{
+  "note": "Only new objects from independent iteration33. Real managed storage, disposable D1 destroyed. Provider has no documented DELETE endpoint; objects remain. No existing object was changed.",
+  "total_bytes": 5412,
+  "objects": [
+    {"id":"cd0271bc-6ea7-4bcb-ae72-b8417735f0c8","storage_path":"sp-homes-operations/mould-repairs/sp-homes-factory/cd0271bc-6ea7-4bcb-ae72-b8417735f0c8.png","size":78},
+    {"id":"e8d1bccd-afeb-486c-8e70-e38a339af864","storage_path":"sp-homes-operations/mould-repairs/sp-homes-factory/e8d1bccd-afeb-486c-8e70-e38a339af864.jpg","size":762},
+    {"id":"898492fa-72e1-441b-b5b5-277b39cda835","storage_path":"sp-homes-operations/mould-repairs/sp-homes-factory/898492fa-72e1-441b-b5b5-277b39cda835.jpg","size":762},
+    {"id":"dff8eb8d-9b93-4858-a110-950bae085990","storage_path":"sp-homes-operations/mould-repairs/sp-homes-factory/dff8eb8d-9b93-4858-a110-950bae085990.jpg","size":762},
+    {"id":"bb30c28d-e11b-42d8-9724-fbdee7fafd03","storage_path":"sp-homes-operations/mould-repairs/sp-homes-factory/bb30c28d-e11b-42d8-9724-fbdee7fafd03.jpg","size":762},
+    {"id":"ddfd3414-6c01-4876-a1d2-4a8ec820b7e4","storage_path":"sp-homes-operations/mould-repairs/sp-homes-factory/ddfd3414-6c01-4876-a1d2-4a8ec820b7e4.jpg","size":762},
+    {"id":"4ede94ea-e3a7-48a1-9584-eaf73c1e337c","storage_path":"sp-homes-operations/mould-repairs/sp-homes-factory/4ede94ea-e3a7-48a1-9584-eaf73c1e337c.jpg","size":762},
+    {"id":"1ebf77b9-6342-4fb8-9baa-1992264cc18b","storage_path":"sp-homes-operations/mould-repairs/sp-homes-factory/1ebf77b9-6342-4fb8-9baa-1992264cc18b.jpg","size":762}
+  ]
+}

@@ -1,0 +1,201 @@
+SP HOMES - MOULD REPAIR LIST
+Prepared 29 Dec 2026, 3:01 pm
+
+
+ TEST_CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
+ CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC - TEST mould
+ Reported 29 Dec 2026, 3:01 pm by TEST_Production
+ Items: TEST_SKU_0, TEST_SKU_1, TEST_SKU_2, TEST_SKU_3, TEST_SKU_4, TEST_SKU_5, TEST_SKU_6, TEST_SKU_7,
+ TEST_SKU_8, TEST_SKU_9, TEST_SKU_10, TEST_SKU_11, TEST_SKU_12, TEST_SKU_13, TEST_SKU_14, TEST_SKU_15,
+ TEST_SKU_16, TEST_SKU_17, TEST_SKU_18, TEST_SKU_19, TEST_SKU_20, TEST_SKU_21, TEST_SKU_22, TEST_SKU_23,
+ TEST_SKU_24, TEST_SKU_25, TEST_SKU_26, TEST_SKU_27, TEST_SKU_28, TEST_SKU_29, TEST_SKU_30, TEST_SKU_31,
+ TEST_SKU_32, TEST_SKU_33, TEST_SKU_34, TEST_SKU_35, TEST_SKU_36, TEST_SKU_37, TEST_SKU_38, TEST_SKU_39,
+ TEST_SKU_40, TEST_SKU_41, TEST_SKU_42, TEST_SKU_43, TEST_SKU_44, TEST_SKU_45, TEST_SKU_46, TEST_SKU_47,
+ TEST_SKU_48, TEST_SKU_49
+
+ Problem faced:
+ TEST मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken
+ ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत —
+ broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin.
+ मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector
+ pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken
+ ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत —
+ broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. END_0
+
+
+
+ TEST_CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
+ CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC - TEST mould
+ Reported 29 Dec 2026, 3:01 pm by TEST_Production
+ Items: TEST_SKU_0, TEST_SKU_1, TEST_SKU_2, TEST_SKU_3, TEST_SKU_4, TEST_SKU_5, TEST_SKU_6, TEST_SKU_7,
+ TEST_SKU_8, TEST_SKU_9, TEST_SKU_10, TEST_SKU_11, TEST_SKU_12, TEST_SKU_13, TEST_SKU_14, TEST_SKU_15,
+ TEST_SKU_16, TEST_SKU_17, TEST_SKU_18, TEST_SKU_19, TEST_SKU_20, TEST_SKU_21, TEST_SKU_22, TEST_SKU_23,
+ TEST_SKU_24, TEST_SKU_25, TEST_SKU_26, TEST_SKU_27, TEST_SKU_28, TEST_SKU_29, TEST_SKU_30, TEST_SKU_31,
+ TEST_SKU_32, TEST_SKU_33, TEST_SKU_34, TEST_SKU_35, TEST_SKU_36, TEST_SKU_37, TEST_SKU_38, TEST_SKU_39,
+ TEST_SKU_40, TEST_SKU_41, TEST_SKU_42, TEST_SKU_43, TEST_SKU_44, TEST_SKU_45, TEST_SKU_46, TEST_SKU_47,
+ TEST_SKU_48, TEST_SKU_49
+
+ Problem faced:
+ TEST मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken
+ ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत —
+ broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin.
+ मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector
+ pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken
+ ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत —
+ broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. END_1
+
+
+
+
+                                                                                               Page 1 of 4
+SP HOMES - MOULD REPAIR LIST
+Prepared 29 Dec 2026, 3:01 pm (continued)
+
+
+ TEST_CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
+ CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC - TEST mould
+ Reported 29 Dec 2026, 3:01 pm by TEST_Production
+ Items: TEST_SKU_0, TEST_SKU_1, TEST_SKU_2, TEST_SKU_3, TEST_SKU_4, TEST_SKU_5, TEST_SKU_6, TEST_SKU_7,
+ TEST_SKU_8, TEST_SKU_9, TEST_SKU_10, TEST_SKU_11, TEST_SKU_12, TEST_SKU_13, TEST_SKU_14, TEST_SKU_15,
+ TEST_SKU_16, TEST_SKU_17, TEST_SKU_18, TEST_SKU_19, TEST_SKU_20, TEST_SKU_21, TEST_SKU_22, TEST_SKU_23,
+ TEST_SKU_24, TEST_SKU_25, TEST_SKU_26, TEST_SKU_27, TEST_SKU_28, TEST_SKU_29, TEST_SKU_30, TEST_SKU_31,
+ TEST_SKU_32, TEST_SKU_33, TEST_SKU_34, TEST_SKU_35, TEST_SKU_36, TEST_SKU_37, TEST_SKU_38, TEST_SKU_39,
+ TEST_SKU_40, TEST_SKU_41, TEST_SKU_42, TEST_SKU_43, TEST_SKU_44, TEST_SKU_45, TEST_SKU_46, TEST_SKU_47,
+ TEST_SKU_48, TEST_SKU_49
+
+ Problem faced:
+ TEST मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken
+ ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत —
+ broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin.
+ मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector
+ pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken
+ ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत —
+ broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. END_2
+
+
+
+ TEST_CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
+ CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC - TEST mould
+ Reported 29 Dec 2026, 3:01 pm by TEST_Production
+ Items: TEST_SKU_0, TEST_SKU_1, TEST_SKU_2, TEST_SKU_3, TEST_SKU_4, TEST_SKU_5, TEST_SKU_6, TEST_SKU_7,
+ TEST_SKU_8, TEST_SKU_9, TEST_SKU_10, TEST_SKU_11, TEST_SKU_12, TEST_SKU_13, TEST_SKU_14, TEST_SKU_15,
+ TEST_SKU_16, TEST_SKU_17, TEST_SKU_18, TEST_SKU_19, TEST_SKU_20, TEST_SKU_21, TEST_SKU_22, TEST_SKU_23,
+ TEST_SKU_24, TEST_SKU_25, TEST_SKU_26, TEST_SKU_27, TEST_SKU_28, TEST_SKU_29, TEST_SKU_30, TEST_SKU_31,
+ TEST_SKU_32, TEST_SKU_33, TEST_SKU_34, TEST_SKU_35, TEST_SKU_36, TEST_SKU_37, TEST_SKU_38, TEST_SKU_39,
+ TEST_SKU_40, TEST_SKU_41, TEST_SKU_42, TEST_SKU_43, TEST_SKU_44, TEST_SKU_45, TEST_SKU_46, TEST_SKU_47,
+ TEST_SKU_48, TEST_SKU_49
+
+ Problem faced:
+ TEST मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken
+ ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत —
+ broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin.
+ मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector
+ pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken
+ ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत —
+ broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. END_3
+
+
+
+
+                                                                                               Page 2 of 4
+SP HOMES - MOULD REPAIR LIST
+Prepared 29 Dec 2026, 3:01 pm (continued)
+
+
+ TEST_CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
+ CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC - TEST mould
+ Reported 29 Dec 2026, 3:01 pm by TEST_Production
+ Items: TEST_SKU_0, TEST_SKU_1, TEST_SKU_2, TEST_SKU_3, TEST_SKU_4, TEST_SKU_5, TEST_SKU_6, TEST_SKU_7,
+ TEST_SKU_8, TEST_SKU_9, TEST_SKU_10, TEST_SKU_11, TEST_SKU_12, TEST_SKU_13, TEST_SKU_14, TEST_SKU_15,
+ TEST_SKU_16, TEST_SKU_17, TEST_SKU_18, TEST_SKU_19, TEST_SKU_20, TEST_SKU_21, TEST_SKU_22, TEST_SKU_23,
+ TEST_SKU_24, TEST_SKU_25, TEST_SKU_26, TEST_SKU_27, TEST_SKU_28, TEST_SKU_29, TEST_SKU_30, TEST_SKU_31,
+ TEST_SKU_32, TEST_SKU_33, TEST_SKU_34, TEST_SKU_35, TEST_SKU_36, TEST_SKU_37, TEST_SKU_38, TEST_SKU_39,
+ TEST_SKU_40, TEST_SKU_41, TEST_SKU_42, TEST_SKU_43, TEST_SKU_44, TEST_SKU_45, TEST_SKU_46, TEST_SKU_47,
+ TEST_SKU_48, TEST_SKU_49
+
+ Problem faced:
+ TEST मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken
+ ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत —
+ broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin.
+ मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector
+ pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken
+ ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत —
+ broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. END_4
+
+
+
+ TEST_CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
+ CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC - TEST mould
+ Reported 29 Dec 2026, 3:01 pm by TEST_Production
+ Items: TEST_SKU_0, TEST_SKU_1, TEST_SKU_2, TEST_SKU_3, TEST_SKU_4, TEST_SKU_5, TEST_SKU_6, TEST_SKU_7,
+ TEST_SKU_8, TEST_SKU_9, TEST_SKU_10, TEST_SKU_11, TEST_SKU_12, TEST_SKU_13, TEST_SKU_14, TEST_SKU_15,
+ TEST_SKU_16, TEST_SKU_17, TEST_SKU_18, TEST_SKU_19, TEST_SKU_20, TEST_SKU_21, TEST_SKU_22, TEST_SKU_23,
+ TEST_SKU_24, TEST_SKU_25, TEST_SKU_26, TEST_SKU_27, TEST_SKU_28, TEST_SKU_29, TEST_SKU_30, TEST_SKU_31,
+ TEST_SKU_32, TEST_SKU_33, TEST_SKU_34, TEST_SKU_35, TEST_SKU_36, TEST_SKU_37, TEST_SKU_38, TEST_SKU_39,
+ TEST_SKU_40, TEST_SKU_41, TEST_SKU_42, TEST_SKU_43, TEST_SKU_44, TEST_SKU_45, TEST_SKU_46, TEST_SKU_47,
+ TEST_SKU_48, TEST_SKU_49
+
+ Problem faced:
+ TEST मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken
+ ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत —
+ broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin.
+ मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector
+ pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken
+ ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत —
+ broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. END_5
+
+
+
+
+                                                                                               Page 3 of 4
+SP HOMES - MOULD REPAIR LIST
+Prepared 29 Dec 2026, 3:01 pm (continued)
+
+
+ TEST_CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
+ CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC - TEST mould
+ Reported 29 Dec 2026, 3:01 pm by TEST_Production
+ Items: TEST_SKU_0, TEST_SKU_1, TEST_SKU_2, TEST_SKU_3, TEST_SKU_4, TEST_SKU_5, TEST_SKU_6, TEST_SKU_7,
+ TEST_SKU_8, TEST_SKU_9, TEST_SKU_10, TEST_SKU_11, TEST_SKU_12, TEST_SKU_13, TEST_SKU_14, TEST_SKU_15,
+ TEST_SKU_16, TEST_SKU_17, TEST_SKU_18, TEST_SKU_19, TEST_SKU_20, TEST_SKU_21, TEST_SKU_22, TEST_SKU_23,
+ TEST_SKU_24, TEST_SKU_25, TEST_SKU_26, TEST_SKU_27, TEST_SKU_28, TEST_SKU_29, TEST_SKU_30, TEST_SKU_31,
+ TEST_SKU_32, TEST_SKU_33, TEST_SKU_34, TEST_SKU_35, TEST_SKU_36, TEST_SKU_37, TEST_SKU_38, TEST_SKU_39,
+ TEST_SKU_40, TEST_SKU_41, TEST_SKU_42, TEST_SKU_43, TEST_SKU_44, TEST_SKU_45, TEST_SKU_46, TEST_SKU_47,
+ TEST_SKU_48, TEST_SKU_49
+
+ Problem faced:
+ TEST मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken
+ ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत —
+ broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin.
+ मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector
+ pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken
+ ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत —
+ broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. END_6
+
+
+
+ TEST_CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
+ CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC - TEST mould
+ Reported 29 Dec 2026, 3:01 pm by TEST_Production
+ Items: TEST_SKU_0, TEST_SKU_1, TEST_SKU_2, TEST_SKU_3, TEST_SKU_4, TEST_SKU_5, TEST_SKU_6, TEST_SKU_7,
+ TEST_SKU_8, TEST_SKU_9, TEST_SKU_10, TEST_SKU_11, TEST_SKU_12, TEST_SKU_13, TEST_SKU_14, TEST_SKU_15,
+ TEST_SKU_16, TEST_SKU_17, TEST_SKU_18, TEST_SKU_19, TEST_SKU_20, TEST_SKU_21, TEST_SKU_22, TEST_SKU_23,
+ TEST_SKU_24, TEST_SKU_25, TEST_SKU_26, TEST_SKU_27, TEST_SKU_28, TEST_SKU_29, TEST_SKU_30, TEST_SKU_31,
+ TEST_SKU_32, TEST_SKU_33, TEST_SKU_34, TEST_SKU_35, TEST_SKU_36, TEST_SKU_37, TEST_SKU_38, TEST_SKU_39,
+ TEST_SKU_40, TEST_SKU_41, TEST_SKU_42, TEST_SKU_43, TEST_SKU_44, TEST_SKU_45, TEST_SKU_46, TEST_SKU_47,
+ TEST_SKU_48, TEST_SKU_49
+
+ Problem faced:
+ TEST मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken
+ ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत —
+ broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin.
+ मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector
+ pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken
+ ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. मरम्मत —
+ broken ejector pin. मरम्मत — broken ejector pin. मरम्मत — broken ejector pin. END_7
+
+
+
+
+                                                                                               Page 4 of 4
+

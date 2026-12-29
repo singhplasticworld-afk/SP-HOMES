@@ -1,0 +1,87 @@
+[
+  {
+    "name": "Production sees Admin-created current problem",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "Two-character problem blocks submission",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "Four photos refused with clear error",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "Non-image rejected clearly",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "Three real compressed image previews",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "Photo remove touch target at least 44px",
+    "passed": true,
+    "detail": {
+      "x": 86,
+      "y": 796.59375,
+      "width": 44,
+      "height": 44
+    }
+  },
+  {
+    "name": "Removing photos enables chooser",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "Production real upload saved and image rendered",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "Stored image renders after page reload",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "No horizontal overflow at 390px",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "No horizontal overflow at 320px",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "PDF with real photo downloads",
+    "passed": true,
+    "detail": 2219
+  },
+  {
+    "name": "Production return Active preserves photo history",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "No JavaScript errors",
+    "passed": true,
+    "detail": []
+  },
+  {
+    "name": "Packing has no mould repairs navigation",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "Dispatch has no mould repairs navigation",
+    "passed": true,
+    "detail": null
+  }
+]

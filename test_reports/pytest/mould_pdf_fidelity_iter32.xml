@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="0.235" timestamp="2026-12-29T09:17:00.033153+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_mould_repairs_review" name="test_pdf_preserves_accepted_text[problem]" time="0.099"><failure message="AssertionError: PDF drops accepted problem: SP HOMES - MOULD REPAIR LIST&#10;  Prepared 29 Dec 2026, 2:47 pm&#10;  &#10;  &#10;   TEST_CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC&#10;  &#10;   Reported 29 Dec 2026, 2:47 pm by TEST_Production&#10;   Items: C310&#10;   Problem faced:&#10;   TEST broken pin&#10;  &#10;  &#10;  &#10;  &#10;                                                         Page 1 of 1&#10;  &#10;&#10;[+3 more lines; full report in element text]">field = 'problem'
+
+    @pytest.mark.parametrize("field", ["problem", "mouldId"])
+    def test_pdf_preserves_accepted_text(field):
+        """Accepted Unicode problem and full 100-character mould identifier must survive export."""
+        output = ROOT / "tests/.review-mould-pdf.mjs"
+        try:
+            subprocess.run([str(ROOT / "node_modules/.bin/esbuild"), "tests/mould-repair-pdf-review.mts", "--bundle", "--platform=node", "--format=esm", "--packages=external", f"--outfile={output}"], cwd=ROOT, check=True, capture_output=True)
+            subprocess.run(["node", str(output)], cwd=ROOT, check=True, capture_output=True)
+            text = subprocess.run(["pdftotext", "-layout", str(ROOT / "test_reports/mould_pdf_fidelity_iter32.pdf"), "-"], check=True, capture_output=True, text=True).stdout
+            expected = json.loads((ROOT / "test_reports/mould_pdf_expected_iter32.json").read_text())
+            value = "मरम्मत" if field == "problem" else expected[field]
+&gt;           assert value in text.replace("\n", ""), f"PDF drops accepted {field}: {text}"
+E           AssertionError: PDF drops accepted problem: SP HOMES - MOULD REPAIR LIST
+E             Prepared 29 Dec 2026, 2:47 pm
+E             
+E             
+E              TEST_CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
+E             
+E              Reported 29 Dec 2026, 2:47 pm by TEST_Production
+E              Items: C310
+E              Problem faced:
+E              TEST broken pin
+E             
+E             
+E             
+E             
+E                                                                    Page 1 of 1
+E             #x0C
+E           assert 'मरम्मत' in 'SP HOMES - MOULD REPAIR LISTPrepared 29 Dec 2026, 2:47 pm TEST_CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC Reported 29 Dec 2026, 2:47 pm by TEST_Production Items: C310 Problem faced: TEST broken pin                                                       Page 1 of 1\x0c'
+E            +  where 'SP HOMES - MOULD REPAIR LISTPrepared 29 Dec 2026, 2:47 pm TEST_CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC Reported 29 Dec 2026, 2:47 pm by TEST_Production Items: C310 Problem faced: TEST broken pin                                                       Page 1 of 1\x0c' = &lt;built-in method replace of str object at 0xfa3cadddaad0&gt;('\n', '')
+E            +    where &lt;built-in method replace of str object at 0xfa3cadddaad0&gt; = 'SP HOMES - MOULD REPAIR LIST\nPrepared 29 Dec 2026, 2:47 pm\n\n\n TEST_CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC\n\n Reported 29 Dec 2026, 2:47 pm by TEST_Production\n Items: C310\n Problem faced:\n TEST broken pin\n\n\n\n\n                                                       Page 1 of 1\n\x0c'.replace
+
+backend/tests/test_mould_repairs_review.py:32: AssertionError</failure></testcase><testcase classname="backend.tests.test_mould_repairs_review" name="test_pdf_preserves_accepted_text[mouldId]" time="0.096"><failure message="AssertionError: PDF drops accepted mouldId: SP HOMES - MOULD REPAIR LIST&#10;  Prepared 29 Dec 2026, 2:47 pm&#10;  &#10;  &#10;   TEST_CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC&#10;  &#10;   Reported 29 Dec 2026, 2:47 pm by TEST_Production&#10;   Items: C310&#10;   Problem faced:&#10;   TEST broken pin&#10;  &#10;  &#10;  &#10;  &#10;                                                         Page 1 of 1&#10;  &#10;&#10;[+3 more lines; full report in element text]">field = 'mouldId'
+
+    @pytest.mark.parametrize("field", ["problem", "mouldId"])
+    def test_pdf_preserves_accepted_text(field):
+        """Accepted Unicode problem and full 100-character mould identifier must survive export."""
+        output = ROOT / "tests/.review-mould-pdf.mjs"
+        try:
+            subprocess.run([str(ROOT / "node_modules/.bin/esbuild"), "tests/mould-repair-pdf-review.mts", "--bundle", "--platform=node", "--format=esm", "--packages=external", f"--outfile={output}"], cwd=ROOT, check=True, capture_output=True)
+            subprocess.run(["node", str(output)], cwd=ROOT, check=True, capture_output=True)
+            text = subprocess.run(["pdftotext", "-layout", str(ROOT / "test_reports/mould_pdf_fidelity_iter32.pdf"), "-"], check=True, capture_output=True, text=True).stdout
+            expected = json.loads((ROOT / "test_reports/mould_pdf_expected_iter32.json").read_text())
+            value = "मरम्मत" if field == "problem" else expected[field]
+&gt;           assert value in text.replace("\n", ""), f"PDF drops accepted {field}: {text}"
+E           AssertionError: PDF drops accepted mouldId: SP HOMES - MOULD REPAIR LIST
+E             Prepared 29 Dec 2026, 2:47 pm
+E             
+E             
+E              TEST_CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
+E             
+E              Reported 29 Dec 2026, 2:47 pm by TEST_Production
+E              Items: C310
+E              Problem faced:
+E              TEST broken pin
+E             
+E             
+E             
+E             
+E                                                                    Page 1 of 1
+E             #x0C
+E           assert 'TEST_CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC' in 'SP HOMES - MOULD REPAIR LISTPrepared 29 Dec 2026, 2:47 pm TEST_CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC Reported 29 Dec 2026, 2:47 pm by TEST_Production Items: C310 Problem faced: TEST broken pin                                                       Page 1 of 1\x0c'
+E            +  where 'SP HOMES - MOULD REPAIR LISTPrepared 29 Dec 2026, 2:47 pm TEST_CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC Reported 29 Dec 2026, 2:47 pm by TEST_Production Items: C310 Problem faced: TEST broken pin                                                       Page 1 of 1\x0c' = &lt;built-in method replace of str object at 0xfa3cadddb310&gt;('\n', '')
+E            +    where &lt;built-in method replace of str object at 0xfa3cadddb310&gt; = 'SP HOMES - MOULD REPAIR LIST\nPrepared 29 Dec 2026, 2:47 pm\n\n\n TEST_CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC\n\n Reported 29 Dec 2026, 2:47 pm by TEST_Production\n Items: C310\n Problem faced:\n TEST broken pin\n\n\n\n\n                                                       Page 1 of 1\n\x0c'.replace
+
+backend/tests/test_mould_repairs_review.py:32: AssertionError</failure></testcase></testsuite></testsuites>

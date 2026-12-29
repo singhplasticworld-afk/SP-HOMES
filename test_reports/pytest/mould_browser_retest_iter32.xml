@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="5.389" timestamp="2026-12-29T09:15:49.181362+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_mould_repairs_review" name="test_mould_repairs_real_worker[tests/mould-repair-review-browser.mts]" time="5.354"><failure message="AssertionError: Approved master imports completed {&quot;rack&quot;:{&quot;id&quot;:&quot;2026-12-24-3f6d05a5101cefc2&quot;,&quot;assignments&quot;:251,&quot;items&quot;:48,&quot;rackCodes&quot;:130,&quot;addedRacks&quot;:130,&quot;addedColours&quot;:2,&quot;addedProductColours&quot;:120,&quot;changedMappings&quot;:251,&quot;unchangedMappings&quot;:0},&quot;weight&quot;:{&quot;id&quot;:&quot;2026-12-24-55b5973ab1cde8b6&quot;,&quot;items&quot;:107,&quot;changedWeights&quot;:107,&quot;unchangedWeights&quot;:0,&quot;unit&quot;:&quot;g/PCS&quot;},&quot;colour&quot;:{&quot;id&quot;:&quot;2026-12-24-f4888a27643d0af1&quot;,&quot;items&quot;:107,&quot;options&quot;:597,&quot;mixedAllowed&quot;:89,&quot;mixedDisabled&quot;:18,&quot;newGlobalColours&quot;:4,&quot;changedItem...&#10;[+58 more lines; full report in element text]">source = 'tests/mould-repair-review-browser.mts'
+
+    @pytest.mark.parametrize("source", ["tests/mould-repairs-review-api.mts", "tests/mould-repair-review-browser.mts"])
+    def test_mould_repairs_real_worker(source):
+        output = ROOT / "tests" / (".review-" + Path(source).stem + ".mjs")
+        try:
+            build = subprocess.run([str(ROOT / "node_modules/.bin/esbuild"), source, "--bundle", "--platform=node", "--format=esm", "--packages=external", f"--outfile={output}"], cwd=ROOT, capture_output=True, text=True)
+            assert build.returncode == 0, build.stdout + build.stderr
+            result = subprocess.run(["node", str(output)], cwd=ROOT, env=os.environ.copy(), capture_output=True, text=True, timeout=260)
+            print(result.stdout)
+&gt;           assert result.returncode == 0, result.stdout + result.stderr
+E           AssertionError: Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}
+E             PASS phone repair list displays the problem without overflow
+E             PASS generated and downloaded a real PDF from current repair list 3393
+E             PASS return to Active without note keeps completed repair history
+E             PASS re-open repair on same mould with problem and old history retained
+E             PASS Production sees Admin-created current problem
+E             PASS Two-character problem blocks submission
+E             PASS Four photos refused with clear error
+E             PASS Non-image rejected clearly
+E             PASS Three real compressed image previews
+E             FAIL Photo remove touch target at least 44px: {'x': 102, 'y': 854.59375, 'width': 28, 'height': 28}
+E             PASS Removing photos enables chooser
+E             PASS Production real upload saved and image rendered
+E             PASS Stored image renders after page reload
+E             PASS No horizontal overflow at 390px
+E             PASS No horizontal overflow at 320px
+E             PASS PDF with real photo downloads: 4372
+E             PASS Production return Active preserves photo history
+E             PASS No JavaScript errors: []
+E             PASS Packing has no mould repairs navigation
+E             PASS Dispatch has no mould repairs navigation
+E             Traceback (most recent call last):
+E               File "/app/tests/e2e_mould_repairs_review.py", line 112, in &lt;module&gt;
+E                 asyncio.run(main())
+E               File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run
+E                 return runner.run(main)
+E                        ^^^^^^^^^^^^^^^^
+E               File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run
+E                 return self._loop.run_until_complete(task)
+E                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               File "/usr/local/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+E                 return future.result()
+E                        ^^^^^^^^^^^^^^^
+E               File "/app/tests/e2e_mould_repairs_review.py", line 109, in main
+E                 assert all(c["passed"] for c in checks), "See mould_browser_iter32.json"
+E                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E             AssertionError: See mould_browser_iter32.json
+E             node:internal/modules/run_main:107
+E                 triggerUncaughtException(
+E                 ^
+E             
+E             AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             1 !== 0
+E             
+E                 at file:///app/tests/.review-mould-repair-review-browser.mjs:237:10
+E                 at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E               generatedMessage: true,
+E               code: 'ERR_ASSERTION',
+E               actual: 1,
+E               expected: 0,
+E               operator: 'strictEqual',
+E               diff: 'simple'
+E             }
+E             
+E             Node.js v24.19.0
+E             
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['node', '/app/tests/.review-mould-repair-review-browser.mjs'], returncode=1, stdout='Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}\nPASS phone repair list displays the problem without overflow\nPASS generated and downloaded a real PDF from current repair list 3393\nPASS return to Active without note keeps completed repair history\nPASS re-open repair on same mould with problem and old history retained\nPASS Production sees Admin-created current problem\nPASS Two-chara...module&gt;\n    asyncio.run(main())\n  File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File "/app/tests/e2e_mould_repairs_review.py", line 109, in main\n    assert all(c["passed"] for c in checks), "See mould_browser_iter32.json"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: See mould_browser_iter32.json\nnode:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at file:///app/tests/.review-mould-repair-review-browser.mjs:237:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: true,\n  code: \'ERR_ASSERTION\',\n  actual: 1,\n  expected: 0,\n  operator: \'strictEqual\',\n  diff: \'simple\'\n}\n\nNode.js v24.19.0\n').returncode
+
+backend/tests/test_mould_repairs_review.py:17: AssertionError</failure></testcase></testsuite></testsuites>

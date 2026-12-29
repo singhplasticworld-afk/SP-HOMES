@@ -3,6 +3,7 @@ import type {Entry,State} from "./operations";
 import type {ProductionPlan} from "./production-planning";
 import {optionalDecimal} from "./contractor-packing";
 import {planPackingStatus} from "./production-packing";
+import {mouldStatus} from "./mould-repairs";
 export type Manufacturing={machines:Entry[],moulds:Entry[],items:Entry[],mappings:Entry[],itemMoulds?:Entry[],mouldMachines?:Entry[],racks:Entry[],locations:Entry[],standards:Entry[]};
 export const emptyManufacturing=():Manufacturing=>({machines:[],moulds:[],items:[],mappings:[],itemMoulds:[],mouldMachines:[],racks:[],locations:[],standards:[]});
 export const manufacturing=(s:State)=>s.manufacturing||emptyManufacturing();
@@ -27,7 +28,7 @@ export function saveManufacturing(s:State,a:Entry){
  const mapping=()=>{const x=m.mappings.find(x=>x.id===r.mappingId);if(!x)throw Error("Select approved machine/mould mapping.");return x};
  switch(kind){
  case "machines":{const id=required(r.id,"machine ID").toUpperCase();v={id,name:required(r.name,"machine name"),tonnage:number(r.tonnage,"tonnage",true),...dimensions(r,machineFields),...fields(r,["make","model","notes"])};if(v.minMouldMm&&v.maxMouldMm&&v.minMouldMm>v.maxMouldMm)throw Error("Mould height range invalid.");break;}
- case "moulds":{const id=required(r.id,"mould ID").toUpperCase();v={id,name:required(r.name,"mould name"),...dimensions(r,mouldFields),...fields(r,["notes"])};if(v.cavities!==undefined&&(!Number.isSafeInteger(v.cavities)||v.cavities<1))throw Error("Cavities must be a positive whole number.");break;}
+ case "moulds":{const id=required(r.id,"mould ID").toUpperCase();v={id,name:required(r.name,"mould name"),...dimensions(r,mouldFields),...fields(r,["notes"]),status:mouldStatus(s,id)};if(v.cavities!==undefined&&(!Number.isSafeInteger(v.cavities)||v.cavities<1))throw Error("Cavities must be a positive whole number.");break;}
  case "items":{const p=sku();v={id:p.code,sku:p.code,...dimensions(r,itemFields)};if(Object.hasOwn(r,"stdWeightG")){const weight=optionalDecimal(r.stdWeightG,"Standard item weight (g/PCS)");if(weight===undefined)delete p.stdWeightG;else p.stdWeightG=weight;}break;}
  case "racks":{if(!s.racks.includes(r.rack))throw Error("Select an existing rack.");v={id:r.rack,rack:r.rack,...dimensions(r,rackFields),...fields(r,["godown","notes"])};break;}
  case "locations":{const p=sku();if(!p.colors.includes(r.color)||!s.racks.includes(r.rack))throw Error("Select valid colour and rack.");v={id:idFor(p.code,r.color),sku:p.code,color:r.color,rack:r.rack};break;}
@@ -39,12 +40,13 @@ export function saveManufacturing(s:State,a:Entry){
  }
  const records=m[kind]??(m[kind]=[]),old=records.find(x=>x.id===v.id);if(old)Object.assign(old,v);else records.push(v);
 }
-export function approvedMappings(s:State,code:string){const m=manufacturing(s),mouldId=mouldForSku(s,code);if(!mouldId)return [];const setting=machinesForMould(s,mouldId);return setting.machineIds.filter(id=>m.machines.some(x=>x.id===id)).map(machineId=>{const old=m.mappings.find(x=>x.sku===code&&x.machineId===machineId&&x.mouldId===mouldId&&x.approved);return {id:old?.id||idFor(code,machineId,mouldId),sku:code,machineId,mouldId,preferred:machineId===setting.preferredMachineId,approved:true}}).sort((a,b)=>Number(b.preferred)-Number(a.preferred))}
+export function approvedMappings(s:State,code:string){const m=manufacturing(s),mouldId=mouldForSku(s,code);if(!mouldId||mouldStatus(s,mouldId)==="Repair")return [];const setting=machinesForMould(s,mouldId);return setting.machineIds.filter(id=>m.machines.some(x=>x.id===id)).map(machineId=>{const old=m.mappings.find(x=>x.sku===code&&x.machineId===machineId&&x.mouldId===mouldId&&x.approved);return {id:old?.id||idFor(code,machineId,mouldId),sku:code,machineId,mouldId,preferred:machineId===setting.preferredMachineId,approved:true}}).sort((a,b)=>Number(b.preferred)-Number(a.preferred))}
 export function mappingLabel(s:State,id?:string){if(!id)return "Not assigned";const m=manufacturing(s),x=m.mappings.find(x=>x.id===id)||s.products.flatMap(p=>approvedMappings(s,p.code)).find(x=>x.id===id)||s.productionPlans?.find(p=>p.mappingId===id&&p.machineId&&p.mouldId);return x?x.machineId+" · "+x.mouldId+("preferred" in x&&x.preferred?" (Preferred)":""):"Not assigned"}
-export function planMachine(s:State,product:Entry,id:unknown){const choices=approvedMappings(s,product.code);if(!choices.length&&!id&&!mouldForSku(s,product.code)&&!legacyMoulds(s,product.code).length)return {};const x=choices.find(x=>x.id===id);if(!x)throw Error("Select an approved machine for this item's mould in Manufacturing Masters.");const standard=manufacturing(s).standards.find(t=>t.mappingId===x.id);return {mappingId:x.id,machineId:x.machineId,mouldId:x.mouldId,processStandard:standard?structuredClone(standard):undefined}}
+export function planMachine(s:State,product:Entry,id:unknown){const mouldId=mouldForSku(s,product.code);if(mouldId&&mouldStatus(s,mouldId)==="Repair")throw Error(mouldId+" is under repair. Return it to Active before planning production.");const choices=approvedMappings(s,product.code);if(!choices.length&&!id&&!mouldId&&!legacyMoulds(s,product.code).length)return {};const x=choices.find(x=>x.id===id);if(!x)throw Error("Select an approved machine for this item's mould in Manufacturing Masters.");const standard=manufacturing(s).standards.find(t=>t.mappingId===x.id);return {mappingId:x.id,machineId:x.machineId,mouldId:x.mouldId,processStandard:standard?structuredClone(standard):undefined}}
 export function productionMetrics(s:State,a:Entry,p:Entry,good:number){
  const plan=s.productionPlans?.find(x=>x.id===a.planId),options=approvedMappings(s,p.code),id=plan?.mappingId||a.mappingId;
  const choice=options.find(x=>x.id===id)|| (plan&&plan.mappingId===id?manufacturing(s).mappings.find(x=>x.id===id&&x.sku===p.code):undefined) || (plan&&plan.mappingId===id&&plan.machineId&&plan.mouldId?{id,machineId:plan.machineId,mouldId:plan.mouldId}:undefined);
+ const runningMould=choice?.mouldId||plan?.mouldId||mouldForSku(s,p.code);if(runningMould&&mouldStatus(s,runningMould)==="Repair")throw Error(runningMould+" is under repair. Return it to Active before production.");
  if((options.length||id||mouldForSku(s,p.code)||legacyMoulds(s,p.code).length)&&!choice)throw Error("Select approved machine / mould.");
  if(plan?.mappingId&&a.mappingId&&a.mappingId!==plan.mappingId)throw Error("Use machine and mould assigned to production plan.");
  const std=plan?.processStandard||manufacturing(s).standards.find(t=>t.mappingId===id);

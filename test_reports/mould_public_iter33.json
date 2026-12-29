@@ -1,0 +1,17 @@
+{
+  "checks": {
+    "Authenticated state loads": true,
+    "Public Mould Repairs page available": true,
+    "Empty repair PDF disabled": true,
+    "No overflow at 390": true,
+    "No overflow at 320": true,
+    "Unsaved short problem blocks submit": true,
+    "Cancel closes unsaved editor": true,
+    "Exact state/revision unchanged": true,
+    "Zero public business writes": true,
+    "No runtime errors": true,
+    "Own session logged out": true
+  },
+  "business_writes": [],
+  "page_errors": []
+}

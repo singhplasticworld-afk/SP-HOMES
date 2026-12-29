@@ -1,5 +1,5 @@
 "use client";
-import {ClipboardList,Factory,SlidersHorizontal,Package,Users,ArrowDown,ChevronRight,Boxes} from "lucide-react";
+import {ClipboardList,Factory,SlidersHorizontal,Package,Users,ArrowDown,ChevronRight,Boxes,Wrench} from "lucide-react";
 import type {State} from "../lib/operations";
 
 const stages=[
@@ -14,6 +14,7 @@ export function ProductionWorkflowNav({page,go}:{page:string,go:(page:string)=>v
   <button type="button" onClick={()=>go("production-workflow")} className="workflow-back"><Factory size={17}/> Workflow</button>
   {stages.map((s,i)=><button key={s.page} type="button" aria-current={page===s.page?"step":undefined} className={page===s.page?"current":""} onClick={()=>go(s.page)}><span>{i+1}</span>{s.title}</button>)}
   <button type="button" className={page==="attendance"?"current":""} aria-current={page==="attendance"?"page":undefined} onClick={()=>go("attendance")}><Users size={15}/> Attendance</button>
+  <button type="button" data-testid="workflow-mould-repairs" className={page==="mould-repairs"?"current":""} aria-current={page==="mould-repairs"?"page":undefined} onClick={()=>go("mould-repairs")}><Wrench size={15}/> Mould Repairs</button>
  </nav>;
 }
 export default function ProductionWorkflow({state,go,canPack,date}:{state:State,go:(page:string)=>void,canPack:boolean,date:string}){
@@ -42,6 +43,7 @@ export default function ProductionWorkflow({state,go,canPack,date}:{state:State,
         <p>Daily employee attendance and shift records, alongside the production workflow.</p>
     <div className="production-attendance-metric"><strong>{number(attendance.length)}</strong><small>Attendance records today</small></div>
     <button type="button" className="secondary" onClick={()=>go("attendance")}>Open Attendance <ChevronRight size={17}/></button>
+    <button type="button" className="secondary" data-testid="workflow-open-mould-repairs" onClick={()=>go("mould-repairs")}>Open Mould Repairs <Wrench size={17}/></button>
    </aside>
   </div>
   <div className="production-flow-handoff">

@@ -5,6 +5,7 @@ import {getStaff} from "../../../lib/staff-auth";
 import {allowedStaffAction,departmentState} from "../../../lib/staff-permissions";
 import {sameOrigin,activeAccount} from "../../../lib/distributor-auth";
 import {requireProductPhoto} from "../../../lib/product-photo-server";
+import {requireMouldRepairPhotos} from "../../../lib/mould-repair-photo-server";
 const staffPortal=(req:Request)=>req.headers.get("x-sp-portal")==="staff";
 async function actor(req:Request){if(!staffPortal(req)&&(await isOwner(req)))return {owner:true as const};const staff=await getStaff(req);return staff?{owner:false as const,staff}:null}
 export async function GET(req:Request){try{const a=await actor(req);if(!a)return response({error:"Factory login required."},403);const {state,revision}=await getState();return response({revision,state:a.owner?state:departmentState(state,a.staff.role)})}catch{return response({error:"Database unavailable. Try again."},503)}}
@@ -17,6 +18,7 @@ export async function POST(req:Request){
  const {revision,state}=await getState(),view=(s:typeof state)=>a.owner?s:departmentState(s,a.staff.role);
  if(action.revision!==revision)return response({error:"Data changed on another device. Refresh and retry.",revision,state:view(state)},409);
  if(action.type==="product"&&Object.hasOwn(action,"photoId")&&action.photoId!==null)await requireProductPhoto(action.photoId);
+ if(action.type==="mouldRepairStart")await requireMouldRepairPhotos(state,action.mouldId,action.photoIds);
  const previousIds=new Set(state.logs.map(l=>l.id));
  const submitted={...action,erpActor:{name:a.owner?"Admin":a.staff.username,role:a.owner?"Admin":a.staff.role},...(!a.owner?{enteredBy:a.staff.username}:{}),...(action.type==="production"?{processCaptureRequired:true}:{})};
  const orderAction=action.type==="order"||action.type==="orderBatch";

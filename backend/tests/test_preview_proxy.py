@@ -120,7 +120,13 @@ def test_state_post_foreign_origin_rejected(admin):
 # Long cache headers for versioned vite deps (iteration 5)
 def _deps_hash():
     import json
-    return json.load(open("/app/node_modules/.vite/deps/_metadata.json"))["browserHash"]
+    import re
+    live = requests.get("http://127.0.0.1:3000/app/operations-client.tsx", timeout=15)
+    match = re.search(r"lucide-react\.js\?v=([0-9a-f]+)", live.text) if live.ok else None
+    if match:
+        return match.group(1)
+    with open("/app/node_modules/.vite/deps/_metadata.json") as metadata:
+        return json.load(metadata)["browserHash"]
 
 
 def test_vite_deps_versioned_immutable_local_proxy():
