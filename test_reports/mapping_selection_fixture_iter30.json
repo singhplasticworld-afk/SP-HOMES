@@ -1,0 +1,188 @@
+{
+  "checks": {
+    "real authenticated state": true,
+    "390 C310 selected summary": true,
+    "390 C310 result list removed": true,
+    "390 C310 sku-mould-select automatically in viewport": true,
+    "390 C310 sku-mould-selected-product automatically in viewport": true,
+    "390 C310 sku-mould-change-item automatically in viewport": true,
+    "390 C310 search blurred": true,
+    "390 C310 no horizontal overflow": true,
+    "390 C310 editor gold border": true,
+    "390 C310 empty master disabled": true,
+    "390 C310 setup action visible": true,
+    "390 C310 Change item restores choices": true,
+    "390 C310 Change item focuses search": true,
+    "390 G513 selected summary": true,
+    "390 G513 result list removed": true,
+    "390 G513 sku-mould-select automatically in viewport": true,
+    "390 G513 sku-mould-selected-product automatically in viewport": true,
+    "390 G513 sku-mould-change-item automatically in viewport": true,
+    "390 G513 search blurred": true,
+    "390 G513 no horizontal overflow": true,
+    "390 G513 editor gold border": true,
+    "390 G513 empty master disabled": true,
+    "390 G513 setup action visible": true,
+    "390 G513 Change item restores choices": true,
+    "390 G513 Change item focuses search": true,
+    "390 empty search feedback": true,
+    "390 editing search clears previous selection": true,
+    "390 setup opens Mould Master draft": true,
+    "320 C310 selected summary": true,
+    "320 C310 result list removed": true,
+    "320 C310 sku-mould-select automatically in viewport": true,
+    "320 C310 sku-mould-selected-product automatically in viewport": true,
+    "320 C310 sku-mould-change-item automatically in viewport": true,
+    "320 C310 search blurred": true,
+    "320 C310 no horizontal overflow": true,
+    "320 C310 editor gold border": true,
+    "320 C310 empty master disabled": true,
+    "320 C310 setup action visible": true,
+    "320 C310 Change item restores choices": true,
+    "320 C310 Change item focuses search": true,
+    "320 G513 selected summary": true,
+    "320 G513 result list removed": true,
+    "320 G513 sku-mould-select automatically in viewport": true,
+    "320 G513 sku-mould-selected-product automatically in viewport": true,
+    "320 G513 sku-mould-change-item automatically in viewport": true,
+    "320 G513 search blurred": true,
+    "320 G513 no horizontal overflow": true,
+    "320 G513 editor gold border": true,
+    "320 G513 empty master disabled": true,
+    "320 G513 setup action visible": true,
+    "320 G513 Change item restores choices": true,
+    "320 G513 Change item focuses search": true,
+    "320 empty search feedback": true,
+    "320 editing search clears previous selection": true,
+    "320 setup opens Mould Master draft": true,
+    "fixture state and revision unchanged after reload": true,
+    "zero fixture business writes": true,
+    "no runtime page errors": true,
+    "logout own session": true
+  },
+  "failures": [],
+  "page_errors": [],
+  "business_writes": [],
+  "metrics": {
+    "390-C310": {
+      "sku-mould-form": {
+        "x": 39,
+        "y": 291.59375,
+        "width": 312,
+        "height": 390,
+        "bottom": 681.59375
+      },
+      "sku-mould-select": {
+        "x": 53,
+        "y": 430.59375,
+        "width": 284,
+        "height": 46,
+        "bottom": 476.59375
+      },
+      "sku-mould-selected-product": {
+        "x": 53,
+        "y": 323.59375,
+        "width": 268.875,
+        "height": 19,
+        "bottom": 342.59375
+      },
+      "sku-mould-change-item": {
+        "x": 53,
+        "y": 350.59375,
+        "width": 147.859375,
+        "height": 44,
+        "bottom": 394.59375
+      }
+    },
+    "390-G513": {
+      "sku-mould-form": {
+        "x": 39,
+        "y": 291.59375,
+        "width": 312,
+        "height": 390,
+        "bottom": 681.59375
+      },
+      "sku-mould-select": {
+        "x": 53,
+        "y": 430.59375,
+        "width": 284,
+        "height": 46,
+        "bottom": 476.59375
+      },
+      "sku-mould-selected-product": {
+        "x": 53,
+        "y": 323.59375,
+        "width": 216.953125,
+        "height": 19,
+        "bottom": 342.59375
+      },
+      "sku-mould-change-item": {
+        "x": 53,
+        "y": 350.59375,
+        "width": 147.859375,
+        "height": 44,
+        "bottom": 394.59375
+      }
+    },
+    "320-C310": {
+      "sku-mould-form": {
+        "x": 39,
+        "y": 183.59375,
+        "width": 242,
+        "height": 430,
+        "bottom": 613.59375
+      },
+      "sku-mould-select": {
+        "x": 53,
+        "y": 341.59375,
+        "width": 214,
+        "height": 46,
+        "bottom": 387.59375
+      },
+      "sku-mould-selected-product": {
+        "x": 53,
+        "y": 215.59375,
+        "width": 214,
+        "height": 38,
+        "bottom": 253.59375
+      },
+      "sku-mould-change-item": {
+        "x": 53,
+        "y": 261.59375,
+        "width": 147.859375,
+        "height": 44,
+        "bottom": 305.59375
+      }
+    },
+    "320-G513": {
+      "sku-mould-form": {
+        "x": 39,
+        "y": 183.59375,
+        "width": 242,
+        "height": 430,
+        "bottom": 613.59375
+      },
+      "sku-mould-select": {
+        "x": 53,
+        "y": 341.59375,
+        "width": 214,
+        "height": 46,
+        "bottom": 387.59375
+      },
+      "sku-mould-selected-product": {
+        "x": 53,
+        "y": 215.59375,
+        "width": 214,
+        "height": 38,
+        "bottom": 253.59375
+      },
+      "sku-mould-change-item": {
+        "x": 53,
+        "y": 261.59375,
+        "width": 147.859375,
+        "height": 44,
+        "bottom": 305.59375
+      }
+    }
+  }
+}

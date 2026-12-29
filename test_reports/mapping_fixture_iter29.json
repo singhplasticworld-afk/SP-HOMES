@@ -4,20 +4,24 @@
     "mapping tab opens": true,
     "partial code finds G513": true,
     "partial name finds G513": true,
+    "item selection replaces long result list with mould editor": true,
+    "selected mould picker immediately reachable on phone": true,
     "one mould selector not multiselect": true,
-    "sku-mould-save real save 5": true,
-    "sku-mould-save real save 6": true,
+    "sku-mould-save real save 7": true,
+    "sku-mould-save real save 8": true,
+    "two item saves leave machine mappings unchanged": true,
     "approval initially required": true,
     "two machines selected": true,
     "explicit approval enables save": true,
-    "mould-machines-save real save 10": true,
+    "mould-machines-save real save 13": true,
     "save clears approval": true,
     "reopen keeps machine list and preferred": true,
     "reload retains single mould": true,
+    "reload retains second item mould": true,
     "reload retains both machines and preferred": true,
     "overview displays both shared SKUs and machines": true,
     "cancel replacement leaves revision state unchanged": true,
-    "sku-mould-save real save 17": true,
+    "sku-mould-save real save 21": true,
     "confirm replacement persists exactly one assignment": true,
     "machine changes clear technical approval": true,
     "390 no horizontal overflow": true,
@@ -50,22 +54,22 @@
         "x": 39
       },
       {
-        "id": "sku-mould-pick-G513",
-        "w": 312,
-        "h": 63,
-        "x": 39
+        "id": "sku-mould-change-item",
+        "w": 147.859375,
+        "h": 44,
+        "x": 53
       },
       {
         "id": "sku-mould-select",
-        "w": 312,
+        "w": 284,
         "h": 46,
-        "x": 39
+        "x": 53
       },
       {
         "id": "sku-mould-save",
-        "w": 312,
-        "h": 46,
-        "x": 39
+        "w": 284,
+        "h": 44,
+        "x": 53
       },
       {
         "id": "machine-mould-select",
@@ -104,7 +108,7 @@
         "x": 39
       },
       {
-        "id": "ce",
+        "id": "ge",
         "w": 312,
         "h": 93,
         "x": 39
@@ -112,7 +116,7 @@
       {
         "id": "mould-machines-save",
         "w": 312,
-        "h": 46,
+        "h": 44,
         "x": 39
       }
     ],
@@ -124,22 +128,22 @@
         "x": 39
       },
       {
-        "id": "sku-mould-pick-G513",
-        "w": 242,
-        "h": 82,
-        "x": 39
+        "id": "sku-mould-change-item",
+        "w": 147.859375,
+        "h": 44,
+        "x": 53
       },
       {
         "id": "sku-mould-select",
-        "w": 242,
+        "w": 214,
         "h": 46,
-        "x": 39
+        "x": 53
       },
       {
         "id": "sku-mould-save",
-        "w": 242,
-        "h": 46,
-        "x": 39
+        "w": 214,
+        "h": 44,
+        "x": 53
       },
       {
         "id": "machine-mould-select",
@@ -178,7 +182,7 @@
         "x": 39
       },
       {
-        "id": "ce",
+        "id": "ge",
         "w": 242,
         "h": 93,
         "x": 39
@@ -186,7 +190,7 @@
       {
         "id": "mould-machines-save",
         "w": 242,
-        "h": 46,
+        "h": 60,
         "x": 39
       }
     ],

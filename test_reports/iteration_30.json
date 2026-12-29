@@ -1,0 +1,56 @@
+{
+  "summary": "Independent mapping-selection regression passed: C310 and G513 at 390x844/320x667 on public read-only preview (50/50 assertions); actual isolated Worker/D1 pytest 3/3, writable mapping UI 41/41, empty-master UI 59/59. Picker and selected summary enter viewport without test scrolling after selection; result list hides, search blurs, Change item and alternate-SKU selection work. Two saved assignments survive reload and machine mappings are unchanged by item saves. One low-priority text-clipping issue; no functional failures.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {
+        "screen": "Manufacturing Masters > Mapping, no moulds, 320px",
+        "issues": ["LOW: disabled sku-mould-select label 'No moulds available yet' clips at the right edge. Native select width is 214px inside the padded editor, insufficient for the 16px placeholder and arrow. The full adjacent explanation and Open Mould Master action remain usable; no blocked workflow. Evidence: mapping_selection_fixture_320_iter30.jpg."]
+      }
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/tests/e2e_mapping_selection_iter30.py",
+    "/app/tests/mapping-selection-empty-api.mts",
+    "/app/tests/e2e_mapping_review_iter29.py",
+    "/app/backend/tests/test_mould_mapping_review.py",
+    "/app/test_reports/pytest/mapping_selection_independent_iter30.xml",
+    "/app/test_reports/pytest/mapping_selection_independent_iter30.log",
+    "/app/test_reports/mapping_selection_public_iter30.json",
+    "/app/test_reports/mapping_selection_fixture_iter30.json",
+    "/app/test_reports/mapping_fixture_iter29.json",
+    "/app/test_reports/mapping_selection_390_iter30.jpg",
+    "/app/test_reports/mapping_selection_320_iter30.jpg",
+    "/app/test_reports/mapping_selection_fixture_390_iter30.jpg",
+    "/app/test_reports/mapping_selection_fixture_320_iter30.jpg"
+  ],
+  "action_items": [
+    "Optional low-priority polish: shorten the disabled empty-mould label, e.g. 'No moulds yet', and self-check at320px.",
+    "Manual device check remains: real iOS/Android soft-keyboard dismissal and smooth-scroll behavior. Chromium verifies DOM focus blur and layout, not an actual phone keyboard."
+  ],
+  "critical_code_review_comments": [],
+  "updated_files": [
+    "/app/tests/e2e_mapping_selection_iter30.py (new test)",
+    "/app/tests/mapping-selection-empty-api.mts (new disposable-D1 fixture)",
+    "/app/tests/e2e_mapping_review_iter29.py (two extra assertions: machine maps unaffected and second SKU reload)",
+    "/app/backend/tests/test_mould_mapping_review.py (third fixture parameter)",
+    "/app/auth_testing.md (replay instructions)",
+    "/app/test_reports/iteration_30.json",
+    "/app/test_reports/mapping_selection_public_iter30.json and .log",
+    "/app/test_reports/mapping_selection_fixture_iter30.json",
+    "/app/test_reports/pytest/mapping_selection_independent_iter30.xml and .log",
+    "/app/test_reports/mapping_selection_{320,390}_iter30.jpg",
+    "/app/test_reports/mapping_selection_fixture_{320,390}_iter30.jpg",
+    "/app/test_reports/browser_iter30/ (initial public-load screenshot/log)",
+    "/app/test_reports/mapping_api_iter29.json, mapping_fixture_iter29.json, mapping_fixture_{320,390}_iter29.jpg, mapping_history_label_iter29.jpg, mapping_history_production_iter29.jpg (legacy runner outputs regenerated)"
+  ],
+  "success_rate": {"backend": "100% (3/3 scoped pytest items)", "frontend": "100% (50/50 public;41/41 writable fixture;59/59 empty fixture assertions); one visual polish finding"},
+  "seed_data_creation": "No public business records created, changed or deleted. One public existing-admin session logged out; exact /api/state response and revision unchanged before/after reload, zero business mutations. Only generated TEST data/accounts inside disposable Miniflare D1; disposed in fixture finally blocks. No API/auth/save mocks.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Actual app is Vinext/Vite React TypeScript + Worker/D1, not Expo. Public selection run used the existing credentials from memory without exposing them. Public master had moulds, so empty-master branch was tested separately in actual fresh disposable D1. No app source or auth changes. Build/typecheck were reported passing by implementing agent and were not rerun here; this review reuses built Worker and bundles current React source in fixtures. Inherited test runner overwrites legacy iter29 artifact names. No failed API or integration in requested scope; unrelated storage integrations not tested.",
+  "rca_of_issue": "Original reported problem was long SKU results remaining ahead of the mould form after selection. Current conditional rendering removes results and renders editor directly under search; requestAnimationFrame scrollIntoView plus input.blur puts picker in view at both tested widths. Independent public and disposable-fixture checks confirm resolution. Only remaining observed polish issue is native disabled-select option text clipping at320px, caused by fixed available content width and nonwrapping native option rendering."
+}

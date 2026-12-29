@@ -28,7 +28,7 @@ export default function ManufacturingMaster({state,save,admin,initialSku=""}:{st
  {msg&&<p className="hint">{msg}</p>}{err&&<p className="warning" role="alert">{err}</p>}
  {tab==="performance"?<Performance state={state}/>:<>
  {tab==="items"&&<p className="hint">Product and master BDL dimensions are different. Enter actual measurements in mm; gross BDL weight includes packing.</p>}
- {tab==="mappings"&&<ManufacturingMapping state={state} save={save}/>}
+ {tab==="mappings"&&<ManufacturingMapping state={state} save={save} onOpenMouldMaster={()=>{setTab("moulds");setDraft({})}}/>}
  {tab==="racks"&&<p className="hint">Use usable dimensions, not outside rack dimensions. Storage is an estimate; verify stacking, clearance and safe load on site.</p>}
  {tab==="standards"&&<PLCPhotoRecords state={state} mode="standard" initialCode={initialSku}/>}
  {draft&&admin&&tab!=="standards"&&tab!=="mappings"&&<form className="distLine" onSubmit={submit}><h3>{tabs.find(t=>t.id===tab)?.label}</h3>

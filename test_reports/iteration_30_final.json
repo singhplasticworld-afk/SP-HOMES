@@ -1,0 +1,10 @@
+{
+  "feature": "Phone SKU selection in mould mapping",
+  "status": "verified after independent review and small-screen polish",
+  "reported_issue": "SKU highlighted, but the mould selector was below the long item list and difficult to reach.",
+  "resolution": "Selecting an item replaces the list with its editor and scrolls the selector into view; Change item and a direct empty-Mould-Master setup path are available.",
+  "review": "Public read-only 50/50; writable disposable Worker/D1 41/41; empty-master fixture 59/59; no public business writes.",
+  "follow_up": "Independent 320px disabled-picker label clipping corrected; final screenshot checked and 3 focused pytest items passed after correction.",
+  "checks": ["TypeScript passed", "production build passed", "focused lint passed", "test_reports/pytest/mapping_selection_iter30_fixed.xml"],
+  "remaining": "Confirm real iOS/Android soft-keyboard dismissal on a physical device."
+}

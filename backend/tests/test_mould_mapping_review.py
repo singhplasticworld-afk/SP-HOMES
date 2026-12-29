@@ -6,7 +6,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 
-@pytest.mark.parametrize('source', ['tests/mould-mapping-api.mts', 'tests/mould-mapping-review-api.mts'])
+@pytest.mark.parametrize('source', ['tests/mould-mapping-api.mts', 'tests/mould-mapping-review-api.mts', 'tests/mapping-selection-empty-api.mts'])
 def test_mapping_real_worker(source):
     output = ROOT / 'tests' / ('.review-' + Path(source).stem + '.mjs')
     try:
