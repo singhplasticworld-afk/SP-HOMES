@@ -1,0 +1,89 @@
+{
+  "checks": {
+    "public existing-admin login": true,
+    "authenticated state loaded": true,
+    "mapping tab opens": true,
+    "partial code finds G513": true,
+    "partial name finds G513": true,
+    "one mould selector not multiselect": true,
+    "390 no horizontal overflow": true,
+    "390 controls and checkbox label targets minimum44": true,
+    "390 mapping controls stay within viewport": true,
+    "320 no horizontal overflow": true,
+    "320 controls and checkbox label targets minimum44": true,
+    "320 mapping controls stay within viewport": true,
+    "public exact state revision unchanged": true,
+    "zero public business writes": true,
+    "no browser runtime errors": true,
+    "logout own session": true
+  },
+  "failures": [],
+  "page_errors": [],
+  "business_writes": 1,
+  "metrics": {
+    "390": [
+      {
+        "id": "sku-mould-search",
+        "w": 312,
+        "h": 46,
+        "x": 39
+      },
+      {
+        "id": "sku-mould-pick-G513",
+        "w": 312,
+        "h": 63,
+        "x": 39
+      },
+      {
+        "id": "sku-mould-select",
+        "w": 312,
+        "h": 46,
+        "x": 39
+      },
+      {
+        "id": "sku-mould-save",
+        "w": 312,
+        "h": 46,
+        "x": 39
+      },
+      {
+        "id": "machine-mould-select",
+        "w": 312,
+        "h": 46,
+        "x": 39
+      }
+    ],
+    "320": [
+      {
+        "id": "sku-mould-search",
+        "w": 242,
+        "h": 46,
+        "x": 39
+      },
+      {
+        "id": "sku-mould-pick-G513",
+        "w": 242,
+        "h": 82,
+        "x": 39
+      },
+      {
+        "id": "sku-mould-select",
+        "w": 242,
+        "h": 46,
+        "x": 39
+      },
+      {
+        "id": "sku-mould-save",
+        "w": 242,
+        "h": 46,
+        "x": 39
+      },
+      {
+        "id": "machine-mould-select",
+        "w": 242,
+        "h": 46,
+        "x": 39
+      }
+    ]
+  }
+}

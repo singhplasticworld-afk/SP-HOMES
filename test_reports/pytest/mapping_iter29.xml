@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="23.393" timestamp="2026-12-29T07:47:31.388360+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_mould_mapping_review" name="test_mapping_real_worker[tests/mould-mapping-api.mts]" time="2.581" /><testcase classname="backend.tests.test_mould_mapping_review" name="test_mapping_real_worker[tests/mould-mapping-review-api.mts]" time="20.775"><failure message="AssertionError: Approved master imports completed {&quot;rack&quot;:{&quot;id&quot;:&quot;2026-12-24-3f6d05a5101cefc2&quot;,&quot;assignments&quot;:251,&quot;items&quot;:48,&quot;rackCodes&quot;:130,&quot;addedRacks&quot;:130,&quot;addedColours&quot;:2,&quot;addedProductColours&quot;:120,&quot;changedMappings&quot;:251,&quot;unchangedMappings&quot;:0},&quot;weight&quot;:{&quot;id&quot;:&quot;2026-12-24-55b5973ab1cde8b6&quot;,&quot;items&quot;:107,&quot;changedWeights&quot;:107,&quot;unchangedWeights&quot;:0,&quot;unit&quot;:&quot;g/PCS&quot;},&quot;colour&quot;:{&quot;id&quot;:&quot;2026-12-24-f4888a27643d0af1&quot;,&quot;items&quot;:107,&quot;options&quot;:597,&quot;mixedAllowed&quot;:89,&quot;mixedDisabled&quot;:18,&quot;newGlobalColours&quot;:4,&quot;changedItem...&#10;[+74 more lines; full report in element text]">source = 'tests/mould-mapping-review-api.mts'
+
+    @pytest.mark.parametrize('source', ['tests/mould-mapping-api.mts', 'tests/mould-mapping-review-api.mts'])
+    def test_mapping_real_worker(source):
+        output = ROOT / 'tests' / ('.review-' + Path(source).stem + '.mjs')
+        try:
+            build = subprocess.run([str(ROOT/'node_modules/.bin/esbuild'), source, '--bundle', '--platform=node', '--format=esm', '--packages=external', f'--outfile={output}'], cwd=ROOT, capture_output=True, text=True)
+            assert build.returncode == 0, build.stdout + build.stderr
+            run = subprocess.run(['node', str(output)], cwd=ROOT, env=os.environ.copy(), capture_output=True, text=True, timeout=260)
+            print(run.stdout)
+&gt;           assert run.returncode == 0, run.stdout + run.stderr
+E           AssertionError: Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}
+E             PASS legacy arbitrary mapping IDs and standards survive explicit migration
+E             PASS new plan snapshots legacy standard and remains usable after replacement
+E             PASS same machine may serve multiple moulds and mapping edits preserve business arrays
+E             PASS staff private machine cost and dealer price redacted and staff-mode header denies owner fallback
+E             PASS malformed IDs and approval/preferred failures reject with unchanged revision and data
+E             FAIL historical generated mapping label remains informative after removal: AssertionError [ERR_ASSERTION]: old plan is labelled Not assigned although its machine/mould snapshot is retained
+E             PASS authenticated state loaded
+E             PASS mapping tab opens
+E             PASS partial code finds G513
+E             PASS partial name finds G513
+E             PASS one mould selector not multiselect
+E             PASS sku-mould-save real save 5
+E             PASS sku-mould-save real save 6
+E             PASS approval initially required
+E             PASS two machines selected
+E             PASS explicit approval enables save
+E             PASS mould-machines-save real save 10
+E             PASS save clears approval
+E             PASS reopen keeps machine list and preferred
+E             PASS reload retains single mould
+E             PASS reload retains both machines and preferred
+E             PASS overview displays both shared SKUs and machines
+E             PASS cancel replacement leaves revision state unchanged
+E             PASS sku-mould-save real save 17
+E             PASS confirm replacement persists exactly one assignment
+E             PASS machine changes clear technical approval
+E             PASS 390 no horizontal overflow
+E             PASS 390 controls and checkbox label targets minimum44
+E             PASS 390 mapping controls stay within viewport
+E             PASS 320 no horizontal overflow
+E             PASS 320 controls and checkbox label targets minimum44
+E             PASS 320 mapping controls stay within viewport
+E             PASS products unchanged by mapping UI saves
+E             PASS stock unchanged by mapping UI saves
+E             PASS orders unchanged by mapping UI saves
+E             PASS loose unchanged by mapping UI saves
+E             PASS logs unchanged by mapping UI saves
+E             PASS dispatch unchanged by mapping UI saves
+E             PASS productionPlans unchanged by mapping UI saves
+E             PASS dispatchPlans unchanged by mapping UI saves
+E             FAIL historical plan detail displays retained machine mould
+E             FAIL historical production machine step displays snapshot
+E             PASS no browser runtime errors
+E             No error messages found on the page
+E             FAIL actual mapping UI save reopen reload via real Worker D1: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             1 !== 0
+E             
+E             node:internal/modules/run_main:107
+E                 triggerUncaughtException(
+E                 ^
+E             
+E             AssertionError [ERR_ASSERTION]: historical generated mapping label remains informative after removal: AssertionError [ERR_ASSERTION]: old plan is labelled Not assigned although its machine/mould snapshot is retained
+E             actual mapping UI save reopen reload via real Worker D1: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             1 !== 0
+E             
+E             
+E             2 !== 0
+E             
+E                 at file:///app/tests/.review-mould-mapping-review-api.mjs:340:10
+E                 at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E               generatedMessage: false,
+E               code: 'ERR_ASSERTION',
+E               actual: 2,
+E               expected: 0,
+E               operator: 'strictEqual',
+E               diff: 'simple'
+E             }
+E             
+E             Node.js v24.19.0
+E             
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['node', '/app/tests/.review-mould-mapping-review-api.mjs'], returncode=1, stdout='Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}\nPASS legacy arbitrary mapping IDs and standards survive explicit migration\nPASS new plan snapshots legacy standard and remains usable after replacement\nPASS same machine may serve multiple moulds and mapping edits preserve business arrays\nPASS staff private machine cost and dealer price redacted and staff-mode header denies owner fallback...oductionPlans unchanged by mapping UI saves\nPASS dispatchPlans unchanged by mapping UI saves\nFAIL historical plan detail displays retained machine mould\nFAIL historical production machine step displays snapshot\nPASS no browser runtime errors\nNo error messages found on the page\nFAIL actual mapping UI save reopen reload via real Worker D1: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n', stderr="node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: historical generated mapping label remains informative after removal: AssertionError [ERR_ASSERTION]: old plan is labelled Not assigned although its machine/mould snapshot is retained\nactual mapping UI save reopen reload via real Worker D1: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n\n2 !== 0\n\n    at file:///app/tests/.review-mould-mapping-review-api.mjs:340:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 2,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.19.0\n").returncode
+
+backend/tests/test_mould_mapping_review.py:17: AssertionError</failure></testcase></testsuite></testsuites>

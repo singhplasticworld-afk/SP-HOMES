@@ -1,0 +1,14 @@
+{
+  "feature": "SKU-to-one-mould and mould-to-many-machines mapping",
+  "status": "verified after independent review finding was fixed",
+  "review_finding": "Historical generated mapping labels showed Not assigned after reassignment; mappingLabel now resolves saved production-plan snapshots without reapproving old choices for new plans.",
+  "verification": {
+    "worker_d1_mapping": "2 passed, real isolated Worker/D1 and browser fixture; 37/37 isolated phone checks",
+    "public_read_only": "16/16 phone checks, zero business writes",
+    "full_backend": "78 passed, 1 existing expected failure",
+    "typescript_build_lint": "passed",
+    "phone_layout": "320px and 390px without horizontal overflow"
+  },
+  "artifacts": ["test_reports/pytest/mapping_iter29_final.xml", "test_reports/pytest/mapping_full_final.xml"],
+  "remaining": "Physical phone keyboard and first successful new PLC photo upload require separate real-device/safe-storage verification."
+}

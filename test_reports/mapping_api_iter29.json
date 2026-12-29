@@ -1,0 +1,12 @@
+{
+  "results": {
+    "legacy arbitrary mapping IDs and standards survive explicit migration": true,
+    "new plan snapshots legacy standard and remains usable after replacement": true,
+    "same machine may serve multiple moulds and mapping edits preserve business arrays": true,
+    "staff private machine cost and dealer price redacted and staff-mode header denies owner fallback": true,
+    "malformed IDs and approval/preferred failures reject with unchanged revision and data": true,
+    "historical generated mapping label remains informative after removal": true,
+    "actual mapping UI save reopen reload via real Worker D1": true
+  },
+  "failures": []
+}

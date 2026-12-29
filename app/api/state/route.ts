@@ -1,4 +1,4 @@
-import {apply} from "../../../lib/operations";
+import {apply,type Entry} from "../../../lib/operations";
 import {primaryPolicy,priceNewPrimaryOrder} from "../../../lib/primary-discounts";
 import {response,getState,saveState,isOwner} from "../../../lib/state-server";
 import {getStaff} from "../../../lib/staff-auth";
@@ -12,7 +12,7 @@ export async function POST(req:Request){
  if(!sameOrigin(req))return response({error:"Invalid request origin."},403);
  try{
  const a=await actor(req);if(!a)return response({error:"Factory login required."},403);
- const action=await req.json() as any;
+ const action=await req.json() as Entry;
  if(!a.owner&&!allowedStaffAction(a.staff.role,action))return response({error:"This action is restricted to authorized departments / Admin."},403);
  const {revision,state}=await getState(),view=(s:typeof state)=>a.owner?s:departmentState(s,a.staff.role);
  if(action.revision!==revision)return response({error:"Data changed on another device. Refresh and retry.",revision,state:view(state)},409);

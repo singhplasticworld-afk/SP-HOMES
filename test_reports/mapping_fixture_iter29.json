@@ -1,0 +1,196 @@
+{
+  "checks": {
+    "authenticated state loaded": true,
+    "mapping tab opens": true,
+    "partial code finds G513": true,
+    "partial name finds G513": true,
+    "one mould selector not multiselect": true,
+    "sku-mould-save real save 5": true,
+    "sku-mould-save real save 6": true,
+    "approval initially required": true,
+    "two machines selected": true,
+    "explicit approval enables save": true,
+    "mould-machines-save real save 10": true,
+    "save clears approval": true,
+    "reopen keeps machine list and preferred": true,
+    "reload retains single mould": true,
+    "reload retains both machines and preferred": true,
+    "overview displays both shared SKUs and machines": true,
+    "cancel replacement leaves revision state unchanged": true,
+    "sku-mould-save real save 17": true,
+    "confirm replacement persists exactly one assignment": true,
+    "machine changes clear technical approval": true,
+    "390 no horizontal overflow": true,
+    "390 controls and checkbox label targets minimum44": true,
+    "390 mapping controls stay within viewport": true,
+    "320 no horizontal overflow": true,
+    "320 controls and checkbox label targets minimum44": true,
+    "320 mapping controls stay within viewport": true,
+    "products unchanged by mapping UI saves": true,
+    "stock unchanged by mapping UI saves": true,
+    "orders unchanged by mapping UI saves": true,
+    "loose unchanged by mapping UI saves": true,
+    "logs unchanged by mapping UI saves": true,
+    "dispatch unchanged by mapping UI saves": true,
+    "productionPlans unchanged by mapping UI saves": true,
+    "dispatchPlans unchanged by mapping UI saves": true,
+    "historical plan detail displays retained machine mould": true,
+    "historical production machine step displays snapshot": true,
+    "no browser runtime errors": true
+  },
+  "failures": [],
+  "page_errors": [],
+  "business_writes": 7,
+  "metrics": {
+    "390": [
+      {
+        "id": "sku-mould-search",
+        "w": 312,
+        "h": 46,
+        "x": 39
+      },
+      {
+        "id": "sku-mould-pick-G513",
+        "w": 312,
+        "h": 63,
+        "x": 39
+      },
+      {
+        "id": "sku-mould-select",
+        "w": 312,
+        "h": 46,
+        "x": 39
+      },
+      {
+        "id": "sku-mould-save",
+        "w": 312,
+        "h": 46,
+        "x": 39
+      },
+      {
+        "id": "machine-mould-select",
+        "w": 312,
+        "h": 46,
+        "x": 39
+      },
+      {
+        "id": "mould-machine-search",
+        "w": 312,
+        "h": 46,
+        "x": 39
+      },
+      {
+        "id": "mould-machine-option-TEST_M1",
+        "w": 312,
+        "h": 111,
+        "x": 39
+      },
+      {
+        "id": "mould-machine-option-TEST_M2",
+        "w": 312,
+        "h": 111,
+        "x": 39
+      },
+      {
+        "id": "mould-machine-option-TEST_M3",
+        "w": 312,
+        "h": 111,
+        "x": 39
+      },
+      {
+        "id": "mould-preferred-machine",
+        "w": 312,
+        "h": 46,
+        "x": 39
+      },
+      {
+        "id": "ce",
+        "w": 312,
+        "h": 93,
+        "x": 39
+      },
+      {
+        "id": "mould-machines-save",
+        "w": 312,
+        "h": 46,
+        "x": 39
+      }
+    ],
+    "320": [
+      {
+        "id": "sku-mould-search",
+        "w": 242,
+        "h": 46,
+        "x": 39
+      },
+      {
+        "id": "sku-mould-pick-G513",
+        "w": 242,
+        "h": 82,
+        "x": 39
+      },
+      {
+        "id": "sku-mould-select",
+        "w": 242,
+        "h": 46,
+        "x": 39
+      },
+      {
+        "id": "sku-mould-save",
+        "w": 242,
+        "h": 46,
+        "x": 39
+      },
+      {
+        "id": "machine-mould-select",
+        "w": 242,
+        "h": 46,
+        "x": 39
+      },
+      {
+        "id": "mould-machine-search",
+        "w": 242,
+        "h": 46,
+        "x": 39
+      },
+      {
+        "id": "mould-machine-option-TEST_M1",
+        "w": 242,
+        "h": 111,
+        "x": 39
+      },
+      {
+        "id": "mould-machine-option-TEST_M2",
+        "w": 242,
+        "h": 111,
+        "x": 39
+      },
+      {
+        "id": "mould-machine-option-TEST_M3",
+        "w": 242,
+        "h": 111,
+        "x": 39
+      },
+      {
+        "id": "mould-preferred-machine",
+        "w": 242,
+        "h": 46,
+        "x": 39
+      },
+      {
+        "id": "ce",
+        "w": 242,
+        "h": 93,
+        "x": 39
+      },
+      {
+        "id": "mould-machines-save",
+        "w": 242,
+        "h": 46,
+        "x": 39
+      }
+    ],
+    "historical_plan_label": "Machine / mould: TEST_M1 \u00b7 TEST_MO1",
+    "historical_production_machine_step": "Production Entry\n\nFill the required fields, then save.\n\nProduct\n2\nMachine\n3\nQuantity\nG504 \u00b7 4\" Gajraj Patla\n\u00b7\nBlue\nOperator\nMachine & Process\n\nTEST_M1 \u00b7 TEST_MO1\n\nAllocated minutes\nDowntime minutes\nRejected PCS\nActual cycle sec\nActual product weight g\nDowntime / remarks\nProcess parameter report\nShift\nSelect shift\nDay\nNight\nOther\nBatch / lot reference\nActual material / grade\n\nNo detailed standard selected. Record available machine settings manually; create a Process Standard for this machine and mould to compare automatically.\n\nINJ / REFILL\n0 entered \u00b7 0 standard\nCooling & injection\nParameter\tSET VALUE\nCooling time (s)\t\nHydraulic melt pressure (bar)\t\nInjection\t\n\u2014\nON\nOFF\n\nFill time limit (s)\t\nTransfer position (mm)\t\nFill profile\t\nInjection transfer option\t\nFill / Injection\nParameter\tSTAGE 3\tSTAGE 2\tSTAGE 1\nPosition (mm)\t\t\t\nSpeed (mm/s)\t\t\t\nPressure (bar)\t\t\t\nPack / hold\nParameter\tSET VALUE\nPack / hold speed (mm/s)\t\nProfile\t\nTime (s)\t\nPressure (bar)\t\nRefill / suck back\nParameter\tSET VALUE\nSuck back (before refill, mm)\t\nRefill speed (rpm)\t\nBack pressure (bar)\t\nManual back pressure (bar)\t\nSuck back profile\t\nShot size (mm)\t\nSuck back (after refill, mm)\t\nTEMP\n0 entered \u00b7 0 standard\nCLAMP\n0 entered \u00b7 0 standard\nEJECT / AIR\n0 entered \u00b7 0 standard\nPROC 1 \u00b7 Actual cycle monitoring\nChange reason / process remarks (required)\n\nQuantity below = good output only; rejects are recorded separately. Enter allocated minutes for comparison.\n\nBack\nNext"
+  }
+}

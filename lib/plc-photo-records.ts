@@ -1,7 +1,7 @@
 import {env} from "cloudflare:workers";
 import {isOwner,getState} from "./state-server";
 import {getStaff} from "./staff-auth";
-import {manufacturing} from "./manufacturing";
+import {approvedMappings,manufacturing} from "./manufacturing";
 import {PHOTO_OWNER,PhotoError} from "./product-photo-storage";
 
 export type PLCPage={path:string;contentType:string;size:number};
@@ -58,7 +58,7 @@ export async function plcMetadata(code:string,mappingId:string,machineName:strin
  if(!product)throw new PhotoError(400,"Select a valid product before taking PLC photos.");
  const m=manufacturing(state);
  if(mappingId){
-  const mapping=m.mappings.find(x=>x.id===mappingId&&x.sku===code&&x.approved);
+  const mapping=approvedMappings(state,code).find(x=>x.id===mappingId);
   if(!mapping)throw new PhotoError(400,"Select an approved machine–mould mapping for this product.");
   const machine=m.machines.find(x=>x.id===mapping.machineId),mould=m.moulds.find(x=>x.id===mapping.mouldId);
   return {productName:String(product.name),machine:String(machine?.name||mapping.machineId),mould:String(mould?.name||mapping.mouldId)};

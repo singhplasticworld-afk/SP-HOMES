@@ -1,0 +1,68 @@
+{
+  "summary": "Independent actual Vinext/Worker/D1 review: mapping save/reopen/reload, approval/replacement gates, permissions, revisions, legacy preservation and immutable business data pass. Public phone16/16; isolated mapping35/37, with two failures reproducing one historical-label defect. Fourteen inherited regression pytest items pass. Combined16 pytest items:15 pass,1 deliberately fails for the label regression. Build/final TypeScript pass; one pre-existing focused-lint error remains.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Historical production plan detail and Production Entry > Machine", "issue": "MEDIUM: a plan created through the new generated mapping shows 'Machine / mould: Not assigned' after that SKU's mould is replaced or its approved machine removed. Production Machine step also says 'Not assigned'. The saved plan still contains the original machineId/mouldId; backend historical production remains functional. Reproduction: map G504 to TEST_MO1 with TEST_M1, save/release a plan, explicitly replace its item mould with TEST_MO2, reload, View Plan, Produce Blue, Next. Both screens lose the displayed assignment. Use retained plan snapshots as the historical label fallback; do not require it to remain a currently approved choice.", "testID": "production-view-<planId>; production-produce-Blue; entry-stepper", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_mould_mapping_review.py",
+    "/app/tests/mould-mapping-api.mts",
+    "/app/tests/mould-mapping-review-api.mts",
+    "/app/tests/e2e_mapping_review_iter29.py",
+    "/app/test_reports/mapping_api_iter29.json",
+    "/app/test_reports/mapping_fixture_iter29.json",
+    "/app/test_reports/mapping_public_iter29.json",
+    "/app/test_reports/mapping_public_iter29.log",
+    "/app/test_reports/mapping_history_label_iter29.jpg",
+    "/app/test_reports/mapping_history_production_iter29.jpg",
+    "/app/test_reports/mapping_fixture_320_iter29.jpg",
+    "/app/test_reports/mapping_fixture_390_iter29.jpg",
+    "/app/test_reports/mapping_public_320_iter29.jpg",
+    "/app/test_reports/mapping_public_390_iter29.jpg",
+    "/app/test_reports/pytest/mapping_iter29.xml",
+    "/app/test_reports/pytest/mapping_iter29.log",
+    "/app/test_reports/pytest/mapping_regression_iter29.xml",
+    "/app/test_reports/pytest/mapping_regression_iter29.log",
+    "/app/test_reports/pytest/mapping_plc_production_iter29.xml",
+    "/app/test_reports/pytest/mapping_plc_production_iter29.log",
+    "/app/test_reports/build_iter29.log",
+    "/app/test_reports/typecheck_final_iter29.log",
+    "/app/test_reports/lint_mapping_iter29.log"
+  ],
+  "action_items": [
+    "MEDIUM: fix historical assignment label fallback in mappingLabel and its plan/production callers, then rerun retained mapping pytest wrapper. Current-only approved choices must still gate NEW assignments.",
+    "LOW/PRE-EXISTING: focused lint fails app/api/state/route.ts15 for 'as any'. This route is unchanged by the feature/reviewer. Use the existing Entry/action type when addressing lint debt.",
+    "Successful new PLC/storage upload and byte roundtrip remain UNVERIFIED because disposable fixture intentionally has no managed-storage credential. Do not write public business records to close this unrelated gap. Physical camera, Safari and phone keyboard need manual verification."
+  ],
+  "critical_code_review_comments": [
+    "RCA lib/manufacturing.ts43: mappingLabel searches retained legacy mappings and currently derived approvedMappings only, never productionPlans snapshots. New itemMoulds/mouldMachines do not create legacy mapping rows. Removing current eligibility therefore makes old generated mapping IDs unresolvable. app/production-planning.tsx29 and app/manufacturing-master.tsx58 pass only plan.mappingId and render the wrong fallback. Reproduced independently in actual phone UI and helper assertion; screenshots attached.",
+    "Real Worker/D1 passes one mould per SKU, shared mould across SKUs, same machine across moulds, multiple machines/preferred, explicit replacement, invalid IDs, duplicates, invalid preferred and unapproved atomic rejection, stale409 and anonymous/staff403 even with forged erpActor. Staff dealerRate/hourlyCost redaction and staff-portal owner-fallback denial pass.",
+    "Legacy arbitrary mapping IDs/standards persist exactly through explicit migration. Old released legacy plan can record output after mould replacement and removal of its approved machine; original machine/mould/standard snapshot remains intact. Inherited generated-plan history tests also pass backend production after change. No actual backend API defect found.",
+    "Phone mapping controls and checkbox LABEL hit areas meet44px at320/390; checkboxes themselves are22px but their clickable labels exceed44px. No page overflow or offscreen form bounds, no runtime errors. Partial code/name search, two checked machines, preferred selection, approval reset, save/reopen/reload, shared-SKU overview and cancelled/confirmed replacement pass. Exact product/stock/order/log/loose/dispatch/plan arrays unchanged by mapping UI saves.",
+    "Build passes. Initial TypeScript failure was one missing callback type in supplied tests/mould-mapping-api.mts50, corrected by reviewer; final tsc passes. Focused lint's single explicit-any finding is pre-existing in unchanged state route. No business functionality or protected configuration edited."
+  ],
+  "updated_files": [
+    "/app/tests/mould-mapping-api.mts (one test-only callback type annotation)",
+    "/app/tests/mould-mapping-review-api.mts (new independent real Worker/D1/browser runner)",
+    "/app/tests/e2e_mapping_review_iter29.py (new public read-only and isolated writable browser tests)",
+    "/app/backend/tests/test_mould_mapping_review.py (new reusable pytest wrapper)",
+    "/app/auth_testing.md (replay instructions and findings)",
+    "/app/test_reports/iteration_29.json and linked generated logs/JUnit/screenshots/JSON"
+  ],
+  "success_rate": {
+    "backend": "100% exercised API gates pass: inherited mapping runner and5 independent API groups. Historical label helper fails, not an HTTP/API failure. Overall combined pytest wrappers15/16 pass (93.75%); one mapping wrapper fails for retained label assertions.",
+    "frontend": "Mapping public16/16 (100%), isolated35/37 (94.6%; both failures are the same historical-label defect). Inherited isolated PLC141/141 and production flexibility57/57 pass. Core mapping save/reload assertions all pass."
+  },
+  "seed_data_creation": "Only disposable in-memory D1: generated-password Admin/Production/Packing/Dispatch accounts, TEST machines/moulds, TEST legacy mapping/standard and plans/logs on fixture catalog products. Entire isolated instances destroyed in finally; no public seed/reset/business writes, account changes or storage objects. Public existing-admin session logged out. Public JSON counter1 includes own auth logout; actual business mutations0 and exact public state/revision unchanged.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Read auth_testing.md and credentials before auth. Rebuild, run test_mould_mapping_review.py foreground; red assertions intentionally retained. Public script must remain read-only, never supply MAPPING_FIXTURE_URL with live credentials/URL. No mapping/API/auth/save mocks. Existing PLC wrapper overwrites legacy plc_*iter28 artifacts and production wrapper overwrites production_*iter23 artifacts; current run-specific logs/JUnit named mapping_plc_production_iter29 preserve this run. Actual isolated storage503 is expected missing credential, not a claimed public outage or successful upload. No repository-wide lint or physical-device claim.",
+  "rca_of_issue": "Generated mapping identities exist only in current approvedMappings, unlike retained legacy mapping rows. A saved plan snapshots machineId/mouldId but mappingLabel ignores those snapshots. Reassignment removes the old identity from current choices, so both historical UI callers render Not assigned. Server productionMetrics correctly falls back to plan snapshots, which is why historical output still saves. Fix display fallback using plan snapshots without broadening approval for new plans/production.",
+  "flaky_tests": [],
+  "test_credentials": "Required preview credentials present; one public existing-admin login/logout succeeded. No password or session value logged by tests. Staff accounts generated only in disposable D1."
+}
