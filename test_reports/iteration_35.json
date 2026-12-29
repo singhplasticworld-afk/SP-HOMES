@@ -1,0 +1,82 @@
+{
+  "summary": "Independent final retest: retained real disposable Worker/D1 pytest passes 2/2 with 94/94 browser assertions. All four prior mobile Escape/Tab failures now pass at 390x844 and 320x667. Instrumented public touch/desktop run1 passes 92/92; fresh run2 reproduces a dynamic-import loading failure with 41 exact HTTP429 JavaScript responses. Selector fix verified in browser emulation; overall public loading reliability is NOT verified fixed. No app source modified.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {
+        "flow": "Fresh public /admin login to dashboard (HIGH)",
+        "issue": "Second fresh browser run logged in successfully, then quick-entry-panel timed out after 60s with Loading operations data visible. pageerror: Failed to fetch dynamically imported module: https://neat-flow-1--4vradnid.preview.emergentagent.com/@id/__x00__virtual:vinext-app-browser-entry. Captured 41 JavaScript HTTP429 responses and 41 requestfailed net::ERR_ABORTED events. Example exact request: https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/protocol-headers.js?v=74172650 returned429, Content-Type text/html; charset=UTF-8, response body empty string. Same status/type/empty body captured for react_jsx-runtime.js?v=74172650 and navigation-server.js?v=74172650. Full evidence records all URLs. The entry module itself returned200 text/javascript; dependency fetch rejection prevents its import. No concurrent source edits or restarts by reviewer. This supports module-request rate limiting, not a deterministic selector/module-code fault; exact limiter owner is unconfirmed. Prior iteration34 incident cannot retroactively be assigned this cause without its missing network evidence.",
+        "affected_testIDs": ["quick-entry-panel"]
+      }
+    ],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_select_mobile_iter34.py",
+    "/app/backend/tests/test_select_search_regression.py",
+    "/app/tests/e2e_select_mobile_iter35.py",
+    "/app/tests/summarize_select_iter35.py",
+    "/app/test_reports/pytest/select_mobile_iter35.xml",
+    "/app/test_reports/pytest/select_mobile_iter35.log",
+    "/app/test_reports/select_fixture_iter35.json",
+    "/app/test_reports/select_public_iter35_run1.json",
+    "/app/test_reports/select_public_iter35_run1.log",
+    "/app/test_reports/select_public_iter35_run2.json",
+    "/app/test_reports/select_public_iter35_run2.log",
+    "/app/test_reports/select_evidence_summary_iter35.json",
+    "/app/test_reports/select_failure_iter35_run2.jpg",
+    "/app/test_reports/select_keyboard_390x844_iter35_run1.jpg",
+    "/app/test_reports/select_keyboard_320x667_iter35_run1.jpg",
+    "/app/test_reports/select_source_before_iter35.sha256",
+    "/app/test_reports/select_source_after_iter35.sha256"
+  ],
+  "action_items": [
+    "HIGH: Investigate public JavaScript429 responses with preview/proxy provider using captured URLs. Consult Vite/Vinext troubleshooting and provider rate-limit policy; do not claim resolved from localhost200 or speculate HMR-only cause. No reload/cache workaround applied.",
+    "After transport fix, independently repeat fresh public mobile and desktop navigation without concurrent source edits. Current completed desktop run passes, but second public run is blocked before desktop coverage.",
+    "Physically verify iPhone Safari soft-keyboard opening/dismissal and visualViewport behavior; Chromium touch/mobile emulation is not real-device proof."
+  ],
+  "critical_code_review_comments": [
+    "searchable-select-layer.tsx now focuses tabIndex=-1 aria-modal section on coarse-pointer opening. Both widths pass immediate Escape and first Tab before touching Search, with no input autofocus; desktop autofocus/Arrow/Enter/Tab trap/Escape/focus restoration pass.",
+    "Top-anchored compact results-above-Search layout, >=44px option targets, complete visible option, filtering, no-match/Clear, distributor billing dependency, SKU/report selection and unsaved draft preservation pass. Public only has manual distributor; actual registered distributor selection is verified through real disposable D1, not fabricated public data.",
+    "No API/auth/save callbacks MOCKED. Keyboard visualViewport height/offset are explicitly SYNTHETIC. Native iPhone keyboard and all individual searchable lists are not claimed tested; representative shared selector paths are covered.",
+    "Five relevant app-file checksums identical before/after both public runs. Supervisor logs show no new corresponding backend exception or HMR change during those runs. Existing multiple-renderer warnings are present but not causally linked to HTTP429.",
+    "LOW test-harness cleanup gap: inherited teardown requires session snapshot, captured only after dashboard readiness. Failed run2 therefore closed its browser without explicitly revoking its own newly authenticated session; cookies were not retained. Test-only teardown guard corrected for future runs but not replayed after runtime failure. Allow normal expiry; do not revoke other sessions/accounts."
+  ],
+  "updated_files": [
+    "/app/tests/e2e_select_mobile_iter35.py",
+    "/app/tests/summarize_select_iter35.py",
+    "/app/auth_testing.md",
+    "/app/test_reports/iteration_35.json",
+    "/app/test_reports/pytest/select_mobile_iter35.xml",
+    "/app/test_reports/pytest/select_mobile_iter35.log",
+    "/app/test_reports/select_fixture_iter35.json",
+    "/app/test_reports/select_fixture_iter34.json (overwritten by retained runner)",
+    "/app/test_reports/select_fixture_keyboard_390x844_iter34.jpg (overwritten by retained runner)",
+    "/app/test_reports/select_fixture_keyboard_320x667_iter34.jpg (overwritten by retained runner)",
+    "/app/test_reports/select_public_iter35_run1.json",
+    "/app/test_reports/select_public_iter35_run1.log",
+    "/app/test_reports/select_public_iter35_run2.json",
+    "/app/test_reports/select_public_iter35_run2.log",
+    "/app/test_reports/select_evidence_summary_iter35.json",
+    "/app/test_reports/select_failure_iter35_run2.jpg",
+    "/app/test_reports/select_keyboard_390x844_iter35_run1.jpg",
+    "/app/test_reports/select_keyboard_320x667_iter35_run1.jpg",
+    "/app/test_reports/select_source_before_iter35.sha256",
+    "/app/test_reports/select_source_after_iter35.sha256",
+    "/app/test_reports/browser_iter35/ (login screenshot and console artifact)"
+  ],
+  "success_rate": {
+    "backend": "100% scoped retained pytest: 2/2. Not a full backend/API suite.",
+    "frontend": "100% disposable selector assertions94/94; completed public run92/92. Fresh public run completion50% (1/2): run2 blocked before assertions by JavaScript429/import error. Desktop one completed pass, repeat stability unverified."
+  },
+  "seed_data_creation": "TEST distributor accounts and generated admin credentials existed only in disposable Worker/D1 and were destroyed at teardown. Zero public business writes or write attempts in both instrumented runs. Run1 exact public business state/revision unchanged and own-session logout passed. Run2 did not reach state snapshot; no business actions occurred. Its own session was not explicitly revoked due to inherited test teardown condition; browser closed, no credentials/accounts altered. No managed storage uploads.",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Actual app is Vinext1 beta5/Vite8 + React19 + Worker/D1, not Expo. No app-source changes by this reviewer. Run retained pytest foreground with preview_endpoint and -n0. Public file reads credentials at runtime and blocks non-auth API writes; never save public forms. Network evidence conclusively captures429 dependencies on fresh run2; entry module returned200 and operations-client was never requested in that failed run. All6 operations-client responses in successful run1 were200 text/javascript. Stop further UI checks after runtime failure; resolve transport reliability separately from confirmed selector focus/layout fix. No physical iPhone tested.",
+  "rca_of_issue": "Prior mobile focus defect is repaired by non-input dialog focus, verified in retained real UI and public touch emulation at both widths. Remaining incident: public dev ESM dependency requests receiveHTTP429 with empty text/html bodies, aborting module graph loading; dynamic import rejects and dashboard remains loading. Source checksums unchanged and no contemporary HMR restart observed. Rate-limit source and threshold require provider/proxy investigation; earlier HMR-race hypothesis alone does not explain this captured run.",
+  "flaky_tests": [
+    {"test": "Fresh public dashboard loading", "failure_rate": "1/2 fresh full public browser runs", "status": "Unresolved: run1 passes92 checks; run2 captures41 HTTP429 script responses and runtime import rejection. No retry was used to mask failure."}
+  ]
+}

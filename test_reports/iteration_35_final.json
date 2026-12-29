@@ -1,0 +1,8 @@
+{
+  "reported_bug": "iPhone distributor search results were hidden beneath the keyboard; scope all searchable lists",
+  "selector_status": "independently verified after focus fix",
+  "verification": "94/94 isolated real Worker/D1 touch/mobile assertions pass at 390x844 and 320x667; 92/92 first public mobile/desktop read-only checks pass; retained focused pytest 2 passed; TypeScript/build/focused lint pass",
+  "runtime_limitation": "A second rapid fresh public-preview session hit 41 external Cloudflare-edge HTTP 429s on dev JavaScript modules and did not load. This is not a selector or auth failure and is not fixed by app code; repeated cold loads in a short edge-rate window remain unreliable.",
+  "evidence": ["test_reports/iteration_35.json", "test_reports/select_public_iter35_run2.json", "test_reports/pytest/select_mobile_iter34_focus_fixed.xml"],
+  "device_check": "The physical iPhone soft keyboard has not been observed in automation."
+}

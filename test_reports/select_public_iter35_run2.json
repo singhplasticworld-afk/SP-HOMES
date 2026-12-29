@@ -1,0 +1,1626 @@
+{
+  "checks": {},
+  "failures": [
+    "Locator.wait_for: Timeout 60000ms exceeded.\nCall log:\n  - waiting for get_by_test_id(\"quick-entry-panel\") to be visible\n    - waiting for \"https://neat-flow-1--4vradnid.preview.emergentagent.com/admin\" navigation to finish...\n    - navigated to \"https://neat-flow-1--4vradnid.preview.emergentagent.com/admin\"\n"
+  ],
+  "metrics": [],
+  "runtime_errors": [
+    "Failed to fetch dynamically imported module: https://neat-flow-1--4vradnid.preview.emergentagent.com/@id/__x00__virtual:vinext-app-browser-entry"
+  ],
+  "network": [
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/@id/__x00__virtual:vite-rsc/entry-browser",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "status": 200,
+      "content_type": "text/javascript;charset=UTF-8",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a718a8f00d3b6e20",
+      "status": 302,
+      "content_type": null,
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/cdn-cgi/challenge-platform/h/g/scripts/jsd/17ee31ac63b7/main.js?ray=a718a8f00d3b6e20",
+      "status": 200,
+      "content_type": "application/javascript; charset=UTF-8",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/@vite/client",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/@react-refresh",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vite/dist/client/env.mjs",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/@id/__x00__virtual:vinext-app-browser-entry",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/client/navigation-runtime.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/client/react-instance-bootstrap.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-browser-entry.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/client/react-instance.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/record.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/.vite/deps/react.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-elements.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/navigation-errors.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/app-router-scroll-state.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/app-router-scroll.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/client/instrumentation-client-state.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-browser-action-result.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/default-global-error.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-browser-error.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/@id/__x00__virtual:vinext-app-capabilities",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-rsc-cache-busting.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-optimistic-routing.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-bfcache-identity.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-visited-response-cache.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/client/instrumentation-client.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-browser-client-reuse-manifest.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-browser-interception-context.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-browser-hydration.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/headers.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-browser-stream.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-browser-state.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/navigation.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-browser-rsc-redirect.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/.vite/deps/chunk-CYJPkc-J.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-browser-history-controller.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-history-state.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-inline-css-client.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/client/app-nav-failure-handler.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-browser-mpa-navigation.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/internal/app-router-context.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-browser-popstate.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/@vitejs/plugin-rsc/dist/browser.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-browser-prefetch-response.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/.vite/deps/react_jsx-runtime.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/.vite/deps/react-dom.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/rsc-completion-metadata.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/redirect-digest.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-browser-navigation-controller.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-mounted-slots-header.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-hydration-cache-publication.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/hash-scroll.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/client/window-next.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/slot.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/navigation-context-state.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-elements-wire.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/navigation-signal.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/error-boundary.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/navigation-planner.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/hash.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/static-layout-client-reuse-proof.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/routing/route-pattern.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/protocol-headers.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/bfcache-identity.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/cache-proof.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/operation-token.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-rsc-render-mode.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/external-url.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/url-utils.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/url-safety.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/client/empty-module.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/base-path.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-bfcache-id.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/deployment-id.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/internal/pages-router-accessor.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/internal/app-prefetch-fetch-queue.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/unrecognized-action-error.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-rsc-embedded-chunks.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/.vite/deps/react-dom_client.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/number.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/navigation-trace.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/client-reuse-manifest.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/@id/__x00__virtual:vite-rsc/client-references",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/@vitejs/plugin-rsc/dist/react/browser.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/readonly-url-search-params.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/internal/hybrid-client-route-owner-direct.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/compare.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/artifact-compatibility.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/dev-error-recovery-event.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/html-limited-bots.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/ppr-fallback-shell.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/html.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-render-dependency.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/error-boundary-navigation.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/sorted-array.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-browser-visible-commit.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/routing/route-matching.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/internal/als-registry.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/navigation-server.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/promise.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/domain-locale.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/normalize-path.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/internal/make-hanging-promise.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/@vitejs/plugin-rsc/dist/core/browser.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/.vite/deps/react-server-dom-webpack_client__browser.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/routing/utils.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/@id/__x00__vinext:async-hooks-stub",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/routing/route-trie.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/@vitejs/plugin-rsc/dist/dist-rz-Bnebz.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/@vitejs/plugin-rsc/dist/shared-BViDMJTQ.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/client/dev-error-overlay.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/client/dev-error-overlay-store.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/dev-stack-sourcemap-endpoint.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/@id/__x00__virtual:vite-rsc/client-in-server-package-proxy/%2Fapp%2Fnode_modules%2Fvinext%2Fdist%2Fshims%2Fdefault-global-error.js",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/@id/__x00__virtual:vite-rsc/client-in-server-package-proxy/%2Fapp%2Fnode_modules%2Fvinext%2Fdist%2Fshims%2Fapp-router-scroll.js",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/app/searchable-select-layer.tsx?t=1798545513945",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/@id/__x00__virtual:vite-rsc/client-in-server-package-proxy/%2Fapp%2Fnode_modules%2Fvinext%2Fdist%2Fshims%2Flayout-segment-context.js",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/@id/__x00__virtual:vite-rsc/client-in-server-package-proxy/%2Fapp%2Fnode_modules%2Fvinext%2Fdist%2Fshims%2Fslot.js",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/@id/__x00__virtual:vite-rsc/client-in-server-package-proxy/%2Fapp%2Fnode_modules%2Fvinext%2Fdist%2Fshims%2Ferror-boundary.js",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/app/admin/login-form.tsx",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/@id/__x00__virtual:vite-rsc/remove-duplicate-server-css",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/layout-segment-context.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/app/searchable-select.module.css",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/app/admin/login.module.css",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/lib/select-search.ts",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/.vite/deps/lucide-react.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "status": 200,
+      "content_type": "text/javascript;charset=UTF-8",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/@id/__x00__virtual:vite-rsc/entry-browser",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/@react-refresh",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/@vite/client",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vite/dist/client/env.mjs",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/@id/__x00__virtual:vinext-app-browser-entry",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/client/navigation-runtime.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/client/react-instance-bootstrap.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-browser-entry.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/client/react-instance.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/.vite/deps/react.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/record.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-elements.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/headers.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/client/window-next.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/default-global-error.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/hash-scroll.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/navigation-errors.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/error-boundary.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/internal/app-router-context.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/client/instrumentation-client.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/app-router-scroll-state.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/client/app-nav-failure-handler.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/client/instrumentation-client-state.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/rsc-completion-metadata.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-elements-wire.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/app-router-scroll.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/navigation-context-state.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/slot.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-browser-client-reuse-manifest.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-bfcache-identity.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-rsc-cache-busting.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-history-state.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-browser-action-result.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-browser-interception-context.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-hydration-cache-publication.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-browser-stream.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-browser-navigation-controller.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/navigation.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-browser-history-controller.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-browser-rsc-redirect.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-browser-prefetch-response.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-browser-popstate.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/.vite/deps/react-dom.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-browser-hydration.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/@id/__x00__virtual:vinext-app-capabilities",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/@vitejs/plugin-rsc/dist/browser.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-browser-error.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-browser-state.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/navigation-planner.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-browser-mpa-navigation.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/.vite/deps/chunk-CYJPkc-J.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-visited-response-cache.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-optimistic-routing.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/protocol-headers.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/.vite/deps/react_jsx-runtime.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/error-boundary-navigation.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-mounted-slots-header.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/dev-error-recovery-event.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/navigation-server.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-inline-css-client.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/navigation-signal.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/redirect-digest.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/client/empty-module.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/compare.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/normalize-path.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-render-dependency.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/bfcache-identity.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/artifact-compatibility.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-rsc-render-mode.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/cache-proof.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/client-reuse-manifest.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/deployment-id.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/number.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/static-layout-client-reuse-proof.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/routing/utils.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-bfcache-id.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/hash.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/base-path.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/routing/route-pattern.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-rsc-embedded-chunks.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/protocol-headers.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/.vite/deps/react_jsx-runtime.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-browser-visible-commit.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/navigation-server.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/dev-error-recovery-event.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/error-boundary-navigation.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/navigation-signal.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/redirect-digest.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/client/empty-module.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/compare.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/normalize-path.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/.vite/deps/react-dom_client.js?v=74172650",
+      "status": 200,
+      "content_type": "text/javascript",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/artifact-compatibility.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-render-dependency.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/bfcache-identity.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/internal/pages-router-accessor.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/unrecognized-action-error.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/deployment-id.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-rsc-render-mode.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/cache-proof.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/client-reuse-manifest.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/internal/app-prefetch-fetch-queue.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/number.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/routing/utils.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/external-url.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/static-layout-client-reuse-proof.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-bfcache-id.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/hash.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/base-path.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/url-safety.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/routing/route-pattern.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/internal/hybrid-client-route-owner-direct.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/readonly-url-search-params.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/ppr-fallback-shell.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-rsc-embedded-chunks.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/html-limited-bots.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/url-utils.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/@vitejs/plugin-rsc/dist/core/browser.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/operation-token.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/navigation-trace.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/@vitejs/plugin-rsc/dist/react/browser.js?v=74172650",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/@id/__x00__virtual:vite-rsc/client-references",
+      "failure": "net::ERR_ABORTED",
+      "resource_type": "script"
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/app-browser-visible-commit.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/internal/pages-router-accessor.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/unrecognized-action-error.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/internal/app-prefetch-fetch-queue.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/external-url.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/readonly-url-search-params.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/ppr-fallback-shell.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/url-safety.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/html-limited-bots.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/internal/hybrid-client-route-owner-direct.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/url-utils.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/navigation-trace.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/@vitejs/plugin-rsc/dist/core/browser.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/server/operation-token.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/@vitejs/plugin-rsc/dist/react/browser.js?v=74172650",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    },
+    {
+      "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/@id/__x00__virtual:vite-rsc/client-references",
+      "status": 429,
+      "content_type": "text/html; charset=UTF-8",
+      "resource_type": "script",
+      "body": ""
+    }
+  ],
+  "attempted_business_writes": [],
+  "limitations": [
+    "Chromium mobile/touch emulation, not physical iPhone",
+    "Keyboard visualViewport dimensions are SYNTHETIC; OS keyboard not tested",
+    "Public distributor choices may contain only manual entry; see check results"
+  ]
+}

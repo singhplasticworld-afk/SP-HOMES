@@ -17,15 +17,15 @@ export default function ActiveDistributorPicker({value,onSelect}:{value:string;o
  const available=value===MANUAL_PARTY||accounts.some(a=>a.id===value);
  return <div>
   <label>Active Distributor
-   <select required value={available?value:""} onChange={e=>onSelect(e.target.value,accounts.find(a=>a.id===e.target.value))}>
+   <select required data-testid="active-distributor-select" value={available?value:""} onChange={e=>onSelect(e.target.value,accounts.find(a=>a.id===e.target.value))}>
     <option value="">{loading?"Loading distributors…":"Select active distributor"}</option>
     {accounts.map(a=><option key={a.id} value={a.id}>{a.firm}{a.city?" · "+a.city:""}</option>)}
     {!loading&&!error&&<option value={MANUAL_PARTY}>Other party (manual entry)</option>}
    </select>
   </label>
   <div style={{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}>
-   <small role="status">{loading?"Loading…":error?error:!available&&value?"Selection is no longer active. Select again.":accounts.length+" active distributor"+(accounts.length===1?"":"s")}</small>
-   <button type="button" className="secondary" disabled={loading} onClick={()=>setRefresh(n=>n+1)}>Refresh list</button>
+   <small role="status" data-testid="active-distributor-status">{loading?"Loading…":error?error:!available&&value?"Selection is no longer active. Select again.":accounts.length+" active distributor"+(accounts.length===1?"":"s")}</small>
+   <button type="button" data-testid="active-distributor-refresh" className="secondary" disabled={loading} onClick={()=>setRefresh(n=>n+1)}>Refresh list</button>
   </div>
  </div>
 }

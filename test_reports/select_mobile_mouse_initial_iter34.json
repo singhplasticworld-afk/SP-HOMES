@@ -1,0 +1,1779 @@
+{
+  "checks": {
+    "authenticated business state readable": true,
+    "390x844 mobile coarse pointer and touch": true,
+    "390x844 distributor no input autofocus": true,
+    "390x844 distributor opened top anchored and sheet in visual viewport": true,
+    "390x844 distributor opened results above search and visible": true,
+    "390x844 distributor opened no horizontal overflow": true,
+    "390x844 distributor opened option targets at least 44px": true,
+    "390x844 distributor opened first option visible within results": true,
+    "390x844 tapping Search focuses and filters": true,
+    "390x844 distributor typed top anchored and sheet in visual viewport": true,
+    "390x844 distributor typed results above search and visible": true,
+    "390x844 distributor typed no horizontal overflow": true,
+    "390x844 distributor typed option targets at least 44px": true,
+    "390x844 distributor typed first option visible within results": true,
+    "390x844 distributor simulated keyboard top anchored and sheet in visual viewport": true,
+    "390x844 distributor simulated keyboard results above search and visible": true,
+    "390x844 distributor simulated keyboard no horizontal overflow": true,
+    "390x844 distributor simulated keyboard option targets at least 44px": true,
+    "390x844 distributor simulated keyboard first option visible within results": true,
+    "390x844 selection changes controlled distributor and dependent party field": true,
+    "390x844 SKU no input autofocus": true,
+    "390x844 SKU opened top anchored and sheet in visual viewport": true,
+    "390x844 SKU opened results above search and visible": true,
+    "390x844 SKU opened no horizontal overflow": true,
+    "390x844 SKU opened option targets at least 44px": true,
+    "390x844 SKU opened first option visible within results": true,
+    "390x844 SKU simulated offset keyboard top anchored and sheet in visual viewport": true,
+    "390x844 SKU simulated offset keyboard results above search and visible": true,
+    "390x844 SKU simulated offset keyboard no horizontal overflow": true,
+    "390x844 SKU simulated offset keyboard option targets at least 44px": true,
+    "390x844 SKU simulated offset keyboard first option visible within results": true,
+    "390x844 SKU controlled change and original party draft preserved": true,
+    "390x844 no matches message": true,
+    "390x844 Escape preserves distributor and SKU draft": true,
+    "390x844 optional Clear is available": true,
+    "390x844 report SKU selection updates preview": true,
+    "390x844 optional Clear updates value": true,
+    "390x844 public only manual distributor available": true,
+    "320x667 mobile coarse pointer and touch": true,
+    "320x667 distributor no input autofocus": true,
+    "320x667 distributor opened top anchored and sheet in visual viewport": true,
+    "320x667 distributor opened results above search and visible": true,
+    "320x667 distributor opened no horizontal overflow": true,
+    "320x667 distributor opened option targets at least 44px": true,
+    "320x667 distributor opened first option visible within results": true,
+    "320x667 tapping Search focuses and filters": true,
+    "320x667 distributor typed top anchored and sheet in visual viewport": true,
+    "320x667 distributor typed results above search and visible": true,
+    "320x667 distributor typed no horizontal overflow": true,
+    "320x667 distributor typed option targets at least 44px": true,
+    "320x667 distributor typed first option visible within results": true,
+    "320x667 distributor simulated keyboard top anchored and sheet in visual viewport": true,
+    "320x667 distributor simulated keyboard results above search and visible": true,
+    "320x667 distributor simulated keyboard no horizontal overflow": true,
+    "320x667 distributor simulated keyboard option targets at least 44px": true,
+    "320x667 distributor simulated keyboard first option visible within results": true,
+    "320x667 selection changes controlled distributor and dependent party field": true,
+    "320x667 SKU no input autofocus": true,
+    "320x667 SKU opened top anchored and sheet in visual viewport": true,
+    "320x667 SKU opened results above search and visible": true,
+    "320x667 SKU opened no horizontal overflow": true,
+    "320x667 SKU opened option targets at least 44px": true,
+    "320x667 SKU opened first option visible within results": false,
+    "320x667 SKU simulated offset keyboard top anchored and sheet in visual viewport": true,
+    "320x667 SKU simulated offset keyboard results above search and visible": true,
+    "320x667 SKU simulated offset keyboard no horizontal overflow": true,
+    "320x667 SKU simulated offset keyboard option targets at least 44px": true,
+    "320x667 SKU simulated offset keyboard first option visible within results": false,
+    "320x667 SKU controlled change and original party draft preserved": true,
+    "320x667 no matches message": true,
+    "320x667 Escape preserves distributor and SKU draft": true,
+    "320x667 optional Clear is available": true,
+    "320x667 report SKU selection updates preview": true,
+    "320x667 optional Clear updates value": true,
+    "320x667 public only manual distributor available": true,
+    "desktop click autofocuses Search": true,
+    "desktop Enter selects controlled role and restores focus": true,
+    "desktop typing opens and seeds focused Search": true,
+    "desktop Arrow opens focused Search": true,
+    "desktop Arrow/Enter picks highlighted role": true,
+    "desktop Shift Tab stays trapped": true,
+    "desktop Tab wraps to close": true,
+    "desktop Escape closes and restores trigger focus": true,
+    "desktop native programmatic selection preserved": true,
+    "exact public state and revision unchanged": true,
+    "zero attempted public business writes": true,
+    "no uncaught browser runtime errors": true,
+    "own admin session logged out": true
+  },
+  "failures": [
+    "320x667 SKU opened first option visible within results",
+    "320x667 SKU simulated offset keyboard first option visible within results"
+  ],
+  "metrics": [
+    {
+      "dialog": {
+        "top": 8,
+        "bottom": 221,
+        "left": 8,
+        "right": 382
+      },
+      "input": {
+        "top": 156,
+        "bottom": 206
+      },
+      "list": {
+        "top": 97,
+        "bottom": 147,
+        "height": 50
+      },
+      "rows": [
+        {
+          "top": 98,
+          "bottom": 146,
+          "height": 48,
+          "width": 346
+        }
+      ],
+      "viewport": {
+        "top": 0,
+        "height": 844,
+        "width": 390
+      },
+      "overflow": false,
+      "inputFocused": false,
+      "label": "390x844 distributor opened"
+    },
+    {
+      "dialog": {
+        "top": 8,
+        "bottom": 221,
+        "left": 8,
+        "right": 382
+      },
+      "input": {
+        "top": 156,
+        "bottom": 206
+      },
+      "list": {
+        "top": 97,
+        "bottom": 147,
+        "height": 50
+      },
+      "rows": [
+        {
+          "top": 98,
+          "bottom": 146,
+          "height": 48,
+          "width": 346
+        }
+      ],
+      "viewport": {
+        "top": 0,
+        "height": 844,
+        "width": 390
+      },
+      "overflow": false,
+      "inputFocused": true,
+      "label": "390x844 distributor typed"
+    },
+    {
+      "dialog": {
+        "top": 8,
+        "bottom": 221,
+        "left": 8,
+        "right": 382
+      },
+      "input": {
+        "top": 156,
+        "bottom": 206
+      },
+      "list": {
+        "top": 97,
+        "bottom": 147,
+        "height": 50
+      },
+      "rows": [
+        {
+          "top": 98,
+          "bottom": 146,
+          "height": 48,
+          "width": 346
+        }
+      ],
+      "viewport": {
+        "top": 0,
+        "height": 360,
+        "width": 390
+      },
+      "overflow": false,
+      "inputFocused": true,
+      "label": "390x844 distributor simulated keyboard"
+    },
+    {
+      "dialog": {
+        "top": 8,
+        "bottom": 288,
+        "left": 8,
+        "right": 382
+      },
+      "input": {
+        "top": 223,
+        "bottom": 273
+      },
+      "list": {
+        "top": 97,
+        "bottom": 214,
+        "height": 117
+      },
+      "rows": [
+        {
+          "top": 98,
+          "bottom": 146,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 146,
+          "bottom": 194,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 194,
+          "bottom": 242,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 242,
+          "bottom": 290,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 290,
+          "bottom": 338,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 338,
+          "bottom": 386,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 386,
+          "bottom": 434,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 434,
+          "bottom": 482,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 482,
+          "bottom": 530,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 530,
+          "bottom": 578,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 578,
+          "bottom": 626,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 626,
+          "bottom": 674,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 674,
+          "bottom": 722,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 722,
+          "bottom": 770,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 770,
+          "bottom": 818,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 818,
+          "bottom": 866,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 866,
+          "bottom": 914,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 914,
+          "bottom": 962,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 962,
+          "bottom": 1010,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 1010,
+          "bottom": 1058,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 1058,
+          "bottom": 1106,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 1106,
+          "bottom": 1154,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 1154,
+          "bottom": 1202,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 1202,
+          "bottom": 1250,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 1250,
+          "bottom": 1298,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 1298,
+          "bottom": 1346,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 1346,
+          "bottom": 1394,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 1394,
+          "bottom": 1442,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 1442,
+          "bottom": 1490,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 1490,
+          "bottom": 1538,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 1538,
+          "bottom": 1586,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 1586,
+          "bottom": 1634,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 1634,
+          "bottom": 1682,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 1682,
+          "bottom": 1730,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 1730,
+          "bottom": 1778,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 1778,
+          "bottom": 1826,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 1826,
+          "bottom": 1874,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 1874,
+          "bottom": 1922,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 1922,
+          "bottom": 1970,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 1970,
+          "bottom": 2018,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 2018,
+          "bottom": 2066,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 2066,
+          "bottom": 2114,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 2114,
+          "bottom": 2162,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 2162,
+          "bottom": 2210,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 2210,
+          "bottom": 2258,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 2258,
+          "bottom": 2306,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 2306,
+          "bottom": 2354,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 2354,
+          "bottom": 2402,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 2402,
+          "bottom": 2450,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 2450,
+          "bottom": 2498,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 2498,
+          "bottom": 2546,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 2546,
+          "bottom": 2594,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 2594,
+          "bottom": 2642,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 2642,
+          "bottom": 2690,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 2690,
+          "bottom": 2738,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 2738,
+          "bottom": 2786,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 2786,
+          "bottom": 2834,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 2834,
+          "bottom": 2882,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 2882,
+          "bottom": 2930,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 2930,
+          "bottom": 2978,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 2978,
+          "bottom": 3026,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 3026,
+          "bottom": 3074,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 3074,
+          "bottom": 3122,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 3122,
+          "bottom": 3170,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 3170,
+          "bottom": 3218,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 3218,
+          "bottom": 3266,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 3266,
+          "bottom": 3314,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 3314,
+          "bottom": 3362,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 3362,
+          "bottom": 3410,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 3410,
+          "bottom": 3458,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 3458,
+          "bottom": 3506,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 3506,
+          "bottom": 3554,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 3554,
+          "bottom": 3602,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 3602,
+          "bottom": 3650,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 3650,
+          "bottom": 3698,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 3698,
+          "bottom": 3746,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 3746,
+          "bottom": 3794,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 3794,
+          "bottom": 3842,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 3842,
+          "bottom": 3890,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 3890,
+          "bottom": 3938,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 3938,
+          "bottom": 3986,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 3986,
+          "bottom": 4034,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 4034,
+          "bottom": 4082,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 4082,
+          "bottom": 4130,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 4130,
+          "bottom": 4178,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 4178,
+          "bottom": 4226,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 4226,
+          "bottom": 4274,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 4274,
+          "bottom": 4322,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 4322,
+          "bottom": 4370,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 4370,
+          "bottom": 4418,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 4418,
+          "bottom": 4466,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 4466,
+          "bottom": 4514,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 4514,
+          "bottom": 4562,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 4562,
+          "bottom": 4610,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 4610,
+          "bottom": 4658,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 4658,
+          "bottom": 4706,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 4706,
+          "bottom": 4754,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 4754,
+          "bottom": 4802,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 4802,
+          "bottom": 4850,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 4850,
+          "bottom": 4898,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 4898,
+          "bottom": 4946,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 4946,
+          "bottom": 4994,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 4994,
+          "bottom": 5042,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 5042,
+          "bottom": 5090,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 5090,
+          "bottom": 5138,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 5138,
+          "bottom": 5186,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 5186,
+          "bottom": 5234,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 5234,
+          "bottom": 5282,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 5282,
+          "bottom": 5330,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 5330,
+          "bottom": 5378,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 5378,
+          "bottom": 5435,
+          "height": 57,
+          "width": 346
+        },
+        {
+          "top": 5435,
+          "bottom": 5491,
+          "height": 56,
+          "width": 346
+        }
+      ],
+      "viewport": {
+        "top": 0,
+        "height": 844,
+        "width": 390
+      },
+      "overflow": false,
+      "inputFocused": false,
+      "label": "390x844 SKU opened"
+    },
+    {
+      "dialog": {
+        "top": 38,
+        "bottom": 299,
+        "left": 8,
+        "right": 382
+      },
+      "input": {
+        "top": 234,
+        "bottom": 284
+      },
+      "list": {
+        "top": 127,
+        "bottom": 225,
+        "height": 98
+      },
+      "rows": [
+        {
+          "top": 128,
+          "bottom": 176,
+          "height": 48,
+          "width": 346
+        },
+        {
+          "top": 176,
+          "bottom": 224,
+          "height": 48,
+          "width": 346
+        }
+      ],
+      "viewport": {
+        "top": 30,
+        "height": 360,
+        "width": 390
+      },
+      "overflow": false,
+      "inputFocused": true,
+      "label": "390x844 SKU simulated offset keyboard"
+    },
+    {
+      "dialog": {
+        "top": 8,
+        "bottom": 221,
+        "left": 8,
+        "right": 312
+      },
+      "input": {
+        "top": 156,
+        "bottom": 206
+      },
+      "list": {
+        "top": 97,
+        "bottom": 147,
+        "height": 50
+      },
+      "rows": [
+        {
+          "top": 98,
+          "bottom": 146,
+          "height": 48,
+          "width": 276
+        }
+      ],
+      "viewport": {
+        "top": 0,
+        "height": 667,
+        "width": 320
+      },
+      "overflow": false,
+      "inputFocused": false,
+      "label": "320x667 distributor opened"
+    },
+    {
+      "dialog": {
+        "top": 8,
+        "bottom": 221,
+        "left": 8,
+        "right": 312
+      },
+      "input": {
+        "top": 156,
+        "bottom": 206
+      },
+      "list": {
+        "top": 97,
+        "bottom": 147,
+        "height": 50
+      },
+      "rows": [
+        {
+          "top": 98,
+          "bottom": 146,
+          "height": 48,
+          "width": 276
+        }
+      ],
+      "viewport": {
+        "top": 0,
+        "height": 667,
+        "width": 320
+      },
+      "overflow": false,
+      "inputFocused": true,
+      "label": "320x667 distributor typed"
+    },
+    {
+      "dialog": {
+        "top": 8,
+        "bottom": 221,
+        "left": 8,
+        "right": 312
+      },
+      "input": {
+        "top": 156,
+        "bottom": 206
+      },
+      "list": {
+        "top": 97,
+        "bottom": 147,
+        "height": 50
+      },
+      "rows": [
+        {
+          "top": 98,
+          "bottom": 146,
+          "height": 48,
+          "width": 276
+        }
+      ],
+      "viewport": {
+        "top": 0,
+        "height": 300,
+        "width": 320
+      },
+      "overflow": false,
+      "inputFocused": true,
+      "label": "320x667 distributor simulated keyboard"
+    },
+    {
+      "dialog": {
+        "top": 8,
+        "bottom": 241.4375,
+        "left": 8,
+        "right": 312
+      },
+      "input": {
+        "top": 176.4375,
+        "bottom": 226.4375
+      },
+      "list": {
+        "top": 97,
+        "bottom": 167.4375,
+        "height": 70.4375
+      },
+      "rows": [
+        {
+          "top": 58,
+          "bottom": 106,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 106,
+          "bottom": 163,
+          "height": 57,
+          "width": 276
+        },
+        {
+          "top": 163,
+          "bottom": 211,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 211,
+          "bottom": 259,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 259,
+          "bottom": 307,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 307,
+          "bottom": 355,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 355,
+          "bottom": 403,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 403,
+          "bottom": 451,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 451,
+          "bottom": 499,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 499,
+          "bottom": 547,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 547,
+          "bottom": 604,
+          "height": 57,
+          "width": 276
+        },
+        {
+          "top": 604,
+          "bottom": 661,
+          "height": 57,
+          "width": 276
+        },
+        {
+          "top": 661,
+          "bottom": 709,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 709,
+          "bottom": 757,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 757,
+          "bottom": 805,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 805,
+          "bottom": 853,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 853,
+          "bottom": 901,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 901,
+          "bottom": 949,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 949,
+          "bottom": 997,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 997,
+          "bottom": 1045,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 1045,
+          "bottom": 1093,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 1093,
+          "bottom": 1141,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 1141,
+          "bottom": 1189,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 1189,
+          "bottom": 1237,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 1237,
+          "bottom": 1285,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 1285,
+          "bottom": 1333,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 1333,
+          "bottom": 1381,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 1381,
+          "bottom": 1438,
+          "height": 57,
+          "width": 276
+        },
+        {
+          "top": 1438,
+          "bottom": 1486,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 1486,
+          "bottom": 1534,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 1534,
+          "bottom": 1582,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 1582,
+          "bottom": 1630,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 1630,
+          "bottom": 1678,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 1678,
+          "bottom": 1726,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 1726,
+          "bottom": 1774,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 1774,
+          "bottom": 1822,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 1822,
+          "bottom": 1870,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 1870,
+          "bottom": 1918,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 1918,
+          "bottom": 1966,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 1966,
+          "bottom": 2014,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 2014,
+          "bottom": 2071,
+          "height": 57,
+          "width": 276
+        },
+        {
+          "top": 2071,
+          "bottom": 2128,
+          "height": 57,
+          "width": 276
+        },
+        {
+          "top": 2128,
+          "bottom": 2185,
+          "height": 57,
+          "width": 276
+        },
+        {
+          "top": 2185,
+          "bottom": 2242,
+          "height": 57,
+          "width": 276
+        },
+        {
+          "top": 2242,
+          "bottom": 2290,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 2290,
+          "bottom": 2338,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 2338,
+          "bottom": 2386,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 2386,
+          "bottom": 2434,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 2434,
+          "bottom": 2482,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 2482,
+          "bottom": 2530,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 2530,
+          "bottom": 2578,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 2578,
+          "bottom": 2626,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 2626,
+          "bottom": 2674,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 2674,
+          "bottom": 2722,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 2722,
+          "bottom": 2770,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 2770,
+          "bottom": 2818,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 2818,
+          "bottom": 2866,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 2866,
+          "bottom": 2914,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 2914,
+          "bottom": 2962,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 2962,
+          "bottom": 3010,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 3010,
+          "bottom": 3058,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 3058,
+          "bottom": 3106,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 3106,
+          "bottom": 3154,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 3154,
+          "bottom": 3202,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 3202,
+          "bottom": 3259,
+          "height": 57,
+          "width": 276
+        },
+        {
+          "top": 3259,
+          "bottom": 3316,
+          "height": 57,
+          "width": 276
+        },
+        {
+          "top": 3316,
+          "bottom": 3364,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 3364,
+          "bottom": 3412,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 3412,
+          "bottom": 3460,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 3460,
+          "bottom": 3508,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 3508,
+          "bottom": 3556,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 3556,
+          "bottom": 3604,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 3604,
+          "bottom": 3661,
+          "height": 57,
+          "width": 276
+        },
+        {
+          "top": 3661,
+          "bottom": 3709,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 3709,
+          "bottom": 3757,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 3757,
+          "bottom": 3805,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 3805,
+          "bottom": 3853,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 3853,
+          "bottom": 3901,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 3901,
+          "bottom": 3949,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 3949,
+          "bottom": 3997,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 3997,
+          "bottom": 4045,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 4045,
+          "bottom": 4093,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 4093,
+          "bottom": 4141,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 4141,
+          "bottom": 4189,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 4189,
+          "bottom": 4237,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 4237,
+          "bottom": 4285,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 4285,
+          "bottom": 4342,
+          "height": 57,
+          "width": 276
+        },
+        {
+          "top": 4342,
+          "bottom": 4390,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 4390,
+          "bottom": 4438,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 4438,
+          "bottom": 4486,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 4486,
+          "bottom": 4534,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 4534,
+          "bottom": 4582,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 4582,
+          "bottom": 4630,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 4630,
+          "bottom": 4678,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 4678,
+          "bottom": 4735,
+          "height": 57,
+          "width": 276
+        },
+        {
+          "top": 4735,
+          "bottom": 4792,
+          "height": 57,
+          "width": 276
+        },
+        {
+          "top": 4792,
+          "bottom": 4849,
+          "height": 57,
+          "width": 276
+        },
+        {
+          "top": 4849,
+          "bottom": 4897,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 4897,
+          "bottom": 4945,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 4945,
+          "bottom": 4993,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 4993,
+          "bottom": 5041,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 5041,
+          "bottom": 5089,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 5089,
+          "bottom": 5137,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 5137,
+          "bottom": 5185,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 5185,
+          "bottom": 5233,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 5233,
+          "bottom": 5281,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 5281,
+          "bottom": 5329,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 5329,
+          "bottom": 5377,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 5377,
+          "bottom": 5425,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 5425,
+          "bottom": 5482,
+          "height": 57,
+          "width": 276
+        },
+        {
+          "top": 5482,
+          "bottom": 5539,
+          "height": 57,
+          "width": 276
+        },
+        {
+          "top": 5539,
+          "bottom": 5595,
+          "height": 56,
+          "width": 276
+        }
+      ],
+      "viewport": {
+        "top": 0,
+        "height": 667,
+        "width": 320
+      },
+      "overflow": false,
+      "inputFocused": false,
+      "label": "320x667 SKU opened"
+    },
+    {
+      "dialog": {
+        "top": 38,
+        "bottom": 271.4375,
+        "left": 8,
+        "right": 312
+      },
+      "input": {
+        "top": 206.4375,
+        "bottom": 256.4375
+      },
+      "list": {
+        "top": 127,
+        "bottom": 197.4375,
+        "height": 70.4375
+      },
+      "rows": [
+        {
+          "top": 92,
+          "bottom": 140,
+          "height": 48,
+          "width": 276
+        },
+        {
+          "top": 140,
+          "bottom": 196,
+          "height": 56,
+          "width": 276
+        }
+      ],
+      "viewport": {
+        "top": 30,
+        "height": 300,
+        "width": 320
+      },
+      "overflow": false,
+      "inputFocused": true,
+      "label": "320x667 SKU simulated offset keyboard"
+    }
+  ],
+  "runtime_errors": [],
+  "attempted_business_writes": [],
+  "limitations": [
+    "Chromium mobile/touch emulation, not physical iPhone",
+    "Keyboard visualViewport dimensions are SYNTHETIC; OS keyboard not tested",
+    "Public distributor choices may contain only manual entry; see check results"
+  ]
+}

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="25.413" timestamp="2026-12-29T11:56:52.210523+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_select_mobile_iter34" name="test_real_distributor_touch_selection" time="25.340"><failure message="AssertionError: Approved master imports completed {&quot;rack&quot;:{&quot;id&quot;:&quot;2026-12-24-3f6d05a5101cefc2&quot;,&quot;assignments&quot;:251,&quot;items&quot;:48,&quot;rackCodes&quot;:130,&quot;addedRacks&quot;:130,&quot;addedColours&quot;:2,&quot;addedProductColours&quot;:120,&quot;changedMappings&quot;:251,&quot;unchangedMappings&quot;:0},&quot;weight&quot;:{&quot;id&quot;:&quot;2026-12-24-55b5973ab1cde8b6&quot;,&quot;items&quot;:107,&quot;changedWeights&quot;:107,&quot;unchangedWeights&quot;:0,&quot;unit&quot;:&quot;g/PCS&quot;},&quot;colour&quot;:{&quot;id&quot;:&quot;2026-12-24-f4888a27643d0af1&quot;,&quot;items&quot;:107,&quot;options&quot;:597,&quot;mixedAllowed&quot;:89,&quot;mixedDisabled&quot;:18,&quot;newGlobalColours&quot;:4,&quot;changedItem...&#10;[+118 more lines; full report in element text]">def test_real_distributor_touch_selection():
+        output = ROOT / 'tests/.generated-select-mobile-iter34.mjs'
+        try:
+            build = subprocess.run([str(ROOT/'node_modules/.bin/esbuild'),'tests/select-mobile-fixture-iter34.mts','--bundle','--platform=node','--format=esm','--packages=external','--jsx=automatic','--loader:.css=empty',f'--outfile={output}'],cwd=ROOT,capture_output=True,text=True)
+            assert build.returncode == 0, build.stdout+build.stderr
+            run = subprocess.run(['node',str(output)],cwd=ROOT,env=os.environ.copy(),capture_output=True,text=True,timeout=260)
+            print(run.stdout)
+&gt;           assert run.returncode == 0, run.stdout+run.stderr
+E           AssertionError: Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}
+E             PASS authenticated business state readable
+E             PASS 390x844 mobile coarse pointer and touch
+E             PASS 390x844 distributor no input autofocus
+E             PASS 390x844 distributor opened top anchored and sheet in visual viewport
+E             PASS 390x844 distributor opened results above search and visible
+E             PASS 390x844 distributor opened no horizontal overflow
+E             PASS 390x844 distributor opened option targets at least 44px
+E             PASS 390x844 distributor opened at least one complete option visible within results
+E             FAIL 390x844 mobile Escape closes immediately after opening
+E             FAIL 390x844 mobile first Tab enters dialog
+E             PASS 390x844 tapping Search focuses and filters
+E             PASS 390x844 distributor typed top anchored and sheet in visual viewport
+E             PASS 390x844 distributor typed results above search and visible
+E             PASS 390x844 distributor typed no horizontal overflow
+E             PASS 390x844 distributor typed option targets at least 44px
+E             PASS 390x844 distributor typed at least one complete option visible within results
+E             PASS 390x844 distributor simulated keyboard top anchored and sheet in visual viewport
+E             PASS 390x844 distributor simulated keyboard results above search and visible
+E             PASS 390x844 distributor simulated keyboard no horizontal overflow
+E             PASS 390x844 distributor simulated keyboard option targets at least 44px
+E             PASS 390x844 distributor simulated keyboard at least one complete option visible within results
+E             PASS 390x844 real distributor controlled change and billing dependency
+E             PASS 390x844 selection changes controlled distributor and dependent party field
+E             PASS 390x844 SKU no input autofocus
+E             PASS 390x844 SKU opened top anchored and sheet in visual viewport
+E             PASS 390x844 SKU opened results above search and visible
+E             PASS 390x844 SKU opened no horizontal overflow
+E             PASS 390x844 SKU opened option targets at least 44px
+E             PASS 390x844 SKU opened at least one complete option visible within results
+E             PASS 390x844 SKU simulated offset keyboard top anchored and sheet in visual viewport
+E             PASS 390x844 SKU simulated offset keyboard results above search and visible
+E             PASS 390x844 SKU simulated offset keyboard no horizontal overflow
+E             PASS 390x844 SKU simulated offset keyboard option targets at least 44px
+E             PASS 390x844 SKU simulated offset keyboard at least one complete option visible within results
+E             PASS 390x844 SKU controlled change and original party draft preserved
+E             PASS 390x844 no matches message
+E             PASS 390x844 Escape preserves distributor and SKU draft
+E             PASS 390x844 optional Clear is available
+E             PASS 390x844 report SKU selection updates preview
+E             PASS 390x844 optional Clear updates value
+E             PASS 390x844 fixture contains two real distributor accounts
+E             No error messages found on the page
+E             PASS 320x667 mobile coarse pointer and touch
+E             PASS 320x667 distributor no input autofocus
+E             PASS 320x667 distributor opened top anchored and sheet in visual viewport
+E             PASS 320x667 distributor opened results above search and visible
+E             PASS 320x667 distributor opened no horizontal overflow
+E             PASS 320x667 distributor opened option targets at least 44px
+E             PASS 320x667 distributor opened at least one complete option visible within results
+E             FAIL 320x667 mobile Escape closes immediately after opening
+E             FAIL 320x667 mobile first Tab enters dialog
+E             PASS 320x667 tapping Search focuses and filters
+E             PASS 320x667 distributor typed top anchored and sheet in visual viewport
+E             PASS 320x667 distributor typed results above search and visible
+E             PASS 320x667 distributor typed no horizontal overflow
+E             PASS 320x667 distributor typed option targets at least 44px
+E             PASS 320x667 distributor typed at least one complete option visible within results
+E             PASS 320x667 distributor simulated keyboard top anchored and sheet in visual viewport
+E             PASS 320x667 distributor simulated keyboard results above search and visible
+E             PASS 320x667 distributor simulated keyboard no horizontal overflow
+E             PASS 320x667 distributor simulated keyboard option targets at least 44px
+E             PASS 320x667 distributor simulated keyboard at least one complete option visible within results
+E             PASS 320x667 real distributor controlled change and billing dependency
+E             PASS 320x667 selection changes controlled distributor and dependent party field
+E             PASS 320x667 SKU no input autofocus
+E             PASS 320x667 SKU opened top anchored and sheet in visual viewport
+E             PASS 320x667 SKU opened results above search and visible
+E             PASS 320x667 SKU opened no horizontal overflow
+E             PASS 320x667 SKU opened option targets at least 44px
+E             PASS 320x667 SKU opened at least one complete option visible within results
+E             PASS 320x667 SKU simulated offset keyboard top anchored and sheet in visual viewport
+E             PASS 320x667 SKU simulated offset keyboard results above search and visible
+E             PASS 320x667 SKU simulated offset keyboard no horizontal overflow
+E             PASS 320x667 SKU simulated offset keyboard option targets at least 44px
+E             PASS 320x667 SKU simulated offset keyboard at least one complete option visible within results
+E             PASS 320x667 SKU controlled change and original party draft preserved
+E             PASS 320x667 no matches message
+E             PASS 320x667 Escape preserves distributor and SKU draft
+E             PASS 320x667 optional Clear is available
+E             PASS 320x667 report SKU selection updates preview
+E             PASS 320x667 optional Clear updates value
+E             PASS 320x667 fixture contains two real distributor accounts
+E             No error messages found on the page
+E             PASS desktop click autofocuses Search
+E             PASS desktop Enter selects controlled role and restores focus
+E             PASS desktop typing opens and seeds focused Search
+E             PASS desktop Arrow opens focused Search
+E             PASS desktop Arrow/Enter picks highlighted role
+E             PASS desktop Shift Tab stays trapped
+E             PASS desktop Tab wraps to close
+E             PASS desktop Escape closes and restores trigger focus
+E             PASS desktop native programmatic selection preserved
+E             PASS exact public state and revision unchanged
+E             PASS zero attempted public business writes
+E             PASS no uncaught browser runtime errors
+E             PASS own admin session logged out
+E             node:internal/modules/run_main:107
+E                 triggerUncaughtException(
+E                 ^
+E             
+E             AssertionError [ERR_ASSERTION]: independent touch selection fixture failed
+E             
+E             1 !== 0
+E             
+E                 at file:///app/tests/.generated-select-mobile-iter34.mjs:229:10
+E                 at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E               generatedMessage: false,
+E               code: 'ERR_ASSERTION',
+E               actual: 1,
+E               expected: 0,
+E               operator: 'strictEqual',
+E               diff: 'simple'
+E             }
+E             
+E             Node.js v24.19.0
+E             
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['node', '/app/tests/.generated-select-mobile-iter34.mjs'], returncode=1, stdout='Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}\nPASS authenticated business state readable\nPASS 390x844 mobile coarse pointer and touch\nPASS 390x844 distributor no input autofocus\nPASS 390x844 distributor opened top anchored and sheet in visual viewport\nPASS 390x844 distributor opened results above search and visible\nPASS 390x844 distributor opened no horizontal overflow\nPASS 390x844...l Clear updates value\nPASS 320x667 fixture contains two real distributor accounts\nNo error messages found on the page\nPASS desktop click autofocuses Search\nPASS desktop Enter selects controlled role and restores focus\nPASS desktop typing opens and seeds focused Search\nPASS desktop Arrow opens focused Search\nPASS desktop Arrow/Enter picks highlighted role\nPASS desktop Shift Tab stays trapped\nPASS desktop Tab wraps to close\nPASS desktop Escape closes and restores trigger focus\nPASS desktop native programmatic selection preserved\nPASS exact public state and revision unchanged\nPASS zero attempted public business writes\nPASS no uncaught browser runtime errors\nPASS own admin session logged out\n', stderr="node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: independent touch selection fixture failed\n\n1 !== 0\n\n    at file:///app/tests/.generated-select-mobile-iter34.mjs:229:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 1,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.19.0\n").returncode
+
+backend/tests/test_select_mobile_iter34.py:15: AssertionError</failure></testcase><testcase classname="backend.tests.test_select_search_regression" name="test_selection_matching" time="0.036" /></testsuite></testsuites>

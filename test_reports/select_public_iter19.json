@@ -60,20 +60,20 @@
     {
       "width": 320,
       "height": 667,
-      "left": 0,
-      "right": 320,
-      "top": 10,
-      "bottom": 667,
+      "left": 8,
+      "right": 312,
+      "top": 8,
+      "bottom": 241.4375,
       "overflow": false,
       "small": 0
     },
     {
       "width": 390,
       "height": 844,
-      "left": 0,
-      "right": 390,
-      "top": 10,
-      "bottom": 844,
+      "left": 8,
+      "right": 382,
+      "top": 8,
+      "bottom": 288,
       "overflow": false,
       "small": 0
     },
@@ -90,10 +90,10 @@
     {
       "width": 390,
       "height": 420,
-      "left": 0,
-      "right": 390,
-      "top": 10,
-      "bottom": 420,
+      "left": 8,
+      "right": 382,
+      "top": 8,
+      "bottom": 228,
       "overflow": false,
       "small": 0
     }

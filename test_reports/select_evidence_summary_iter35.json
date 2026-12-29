@@ -1,0 +1,100 @@
+{
+  "select_fixture_iter35": {
+    "passed": 94,
+    "total_checks": 94,
+    "failures": [],
+    "runtime_errors": [],
+    "attempted_business_writes": [],
+    "http_errors": {},
+    "failed_requests": 0,
+    "operations_module": [],
+    "first_http_errors": []
+  },
+  "select_public_iter35_run1": {
+    "passed": 92,
+    "total_checks": 92,
+    "failures": [],
+    "runtime_errors": [],
+    "attempted_business_writes": [],
+    "http_errors": {},
+    "failed_requests": 0,
+    "operations_module": [
+      {
+        "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/app/operations-client.tsx",
+        "status": 200,
+        "content_type": "text/javascript",
+        "resource_type": "script"
+      },
+      {
+        "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/app/operations-client.tsx?t=1798545625438",
+        "status": 200,
+        "content_type": "text/javascript",
+        "resource_type": "script"
+      },
+      {
+        "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/app/operations-client.tsx",
+        "status": 200,
+        "content_type": "text/javascript",
+        "resource_type": "script"
+      },
+      {
+        "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/app/operations-client.tsx?t=1798545625438",
+        "status": 200,
+        "content_type": "text/javascript",
+        "resource_type": "script"
+      },
+      {
+        "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/app/operations-client.tsx",
+        "status": 200,
+        "content_type": "text/javascript",
+        "resource_type": "script"
+      },
+      {
+        "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/app/operations-client.tsx?t=1798545625438",
+        "status": 200,
+        "content_type": "text/javascript",
+        "resource_type": "script"
+      }
+    ],
+    "first_http_errors": []
+  },
+  "select_public_iter35_run2": {
+    "passed": 0,
+    "total_checks": 0,
+    "failures": [
+      "Locator.wait_for: Timeout 60000ms exceeded.\nCall log:\n  - waiting for get_by_test_id(\"quick-entry-panel\") to be visible\n    - waiting for \"https://neat-flow-1--4vradnid.preview.emergentagent.com/admin\" navigation to finish...\n    - navigated to \"https://neat-flow-1--4vradnid.preview.emergentagent.com/admin\"\n"
+    ],
+    "runtime_errors": [
+      "Failed to fetch dynamically imported module: https://neat-flow-1--4vradnid.preview.emergentagent.com/@id/__x00__virtual:vinext-app-browser-entry"
+    ],
+    "attempted_business_writes": [],
+    "http_errors": {
+      "429": 41
+    },
+    "failed_requests": 41,
+    "operations_module": [],
+    "first_http_errors": [
+      {
+        "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/utils/protocol-headers.js?v=74172650",
+        "status": 429,
+        "content_type": "text/html; charset=UTF-8",
+        "resource_type": "script",
+        "body": ""
+      },
+      {
+        "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/.vite/deps/react_jsx-runtime.js?v=74172650",
+        "status": 429,
+        "content_type": "text/html; charset=UTF-8",
+        "resource_type": "script",
+        "body": ""
+      },
+      {
+        "url": "https://neat-flow-1--4vradnid.preview.emergentagent.com/node_modules/vinext/dist/shims/navigation-server.js?v=74172650",
+        "status": 429,
+        "content_type": "text/html; charset=UTF-8",
+        "resource_type": "script",
+        "body": ""
+      }
+    ]
+  }
+}

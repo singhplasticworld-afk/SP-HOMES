@@ -1,0 +1,77 @@
+{
+  "summary": "Independently executed touch-enabled Chromium verification on the public Vinext preview and a real disposable Worker/D1 fixture at 390x844 and 320x667. Original keyboard-coverage layout fix passes emulated checks: no input autofocus, top-anchored sheet, results above Search, visible options under synthetic keyboard viewport/offset changes, no horizontal overflow, >=44px option targets, distributor/SKU controlled changes and draft preservation. Found mobile Escape/Tab focus regression plus one intermittent public desktop module-load failure. Final expanded isolated browser checks 90/94 pass; four failures are the same focus defect across two sizes. No application source changed.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "SearchableSelectLayer initial mobile dialog focus",
+        "issue": "On coarse-pointer mobile, open Active Distributor without touching Search, then press Escape: sheet stays open. Reopen and press Tab: focus remains outside the aria-modal dialog. Both reproduced at 390x844 and 320x667 with real touch taps and actual Operations component. Escape works after tapping Search; all desktop keyboard checks pass. This violates the requested preserved Escape/Tab behavior and weakens keyboard/accessibility support on touch devices.",
+        "testID": "searchable-select-dialog",
+        "priority": "MEDIUM"
+      }
+    ],
+    "integration_issues": [
+      {
+        "flow": "Public /admin desktop navigation",
+        "issue": "Second public run reached a runtime error screen: Failed to fetch dynamically imported module .../app/operations-client.tsx. quick-entry-panel never loaded within 60 seconds. First run's desktop navigation and all keyboard checks passed, and disposable bundled UI passes. Observed once in two public desktop navigations; not established as selector-caused and not claimed fixed. Frontend/backend supervisor logs showed no corresponding exception; module-request HTTP status was not captured.",
+        "affected_testIDs": ["quick-entry-panel"]
+      }
+    ],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/tests/e2e_select_mobile_iter34.py",
+    "/app/tests/select-mobile-fixture-iter34.tsx",
+    "/app/tests/select-mobile-fixture-iter34.mts",
+    "/app/backend/tests/test_select_mobile_iter34.py",
+    "/app/test_reports/select_fixture_iter34.json",
+    "/app/test_reports/select_fixture_core_iter34.json",
+    "/app/test_reports/select_mobile_iter34.json",
+    "/app/test_reports/select_mobile_iter34.log",
+    "/app/test_reports/select_mobile_mouse_initial_iter34.json",
+    "/app/test_reports/select_mobile_mouse_initial_iter34.log",
+    "/app/test_reports/pytest/select_mobile_iter34.xml",
+    "/app/test_reports/pytest/select_mobile_iter34.log",
+    "/app/test_reports/pytest/select_mobile_core_iter34.xml",
+    "/app/test_reports/select_keyboard_390x844_iter34.jpg",
+    "/app/test_reports/select_keyboard_320x667_iter34.jpg",
+    "/app/test_reports/select_fixture_keyboard_390x844_iter34.jpg",
+    "/app/test_reports/select_fixture_keyboard_320x667_iter34.jpg",
+    "/app/test_reports/typecheck_iter34.log",
+    "/app/test_reports/lint_select_iter34.log"
+  ],
+  "action_items": [
+    "Move initial mobile focus to a non-input dialog control/container without opening the keyboard, and preserve modal Escape/Tab containment. Retest the four retained failing assertions without weakening them.",
+    "Investigate intermittent public dynamic-module fetch failure using request/response and dev-proxy logs. Use Vite/Vinext troubleshooting documentation; no module-serving change or speculative reload workaround was applied by reviewer.",
+    "Physically verify iPhone Safari soft-keyboard opening/dismissal and visualViewport behavior before claiming device verification. Browser emulation cannot reproduce the real OS keyboard."
+  ],
+  "critical_code_review_comments": [
+    "app/searchable-select-layer.tsx:33 intentionally skips input.focus for coarse pointer but sets no alternative dialog focus. dialogKeys is attached only to section at line62; Escape/Tab emitted by the still-focused underlying element never reaches it. Root cause reproduced in isolated real UI, not speculative.",
+    "Mobile CSS result ordering and visualViewport resize/scroll handling work for tested dimensions: public manual distributor sheet top8/bottom221; real TEST distributor filtered sheet top8/bottom229, results97..155 above Search164..214. Synthetic 300px visualViewport at320px and 360px at390px retain the entire filtered sheet. Synthetic offsetTop30 moves SKU sheet top to38 while keeping options visible.",
+    "LOW existing testability omission: ActiveDistributorPicker select and billing fields lack data-testid. Tests therefore use specific label/CSS fallbacks for those controls; shared sheet and SKU controls use existing test IDs.",
+    "Initial first-row visibility assertions were overly strict: the list may legitimately scroll its highlighted second row into full view while partially clipping the first. Final test checks at least one complete >=44px option within the results viewport. This is a corrected test expectation, not an application fix.",
+    "Initial isolated billing-field timeout was a test-selector issue: textarea content affected exact label matching. Scoped billing textarea selector resolved it; actual distributor ID and TEST City Alpha dependency passed.",
+    "No API/auth/save callbacks were MOCKED. Keyboard visualViewport height and offset were explicitly SYNTHETIC browser overrides; a real OS keyboard was NOT exercised."
+  ],
+  "updated_files": [
+    "/app/tests/e2e_select_mobile_iter34.py",
+    "/app/tests/select-mobile-fixture-iter34.tsx",
+    "/app/tests/select-mobile-fixture-iter34.mts",
+    "/app/backend/tests/test_select_mobile_iter34.py",
+    "/app/auth_testing.md",
+    "/app/test_reports/iteration_34.json"
+  ],
+  "success_rate": {
+    "backend": "No failed API observed in the scoped selection flows. Matching pytest passes. Final pytest 1 passed / 1 failed; failed item wraps the browser Escape/Tab regression, not a backend API failure. Core-only fixture previously passed 2/2 pytest items.",
+    "frontend": "95.7% final expanded isolated browser checks (90/94). Distributor filtering/billing, SKU/report selection, Clear, no-match, draft retention and desktop keyboard controls pass. Public mobile core flows pass; first public desktop passes, second public desktop blocked by dynamic import error. Initial two first-row assertions were test false positives, not retained UI defects."
+  },
+  "seed_data_creation": "Public business data remained read-only: business-write attempts blocked and zero observed; first completed public run verified exact before/after state and revision. Two public admin sessions logged out; protected credentials/accounts unchanged. Real TEST_DIST_ALPHA/BETA accounts and generated-password admin fixtures existed only in disposable in-memory Worker/D1, destroyed at teardown. No public seeds, resets, saves, account changes or storage uploads.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Actual app is Vinext/Vite/React + Worker/D1, not Expo. Replay commands and safety guidance are in auth_testing.md iteration34. Public currently has only manual distributor entry, so genuine distributor-fragment filtering and billing dependencies were independently covered with two real disposable D1 accounts. Final fixture90/94 failures all concern focus immediately after mobile opening; desktop autofocus, typing seed, Arrow/Enter, Escape, Tab trap and focus restoration pass. Do not claim physical iPhone keyboard testing. No app functionality/source was changed. TypeScript and focused selector lint pass. Public runtime incident remains unresolved; no more public tests were run after encountering its runtime error screen.",
+  "rca_of_issue": "Coarse-pointer open() stops focusing Search to avoid the soft keyboard, but fails to focus any other dialog element. As a result keyboard events originate behind the sheet; section.onKeyDown cannot handle Escape or trap Tab. Focus a non-input dialog element without scrolling/keyboard activation and retest. Separately, public module-load failure is a dynamic-import transport/loading incident with unconfirmed upstream cause; logs inspected did not establish root cause.",
+  "flaky_tests": [
+    {"test": "Public desktop /admin dynamic import", "failure_rate": "1/2 observed desktop navigations", "status": "Unresolved runtime loading incident; bundled isolated UI and first public desktop passed."}
+  ]
+}
