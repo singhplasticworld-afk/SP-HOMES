@@ -1,0 +1,215 @@
+{
+  "checks": [
+    {
+      "name": "login no horizontal overflow 390",
+      "pass": true
+    },
+    {
+      "name": "390 role admin visibly selectable",
+      "pass": true
+    },
+    {
+      "name": "390 role staff visibly selectable",
+      "pass": true
+    },
+    {
+      "name": "390 role distributor visibly selectable",
+      "pass": true
+    },
+    {
+      "name": "390 role salesman visibly selectable",
+      "pass": true
+    },
+    {
+      "name": "390 role company-sales visibly selectable",
+      "pass": true
+    },
+    {
+      "name": "390 role checked accessibility state",
+      "pass": true
+    },
+    {
+      "name": "login no horizontal overflow 320",
+      "pass": true
+    },
+    {
+      "name": "320 role admin visibly selectable",
+      "pass": true
+    },
+    {
+      "name": "320 role staff visibly selectable",
+      "pass": true
+    },
+    {
+      "name": "320 role distributor visibly selectable",
+      "pass": true
+    },
+    {
+      "name": "320 role salesman visibly selectable",
+      "pass": true
+    },
+    {
+      "name": "320 role company-sales visibly selectable",
+      "pass": true
+    },
+    {
+      "name": "320 role checked accessibility state",
+      "pass": true
+    },
+    {
+      "name": "invalid password error visible",
+      "pass": true
+    },
+    {
+      "name": "home-items-count matches actual API",
+      "pass": true
+    },
+    {
+      "name": "home-orders-count matches actual API",
+      "pass": true
+    },
+    {
+      "name": "home-stock-count matches actual API",
+      "pass": true
+    },
+    {
+      "name": "home no overflow 390",
+      "pass": true
+    },
+    {
+      "name": "items search 390",
+      "pass": true
+    },
+    {
+      "name": "item existing name 390",
+      "pass": true
+    },
+    {
+      "name": "item form no overflow 390",
+      "pass": true
+    },
+    {
+      "name": "item cancel discards draft 390",
+      "pass": true
+    },
+    {
+      "name": "team real records 390",
+      "pass": true
+    },
+    {
+      "name": "team editor populated 390",
+      "pass": true
+    },
+    {
+      "name": "team no overflow 390",
+      "pass": true
+    },
+    {
+      "name": "attendance date ISO 390",
+      "pass": true
+    },
+    {
+      "name": "attendance editor opens 390",
+      "pass": true
+    },
+    {
+      "name": "attendance no overflow 390",
+      "pass": true
+    },
+    {
+      "name": "process no overflow 390",
+      "pass": true
+    },
+    {
+      "name": "switch to standards clears differently-unit runner input 390",
+      "pass": true
+    },
+    {
+      "name": "standards list available 390",
+      "pass": true
+    },
+    {
+      "name": "standards no overflow 390",
+      "pass": true
+    },
+    {
+      "name": "home no overflow 320",
+      "pass": true
+    },
+    {
+      "name": "items search 320",
+      "pass": true
+    },
+    {
+      "name": "item existing name 320",
+      "pass": true
+    },
+    {
+      "name": "item form no overflow 320",
+      "pass": true
+    },
+    {
+      "name": "item cancel discards draft 320",
+      "pass": true
+    },
+    {
+      "name": "team real records 320",
+      "pass": true
+    },
+    {
+      "name": "team editor populated 320",
+      "pass": true
+    },
+    {
+      "name": "team no overflow 320",
+      "pass": true
+    },
+    {
+      "name": "attendance date ISO 320",
+      "pass": true
+    },
+    {
+      "name": "attendance editor opens 320",
+      "pass": true
+    },
+    {
+      "name": "attendance no overflow 320",
+      "pass": true
+    },
+    {
+      "name": "process no overflow 320",
+      "pass": true
+    },
+    {
+      "name": "switch to standards clears differently-unit runner input 320",
+      "pass": true
+    },
+    {
+      "name": "standards list available 320",
+      "pass": true
+    },
+    {
+      "name": "standards no overflow 320",
+      "pass": true
+    },
+    {
+      "name": "exact public state/revision unchanged",
+      "pass": true
+    },
+    {
+      "name": "home refresh failure displays error",
+      "pass": true
+    },
+    {
+      "name": "sign out returns login",
+      "pass": true
+    },
+    {
+      "name": "signed-out token revoked",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "blocked_writes": [],
+  "page_errors": []
+}

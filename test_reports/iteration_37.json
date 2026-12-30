@@ -1,0 +1,65 @@
+{
+  "summary": "Focused iteration36 follow-up: retained public mobile checks52/52 pass; isolated expanded Expo browser47/50, with three failed assertions identifying one NEW real Team Master data-overwrite bug reproduced twice. Actual bridge API pytest2/2 pass; combined pytest2 pass/1 browser-wrapper fail. Root web/build, root/mobile TypeScript, Expo doctor18/18, effective plugins/permissions and Android/iOS no-bytecode JS exports pass. No application source changed or public business writes/uploads performed.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "TeamScreen Add Employee / ID collision",
+        "issue": "HIGH: with existing employee TEST001, choose Add Employee, enter TEST_NEW_EMPLOYEE, then type TEST0012 character-by-character. Input freezes at TEST001; Backspace cannot correct it and title switches to Edit employee. Save issues real attendanceEmployee POST with id TEST001, returns200, and GET confirms the existing TEST Operator was renamed TEST_NEW_EMPLOYEE (still only one team member); historical attendance remains owned by TEST001. Reproduced twice on disposable real Worker/D1, without mocked responses for this flow. Existing employee Edit correctly prevents ID changes, but new-entry prefix/duplicate collision bypasses intended create semantics.",
+        "testID": "team-id-input",
+        "priority": "HIGH"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/tests/e2e_mobile_review_iter36.py",
+    "/app/tests/mobile-bridge-fixture.mts",
+    "/app/tests/mobile-followup-fixture-iter37.mts",
+    "/app/tests/e2e_mobile_followup_iter37.py",
+    "/app/backend/tests/test_mobile_followup_browser.py",
+    "/app/test_reports/pytest/mobile_followup_iter37.xml",
+    "/app/test_reports/pytest/mobile_followup_iter37.log",
+    "/app/test_reports/mobile_followup_iter37.json",
+    "/app/test_reports/mobile_followup_iter37.log",
+    "/app/test_reports/mobile_public_iter37.json",
+    "/app/test_reports/mobile_replay_iter37.log",
+    "/app/test_reports/mobile_fixture_pytest_iter37.log",
+    "/app/test_reports/mobile_config_iter37.json",
+    "/app/test_reports/mobile_team_collision_iter37.jpeg",
+    "/app/test_reports/root_load_iter37.jpeg",
+    "/app/test_reports/mobile_build_iter37.log",
+    "/app/test_reports/mobile_root_typecheck_iter37.log",
+    "/app/test_reports/mobile_android_export_iter37.log",
+    "/app/test_reports/mobile_ios_export_iter37.log"
+  ],
+  "action_items": [
+    "Track explicit creation versus editing/originalEmployeeId in TeamScreen. Lock IDs only for an employee opened using Edit. New-entry collisions must show validation and remain editable; Save must not silently upsert an existing employee. Preserve established web business rules.",
+    "Retain and rerun the three failing collision assertions: new ID extending an existing prefix, editable correction on duplicate, and existing employee/attendance ownership unchanged after attempted create. Also retain existing-ID immutability tests.",
+    "Before release, independently verify signed Android/iPhone installs, actual camera/gallery/file-URI conversion and upload/display, SecureStore restore failure handling and device safe-area layout. No successful managed-storage or genuine partial207 verification was performed here."
+  ],
+  "critical_code_review_comments": [
+    "RCA TeamScreen14-16: employees.some(e=>e.id===editing.id) is recalculated from the editable input for BOTH the form title and no-op ID onChangeText. A new ID matching an existing prefix changes mode mid-keystroke. save() sends the collided id without a create/edit discriminator; unchanged attendanceActions intentionally upserts by ID. This is a frontend identity-mode defect, not evidence that existing attendance APIs need replacement.",
+    "All iteration36 reproduced fixes now pass: Home refresh shows home-refresh-error, retains counters and clears failure on retry; Records and Standards retain separate kg/g-cycle fields and photos in both directions; role radios emit aria-checked; malformed/null auth return400; initial post-login state failure exposes retry; releasing a real delayed GET after sign-out cannot restore the shell.",
+    "Actual seven mobile identities, read-only sales loads and role navigation restrictions pass in disposable D1. Existing employee/item Edit IDs stay immutable. Colour substring search, unsaved dealer-rate/name changes and cancel behavior pass at320/390. Public exact state/revision remains unchanged, with zero blocked business-write attempts in the retained run.",
+    "Explicit MOCKED recovery responses: upload200 and save409 establish cached-photo retry avoids duplicate upload and text remains editable; Process207 with saved page1 retains unsaved sparse page3. These are UI-only fault simulations, NOT real managed-storage writes, successful D1 attachments, or end-to-end partial persistence. Real PNG-to-JPEG manipulation and3000x2000-to1600px resizing occurred before the simulated upload; resulting payload was below2MB. Oversize rejection was source-reviewed, not separately forced.",
+    "SafeAreaProvider and safe-area-context SafeAreaView are present. Effective Expo config retains image-picker/secure-store/font plugins, CAMERA permission and blocked RECORD_AUDIO. Expo doctor18/18 and Android/iOS no-bytecode exports pass; these do not prove final manifests, signed builds or actual safe-area behavior.",
+    "Native SecureStore restored-session branch, camera/file URI and physical device flows remain unexecuted. Only first post-login state-fetch failure was runtime-injected on web. Full backend directory was not rerun; only focused suites are claimed."
+  ],
+  "updated_files": [
+    "/app/tests/mobile-bridge-fixture.mts",
+    "/app/tests/mobile-followup-fixture-iter37.mts",
+    "/app/tests/e2e_mobile_followup_iter37.py",
+    "/app/backend/tests/test_mobile_followup_browser.py",
+    "/app/auth_testing.md",
+    "/app/test_reports/iteration_37.json"
+  ],
+  "success_rate": {"backend": "100% focused bridge API tests (2/2); combined API/browser pytest66.7%(2/3) due confirmed UI collision.", "frontend": "Public100%(52/52); isolated94%(47/50), three assertions for one Team bug. Native device execution not performed."},
+  "seed_data_creation": "Only isolated in-memory Miniflare D1 TEST employee/attendance and generated-password role accounts. One real TEST001 rename was intentionally reproduced inside that owned disposable fixture; its database and accounts were destroyed in finally. No seed/reset scripts ran. One public read-only Admin login/logout plus one wrong-password attempt from retained replay; its token revoked. Zero public business changes or photo uploads. All recovery upload responses were MOCKED, creating no storage objects.",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Read credentials and auth_testing.md first. Actual app is additive Expo54 /mobile connected to existing Vinext/Worker/D1, not generic FastAPI. Root build before fixture tests. Final focused combined command intentionally exits1 until Team creation collision is fixed; do not weaken assertions or use fill() instead of sequential typing for the prefix case. All new writable testing proxies to disposable D1; public preview is read-only. No application code was fixed by reviewer. Prior reported silent refresh, mixed Process draft, radio semantics and malformed-auth defects no longer reproduce.",
+  "rca_of_issue": "Real repro: Add Employee -> name TEST_NEW_EMPLOYEE -> type TEST0012 sequentially while TEST001 exists -> field locks atTEST001 and becomes Edit employee -> Backspace cannot change it -> Save employee -> actual POST /api/mobile/state attendanceEmployee{id:TEST001,name:TEST_NEW_EMPLOYEE,revision:2} returns200 -> actual GET retains one employee now renamed, with old attendance still linked toTEST001. Root cause is mutable membership-based edit detection in TeamScreen15, coupled to existing upsert-by-ID rules. Mitigate by preserving original editing identity and validating duplicate new IDs before submitting; test that original employee and attendance are unchanged. No public employee was touched."
+}

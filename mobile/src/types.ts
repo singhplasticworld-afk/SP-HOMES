@@ -1,0 +1,9 @@
+export type Realm='admin'|'staff'|'distributor'|'salesman'|'company-sales';
+export type Account={username:string;role?:'Production'|'Packing'|'Dispatch';name?:string;firm?:string;id?:string;status?:string};
+export type Session={realm:Realm;token:string;account:Account};
+export type Product={code:string;name:string;category:string;pack:number;colors:string[];minBdl?:number;stdWeightG?:number;dealerRate?:number;photoId?:string|null};
+export type Employee={id:string;name:string;team:string;active:boolean};
+export type Attendance={id:string;employeeId:string;name:string;date:string;team:string;shift:string;status:string;inTime:string;outTime:string;remarks:string;workedMinutes?:number};
+export type FactoryState={products:Product[];colors:string[];stock:{code:string;color:string;pcs:number}[];orders:{id:string;ref:string;party:string;code:string;color:string;pcs:number;remaining:number;date:string}[];logs:{id:string;type:string;code?:string;date:string}[];dispatch:{id:string;code:string;date:string}[];attendanceEmployees?:Employee[];attendanceRecords?:Attendance[]};
+export type FactorySnapshot={revision:number;state:FactoryState};
+export type PLCRecord={id:string;kind:'record'|'standard';code:string;productName:string;pageCount:number;pageNumbers:number[];createdAt:string;createdBy:string;metrics?:{rejectedPcs:number|null;rejectedWeightG:number|null};standard?:{productWeightG:number;runnerWeightG:number;cycleSec:number}};

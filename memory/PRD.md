@@ -1,5 +1,11 @@
 # SP HOMES Operations – PRD
 
+## SP HOMES 360° expansion / native Phase 1 foundation
+- The user requested a staged enterprise expansion while preserving existing web ERP, records and business logic. First native release must support **all existing login types**. See `/app/MASTER_REQUIREMENTS.md`, `/app/PROJECT_PROGRESS.md`, `/app/BUSINESS_RULES.md`, `/app/DATABASE_SCHEMA.md`, `/app/TALLY_INTEGRATION_CONTEXT.md`, `/app/USER_PERMISSIONS.md`, `/app/TEST_RESULTS.md`, and `/app/CHANGELOG.md` for assessment, implementation and gates.
+- Existing architecture is Vinext/Cloudflare Worker + D1, not FastAPI/MongoDB; new SDK 54 Expo app is in `/app/mobile` alongside the existing web app. `/api/mobile` delegates to the existing verified auth, state, attendance, PLC, photo and sales routes. No production data migration or account replacement.
+- P0: verified production backups/staging, signed device builds, actual iOS/Android camera/storage checks and permissions audit. P1: native transactional sales/production/dispatch/warehouse flows, Windows Tally read-only connector. P2: authorized Tally writes, offline queue, QR, push, reporting and device integrations.
+- No production backup, GitHub staging branch, Tally live connection or signed APK/IPA has been verified. Fixture tests write only to disposable in-memory D1; public preview UI checks are read-only.
+
 ## Original request
 "now I want this app to be user friendly, organised"
 

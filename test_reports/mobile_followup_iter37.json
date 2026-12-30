@@ -1,0 +1,266 @@
+{
+  "checks": [
+    {
+      "name": "first state-fetch failure exposes retry, not invisible infinite startup",
+      "pass": true
+    },
+    {
+      "name": "state failure retry loads real disposable snapshot",
+      "pass": true
+    },
+    {
+      "name": "home failure retains last loaded counters 390",
+      "pass": true
+    },
+    {
+      "name": "home retry clears failure 390",
+      "pass": true
+    },
+    {
+      "name": "edit existing item code immutable 390",
+      "pass": true
+    },
+    {
+      "name": "colour substring search includes last catalogue colour 390",
+      "pass": true
+    },
+    {
+      "name": "unsaved item fields survive colour search 390",
+      "pass": true
+    },
+    {
+      "name": "genuine PNG selection converted, no upload on pick 390",
+      "pass": true
+    },
+    {
+      "name": "cancel discards rate and photo draft 390",
+      "pass": true
+    },
+    {
+      "name": "existing employee ID immutable 390",
+      "pass": true
+    },
+    {
+      "name": "standard draft has separate metrics and photo 390",
+      "pass": true
+    },
+    {
+      "name": "record kg draft and photo restored 390",
+      "pass": true
+    },
+    {
+      "name": "standard g/cycle draft and photo restored 390",
+      "pass": true
+    },
+    {
+      "name": "home failure retains last loaded counters 320",
+      "pass": true
+    },
+    {
+      "name": "home retry clears failure 320",
+      "pass": true
+    },
+    {
+      "name": "edit existing item code immutable 320",
+      "pass": true
+    },
+    {
+      "name": "colour substring search includes last catalogue colour 320",
+      "pass": true
+    },
+    {
+      "name": "unsaved item fields survive colour search 320",
+      "pass": true
+    },
+    {
+      "name": "genuine PNG selection converted, no upload on pick 320",
+      "pass": true
+    },
+    {
+      "name": "cancel discards rate and photo draft 320",
+      "pass": true
+    },
+    {
+      "name": "existing employee ID immutable 320",
+      "pass": true
+    },
+    {
+      "name": "standard draft has separate metrics and photo 320",
+      "pass": true
+    },
+    {
+      "name": "record kg draft and photo restored 320",
+      "pass": true
+    },
+    {
+      "name": "standard g/cycle draft and photo restored 320",
+      "pass": true
+    },
+    {
+      "name": "unsaved workflows preserve exact disposable state/revision",
+      "pass": true
+    },
+    {
+      "name": "MOCKED207 clears saved photo1 only",
+      "pass": true
+    },
+    {
+      "name": "MOCKED207 retains unsaved sparse photo3",
+      "pass": true
+    },
+    {
+      "name": "MOCKED photo upload cached after save409",
+      "pass": true
+    },
+    {
+      "name": "real3000x2000 PNG resized to1600px JPEG under2MB before simulated upload",
+      "pass": true
+    },
+    {
+      "name": "MOCKED cached ID retry avoids duplicate upload",
+      "pass": true
+    },
+    {
+      "name": "unsaved editing remains available with cached photo",
+      "pass": true
+    },
+    {
+      "name": "cached photo does not freeze text draft",
+      "pass": true
+    },
+    {
+      "name": "late real refresh cannot resurrect signed-out shell",
+      "pass": true
+    },
+    {
+      "name": "test_production exact role navigation",
+      "pass": true
+    },
+    {
+      "name": "test_production cannot edit Item Master",
+      "pass": true
+    },
+    {
+      "name": "Production cannot select Standards",
+      "pass": true
+    },
+    {
+      "name": "test_packing exact role navigation",
+      "pass": true
+    },
+    {
+      "name": "test_packing cannot edit Item Master",
+      "pass": true
+    },
+    {
+      "name": "test_dispatch exact role navigation",
+      "pass": true
+    },
+    {
+      "name": "test_dispatch cannot edit Item Master",
+      "pass": true
+    },
+    {
+      "name": "test_distributor exact role navigation",
+      "pass": true
+    },
+    {
+      "name": "test_distributor sales read loads",
+      "pass": true
+    },
+    {
+      "name": "test_field exact role navigation",
+      "pass": true
+    },
+    {
+      "name": "test_field sales read loads",
+      "pass": true
+    },
+    {
+      "name": "test_company exact role navigation",
+      "pass": true
+    },
+    {
+      "name": "test_company sales read loads",
+      "pass": true
+    },
+    {
+      "name": "new employee ID can extend an existing employee ID prefix",
+      "pass": true
+    },
+    {
+      "name": "new employee ID accepts backspace into duplicate",
+      "pass": true
+    },
+    {
+      "name": "duplicate new employee ID refused before API mutation",
+      "pass": true
+    },
+    {
+      "name": "new employee ID does not become permanently locked on collision",
+      "pass": true
+    },
+    {
+      "name": "new employee ID can be corrected after collision",
+      "pass": true
+    },
+    {
+      "name": "new employee entry cannot silently rename existing attendance owner",
+      "pass": true
+    },
+    {
+      "name": "no uncaught runtime error",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "page_errors": [],
+  "public_api_requests": [],
+  "simulated_responses": [
+    "MOCKED partial207; saved page1 only; no storage write",
+    "MOCKED product photo upload200; no storage write",
+    "MOCKED state conflict409; no D1 write",
+    "MOCKED state conflict409; no D1 write"
+  ],
+  "real_business_writes": [
+    {
+      "payload": {
+        "type": "attendanceEmployee",
+        "revision": 2,
+        "id": "TEST0012",
+        "name": "TEST_NEW_EMPLOYEE",
+        "team": "Production",
+        "active": true
+      },
+      "status": 200
+    }
+  ],
+  "team_collision": {
+    "intended_new_id": "TEST0012",
+    "original_name": "TEST Operator",
+    "after_employees": [
+      {
+        "id": "TEST001",
+        "name": "TEST Operator",
+        "team": "Production",
+        "active": true
+      },
+      {
+        "id": "TEST0012",
+        "name": "TEST_NEW_EMPLOYEE",
+        "team": "Production",
+        "active": true
+      }
+    ],
+    "after_attendance": [
+      {
+        "employeeId": "TEST001",
+        "date": "2026-12-01",
+        "shift": "Day",
+        "status": "Present",
+        "inTime": "09:00",
+        "outTime": "18:00"
+      }
+    ]
+  }
+}

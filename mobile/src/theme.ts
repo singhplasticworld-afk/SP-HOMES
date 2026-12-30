@@ -1,0 +1,1 @@
+export const colors={ink:'#15283E',muted:'#718092',accent:'#C06431',accentPale:'#F8EBE2',paper:'#F4F6F8',white:'#FFFFFF',border:'#E1E6EB',blue:'#29455F',bluePale:'#E8EFF6',green:'#27765B',greenPale:'#E7F3EC',error:'#B53937',errorBg:'#FFF0EE'};

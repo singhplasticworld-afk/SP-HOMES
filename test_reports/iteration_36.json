@@ -1,0 +1,72 @@
+{
+  "summary": "Independent Expo SDK54 review: root and mobile TypeScript pass; production Worker build, Expo doctor18/18, web and Android/iOS no-bytecode JS exports pass. Original and expanded disposable-D1 seven-identity bridge checks pass, including non-empty own-sales filtering, bearer/cookie separation, cross-realm denial, forged owner/portal headers, status revocation, expiry, attendance/team GET persistence and existing browser cookie compatibility. Final pytest1 passed/1 failed: malformed auth returns503. Read-only real Admin UI47/52 checks pass at390x844/320x667; five failed assertions represent three UI defects. No application source changed.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/mobile/auth", "issue": "JSON null and malformed JSON '{' both return503 'Unable to sign in' instead of400. Reproduced only in disposable Worker/D1. route.ts parses then dereferences data.action without shape validation; generic catch classifies SyntaxError/TypeError as service outage. Retained failing pytest test_malformed_auth_is_client_error."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "HomeScreen refresh", "issue": "Abort the live state GET, then tap Refresh live data: no visible error/retry feedback and pageerror 'Failed to fetch'. Reproduced twice. HomeScreen18 voids onRefresh() without catch, unlike tab refresh in App34. Existing data remains visible with no failure indication.", "testID": "home-refresh-button", "priority": "HIGH"},
+      {"component": "Process Records/Standards", "issue": "Enter2 in Records total runner weight(kg), then switch Standards: field now reads2 as runner weight(g/cycle). Reverse transition is equally unsafe; these are different measurements, not just convertible units. Reproduced at both widths without saving. Shared runnerWeight state survives kind changes and is sent under the newly selected kind's field name.", "testID": "process-standard-tab", "priority": "HIGH"},
+      {"component": "Login role selector accessibility", "issue": "All five choices visibly switch correctly, but role=radio elements have no aria-checked attribute in React Native Web. Confirmed all roles plus retained assertions at both widths. accessibilityState.checked is not reflected in this web runtime; selected role cannot be announced correctly.", "testID": "login-role-company-sales", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Process image viewing in Expo web", "issue": "Source-confirmed omission: ProcessScreen43 intentionally excludes Image on web. Existing process photographs therefore cannot render in the web preview, regardless of backend success. Native path supplies bearer headers, but native rendering/upload was not executed.", "affected_testIDs": ["process-image-0"]}
+    ],
+    "design_issues": [],
+    "react_native_issues": [
+      {"component": "Android safe area (static review)", "issue": "App imports SafeAreaView from react-native, not installed react-native-safe-area-context; no SafeAreaProvider exists. RN0.81 legacy component is iOS-only/deprecated and does not handle Android SDK54 mandatory edge-to-edge. Header/navigation may overlap system bars on actual Android; browser cannot verify device overlap. Use native safe-area context and physical-device check before release."},
+      {"component": "Photo preparation (static review)", "issue": "photos.ts recompresses JPEG at.7 but does not resize or enforce byte-size cap. upload.ts loads every selected image fully into blobs/FormData. Large camera photos can still exceed5MB/page and create multiple full-memory copies; requests reach server limits only after upload. Native file-URI/expoFetch behavior and actual camera roundtrip remain unverified."},
+      {"component": "Expo config (effective config verified)", "issue": "mobile/app.json contains two plugins keys. JSON parsing keeps only ['expo-secure-store']; the earlier expo-image-picker/custom permission and expo-font entries are ignored. npx expo config --json independently confirms this. Manual camera descriptions and Android CAMERA permission remain present, so no camera-denial failure is claimed. Protected config was not edited."}
+    ]
+  },
+  "test_report_links": [
+    "/app/tests/e2e_mobile_review_iter36.py",
+    "/app/tests/mobile-bridge-fixture.mts",
+    "/app/tests/mobile_config_review_iter36.mts",
+    "/app/backend/tests/test_mobile_bridge_review.py",
+    "/app/test_reports/pytest/mobile_iter36.xml",
+    "/app/test_reports/mobile_fixture_pytest_iter36.log",
+    "/app/test_reports/mobile_ui_iter36.json",
+    "/app/test_reports/mobile_ui_iter36.log",
+    "/app/test_reports/mobile_config_iter36.json",
+    "/app/test_reports/mobile_build_iter36.log",
+    "/app/test_reports/mobile_web_export_iter36.log",
+    "/app/test_reports/mobile_process_320_iter36.jpeg",
+    "/app/test_reports/mobile_process_390_iter36.jpeg"
+  ],
+  "action_items": [
+    "Catch Home refresh rejection, show pending/error/retry feedback, and retain last good snapshot.",
+    "Separate Records and Standards drafts, especially runner measurements and photos; require intentional reset on switching capture kind rather than reinterpreting values.",
+    "Validate auth JSON syntax and non-null object shape before reading action; return400 for invalid input and retain503 only for genuine infrastructure errors.",
+    "Repair web radio checked semantics without changing native selection behavior.",
+    "Review duplicate Expo plugin keys, migrate Android safe-area handling and add bounded photo resize/size checks; independently verify signed native builds and real camera/gallery upload/display.",
+    "Add web process-photo viewing if Expo web preview is intended to support reviewing photos; do not claim upload/view parity before it works.",
+    "Address startup snapshot-fetch failure handling noted in static review and test it with native persisted SecureStore session."
+  ],
+  "critical_code_review_comments": [
+    "App31 sets session before refreshing restored state. If auth succeeds but state fetch fails, catch clears SecureStore without clearing session or exposing error: authenticated shell may remain at home-live-loading indefinitely. Native-only restored-session branch was NOT runtime tested.",
+    "App30/34 have no request cancellation/session-generation guard. Late refreshes can update snapshot after sign-out or after another request; ProcessScreen13 similarly has no kind/request guard. These are static race risks, not demonstrated cross-account disclosure.",
+    "ItemForm14 uploads a photo before state CAS save. If later save fails, UI retains local photo and retry uploads another object. On partial207 ProcessScreen25 discards all five local selections, including unsaved pages. No successful storage-write path was exercised, so these are source-reviewed recovery risks.",
+    "api.ts fetch has no deadline/cancellation and no central401 sign-out path. A revoked session remains on signed-in UI until explicit sign-out; session revocation itself passed backend tests.",
+    "Items, team, attendance, process and login layouts passed document overflow checks at requested widths; real Admin product/order/stock counters exactly matched the corresponding public API arrays. No button-tap/navigation failure observed in normal tested flows.",
+    "No API/auth/storage responses were MOCKED. One GET was deliberately aborted to simulate lost connectivity; this is network-failure injection, not a successful offline-mode test. Key-free disposable valid-image upload returned expected503 from real storage adapter; successful upload/download/native display remains unverified.",
+    "The initial expanded-fixture failure was TEST SETUP: missing TEST_D2 FK parent. Added only the disposable parent account and reran successfully. Initial role selectable assertions wrongly conflated visual selection with accessibility; corrected into separate visual and checked-state checks. Retained accessibility failures are real DOM omissions."
+  ],
+  "updated_files": [
+    "/app/tests/mobile-bridge-fixture.mts",
+    "/app/tests/e2e_mobile_review_iter36.py",
+    "/app/tests/mobile_config_review_iter36.mts",
+    "/app/backend/tests/test_mobile_bridge_review.py",
+    "/app/auth_testing.md",
+    "/app/test_reports/iteration_36.json"
+  ],
+  "success_rate": {"backend": "Expanded actual bridge fixture PASS. Final pytest50%(1/2): malformed-auth contract failure retained; no role/login/persistence failure.", "frontend": "90.4%(47/52), five assertions across three confirmed UI defects. Native physical-device execution not performed."},
+  "seed_data_creation": "Only ephemeral in-memory Miniflare D1 records/accounts; entire instance destroyed in finally. Two read-only public Admin sessions were used during reviewer test refinement, both explicitly logged out and their tokens revoked. Public business state and revision exactly unchanged each run; zero business write attempts, no uploads, no seed/reset/account/password changes. Own login/logout and wrong-password attempts are the only public POSTs.",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Actual stack is root Vinext/Worker/D1 plus additive /mobile Expo54 RN0.81; not FastAPI/MongoDB template. Read memory/test_credentials.md and auth_testing.md before auth. Run root build before pytest backend/tests/test_mobile_bridge_review.py; fixture uses real built Worker and disposable D1. MOBILE_REVIEW_URL=http://127.0.0.1:8082 /usr/local/bin/python3 tests/e2e_mobile_review_iter36.py uses configured preview_endpoint backend, blocks all public business writes, never saves forms. Keep retained failures until fixed. Both final API and browser test commands intentionally exit1 for identified defects. Root tsc/build and mobile tsc/doctor/web/native JS exports independently pass. Signed APK/IPA, actual device SecureStore/camera/gallery/upload, Tally connector and production backup are NOT verified.",
+  "rca_of_issue": "HomeScreen ignores refresh rejection; ProcessScreen uses one runnerWeight state for kg-total and g/cycle; React Native Web does not emit aria-checked from existing accessibilityState; auth route catches JSON parse/null access errors as503. Static native risks and recovery limitations are explicitly separated from reproduced failures above. No functional fixes applied."
+}

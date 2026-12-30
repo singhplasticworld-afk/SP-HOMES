@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="3" time="21.298" timestamp="2026-12-30T03:16:41.705073+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_mobile_bridge_review" name="test_existing_mobile_bridge" time="2.627" /><testcase classname="backend.tests.test_mobile_bridge_review" name="test_malformed_auth_is_client_error" time="0.000" /><testcase classname="backend.tests.test_mobile_followup_browser" name="test_mobile_followup_browser" time="18.631"><failure message="AssertionError: PASS first state-fetch failure exposes retry, not invisible infinite startup&#10;[+71 more lines; full report in element text]">backend/tests/test_mobile_followup_browser.py:13: in test_mobile_followup_browser
+    assert result.returncode==0,result.stdout+result.stderr
+E   AssertionError: PASS first state-fetch failure exposes retry, not invisible infinite startup
+E     Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}
+E     PASS state failure retry loads real disposable snapshot
+E     PASS home failure retains last loaded counters 390
+E     PASS home retry clears failure 390
+E     PASS edit existing item code immutable 390
+E     PASS colour substring search includes last catalogue colour 390
+E     PASS unsaved item fields survive colour search 390
+E     PASS genuine PNG selection converted, no upload on pick 390
+E     PASS cancel discards rate and photo draft 390
+E     PASS existing employee ID immutable 390
+E     PASS standard draft has separate metrics and photo 390
+E     PASS record kg draft and photo restored 390
+E     PASS standard g/cycle draft and photo restored 390
+E     PASS home failure retains last loaded counters 320
+E     PASS home retry clears failure 320
+E     PASS edit existing item code immutable 320
+E     PASS colour substring search includes last catalogue colour 320
+E     PASS unsaved item fields survive colour search 320
+E     PASS genuine PNG selection converted, no upload on pick 320
+E     PASS cancel discards rate and photo draft 320
+E     PASS existing employee ID immutable 320
+E     PASS standard draft has separate metrics and photo 320
+E     PASS record kg draft and photo restored 320
+E     PASS standard g/cycle draft and photo restored 320
+E     PASS unsaved workflows preserve exact disposable state/revision
+E     PASS MOCKED207 clears saved photo1 only
+E     PASS MOCKED207 retains unsaved sparse photo3
+E     PASS MOCKED photo upload cached after save409
+E     PASS real3000x2000 PNG resized to1600px JPEG under2MB before simulated upload
+E     PASS MOCKED cached ID retry avoids duplicate upload
+E     PASS unsaved editing remains available with cached photo
+E     PASS cached photo does not freeze text draft
+E     PASS late real refresh cannot resurrect signed-out shell
+E     PASS test_production exact role navigation
+E     PASS test_production cannot edit Item Master
+E     PASS Production cannot select Standards
+E     PASS test_packing exact role navigation
+E     PASS test_packing cannot edit Item Master
+E     PASS test_dispatch exact role navigation
+E     PASS test_dispatch cannot edit Item Master
+E     PASS test_distributor exact role navigation
+E     PASS test_distributor sales read loads
+E     PASS test_field exact role navigation
+E     PASS test_field sales read loads
+E     PASS test_company exact role navigation
+E     PASS test_company sales read loads
+E     FAIL new employee ID can extend an existing employee ID prefix
+E     FAIL new employee ID does not become permanently locked on collision
+E     FAIL new employee entry cannot silently rename existing attendance owner
+E     PASS no uncaught runtime error
+E     No error messages found on the page
+E     Traceback (most recent call last):
+E       File "/app/tests/e2e_mobile_followup_iter37.py", line 209, in &lt;module&gt;
+E         if __name__=='__main__':asyncio.run(main())
+E                                 ^^^^^^^^^^^^^^^^^^^
+E       File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run
+E         return runner.run(main)
+E                ^^^^^^^^^^^^^^^^
+E       File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run
+E         return self._loop.run_until_complete(task)
+E                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       File "/usr/local/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+E         return future.result()
+E                ^^^^^^^^^^^^^^^
+E       File "/app/tests/e2e_mobile_followup_iter37.py", line 208, in main
+E         assert all(row['pass'] for row in results['checks']),[r for r in results['checks'] if not r['pass']]
+E                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E     AssertionError: [{'name': 'new employee ID can extend an existing employee ID prefix', 'pass': False}, {'name': 'new employee ID does not become permanently locked on collision', 'pass': False}, {'name': 'new employee entry cannot silently rename existing attendance owner', 'pass': False}]
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['npx', 'tsx', 'tests/mobile-followup-fixture-iter37.mts'], returncode=1, stdout='PASS first state-fetch failure exposes retry, not invisible infinite startup\nApproved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}\nPASS state failure retry loads real disposable snapshot\nPASS home failure retains last loaded counters 390\nPASS home retry clears failure 390\nPASS edit existing item code immutable 390\nPASS colour substring search includes last catalogue colour 390\nPASS unsaved...st recent call last):\n  File "/app/tests/e2e_mobile_followup_iter37.py", line 209, in &lt;module&gt;\n    if __name__==\'__main__\':asyncio.run(main())\n                            ^^^^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File "/app/tests/e2e_mobile_followup_iter37.py", line 208, in main\n    assert all(row[\'pass\'] for row in results[\'checks\']),[r for r in results[\'checks\'] if not r[\'pass\']]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: [{\'name\': \'new employee ID can extend an existing employee ID prefix\', \'pass\': False}, {\'name\': \'new employee ID does not become permanently locked on collision\', \'pass\': False}, {\'name\': \'new employee entry cannot silently rename existing attendance owner\', \'pass\': False}]\n').returncode</failure></testcase></testsuite></testsuites>

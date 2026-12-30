@@ -1,0 +1,7 @@
+{
+  "plugins": [
+    "expo-secure-store"
+  ],
+  "cameraDescription": true,
+  "androidCamera": true
+}

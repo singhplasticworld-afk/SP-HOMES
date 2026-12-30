@@ -1,0 +1,24 @@
+import {useState} from 'react';
+import {ActivityIndicator,KeyboardAvoidingView,Platform,Pressable,ScrollView,StyleSheet,Text,View} from 'react-native';
+import {Ionicons} from '@expo/vector-icons';
+import {apiPost,backendUrl} from '../api';
+import {Button,Field} from '../components/Ui';
+import {colors} from '../theme';
+import type {Realm,Session} from '../types';
+const roles:{id:Realm;label:string;sub:string}[]=[{id:'admin',label:'Admin',sub:'Factory owner'},{id:'staff',label:'Staff',sub:'Production · Packing · Dispatch'},{id:'distributor',label:'Distributor',sub:'Primary orders'},{id:'salesman',label:'Field sales',sub:'Distributor team'},{id:'company-sales',label:'Company sales',sub:'SP HOMES team'}];
+export default function LoginScreen({onSuccess,initialError}:{onSuccess:(s:Session)=>Promise<void>;initialError?:string}){
+ const [realm,setRealm]=useState<Realm>('admin'),[username,setUsername]=useState(''),[password,setPassword]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('');
+ const submit=async()=>{if(busy)return;setBusy(true);setError('');try{const result=await apiPost<Session>('/auth',{action:'login',realm,username:username.trim(),password});setPassword('');await onSuccess(result)}catch(e){setError(e instanceof Error?e.message:'Unable to sign in.')}finally{setBusy(false)}};
+ return <KeyboardAvoidingView style={styles.safe} behavior={Platform.OS==='ios'?'padding':undefined}><ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
+  <View style={styles.brand}><View style={styles.brandIcon}><Ionicons name="home-outline" size={30} color={colors.white}/></View><Text testID="login-brand" style={styles.eyebrow}>SACHIN PLASTICS  /  SP HOMES®</Text><Text testID="login-heading" style={styles.heading}>Your work, together.</Text><Text style={styles.sub}>Factory, distribution and field teams in one secure place.</Text></View>
+  <View style={styles.panel} testID="mobile-login-form"><Text style={styles.panelTitle}>Sign in</Text><Text style={styles.prompt}>Choose your existing SP HOMES login</Text>
+   <View style={styles.roles}>{roles.map(role=><Pressable key={role.id} testID={`login-role-${role.id}`} onPress={()=>{setRealm(role.id);setError('')}} accessibilityRole="radio" accessibilityState={{checked:realm===role.id}} aria-checked={realm===role.id} style={({pressed})=>[styles.role,realm===role.id&&styles.activeRole,pressed&&styles.pressed]}><Text style={[styles.roleName,realm===role.id&&styles.activeText]}>{role.label}</Text><Text style={styles.roleSub} numberOfLines={1}>{role.sub}</Text></Pressable>)}</View>
+   <Field id="login-username" label="Login ID" value={username} onChangeText={setUsername} placeholder="Enter your login ID"/>
+   <Field id="login-password" label="Password" value={password} onChangeText={setPassword} placeholder="Enter your password" secureTextEntry/>
+   {error||initialError?<Text testID="login-error" style={styles.error}>{error||initialError}</Text>:null}
+   {!backendUrl?<Text testID="backend-config-error" style={styles.error}>The server address is not configured for this build.</Text>:null}
+   <Button id="login-submit-button" title="Sign in securely" onPress={submit} busy={busy} disabled={!backendUrl||!username.trim()||!password}/>
+  </View><Text style={styles.footer}>Same accounts. Same business records. Built for the phone.</Text>
+ </ScrollView></KeyboardAvoidingView>;
+}
+const styles=StyleSheet.create({safe:{flex:1,backgroundColor:colors.ink},body:{flexGrow:1,paddingHorizontal:22,paddingTop:Platform.OS==='ios'?70:44,paddingBottom:40,justifyContent:'center'},brand:{paddingBottom:36},brandIcon:{width:58,height:58,borderRadius:17,backgroundColor:colors.accent,alignItems:'center',justifyContent:'center',marginBottom:28},eyebrow:{color:'#E2A580',fontSize:11,fontWeight:'800',letterSpacing:2},heading:{fontSize:34,fontWeight:'800',color:colors.white,marginTop:12,letterSpacing:-1},sub:{fontSize:15,lineHeight:22,color:'#B8C7D4',marginTop:9,maxWidth:300},panel:{backgroundColor:colors.white,borderRadius:24,padding:22},panelTitle:{fontSize:24,fontWeight:'800',color:colors.ink},prompt:{fontSize:13,color:colors.muted,marginTop:5,marginBottom:17},roles:{flexDirection:'row',flexWrap:'wrap',gap:8,marginBottom:20},role:{borderRadius:12,borderWidth:1,borderColor:colors.border,paddingHorizontal:12,paddingVertical:8,minWidth:'30%',flexGrow:1,minHeight:50,justifyContent:'center'},activeRole:{borderColor:colors.accent,backgroundColor:colors.accentPale},roleName:{fontSize:13,fontWeight:'700',color:colors.ink},activeText:{color:colors.accent},roleSub:{fontSize:10,color:colors.muted,marginTop:3},pressed:{opacity:.6},error:{color:colors.error,fontSize:13,marginVertical:8},footer:{textAlign:'center',fontSize:11,color:'#B8C7D4',marginTop:22}});

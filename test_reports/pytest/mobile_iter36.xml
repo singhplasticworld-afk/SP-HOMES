@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="2.471" timestamp="2026-12-30T02:59:46.373306+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_mobile_bridge_review" name="test_existing_mobile_bridge" time="2.434" /><testcase classname="backend.tests.test_mobile_bridge_review" name="test_malformed_auth_is_client_error" time="0.001"><failure message="AssertionError: Approved master imports completed {&quot;rack&quot;:{&quot;id&quot;:&quot;2026-12-24-3f6d05a5101cefc2&quot;,&quot;assignments&quot;:251,&quot;items&quot;:48,&quot;rackCodes&quot;:130,&quot;addedRacks&quot;:130,&quot;addedColours&quot;:2,&quot;addedProductColours&quot;:120,&quot;changedMappings&quot;:251,&quot;unchangedMappings&quot;:0},&quot;weight&quot;:{&quot;id&quot;:&quot;2026-12-24-55b5973ab1cde8b6&quot;,&quot;items&quot;:107,&quot;changedWeights&quot;:107,&quot;unchangedWeights&quot;:0,&quot;unit&quot;:&quot;g/PCS&quot;},&quot;colour&quot;:{&quot;id&quot;:&quot;2026-12-24-f4888a27643d0af1&quot;,&quot;items&quot;:107,&quot;options&quot;:597,&quot;mixedAllowed&quot;:89,&quot;mixedDisabled&quot;:18,&quot;newGlobalColours&quot;:4,&quot;changedItem...&#10;[+14 more lines; full report in element text]">bridge_run = CompletedProcess(args=['npx', 'tsx', 'tests/mobile-bridge-fixture.mts'], returncode=0, stdout='Approved master imports...a, attendance/team actions, multipart validation, revocation and browser compatibility in disposable D1.\n', stderr='')
+
+    def test_malformed_auth_is_client_error(bridge_run):
+&gt;       assert re.findall(r'OBSERVED malformed mobile auth status (\d+)',bridge_run.stdout) == ['400','400'],bridge_run.stdout+bridge_run.stderr
+E       AssertionError: Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}
+E         OBSERVED malformed mobile auth status 503
+E         OBSERVED malformed mobile auth status 503
+E         PASS seven existing login identities, scoped data, attendance/team actions, multipart validation, revocation and browser compatibility in disposable D1.
+E         
+E       assert ['503', '503'] == ['400', '400']
+E         
+E         At index 0 diff: '503' != '400'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E         -     '400',
+E         ?      ^ ^...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+backend/tests/test_mobile_bridge_review.py:20: AssertionError</failure></testcase></testsuite></testsuites>

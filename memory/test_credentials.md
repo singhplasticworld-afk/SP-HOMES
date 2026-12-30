@@ -1,5 +1,7 @@
 # Test credentials (local preview only)
 
+Mobile preview Admin uses the unchanged Admin credentials below. Other mobile roles are verified with generated credentials in `tests/mobile-bridge-fixture.mts` (disposable D1, never persistent). No new reusable accounts were created for the mobile foundation.
+
 Admin login at /admin
 - Username: sphomes_admin
 - Password: PreviewAdmin2026!
