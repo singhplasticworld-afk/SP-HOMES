@@ -5,6 +5,8 @@
 - Existing architecture is Vinext/Cloudflare Worker + D1, not FastAPI/MongoDB; new SDK 54 Expo app is in `/app/mobile` alongside the existing web app. `/api/mobile` delegates to the existing verified auth, state, attendance, PLC, photo and sales routes. No production data migration or account replacement.
 - P0: verified production backups/staging, signed device builds, actual iOS/Android camera/storage checks and permissions audit. P1: native transactional sales/production/dispatch/warehouse flows, Windows Tally read-only connector. P2: authorized Tally writes, offline queue, QR, push, reporting and device integrations.
 - A signed **Android preview APK** has now been produced and independently download/ZIP-verified (see `/app/TEST_RESULTS.md` for build ID, URL and SHA). No production backup, GitHub staging branch, signed iPhone build, stable backend URL, or actual phone sign-in has been verified. Fixture writes use disposable in-memory D1; public preview business data was not changed.
+- User selected an iPhone TestFlight invitation. Added `testflight` build and submit profiles; EAS cannot complete iOS signing because Apple distribution credentials are not connected. Current App Store Expo Go cannot open this SDK 54 project on iPhone, so do not offer it as an equivalent install. Pending Apple Developer team/signing access from the user; do not request passwords in chat.
+- User confirmed no Apple Developer team/membership is available yet. Provide Apple’s official enrollment link and explain that TestFlight is blocked until enrollment and secure signing setup; existing mobile-friendly SP HOMES web login remains available in Safari meanwhile.
 
 ## Original request
 "now I want this app to be user friendly, organised"
