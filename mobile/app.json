@@ -10,14 +10,19 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.sachinplastics.sphomes360",
       "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
         "NSCameraUsageDescription": "Capture product and process screen photos",
         "NSPhotoLibraryUsageDescription": "Select product and process screen photos"
       }
     },
     "android": {
       "package": "com.sachinplastics.sphomes360",
-      "permissions": ["android.permission.CAMERA"],
-      "blockedPermissions": ["android.permission.RECORD_AUDIO"],
+      "permissions": [
+        "android.permission.CAMERA"
+      ],
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO"
+      ],
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -26,9 +31,25 @@
       },
       "predictiveBackGestureEnabled": false
     },
-    "plugins": [["expo-image-picker", {"photosPermission": "Select product and process screen photos", "cameraPermission": "Capture product and process screen photos"}], "expo-secure-store", "expo-font"],
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Select product and process screen photos",
+          "cameraPermission": "Capture product and process screen photos"
+        }
+      ],
+      "expo-secure-store",
+      "expo-font"
+    ],
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "23dfb561-933f-4921-b567-23e4ba0e99ea"
+      }
+    },
+    "owner": "emergent-em-user-2cbade6a-074e-4f8e-8bca-15b122cf4852"
   }
 }

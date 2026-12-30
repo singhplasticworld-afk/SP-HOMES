@@ -1,0 +1,43 @@
+{
+  "id": "fb1c9864-e712-4829-b5cf-d88d0ac4e0ba",
+  "status": "FINISHED",
+  "platform": "ANDROID",
+  "artifacts": {
+    "buildUrl": "https://expo.dev/artifacts/eas/7xKosPulBAs8ggA3YXdJIB52p_joaNj4iI9aemvBlhk.apk",
+    "applicationArchiveUrl": "https://expo.dev/artifacts/eas/7xKosPulBAs8ggA3YXdJIB52p_joaNj4iI9aemvBlhk.apk"
+  },
+  "fingerprint": {
+    "id": "01a2c502-def6-7265-b4dc-67f264c59186",
+    "hash": "dd0791b250ea4584fdeb7681a18301b089dc1a2f"
+  },
+  "initiatingActor": {
+    "id": "3f206894-d598-4af6-a545-d09cb6633349",
+    "displayName": "emergent-em-user-2cbade6a-074e-4f8e-8bca-15b122cf4852"
+  },
+  "app": {
+    "id": "23dfb561-933f-4921-b567-23e4ba0e99ea",
+    "name": "sp-homes-360",
+    "slug": "sp-homes-360",
+    "ownerAccount": {
+      "id": "ac1d0f15-290c-41b4-b23b-6e68e7eebe69",
+      "name": "emergent-em-user-2cbade6a-074e-4f8e-8bca-15b122cf4852"
+    }
+  },
+  "distribution": "INTERNAL",
+  "buildProfile": "preview",
+  "appIdentifier": "com.sachinplastics.sphomes360",
+  "sdkVersion": "54.0.0",
+  "appVersion": "1.0.0",
+  "appBuildVersion": "1",
+  "priority": "HIGH",
+  "createdAt": "2026-12-30T03:33:49.413Z",
+  "updatedAt": "2026-12-30T03:39:46.011Z",
+  "completedAt": "2026-12-30T03:39:45.850Z",
+  "expirationDate": "2027-03-30T03:33:49.425Z",
+  "isForIosSimulator": false,
+  "metrics": {
+    "buildWaitTime": 3768,
+    "buildQueueTime": 4676,
+    "buildDuration": 347993
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "summary": "Read-only Android release-increment verification: EAS existing build FINISHED/INTERNAL, expected project/package/Expo SDK54. Fresh HTTPS APK download matches expected 60849567 bytes and SHA256; ZIP CRC, binary AndroidManifest package, assets/index.android.bundle/current public backend origin pass. Artifact/config/live-auth pytest6/6 and existing disposable-D1 bridge pytest2/2 pass. Expo web login UI checks pass at390x844. No new cloud build or application changes.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": [], "react_native_issues": []},
+  "test_report_links": [
+    "/app/backend/tests/test_android_preview_artifact.py",
+    "/app/backend/tests/test_mobile_bridge_review.py",
+    "/app/test_reports/pytest/android_preview_iter38.xml",
+    "/app/test_reports/pytest/mobile_bridge_iter38.xml",
+    "/app/test_reports/eas_build_iter38.json",
+    "/app/test_reports/browser_iter38/login.jpeg",
+    "/app/tests/mobile-bridge-fixture.mts"
+  ],
+  "action_items": [
+    "Distribute only as an Android internal preview test APK; current backend may change/expire. EAS metadata lists artifact expiration2027-03-30.",
+    "Verify real Android installation/login, SecureStore restore, camera/gallery and private media display on hardware before claiming native runtime success.",
+    "Provide Apple Developer signing credentials and separately build/test iPhone; no signed iPhone artifact verified.",
+    "Configure a permanent production HTTPS backend before lasting distribution. Prior unrelated Team behavior was not retested in this focused artifact increment."
+  ],
+  "critical_code_review_comments": [
+    "app.json has no hardcoded backendUrl; app.config.js injects EXPO_PUBLIC_BACKEND_URL with preview_endpoint fallback. Effective config preserves EAS project ID; preview profile is internal APK. Source dependency is Expo54 and EAS sdkVersion54.0.0.",
+    "Public backend unauthenticated auth returns401 with JSON error. Correct live Admin login returns bearer session; authenticated identity/data reads, exact snapshot equality and logout/revoked401 pass. No app auth cookie; edge may independently set __cf_bm.",
+    "All seven generated identities across Admin/Staff/Distributor/Field/Company families pass actual disposable Worker/D1 checks. Fixture valid-image storage503 is expected without a managed key, NOT a successful media-upload verification.",
+    "Native bundle includes the exact current preview HTTPS origin and login UI identifiers; EMERGENT_STORAGE_KEY identifier absent from that bundle. This limited check is not a comprehensive secret audit or native execution.",
+    "No adb/aapt/apkanalyzer available on PATH. Manifest checked as binary Android XML with expected package string, not full permission/signature verification. No hardware/emulator installation, native login, iOS signing or native camera tests performed. No API integrations MOCKED in this run."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_android_preview_artifact.py",
+    "/app/auth_testing.md",
+    "/app/test_reports/iteration_38.json",
+    "/app/test_reports/eas_build_iter38.json",
+    "/app/test_reports/pytest/android_preview_iter38.xml",
+    "/app/test_reports/pytest/mobile_bridge_iter38.xml",
+    "/app/test_reports/mobile_fixture_pytest_iter36.log"
+  ],
+  "success_rate": {"backend": "100% focused checks: artifact/config/live auth6/6 and disposable bridge2/2", "frontend": "100% executed web-login checks; native installed runtime NOT TESTED"},
+  "seed_data_creation": "No public seed/business changes, uploads or account/password modifications. Two own live Admin sessions during test refinement, both logged out with revoked401 confirmed. Existing fixture creates only its disposable D1 generated accounts/TEST records and disposes instance in finally. Read-only state snapshots identical. Downloaded review copy at /tmp/sp-homes-360-android-review.apk.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Actual architecture is Vinext/Worker/D1 plus Expo mobile, not FastAPI/Mongo. No new paid build started. Reuse EAS build ID and read-only build:view. Artifact tests require preview_endpoint and current saved EAS metadata JSON; they freshly download from metadata HTTPS URL. Existing bridge wrapper overwrites legacy iter36 log. Do not claim phone-native login from web/API evidence. No Apple build exists in this verification. Prior Team bug report was outside requested scope and not independently retested.",
+  "rca_of_issue": "Only encountered failure was a test false-positive: asserting no Set-Cookie at public ingress rejected Cloudflare's infrastructure __cf_bm cookie despite successful bearer login. Corrected test to reject application cookies while allowing __cf infrastructure cookies. Finally cleanup revoked that session. Full focused suite reran6/6; no application fix required."
+}

@@ -1,6 +1,7 @@
 # SP HOMES 360° — project progress
 
 ## Completed in this increment
+- **Installable Android test build:** EAS internal-distribution APK build `fb1c9864-e712-4829-b5cf-d88d0ac4e0ba` finished; its downloaded 60,849,567-byte artifact passed ZIP/manifest integrity checks, and the mobile JS bundle contains the configured current preview backend origin. This is a preview-linked test build, not a stable production installation. No physical phone sign-in has been verified yet.
 - Audited repository baseline, SQL schema, state API, five existing login families, attendance and photo routes. GitHub `main` and local HEAD matched at `5af89599cea4a33b71051b1859a889e04264b5c1` at inspection time.
 - Created a separate Expo SDK 54 React Native app in `/mobile`, preserving the existing `/app` Vinext/Cloudflare Worker website and its database. Home, Item Master, Production Team, Attendance, Process Photos/Standards and account-scoped Sales screens are implemented.
 - Introduced additive `/api/mobile` route adapters. They reuse the current accounts/session tables and existing server-side business checks; no migration or replacement auth service. Native session token is stored in secure device storage and revoked via the existing logout path. Existing web cookie endpoints are unchanged.
@@ -9,7 +10,7 @@
 
 ## P0 — before calling Phase 1 an installable release
 - Acquire authorized production D1 and private-object backups; verify counts, integrity and restoration in an isolated staging project. Arrange a staging GitHub branch using the repository owner's workflow. Do not touch live accounting for verification.
-- Build signed Android/iOS binaries and test actual camera upload, persistent login, keyboard, secure photos, accessibility and background/resume on real devices.
+- Android APK is built but still needs an on-device login/camera/storage smoke test and a stable backend origin before broader use. iPhone signing is blocked because the managed build project lacks Apple Developer credentials and a registered test-device or TestFlight setup; no installable iPhone build exists yet.
 - Complete transactional native order/dispatch/field-sales screens if they are required in the first **operational** native release; the present Sales screen is account-scoped read-only. Existing web ERP remains the full-featured operational surface.
 - Perform a full role/record-field access review and evaluate state-size/concurrency limits before wide multi-user rollout.
 
@@ -19,4 +20,4 @@
 - P2: authorized Tally posting, broader analytics, notifications, documents, QR/WhatsApp sharing and field location with consent.
 
 ## Important limits
-No production backup, separate GitHub branch, Tally live session or physical Android/iOS install has been verified by this workspace. The native code is not a WebView; the existing web app was not replaced. See `TEST_RESULTS.md` for verified evidence and unverified device behaviors.
+No production backup, separate GitHub branch, Tally live session, physical Android/iOS install, or signed iPhone artifact has been verified by this workspace. The Android APK is signed and downloadable but uses a changeable preview server address. The native code is not a WebView; the existing web app was not replaced. See `TEST_RESULTS.md` for verified evidence and unverified device behaviors.

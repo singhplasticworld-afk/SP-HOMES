@@ -1,5 +1,11 @@
 # SP HOMES preview authentication regression
 
+## Android test APK verification (iteration38)
+
+Read `memory/test_credentials.md` before authentication. Read-only `eas build:view` confirms existing Android build `fb1c9864-e712-4829-b5cf-d88d0ac4e0ba` FINISHED, INTERNAL, SDK54, expected project/package. No new build started. `backend/tests/test_android_preview_artifact.py` passes6/6: fresh HTTPS APK download, exact60,849,567-byte size/SHA256, valid ZIP/binary manifest/package, native bundle/current preview origin, env-injected config, unauthenticated401, live Admin login/authenticated GET/exact unchanged state/logout/revoked401. Cloudflare may add its own `__cf_bm` cookie; this is not an application auth cookie. An initial overly strict cookie assertion was corrected in test code, then all checks passed. Both public test sessions were revoked; no business writes/uploads/account changes.
+
+`backend/tests/test_mobile_bridge_review.py` passes2/2 with seven identities across five families in disposable D1. Expo web login renders at390x844; all five role selections/checked state and44px targets, masked password, disabled empty submit, configured backend and no horizontal overflow pass. See `iteration_38.json` and `pytest/android_preview_iter38.xml`. No API responses MOCKED. This is a preview-linked APK, not production; EAS metadata lists artifact expiration2027-03-30. No device/emulator or iPhone build verification. Installed-native login, camera/gallery, SecureStore and stable production hosting remain unverified. Earlier unrelated Team bug is outside this increment and was not retested here.
+
 ## Focused mobile follow-up (iteration37)
 
 Read `/app/memory/test_credentials.md` first; never print secrets. Independent root build, root/mobile TypeScript, Expo doctor18/18, effective camera/microphone/plugin configuration, and Android/iOS `--no-bytecode` JS exports pass. Public read-only retained mobile replay passes52/52 at390/320; root web loads. Exact public state/revision unchanged, no public business writes/uploads, own session revoked. Browser-cookie login → authenticated GET state → logout revocation and seven mobile identities pass real disposable Worker/D1 tests.
