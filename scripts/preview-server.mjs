@@ -16,7 +16,10 @@ for(const sig of ["SIGTERM","SIGINT"])process.on(sig,()=>{vite.kill(sig);process
 http.createServer((req,res)=>{
  const headers={...req.headers,host:target};
  const proto=String(req.headers["x-forwarded-proto"]||"").split(",")[0].trim()==="https"?"https":"http";
- if(headers.origin&&previewOrigin.test(String(headers.origin)))headers.origin=proto+"://"+target;
+ // Only the bearer-token mobile API opts into CORS. The preview's dev-origin
+ // guard runs before its route handlers, so forward mobile requests as local.
+ // Keep the existing cookie-based routes restricted to this preview's host.
+ if(headers.origin&&(previewOrigin.test(String(headers.origin))||/^\/api\/mobile(?:\/|$)/.test(req.url||"")))headers.origin=proto+"://"+target;
  if(headers.referer)headers.referer=headers.referer.replace(/^https?:\/\/[^/]+/,proto+"://"+target);
  const upstream=http.request({host:"127.0.0.1",port:5173,path:req.url,method:req.method,headers},r=>{
   const out={...r.headers};

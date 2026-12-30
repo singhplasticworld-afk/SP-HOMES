@@ -3,6 +3,7 @@
 ## Phase 1 mobile foundation (current increment)
 - Produced a signed Android internal-test APK from the separate native app and verified its download/integrity; iPhone signing requires Apple Developer setup. The Android APK currently points to the preview backend for login testing, not a stable production origin.
 - Added a dedicated iPhone TestFlight build/submit configuration. The first iOS build attempt confirmed Apple Developer signing credentials are missing; no iOS artifact or invitation has been claimed.
+- Added a temporary browser-accessible preview of the React Native app and enabled cross-origin web login only for the token-authenticated `/api/mobile/*` preview paths. Existing cookie-auth origin restrictions remain unchanged; public login/dashboard/items/logout were independently verified.
 - Added separate Expo SDK 54 / React Native iOS+Android project; kept existing Vinext Worker site intact.
 - Added native login for Admin, three department roles, distributor, distributor salesman and company salesman using existing account/session tables and status checks; mobile tokens live in SecureStore. Existing cookie login remains unchanged.
 - Added factory Home, Item Master, production Team Master, Attendance, PLC photo records/standards, and scoped sales screens. Writes use existing state/photo routes and their server validation.

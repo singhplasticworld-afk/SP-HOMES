@@ -1,0 +1,46 @@
+{
+  "summary": "Public temporary Expo web preview verified at390x844:31/31 live browser checks and28/28 focused backend tests pass. Correct Admin signs in to actual mobile app, Home shows111 live products, Items displays/searches real C310 Champion Mug1000ml, sign-out returns Login and revokes bearer. Exact business state/revision unchanged. No application source changes or public business writes.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": [], "react_native_issues": []},
+  "test_report_links": [
+    "/app/backend/tests/test_mobile_preview_origin.py",
+    "/app/backend/tests/test_preview_origin_regression.py",
+    "/app/backend/tests/test_mobile_bridge_review.py",
+    "/app/backend/tests/test_mobile_web_tunnel_review.py",
+    "/app/tests/e2e_mobile_web_preview_iter39.py",
+    "/app/test_reports/pytest/mobile_web_preview_iter39.xml",
+    "/app/test_reports/pytest/mobile_exact_tunnel_iter39.xml",
+    "/app/test_reports/mobile_web_preview_iter39.json",
+    "/app/test_reports/mobile_preview_login_iter39.jpeg",
+    "/app/test_reports/mobile_preview_home_iter39.jpeg",
+    "/app/test_reports/mobile_preview_items_iter39.jpeg"
+  ],
+  "action_items": [
+    "Provide the current temporary Expo URL and instructions to select Admin and use existing credentials through a private channel. Do not publish credentials or bearer tokens.",
+    "Keep tunnel/Metro/backend running while user previews; URL is ephemeral, not permanent hosting.",
+    "Do not describe browser preview as installable iPhone/TestFlight. Apple Developer signing membership remains a separate prerequisite; physical iPhone/Safari not tested.",
+    "Prior Team creation-collision defect reported in iteration37 was outside this requested increment and remains unverified here."
+  ],
+  "critical_code_review_comments": [
+    "Preview Origin rewrite is scoped to /api/mobile and the existing trusted preview host. Cookie API foreign-origin restrictions retained: exact Expo Origin OPTIONS/POST for admin-auth and state return403 Forbidden; mobile auth OPTIONS204 ACAO* and mobile state without bearer401 ACAO*.",
+    "Mobile fetch uses credentials:omit and explicit bearer/realm headers. Authentication route strips Set-Cookie from forwarded app responses; browser effective backend equals environment preview_endpoint. app.config.js injects EXPO_PUBLIC_BACKEND_URL or preview_endpoint fallback. Running-process environment itself was not separately audited.",
+    "All five role selections render and switch correctly with44px minimum targets; only existing Admin was used for public login. Seven identities across five families pass real disposable-D1 fixture tests, not public role logins.",
+    "No focused functional, visual, runtime or integration defect observed. No API responses MOCKED. Business writes were guarded and none attempted. These results do not close unrelated historical bugs or prove native runtime behavior."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_mobile_web_tunnel_review.py",
+    "/app/tests/e2e_mobile_web_preview_iter39.py",
+    "/app/auth_testing.md",
+    "/app/test_reports/iteration_39.json",
+    "/app/test_reports/mobile_web_preview_iter39.json",
+    "/app/test_reports/pytest/mobile_web_preview_iter39.xml",
+    "/app/test_reports/pytest/mobile_exact_tunnel_iter39.xml",
+    "/app/test_reports/mobile_fixture_pytest_iter36.log"
+  ],
+  "success_rate": {"backend": "100% focused tests:28/28", "frontend": "100% requested public Expo workflow:31/31 checks at390x844"},
+  "seed_data_creation": "No public seed/reset, business writes, uploads or account/password changes. One public Admin browser login; own session logout and revoked401 confirmed. Existing regression performs cookie logout/one invalid login probes and generated-password accounts only in disposable D1, disposed by fixture.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Actual stack: Vinext/Worker/D1 plus Expo mobile. Tested public tunnel https://l5qurey-anonymous-8083.exp.direct; backend from preview_endpoint. Tunnel is temporary. Read credentials privately; screenshot only empty Login or authenticated app, never filled password. No installable iPhone/TestFlight build verified. Existing bridge test overwrites legacy iteration36 log. Public workflow script guards all non-auth writes, compares complete state/revision and revokes own bearer in finally. No failure/retry or application fix needed. Prior unrelated Team issue not retested.",
+  "rca_of_issue": "No failure reproduced in this focused review. Verified previously described CORS boundary fix: mobile-only forwarding bypasses preview dev-origin guard without opening cookie-backed routes to the Expo foreign Origin."
+}

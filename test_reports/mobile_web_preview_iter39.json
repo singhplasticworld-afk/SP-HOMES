@@ -1,0 +1,134 @@
+{
+  "checks": [
+    {
+      "name": "public tunnel returns HTTP 200 and mobile Login",
+      "pass": true
+    },
+    {
+      "name": "login has five families",
+      "pass": true
+    },
+    {
+      "name": "no login horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "empty submit disabled",
+      "pass": true
+    },
+    {
+      "name": "admin role selected",
+      "pass": true
+    },
+    {
+      "name": "admin target at least 44px",
+      "pass": true
+    },
+    {
+      "name": "staff role selected",
+      "pass": true
+    },
+    {
+      "name": "staff target at least 44px",
+      "pass": true
+    },
+    {
+      "name": "distributor role selected",
+      "pass": true
+    },
+    {
+      "name": "distributor target at least 44px",
+      "pass": true
+    },
+    {
+      "name": "salesman role selected",
+      "pass": true
+    },
+    {
+      "name": "salesman target at least 44px",
+      "pass": true
+    },
+    {
+      "name": "company-sales role selected",
+      "pass": true
+    },
+    {
+      "name": "company-sales target at least 44px",
+      "pass": true
+    },
+    {
+      "name": "login input works",
+      "pass": true
+    },
+    {
+      "name": "password masked",
+      "pass": true
+    },
+    {
+      "name": "no backend configuration error",
+      "pass": true
+    },
+    {
+      "name": "Admin live login succeeds",
+      "pass": true
+    },
+    {
+      "name": "Home Products nonzero and matches live API",
+      "pass": true
+    },
+    {
+      "name": "Admin identity shown",
+      "pass": true
+    },
+    {
+      "name": "Home no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "Items displays actual first product",
+      "pass": true
+    },
+    {
+      "name": "Items search works",
+      "pass": true
+    },
+    {
+      "name": "Items no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "exact business state/revision unchanged",
+      "pass": true
+    },
+    {
+      "name": "runtime backend matches configured preview",
+      "pass": true
+    },
+    {
+      "name": "no credentials or tokens in browser URL",
+      "pass": true
+    },
+    {
+      "name": "sign out returns to Login",
+      "pass": true
+    },
+    {
+      "name": "signed out bearer revoked",
+      "pass": true
+    },
+    {
+      "name": "no business write attempts",
+      "pass": true
+    },
+    {
+      "name": "no browser runtime errors",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "page_errors": [],
+  "blocked_writes": [],
+  "api_origins": [
+    "https://neat-flow-1--4vradnid.preview.emergentagent.com"
+  ]
+}
