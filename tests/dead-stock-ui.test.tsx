@@ -1,8 +1,8 @@
-// Actual React render checks for quote/order/receipt savings and distributor colour-offer messaging.
+// Legacy discount savings stay readable; new-order editor never advertises retired offers.
 import React from "react";
 import assert from "node:assert/strict";
 import {renderToStaticMarkup} from "react-dom/server";
-import {PrimaryDiscountSummary} from "../app/primary-discount-ui";
+import {PrimaryDiscountSummary} from "../app/historical-discount-summary";
 import DistributorOrderEditor from "../app/distributor-order-editor";
 import {quotePrimaryOrder,emptyDiscountChoices,primaryPolicy,emptyPrimaryDiscounts} from "../lib/primary-discounts";
 const settings={...emptyPrimaryDiscounts(),enabled:true,deadStock:[{code:"TEST_SKU",color:"Blue",percent:20,enabled:true}]};
@@ -14,8 +14,7 @@ assert.match(html,/TEST_SKU · Blue: extra 20%/);
 assert.match(html,/20\.00/);
 const products=[{code:"TEST_SKU",name:"TEST",category:"TEST",pack:1,colors:["Blue"],dealerRate:118}];
 const entry={id:"TEST_ENTRY",code:"TEST_SKU",quantities:{Blue:"1"}};
-const composer=renderToStaticMarkup(<DistributorOrderEditor products={products} groups={[]} entry={entry} onGroups={()=>{}} onEntry={()=>{}} loading={false} error="" retry={()=>{}} discountPolicy={policy}/>);
-assert.match(composer,/Blue extra 20%/);
-const disabled=renderToStaticMarkup(<DistributorOrderEditor products={products} groups={[]} entry={entry} onGroups={()=>{}} onEntry={()=>{}} loading={false} error="" retry={()=>{}} discountPolicy={{...policy,enabled:false}}/>);
-assert.doesNotMatch(disabled,/Extra colour offers/);
-console.log("PASS React savings summary percent/amount and active/disabled distributor composer offers");
+const composer=renderToStaticMarkup(<DistributorOrderEditor products={products} groups={[]} entry={entry} onGroups={()=>{}} onEntry={()=>{}} loading={false} error="" retry={()=>{}}/>);
+assert.doesNotMatch(composer,/Blue extra 20%|Extra colour offers|discount qualified|discount eligibility/i);
+assert.match(composer,/incl\. GST/);
+console.log("PASS legacy savings remain readable; new primary order editor has no retired offers");

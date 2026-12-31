@@ -18,4 +18,9 @@ cd /app/mobile
 unset EXPO_PACKAGER_PROXY_URL
 export EXPO_PUBLIC_BACKEND_URL="$origin"
 export CI=1 EXPO_NO_TELEMETRY=1
+# Global preview helper can disappear when a workspace is recreated. Restore it
+# before Expo starts in non-interactive mode; this never changes app packages.
+if ! npm ls -g @expo/ngrok --depth=0 >/dev/null 2>&1; then
+  npm install -g --no-audit --no-fund @expo/ngrok@4.1.3
+fi
 exec /app/mobile/node_modules/.bin/expo start --web --tunnel --port 8084

@@ -3,7 +3,8 @@ import {apply,type Entry} from "../../../lib/operations";
 import {productPhoto} from "../../../lib/product-photo-source";
 import {response,getState,saveState,isOwner} from "../../../lib/state-server";
 import {distributor,sameOrigin,activeAccount,publicOrderAccount} from "../../../lib/distributor-auth";
-import {primaryPolicy,priceNewPrimaryOrder,primaryTotals} from "../../../lib/primary-discounts";
+import {primaryTotals} from "../../../lib/primary-discounts";
+import {NEW_PRIMARY_PRICE_VERSION,priceNewPrimaryOrder} from "../../../lib/new-primary-pricing";
 
 const receiptLine=(x:Entry)=>({code:x.code,color:x.color,bdl:x.pcs/x.packedAt,pcs:x.pcs,pack:x.packedAt,rate:x.rate,basicRate:x.basicRate,gstRate:x.gstRate,basicPaise:x.basicPaise,taxPaise:x.taxPaise,grossPaise:x.grossPaise,...(x.discount?{discount:x.discount}:{})});
 const receipt=(orders:Entry[])=>({ref:orders[0].ref,date:orders[0].date,party:orders[0].party,city:orders[0].city,address:orders[0].address||"",gstin:orders[0].gstin||"",lines:orders.map(receiptLine)});
@@ -17,9 +18,9 @@ export async function GET(req:Request){
   const own=account?state.orders.filter(x=>x.submitter==="distributor:"+account.id):[];
   const history=Array.from(new Set(own.map(x=>x.ref))).map(ref=>{
    const items=own.filter(x=>x.ref===ref),t=primaryTotals(items);
-   return {ref,date:items[0].date,bdl:items.reduce((s,x)=>s+x.pcs/x.packedAt,0),grossPaise:t.grossPaise,lines:items.length,...(items.some(x=>x.discount)?{discountPaise:t.distributorDiscountPaise+t.itemDiscountPaise+t.deadStockDiscountPaise+t.freightDiscountPaise+t.cashDiscountPaise}:{})};
+   return {ref,date:items[0].date,bdl:items.reduce((s,x)=>s+x.pcs/x.packedAt,0),grossPaise:t.grossPaise,lines:items.length,...(items.some(x=>x.discount)?{discountPaise:t.distributorDiscountPaise+t.itemDiscountPaise+t.deadStockDiscountPaise+t.quantityDiscountPaise+t.freightDiscountPaise+t.cashDiscountPaise}:{})};
   });
-  return response({history,distributorDetails:selected?publicOrderAccount(selected):null,discountPolicy:primaryPolicy(state.primaryDiscounts,selected?.id),products:state.products.map(({code,name,category,pack,colors,dealerRate,photoId})=>({code,name,category,pack,colors,dealerRate,...productPhoto({code,photoId})}))});
+  return response({history,distributorDetails:selected?publicOrderAccount(selected):null,pricingVersion:NEW_PRIMARY_PRICE_VERSION,products:state.products.map(({code,name,category,pack,colors,dealerRate,photoId})=>({code,name,category,pack,colors,dealerRate,...productPhoto({code,photoId})}))});
  }catch{return response({error:"Unable to load product list."},503)}
 }
 export async function POST(req:Request){
@@ -56,7 +57,7 @@ export async function POST(req:Request){
    Object.assign(state.orders[0],{requestId:idempotency,submitter,source:"Distributor"});
    created.push(state.orders[0]);
   }
-  priceNewPrimaryOrder(created,primaryPolicy(state.primaryDiscounts,selected?.id),a.discountChoices,a.discountVersion);
+  priceNewPrimaryOrder(state,created,a);
   if(!await saveState(state,revision))return response({error:"Order data changed. Please submit again."},409);
   return response(receipt(created));
  }catch(e){return response({error:e instanceof Error?e.message:"Unable to submit order"},400)}

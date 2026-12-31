@@ -1,5 +1,13 @@
 # SP HOMES preview authentication regression
 
+## Primary discount retirement review (iteration42)
+
+Read `memory/test_credentials.md` privately. `tests/e2e_discount_cutover_iter42.py` replaces the obsolete QD-editor expectations for this increment. Run with the existing `preview_endpoint` environment variable and system Python. It permits Admin login/logout only, blocks all business writes, checks absent discount navigation/choices, read-only archive and catalog version, compares exact public state/revision, and revokes its own session. Final22/22 checks pass at390x844; no public business records changed. An initial test-ID typo was corrected, not an application failure.
+
+Fresh `yarn build` and `tsc --noEmit` pass. Run the commercial/dead-stock/preservation/dispatch pytest files recorded in `test_reports/iteration_42.json`: final18/19 pass. **BLOCKER:** after isolated archive creation, Production GET `/api/state` returns `discountArchive.settings` despite archive GET403. `lib/staff-permissions.ts:28` removes `primaryDiscounts` but not the newly added archive from its spread projection. Keep the new failing assertion in `tests/dead-stock-api.mts`; redact the archive for all unauthorized department/mobile projections before rollout. No application source fix made by reviewer.
+
+Protected staging backup matches exact revision69 payload, products111/orders14, financial totals and business tables; auth session/limit metadata excluded. New clean1/15/50-line PDFs are1/2/5 A4 pages without discount columns or geometry errors. Three historical PDF texts match pre-change HEAD. No production backup/access, live deployment, live Tally or physical-device claim. No API responses MOCKED.
+
 ## Mobile preview connectivity recovery (iteration41)
 
 The original `8083` Expo tunnel ended with its manually launched process. The independent supervised `/app/mobile` Metro/ngrok preview now serves `https://l5qurey-anonymous-8084.exp.direct`. Check `sudo supervisorctl status sp-homes-mobile-preview`, the current supervisor logs and ngrok's local tunnel list before using a saved link; addresses remain ephemeral across new workspaces. The web ERP supervisor `expo` service is separate and need not be restarted to restore the mobile preview. The mobile launcher reads the current public backend origin without changing app code or protected environment files. Independent read-only browser/manifest/QR/CORS checks: `test_reports/iteration_41.json` (11/11 focused tests). iPhone: Safari HTTPS browser preview; current App Store Expo Go cannot run SDK54. No login, account, data, Tally or application feature changes were made for this recovery.

@@ -11,6 +11,7 @@ export default async function SecurityPage(){
  <h1>Admin Password</h1>
  {recovery&&<p className="hint">Verified ChatGPT owner — set or reset the independent Admin password.</p>}
  <AdminPasswordForm recovery={recovery}/>
+ <a className="secondary wide" data-testid="historical-discount-archive-link" href="/admin/discount-archive">Historical discount archive (read-only)</a>
  <a className="secondary wide" href="/admin">Back to Admin</a>
  </section><footer>SP HOMES · Sachin Plastics</footer></main></div>;
 }

@@ -6,6 +6,8 @@ import {Miniflare} from "miniflare";
 import {initial} from "../lib/operations";
 import type {State} from "../lib/operations";
 import type {PrimaryDiscountSettings} from "../lib/primary-discounts";
+import {emptyPrimaryDiscounts} from "../lib/primary-discounts";
+import {NEW_PRIMARY_PRICE_VERSION} from "../lib/new-primary-pricing";
 
 const base=process.env.preview_endpoint!;assert.ok(base,"preview_endpoint required");
 const root=path.resolve("dist/server"),files=["index.js",...fs.readdirSync(root,{recursive:true,encoding:"utf8"}).filter(f=>f!=="index.js"&&/\.(m?js)$/.test(f))];
@@ -25,15 +27,16 @@ try{
  await send({type:"color",name:color});
  await send({type:"product",code,name:"Test retired colour",category:"Test",pack:10,dealerRate:100,colors:[color,"Blue"],colorApplicabilityConfirmed:true});
  await send({type:"opening",code,color,rack:"A-01",qty:2,unit:"BDL",team:"Tester"});
- await send({type:"order",code,color,qty:1,unit:"BDL",party:"Test",date:"2026-01-01"});
+ await send({type:"order",code,color,qty:1,unit:"BDL",party:"Test",date:"2026-01-01",pricingVersion:NEW_PRIMARY_PRICE_VERSION});
  let before=await read();const pending=before.state.orders[0];
  await call("/api/state",{type:"deleteColor",color,revision:before.revision},"",403);
  await call("/api/state",{type:"deleteColor",color,revision:before.revision,erpActor:{role:"Admin",name:"Forged"}},staff,403);
  await send({type:"deleteColor",color},admin,400);
  assert.deepEqual(await read(),before,"blocked deletion must not change state or revision");
  await send({type:"dispatch",order:pending.id,qty:1,unit:"BDL",rack:"A-01",date:"2026-01-01"});
- const policy=(await call("/api/primary-discounts",undefined,admin)).data.settings;assert.ok(policy);
- await call("/api/primary-discounts",{version:policy.version,settings:{...policy,deadStock:[{code,color,percent:12,enabled:true}]}},admin);
+ await call("/api/primary-discounts",undefined,admin,410);
+ const saved=(await read()).state;saved.primaryDiscounts={...emptyPrimaryDiscounts(),version:4,enabled:true,deadStock:[{code,color,percent:12,enabled:true}]};
+ await db.prepare("UPDATE operations_state SET payload=?,revision=revision+1 WHERE id=1").bind(JSON.stringify(saved)).run();
  before=await read();assert.ok(before.state.primaryDiscounts);const version=before.state.primaryDiscounts.version;
  const immutable={orders:before.state.orders,dispatch:before.state.dispatch,logs:before.state.logs,stock:before.state.stock};
  await call("/api/state",{type:"deleteColor",color,revision:before.revision-1},admin,409);
@@ -43,13 +46,13 @@ try{
  assert.ok(after.state.primaryDiscounts);
  assert.ok(!after.state.colors.includes(color));
  assert.ok(!after.state.products.find(p=>p.code===code)?.colors.includes(color));
- assert.equal(after.state.primaryDiscounts.version,version+1);
- assert.deepEqual(after.state.primaryDiscounts.deadStock,[]);
+ assert.equal(after.state.primaryDiscounts.version,version);
+ assert.deepEqual(after.state.primaryDiscounts.deadStock,[{code,color,percent:12,enabled:true}]);
  for(const [key,records] of Object.entries(immutable))assert.deepEqual(after.state[key as keyof typeof immutable],records);
  assert.ok(after.state.stock.some(x=>x.code===code&&x.color===color&&x.pcs===10));
- await send({type:"order",code,color,qty:1,unit:"BDL",party:"Test"},admin,400);
+ await send({type:"order",code,color,qty:1,unit:"BDL",party:"Test",pricingVersion:NEW_PRIMARY_PRICE_VERSION},admin,400);
  await send({type:"deleteColor",color},admin,400);
  await send({type:"deleteColor",color:"Mixed Color"},admin,400);
  assert.ok(!(await read()).state.colors.includes(color),"master import/normalization must not restore retired colour");
- console.log("PASS real worker/D1 admin-only deletion, active order guard, immutable history, discounts, persistence and stale revision");
+ console.log("PASS real worker/D1 admin-only deletion, active order guard, immutable history and archived offers, persistence and stale revision");
 }finally{await mf.dispose();}

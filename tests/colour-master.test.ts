@@ -21,8 +21,8 @@ apply(s,{type:"deleteColor",color});normalize(s);
 assert.ok(!s.colors.includes(color));assert.ok(!p.colors.includes(color));assert.ok(!other.colors.includes(color));
 assert.equal(p.colorApplicabilityConfirmed,true);assert.equal(p.minByColorBdl[color],undefined);assert.equal(p.minByColor[color],undefined);
 for(const [key,records] of Object.entries(snapshot))assert.deepEqual(s[key as keyof typeof snapshot],records);
-assert.equal(s.primaryDiscounts!.version,beforeVersion+1);
-assert.deepEqual(s.primaryDiscounts!.deadStock!.map(x=>x.color),["Blue"]);
+assert.equal(s.primaryDiscounts!.version,beforeVersion);
+assert.deepEqual(s.primaryDiscounts!.deadStock!.map(x=>x.color),[color,"Blue"]);
 assert.ok(!s.manufacturing!.locations.some(l=>l.color===color));
 assert.equal(skuClosingRows(s,p.code).find(r=>r.color===color)?.snapshotPcs,22);
 assert.throws(()=>apply(s,{type:"product",editing:true,...p,colors:[...p.colors,color]}),/invalid/);
@@ -38,4 +38,4 @@ withBlocker(state=>state.products[0].innerStandard={pcsPerInner:1,innersPerBdl:1
 withBlocker(state=>{state.products[0].colors=state.products[0].colors.filter((c:string)=>c!==color);state.products[0].innerStandard={pcsPerInner:1,innersPerBdl:1,mix:{[color]:1}};},/inner packing recipes/);
 withBlocker(state=>state.products[0].assemblyBom=[{componentCode:"HANDLE",colorMode:"fixed",fixedColor:color,qty:1}],/assembly standards/);
 withBlocker(state=>state.componentStock!.push({code:"HANDLE",color,pcs:1}),/component stock/);
-console.log("PASS master colour deletion, history and inventory preservation, future-choice removal, offers, and active-work guards");
+console.log("PASS master colour deletion, history and inventory preservation, archived offers left intact, and active-work guards");

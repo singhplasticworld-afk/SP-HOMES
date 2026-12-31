@@ -31,6 +31,6 @@ export function deleteMasterColour(state:State,color:string){
  }
  for(const component of state.components||[])component.colors=component.colors.filter(c=>c!==color);
  if(state.manufacturing)state.manufacturing.locations=state.manufacturing.locations.filter(l=>l.color!==color);
- if(impact.offers&&state.primaryDiscounts){const settings=state.primaryDiscounts;state.primaryDiscounts={...settings,version:settings.version+1,updatedAt:Date.now(),deadStock:settings.deadStock?.filter(r=>r.color!==color)};}
+ // Archived discount rules remain exactly as recorded, even if their colour is retired.
  // Inventory, loose balances, stock counts, orders, dispatch and completed plans are historical records; never rewrite them.
 }

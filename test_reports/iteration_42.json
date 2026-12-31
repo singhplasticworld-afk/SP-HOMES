@@ -1,0 +1,66 @@
+{
+  "summary": "Fresh yarn build (same package build script) and final tsc pass. Initial supplied 15/15 tests passed; expanded final suite18/19 passes and exposes one HIGH authorization regression after archival. Public guarded browser22/22 passes at390x844; separate Expo login loads. Staging business data/schema match protected backup exactly. No application source fixes or public business writes.",
+  "backend_issues": {
+    "critical": [{"endpoint": "GET /api/state (Production session, after archive POST in disposable D1)", "issue": "Returns discountArchive.settings including distributor override20%, all historic rates and rules. Explicit GET /api/primary-discounts/archive correctly returns403 to the same staff account. lib/staff-permissions.ts:28 spreads state and deletes primaryDiscounts but not discountArchive. Packing shares this branch (code-reviewed, not independently executed).", "priority": "HIGH"}],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [{"screen": "/admin/discount-archive", "issues": ["Read-only archive renders colour rule rates but omits each saved rule's enabled/paused flag and the policy's original enabled flag. Code review confirms app/admin/discount-archive/page.tsx:14-16 never renders these values; active and paused historical rules are indistinguishable. Data remains preserved in authorized API."]}],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/test_reports/pytest/cutover_final_iter42.xml",
+    "/app/test_reports/pytest/cutover_final_iter42.log",
+    "/app/test_reports/pytest/preservation_final_iter42.xml",
+    "/app/test_reports/discount_browser_iter42.json",
+    "/app/test_reports/discount_browser_iter42.log",
+    "/app/test_reports/preservation_iter42.json",
+    "/app/test_reports/build_iter42.log",
+    "/app/test_reports/typecheck_iter42.log",
+    "/app/tests/e2e_discount_cutover_iter42.py",
+    "/app/backend/tests/test_discount_preservation_iter42.py",
+    "/app/tests/discount-clean-pagination-iter42.mts",
+    "/app/test_reports/commercial_layout_iter42.log",
+    "/app/test_reports/clean_pagination_iter42.log",
+    "/app/test_reports/archive_cutover_iter42.jpeg",
+    "/app/test_reports/new_order_iter42.jpg",
+    "/app/test_reports/new_dispatch_iter42.jpg",
+    "/app/test_reports/old_order_iter42.jpg",
+    "/app/test_reports/clean_50_last_iter42.jpg"
+  ],
+  "action_items": [
+    "P0: Remove discountArchive from every non-Admin state projection, including Production/Packing/mobile projections. Preserve existing failing tests/dead-stock-api.mts assertion; add explicit Packing coverage and rerun the19-item suite.",
+    "P2: Display original policy and per-colour enabled/paused statuses in historical read-only archive, without reintroducing editors or activation controls.",
+    "Do not deploy or invoke production archive cutover without a verified LIVE production backup. The checked /tmp backup is staging only; production Cloudflare access is unavailable.",
+    "Retest authorization after main-agent fix. No functional implementation code was changed by reviewer."
+  ],
+  "critical_code_review_comments": [
+    "New order gating passes both Admin/state batch and single-order rejection checks, distributor wrong/missing pricing versions, and legacy fields including zero/false-valued line fields. Admin/distributor created orders use authoritative dealerRate, ignore seeded DD15/item5/colour12/QD9/FD7/CD3/override20 and contain no discount snapshot. INR118 inclusive x100 => basic10000, GST1800, final11800.",
+    "Historical retry idempotency intentionally returns saved receipt before new-order version validation. One reviewer-added negative case initially reused a saved requestId and falsely expected400; corrected to fresh request IDs. Initial browser timeout was also test-only wrong notice ID, corrected once. Neither is an application bug or flaky result.",
+    "Owner retired GET/POST410 and unauthorized403 pass; owner archive preserves original settings, disables active config and is idempotent. CAS implementation reviewed; simultaneous archive POST collision was not separately exercised. Existing dispatch stale-revision and plan-CAS checks pass.",
+    "Historical PDF text remains equal before/after new orders and archive in fixture; three regenerated historical PDF texts also equal pre-change Git HEAD. New clean1/15/50 PDFs have1/2/5 A4 landscape pages, one total, repeated headers, no discount columns and no text overlaps/out-of-page words. New order/dispatch, historical discounted example and final clean50-line page visually inspected. Existing warehouse financial exclusion and partial historical allocation regressions pass.",
+    "Public22/22 checks include Admin login, absent normal discount navigation/shortcut, Admin and distributor forms without eligibility checkbox/offer/badge fields, catalog version, authorized read-only archive, owner410, anonymous403 and exact unchanged state. Distributor form was viewed using permitted Admin access, not a distributor session; no public order submission or PDF-link click. Two own Admin sessions logged out200. Business writes were guarded and none attempted.",
+    "Protected staging SQLite quick_check is ok and schema matches current DB. Exact payload revision69 SHA256 fa80fb3b85464b7dbcad61c917fbf12b8999545d7123ec76a4193d4f887ed655; products111, orders14, dispatch2, stock7, loose7, logs31, dispatchPlans2. Order totals paise basic9689579/tax1744124/gross11433703. Products, distributor/account records and22 business tables match backup exactly; auth sessions/limits/provider metadata excluded. Source backup tar is readable.",
+    "No changed Tally/secondary-sales route files or drizzle migration files found in focused Git diff; corresponding business tables unchanged. No live Tally API invoked. Existing no-GST-exclusive-master-flag and no-PDF-photo-embedding limitations remain; not implemented or claimed here.",
+    "Specific 'snapshot user24 regression cases' could not be identified as a named suite in supplied files; do not claim all24 cases executed. Covered provided regression suites plus16 dispatch API groups. Native preview login load verified only, not physical Android/iOS, camera, PDF sharing or production data.",
+    "Initial crawler alone reported runtime error, but actual public browser rendered without runtime errors; not reproduced as an app failure. No API responses MOCKED. Original pure React UI fixtures are render tests, not proof of browser persistence; saved flows here use actual disposable Worker/D1 routes."
+  ],
+  "updated_files": [
+    "/app/tests/e2e_discount_cutover_iter42.py",
+    "/app/backend/tests/test_discount_preservation_iter42.py",
+    "/app/tests/discount-clean-pagination-iter42.mts",
+    "/app/tests/primary-discounts-api.mts",
+    "/app/tests/dead-stock-api.mts",
+    "/app/auth_testing.md",
+    "/app/memory/PRD.md",
+    "/app/test_reports/iteration_42.json"
+  ],
+  "success_rate": {"backend": "94.7%:18/19 final pytest items; initial15/15 passed before new privacy assertion. Final standalone preservation3/3 passes.", "frontend": "100%:22/22 executed public checks; separate Expo login load/fit passes. Archive status-display omission is a code-review finding, not an executed UI assertion."},
+  "seed_data_creation": "Only disposable Miniflare D1 fixture records/accounts, destroyed in finally, and synthetic PDF files. No reset/seed of actual database, public business writes, uploads, account/password/role changes, live archival, migrations, production deployment or Tally calls. Public auth login/logout created/revoked reviewer sessions only.",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Use actual Vinext/Worker+D1 plus separate /app/mobile, not FastAPI/Mongo template. Run yarn build then /root/.venv/bin/pytest backend/tests/test_commercial_pdf_review.py backend/tests/test_dead_stock_regression.py backend/tests/test_discount_preservation_iter42.py backend/tests/test_dispatch_planning_regression.py -q. Public script uses environment preview_endpoint and private runtime credentials; never save business records. Older QD UI test is obsolete. Fixtures regenerate existing PDF artifacts and inherited iter40/iter15 log names. No app fix made. Preserve the failing privacy assertion. Production backup gate remains closed.",
+  "rca_of_issue": "In disposable D1: create synthetic Production staff, seed old enabled rules with TEST_D override20%, owner POST archive, confirm staff GET archive403, then authenticated staff GET /api/state returns state.discountArchive.settings. New State.discountArchive field bypasses existing spread-and-delete financial redaction in lib/staff-permissions.ts:28-29. Fix belongs to main agent: exclude archive for unauthorized roles and test both Production/Packing plus mobile delegation. No real staging archive was created."
+}

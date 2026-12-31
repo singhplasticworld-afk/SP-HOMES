@@ -1425,10 +1425,6 @@ function deleteMasterColour(state, color) {
   }
   for (const component of state.components || []) component.colors = component.colors.filter((c) => c !== color);
   if (state.manufacturing) state.manufacturing.locations = state.manufacturing.locations.filter((l) => l.color !== color);
-  if (impact.offers && state.primaryDiscounts) {
-    const settings2 = state.primaryDiscounts;
-    state.primaryDiscounts = { ...settings2, version: settings2.version + 1, updatedAt: Date.now(), deadStock: settings2.deadStock?.filter((r) => r.color !== color) };
-  }
 }
 
 // lib/operations.ts
@@ -1536,7 +1532,6 @@ function apply(s2, a) {
       const confirmed = old?.colorApplicabilityConfirmed === true || a.colorApplicabilityConfirmed === true;
       const c = [.../* @__PURE__ */ new Set([...Array.isArray(a.colors) ? a.colors.map(str3).map((c2) => c2 === "Mixed" ? MIXED : c2) : [], ...confirmed ? [] : [MIXED]])];
       ensure(code && name && category && c.length && c.every((x) => s2.colors.includes(x)) && Number.isSafeInteger(minBdl) && minBdl >= 0 && Number.isSafeInteger(min) && min >= 0, "Product details invalid");
-      ensure(!(s2.primaryDiscounts?.deadStock || []).some((r) => r.code === code && !c.includes(r.color)), "Remove the dead-stock offer in Discount Management before removing its colour.");
       if (old) {
         if (activePlans(s2, code).length) ensure(old.pack === pack && old.colors.every((x) => c.includes(x)), "Complete or cancel active production plans before changing pack size or removing colours");
         if (old.assemblyBom?.length) validateBom(s2, { ...old, colors: c }, old.assemblyBom);
@@ -1876,9 +1871,6 @@ function apply(s2, a) {
     default:
       throw new Error("Unknown action");
   }
-  if (a.type === "color" && a.old && str3(a.old) !== str3(a.name) && s2.primaryDiscounts?.deadStock?.some((r) => r.color === str3(a.old))) {
-    s2.primaryDiscounts = { ...s2.primaryDiscounts, version: s2.primaryDiscounts.version + 1, updatedAt: Date.now(), deadStock: s2.primaryDiscounts.deadStock.map((r) => r.color === str3(a.old) ? { ...r, color: str3(a.name) } : r) };
-  }
   return s2;
 }
 
@@ -2029,13 +2021,14 @@ assert.equal(s.products.find((p) => p.code === product.code).name, "TEST Updated
 assert.equal(s.products.find((p) => p.code === product.code).min, 30);
 apply(s, { ...product, editing: true });
 s.primaryDiscounts = { ...settings, deadStock: [{ ...rule, code: product.code, color: colors2[0] }] };
-assert.throws(() => apply(s, { ...product, editing: true, colors: [colors2[1]] }), /dead-stock offer/);
+apply(s, { ...product, editing: true, colors: [colors2[1]] });
+assert.equal(s.primaryDiscounts.deadStock[0].color, colors2[0]);
+apply(s, { ...product, editing: true, colors: colors2 });
 var version = s.primaryDiscounts.version;
 apply(s, { type: "color", old: colors2[0], name: "TEST_RENAMED" });
-assert.equal(s.primaryDiscounts.version, version + 1);
-assert.equal(s.primaryDiscounts.deadStock[0].color, "TEST_RENAMED");
+assert.equal(s.primaryDiscounts.version, version);
+assert.equal(s.primaryDiscounts.deadStock[0].color, colors2[0]);
 assert.ok(s.products.find((p) => p.code === product.code).colors.includes("TEST_RENAMED"));
-s.primaryDiscounts.deadStock = [];
 apply(s, { type: "opening", code: product.code, color: "TEST_RENAMED", rack: s.racks[0], qty: 1, unit: "BDL" });
 assert.throws(() => apply(s, { ...product, editing: true, colors: [colors2[1]] }), /stock\/order history/);
-console.log("PASS dead-stock validation, sequential 28%, threshold-independent matching, rounding, totals, 100%, legacy, paused/draft/manual and product/history/rename guards");
+console.log("PASS read-only legacy discount calculations and immutable archived rules through product edits, colour rename and stock-history guards");

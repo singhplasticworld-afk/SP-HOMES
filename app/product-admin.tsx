@@ -4,13 +4,12 @@ import type {Entry} from "../lib/operations";
 import styles from "./product-management.module.css";
 import ProductPhotoField from "./product-photo-field";
 
-export function AdminMasterShortcuts({add,manage,discounts}:{add:()=>void;manage:()=>void;discounts:()=>void}){
+export function AdminMasterShortcuts({add,manage}:{add:()=>void;manage:()=>void}){
  return <section className={`panel ${styles.controls}`} data-testid="admin-product-controls">
-  <div><h2 data-testid="admin-product-controls-heading">Your product controls</h2><p className={styles.muted} data-testid="admin-product-controls-help">Manage products, prices, colours and extra dead-stock discounts.</p></div>
+  <div><h2 data-testid="admin-product-controls-heading">Your product controls</h2><p className={styles.muted} data-testid="admin-product-controls-help">Manage products, prices and colours.</p></div>
   <div className={styles.controlButtons}>
    <button type="button" className="primary" data-testid="admin-add-product" onClick={add}>Add product <small>One item at a time</small></button>
    <button type="button" className="secondary" data-testid="admin-manage-products" onClick={manage}>Manage products <small>Edit prices and colours</small></button>
-   <button type="button" className="secondary" data-testid="admin-manage-discounts" onClick={discounts}>Manage discounts <small>SKU + colour offers</small></button>
   </div>
  </section>;
 }

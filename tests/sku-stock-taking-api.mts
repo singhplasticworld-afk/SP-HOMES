@@ -5,6 +5,7 @@ import path from 'node:path';
 import {randomBytes,pbkdf2Sync} from 'node:crypto';
 import {Miniflare} from 'miniflare';
 import {initial} from '../lib/operations';
+import {NEW_PRIMARY_PRICE_VERSION} from '../lib/new-primary-pricing';
 const base=process.env.preview_endpoint!;assert.ok(base);
 const root=path.resolve('dist/server'),files=['index.js',...fs.readdirSync(root,{recursive:true,encoding:'utf8'}).filter(f=>f!=='index.js'&&/\.(m?js)$/.test(f))];
 const salt=randomBytes(32).toString('hex'),password='TEST_'+randomBytes(12).toString('hex'),hash=pbkdf2Sync(password,salt,100000,32,'sha256').toString('hex');
@@ -72,7 +73,7 @@ try{
   const saved=structuredClone(take.rows);
   await send({type:'packing',code:'TEST_COUNT',color:'Blue',qty:1,unit:'BDL',rack:'A-01',team:'TEST',date:start.date});
   await send({type:'transfer',code:'TEST_COUNT',color:'Blue',qty:1,unit:'PCS',rack:'A-01',to:'A-02',date:start.date});
-  await send({type:'order',code:'TEST_COUNT',color:'Blue',qty:1,unit:'BDL',party:'TEST Buyer',date:start.date});
+  await send({type:'order',code:'TEST_COUNT',color:'Blue',qty:1,unit:'BDL',party:'TEST Buyer',date:start.date,pricingVersion:NEW_PRIMARY_PRICE_VERSION});
   const order=(await read()).state.orders[0];
   await send({type:'dispatch',order:order.id,rack:'A-01',qty:1,unit:'BDL',date:start.date});
   const p=(await read()).state.products.find((p:any)=>p.code==='TEST_COUNT');

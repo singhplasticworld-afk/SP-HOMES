@@ -1,0 +1,102 @@
+{
+  "checks": [
+    {
+      "name": "existing Admin login loads dashboard",
+      "passed": true
+    },
+    {
+      "name": "staging archive is persisted at revision70",
+      "passed": true
+    },
+    {
+      "name": "old dashboard discount shortcut absent",
+      "passed": true
+    },
+    {
+      "name": "normal navigation has no Discount Management",
+      "passed": true
+    },
+    {
+      "name": "new Admin order has no discount/offer checkboxes",
+      "passed": true
+    },
+    {
+      "name": "new Admin order has no offer badges or old choices",
+      "passed": true
+    },
+    {
+      "name": "new Admin order omits old discount eligibility fields",
+      "passed": true
+    },
+    {
+      "name": "Admin order fits390px",
+      "passed": true
+    },
+    {
+      "name": "distributor order has no old eligibility checkboxes",
+      "passed": true
+    },
+    {
+      "name": "distributor order has no old offers or badges",
+      "passed": true
+    },
+    {
+      "name": "public catalog exposes undiscounted version without policy",
+      "passed": true
+    },
+    {
+      "name": "distributor order fits390px",
+      "passed": true
+    },
+    {
+      "name": "authorized archive is read-only with no editable controls",
+      "passed": true
+    },
+    {
+      "name": "archive clearly explains pricing retirement",
+      "passed": true
+    },
+    {
+      "name": "archive fits390px",
+      "passed": true
+    },
+    {
+      "name": "owner archive GET succeeds read-only",
+      "passed": true
+    },
+    {
+      "name": "saved staging settings are inactive while original snapshot remains",
+      "passed": true
+    },
+    {
+      "name": "archive displays the original policy enabled/paused state",
+      "passed": true
+    },
+    {
+      "name": "owner old endpoint returns410",
+      "passed": true
+    },
+    {
+      "name": "no browser runtime errors",
+      "passed": true
+    },
+    {
+      "name": "exact public state and revision unchanged",
+      "passed": true
+    },
+    {
+      "name": "zero attempted public business writes",
+      "passed": true
+    },
+    {
+      "name": "own Admin session logged out",
+      "passed": true
+    },
+    {
+      "name": "anonymous archive API denied403",
+      "passed": true
+    }
+  ],
+  "runtime_errors": [],
+  "blocked_business_writes": []
+}

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="19" time="17.551" timestamp="2026-12-31T13:16:34.434059+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_commercial_pdf_review" name="test_commercial_regression[commercial-pdf-api]" time="1.862" /><testcase classname="backend.tests.test_commercial_pdf_review" name="test_commercial_regression[primary-discounts-api]" time="1.816" /><testcase classname="backend.tests.test_commercial_pdf_review" name="test_commercial_regression[commercial-review-iter40]" time="0.232" /><testcase classname="backend.tests.test_dead_stock_regression" name="test_native_regression[tests/primary-discounts.test.ts]" time="0.053" /><testcase classname="backend.tests.test_dead_stock_regression" name="test_native_regression[tests/operations.test.ts]" time="0.138" /><testcase classname="backend.tests.test_dead_stock_regression" name="test_native_regression[tests/dead-stock.test.ts]" time="0.056" /><testcase classname="backend.tests.test_dead_stock_regression" name="test_native_regression[tests/dead-stock-batch.test.ts]" time="0.038" /><testcase classname="backend.tests.test_dead_stock_regression" name="test_native_regression[tests/dead-stock-ui.test.tsx]" time="0.148" /><testcase classname="backend.tests.test_dead_stock_regression" name="test_native_regression[tests/primary-discounts-api.mts]" time="1.859" /><testcase classname="backend.tests.test_dead_stock_regression" name="test_native_regression[tests/dead-stock-api.mts]" time="1.392"><failure message="AssertionError: Approved master imports completed {&quot;rack&quot;:{&quot;id&quot;:&quot;2026-12-24-3f6d05a5101cefc2&quot;,&quot;assignments&quot;:251,&quot;items&quot;:48,&quot;rackCodes&quot;:130,&quot;addedRacks&quot;:130,&quot;addedColours&quot;:2,&quot;addedProductColours&quot;:120,&quot;changedMappings&quot;:251,&quot;unchangedMappings&quot;:0},&quot;weight&quot;:{&quot;id&quot;:&quot;2026-12-24-55b5973ab1cde8b6&quot;,&quot;items&quot;:107,&quot;changedWeights&quot;:107,&quot;unchangedWeights&quot;:0,&quot;unit&quot;:&quot;g/PCS&quot;},&quot;colour&quot;:{&quot;id&quot;:&quot;2026-12-24-f4888a27643d0af1&quot;,&quot;items&quot;:107,&quot;options&quot;:597,&quot;mixedAllowed&quot;:89,&quot;mixedDisabled&quot;:18,&quot;newGlobalColours&quot;:4,&quot;changedItem...&#10;[+79 more lines; full report in element text]">source = 'tests/dead-stock-api.mts'
+
+    @pytest.mark.parametrize("source", [
+        "tests/primary-discounts.test.ts",
+        "tests/operations.test.ts",
+        "tests/dead-stock.test.ts",
+        "tests/dead-stock-batch.test.ts",
+        "tests/dead-stock-ui.test.tsx",
+        "tests/primary-discounts-api.mts",
+        "tests/dead-stock-api.mts",
+        "tests/colour-master.test.ts",
+        "tests/colour-master-api.mts",
+        "tests/dispatch-bdl.test.ts",
+        "tests/production-flexibility.test.ts",
+        "tests/production-flexibility-api.mts",
+    ])
+    def test_native_regression(source):
+        output = ROOT / "tests" / (".generated-" + Path(source).stem + ".mjs")
+        try:
+            build = subprocess.run([str(ROOT / "node_modules/.bin/esbuild"), source,
+                "--bundle", "--platform=node", "--format=esm", "--packages=external", "--jsx=automatic", "--loader:.css=empty",
+                f"--outfile={output}"], cwd=ROOT, capture_output=True, text=True)
+            assert build.returncode == 0, build.stdout + build.stderr
+            run = subprocess.run(["node", str(output)], cwd=ROOT,
+                env=os.environ.copy(), capture_output=True, text=True, timeout=200)
+            print(run.stdout)
+&gt;           assert run.returncode == 0, run.stdout + run.stderr
+E           AssertionError: Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}
+E             node:internal/modules/run_main:107
+E                 triggerUncaughtException(
+E                 ^
+E             
+E             AssertionError [ERR_ASSERTION]: Production /api/state must not expose Admin-only archived distributor overrides and discount rules
+E             + actual - expected
+E             
+E             + {
+E             +   archivedAt: '2026-12-31T13:16:42.005Z',
+E             +   settings: {
+E             +     cashPercent: 3,
+E             +     deadStock: [
+E             +       {
+E             +         code: 'TEST_PRODUCT',
+E             +         color: 'Blue',
+E             +         enabled: true,
+E             +         percent: 12
+E             +       }
+E             +     ],
+E             +     distributorPercent: 15,
+E             +     enabled: true,
+E             +     freightPercent: 7,
+E             +     items: {
+E             +       TEST_PRODUCT: {
+E             +         minPcs: 2,
+E             +         percent: 5
+E             +       }
+E             +     },
+E             +     overrides: {
+E             +       TEST_D: 20
+E             +     },
+E             +     quantityRules: [
+E             +       {
+E             +         code: 'TEST_PRODUCT',
+E             +         minBdl: 2,
+E             +         percent: 9
+E             +       }
+E             +     ],
+E             +     version: 7
+E             +   },
+E             +   version: 1
+E             + }
+E             - undefined
+E             
+E                 at file:///app/tests/.generated-dead-stock-api.mjs:225:10
+E                 at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E               generatedMessage: false,
+E               code: 'ERR_ASSERTION',
+E               actual: {
+E                 version: 1,
+E                 archivedAt: '2026-12-31T13:16:42.005Z',
+E                 settings: {
+E                   version: 7,
+E                   enabled: true,
+E                   distributorPercent: 15,
+E                   freightPercent: 7,
+E                   cashPercent: 3,
+E                   items: { TEST_PRODUCT: { minPcs: 2, percent: 5 } },
+E                   overrides: { TEST_D: 20 },
+E                   deadStock: [
+E                     {
+E                       code: 'TEST_PRODUCT',
+E                       color: 'Blue',
+E                       percent: 12,
+E                       enabled: true
+E                     }
+E                   ],
+E                   quantityRules: [ { code: 'TEST_PRODUCT', minBdl: 2, percent: 9 } ]
+E                 }
+E               },
+E               expected: undefined,
+E               operator: 'strictEqual',
+E               diff: 'simple'
+E             }
+E             
+E             Node.js v24.19.0
+E             
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['node', '/app/tests/.generated-dead-stock-api.mjs'], returncode=1, stdout='Approved master impo...nt: 9 } ]\n    }\n  },\n  expected: undefined,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.19.0\n").returncode
+
+backend/tests/test_dead_stock_regression.py:33: AssertionError</failure></testcase><testcase classname="backend.tests.test_dead_stock_regression" name="test_native_regression[tests/colour-master.test.ts]" time="0.064" /><testcase classname="backend.tests.test_dead_stock_regression" name="test_native_regression[tests/colour-master-api.mts]" time="1.422" /><testcase classname="backend.tests.test_dead_stock_regression" name="test_native_regression[tests/dispatch-bdl.test.ts]" time="0.050" /><testcase classname="backend.tests.test_dead_stock_regression" name="test_native_regression[tests/production-flexibility.test.ts]" time="0.065" /><testcase classname="backend.tests.test_dead_stock_regression" name="test_native_regression[tests/production-flexibility-api.mts]" time="1.446" /><testcase classname="backend.tests.test_discount_preservation_iter42" name="test_clean_pdf_pagination" time="0.267" /><testcase classname="backend.tests.test_discount_preservation_iter42" name="test_clean_pdf_geometry_and_historical_text" time="0.159" /><testcase classname="backend.tests.test_discount_preservation_iter42" name="test_staging_business_data_matches_protected_backup" time="0.005" /><testcase classname="backend.tests.test_dispatch_planning_regression" name="test_dispatch_planning_routes_and_browser" time="6.422" /></testsuite></testsuites>

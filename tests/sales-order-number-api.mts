@@ -5,6 +5,7 @@ import path from "node:path";
 import {randomBytes,pbkdf2Sync,randomUUID} from "node:crypto";
 import {Miniflare} from "miniflare";
 import {initial,apply} from "../lib/operations";
+import {NEW_PRIMARY_PRICE_VERSION} from "../lib/new-primary-pricing";
 const salt=randomBytes(32).toString("hex"),password="QA-"+randomBytes(12).toString("hex"),hash=pbkdf2Sync(password,salt,100000,32,"sha256").toString("hex");
 const root=path.resolve("dist/server"),moduleFiles=["index.js",...fs.readdirSync(root,{recursive:true,encoding:"utf8"}).filter(f=>f!=="index.js"&&/\.(m?js)$/.test(f))];
 const mf=new Miniflare({modules:moduleFiles.map(f=>({type:"ESModule" as const,path:path.join(root,f)})),modulesRoot:root,compatibilityDate:"2026-05-15",compatibilityFlags:["nodejs_compat"],d1Databases:["DB"],r2Buckets:["BUCKET"],bindings:{ADMIN_INITIAL_PASSWORD_HASH:salt+":"+hash}});
@@ -29,7 +30,7 @@ try{
  const p=current.state.products.find((p:any)=>p.dealerRate>0&&p.colors.length);
  assert.ok(p);
  const lines=[{code:p.code,color:p.colors[0],qty:1,pack:p.pack,dealerRate:p.dealerRate}];
- const entry={type:"orderBatch",date:"2026-12-26",lines,ref:"MANUAL-REF",party:"Fake name",contact:"Fake number",city:"Fake city"};
+ const entry={type:"orderBatch",date:"2026-12-26",lines,ref:"MANUAL-REF",party:"Fake name",contact:"Fake number",city:"Fake city",pricingVersion:NEW_PRIMARY_PRICE_VERSION};
  await api("/api/state",{...entry,distributorId:"P",revision:current.revision},admin,400);
  current=(await api("/api/state",{...entry,distributorId:"A",revision:current.revision},admin)).d;
  assert.equal(current.orderRef,"SO10");

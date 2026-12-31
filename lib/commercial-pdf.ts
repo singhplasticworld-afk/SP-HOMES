@@ -29,17 +29,18 @@ class Painter{
  async save(warehouse=false){const pages=this.doc.getPages();pages.forEach((p,i)=>{this.page=p;this.rule(H-25);this.text(warehouse?"WAREHOUSE COPY / NO FINANCIAL DETAILS":"COMMERCIAL COPY / NOT A TAX INVOICE",M,H-22,7,true,300,red);this.text(`Page ${i+1} of ${pages.length}`,W-M-68,H-22,7,false,68);});return this.doc.save();}
 }
 
-const widths=[26,182,57,52,38,48,67,30,42,42,94,108];
+const widths=[26,182,57,52,38,48,67,30,42,42,94,108],cleanWidths=[26,244,70,64,50,60,88,40,144];
 const headings=["Sr.\nNo.","Description of goods\nBatch / colour","Part no.\nSKU","HSN","Alt.\nBDL","Qty.\nPCS","Basic\nrate","Per","Disc. 1\n%","Disc. 2\n%","Side disc.\namount","Amount\nbefore QD"];
-function tableHead(p:Painter,y:number){let x=M;p.box(M,y,W-M*2,30);for(let i=0;i<widths.length;i++){headings[i].split("\n").forEach((text,j)=>p.text(text,x+3,y+5+j*11,i===1?7.2:6.7,true,widths[i]-6,blue));x+=widths[i]}p.rule(y+30);return y+30;}
-function tableRow(p:Painter,l:CommercialLine,i:number,y:number){
- const detail=[l.name,`Batch: ${l.color}${l.rack?" / Rack "+l.rack:""}`,`${l.pack} PCS / BDL${l.qdPaise?" / QD "+l.qdPercent+"%":""}`];
- const name=p.wrap(detail[0],widths[1]-10,7.5),height=Math.max(33,10+name.length*9+13);
+const cleanHeadings=["Sr.\nNo.","Description of goods\nBatch / colour","Part no.\nSKU","HSN","Alt.\nBDL","Qty.\nPCS","Basic\nrate","Per","Taxable\namount"];
+function tableHead(p:Painter,y:number,clean=false){let x=M;const columns=clean?cleanWidths:widths,titles=clean?cleanHeadings:headings;p.box(M,y,W-M*2,30);for(let i=0;i<columns.length;i++){titles[i].split("\n").forEach((text,j)=>p.text(text,x+3,y+5+j*11,i===1?7.2:6.7,true,columns[i]-6,blue));x+=columns[i]}p.rule(y+30);return y+30;}
+function tableRow(p:Painter,l:CommercialLine,i:number,y:number,clean=false){
+ const columns=clean?cleanWidths:widths,detail=[l.name,`Batch: ${l.color}${l.rack?" / Rack "+l.rack:""}`,`${l.pack} PCS / BDL${!clean&&l.qdPaise?" / QD "+l.qdPercent+"%":""}`];
+ const name=p.wrap(detail[0],columns[1]-10,7.5),height=Math.max(33,10+name.length*9+13);
  if(i%2===0)p.box(M,y,W-M*2,height,rgb(.985,.99,1));
- let x=M;p.text(i+1,x+3,y+8,7.5);x+=widths[0];
- name.forEach((t,n)=>p.text(t,x+3,y+5+n*9,7.5,n===0,widths[1]-8));p.text(detail[1],x+3,y+6+name.length*9,6.5,false,widths[1]-8);p.text(detail[2],x+3,y+15+name.length*9,6.5,false,widths[1]-8);x+=widths[1];
- const cells=[l.code,l.hsn||"—",String(l.pcs/l.pack),String(l.pcs),money(l.basicRatePaise),"PCS",l.discount1?l.discount1+"%":"—",l.discount2?l.discount2+"%":"—",money(l.side1Paise+l.side2Paise+l.deadStockPaise),money(l.beforeQdPaise)];
- cells.forEach((c,j)=>{p.text(c,x+3,y+8,7.4,j===0,widths[j+2]-6);x+=widths[j+2];});p.rule(y+height);return y+height;
+ let x=M;p.text(i+1,x+3,y+8,7.5);x+=columns[0];
+ name.forEach((t,n)=>p.text(t,x+3,y+5+n*9,7.5,n===0,columns[1]-8));p.text(detail[1],x+3,y+6+name.length*9,6.5,false,columns[1]-8);p.text(detail[2],x+3,y+15+name.length*9,6.5,false,columns[1]-8);x+=columns[1];
+ const cells=clean?[l.code,l.hsn||"—",String(l.pcs/l.pack),String(l.pcs),money(l.basicRatePaise),"PCS",money(l.basicPaise)]:[l.code,l.hsn||"—",String(l.pcs/l.pack),String(l.pcs),money(l.basicRatePaise),"PCS",l.discount1?l.discount1+"%":"—",l.discount2?l.discount2+"%":"—",money(l.side1Paise+l.side2Paise+l.deadStockPaise),money(l.beforeQdPaise)];
+ cells.forEach((c,j)=>{p.text(c,x+3,y+8,7.4,j===0,columns[j+2]-6);x+=columns[j+2];});p.rule(y+height);return y+height;
 }
 function meta(p:Painter,d:CommercialDocument){
  p.text("R.S. 208/4, Opp. Reliance Petrol Pump",M+2,79,7.5);p.text("Halol-Kalol Road, Madhvas, Kalol, Gujarat",M+2,90,7.5);
@@ -58,18 +59,18 @@ function signatures(p:Painter,kind:"order"|"dispatch"|"warehouse"){
  p.text(kind==="warehouse"?"Checked by":"For Sachin Plastics",660,sy+7,8,true);
 }
 function summary(p:Painter,d:CommercialDocument,y:number){
- const t=commercialTotals(d.lines),leftX=M,rightX=440; p.text("DISCOUNT DETAILS",leftX,y+2,9,true,370,blue);
- const left:[string,number][]=[["Gross basic value",t.original],["Less side discount 1",-t.side1],["Less side discount 2",-t.side2]];
- if(t.deadStock)left.push(["Less extra colour discount",-t.deadStock]);
+ const t=commercialTotals(d.lines),leftX=M,rightX=440; p.text(d.clean?"ORDER SUMMARY":"DISCOUNT DETAILS",leftX,y+2,9,true,370,blue);
+ const left:[string,number][]=d.clean?[["Basic amount",t.basic]]:[["Gross basic value",t.original],["Less side discount 1",-t.side1],["Less side discount 2",-t.side2]];
+ if(!d.clean&&t.deadStock)left.push(["Less extra colour discount",-t.deadStock]);
  const rates=[...new Set(d.lines.map(l=>l.gstRate))],gstRate=rates.length===1?rates[0]:null,buyerState=/^\d{2}/.exec(d.gstin)?.[0];
  const taxLabel=gstRate===null?"GST A/c (saved rates)":buyerState&&buyerState!=="24"?`IGST A/c (${gstRate}%)`:buyerState==="24"?`CGST + SGST (${gstRate}%)`:`GST A/c (${gstRate}%)`;
- const right:[string,number][]=[];if(t.qd)right.push(["Less: QD DISCOUNT",-t.qd]);if(t.freight)right.push(["Less: FREIGHT DISCOUNT",-t.freight]);if(t.cash)right.push(["Less: CASH DISCOUNT",-t.cash]);right.push(["Taxable value",t.basic],[taxLabel,t.tax],["Round off",t.roundOff]);
+ const right:[string,number][]=[];if(!d.clean&&t.qd)right.push(["Less: QD DISCOUNT",-t.qd]);if(!d.clean&&t.freight)right.push(["Less: FREIGHT DISCOUNT",-t.freight]);if(!d.clean&&t.cash)right.push(["Less: CASH DISCOUNT",-t.cash]);right.push(["Taxable value",t.basic],[taxLabel,t.tax],["Round off",t.roundOff]);
  left.forEach(([label,value],i)=>{p.text(label,leftX,y+21+i*17,8);p.text(signed(value),leftX+288,y+21+i*17,8,true,78);});
  right.forEach(([label,value],i)=>{p.text(label,rightX,y+4+i*17,8);p.text(signed(value),W-M-87,y+4+i*17,8,true,87);});
  p.rule(y+113);p.text("AMOUNT IN WORDS",M,y+121,8.5,true,150,blue);
  p.text(`INR ${words(t.rounded/100)} Only`,M+12,y+137,9,true,492);
  p.box(565,y+119,249,34,rgb(.94,.96,.98));p.text("GRAND TOTAL / INR",574,y+128,9,true,125,blue);p.text(money(t.rounded),702,y+124,14,true,103,red);
- const note=d.kind==="order"?d.remarks:d.partial?"Partial dispatch: amounts allocated from the saved order. Confirm eligibility before invoicing.":"Received goods subject to remarks recorded below.";
+ const note=d.kind==="order"?d.remarks:d.partial?d.clean?"Partial dispatch: quantities and values allocated from the saved order.":"Partial dispatch: amounts allocated from the saved order. Confirm eligibility before invoicing.":"Received goods subject to remarks recorded below.";
  if(note){const label=d.kind==="order"?"ORDER REMARKS":"DELIVERY ACKNOWLEDGEMENT",lines=p.wrap(note,W-2*M-24,7.5),space=Math.max(0,Math.floor((H-62-(y+176))/10));p.text(label,M,y+162,8,true,205,blue);
   if(lines.length>space){p.text("See continued remarks on next page",M+12,y+176,7.5);return lines;}
   lines.forEach((s,i)=>p.text(s,M+12,y+176+i*10,7.5));
@@ -79,15 +80,16 @@ function summary(p:Painter,d:CommercialDocument,y:number){
 
 export async function commercialPDF(d:CommercialDocument){
  if(!d.lines.length||d.lines.length>100)throw Error("Commercial PDF supports 1–100 saved lines.");
- const p=await Painter.create(),title=d.kind==="order"?"SALES ORDER":"DISPATCH NOTE";p.newPage(title,d.reference,0);meta(p,d);let y=tableHead(p,190),page=0;
+ if(d.clean&&d.lines.some(l=>l.side1Paise||l.side2Paise||l.deadStockPaise||l.qdPaise||l.freightPaise||l.cashPaise))throw Error("Saved new-order prices contain retired discounts and need review.");
+ const p=await Painter.create(),title=d.kind==="order"?"SALES ORDER":"DISPATCH NOTE",columns=d.clean?cleanWidths:widths;p.newPage(title,d.reference,0);meta(p,d);let y=tableHead(p,190,d.clean),page=0;
  for(const [i,l] of d.lines.entries()){
-  const estimated=Math.max(33,23+p.wrap(l.name,widths[1]-10,7.5).length*9);
-  if(y+estimated>H-45){p.newPage(title,d.reference,++page);y=tableHead(p,92);}
-  y=tableRow(p,l,i,y);
+  const estimated=Math.max(33,23+p.wrap(l.name,columns[1]-10,7.5).length*9);
+  if(y+estimated>H-45){p.newPage(title,d.reference,++page);y=tableHead(p,92,d.clean);}
+  y=tableRow(p,l,i,y,d.clean);
  }
  const t=commercialTotals(d.lines);
- if(y>H-275){p.newPage(title,d.reference,++page);y=tableHead(p,92);}
- p.box(M,y,W-2*M,19);p.text("SUBTOTAL",M+68,y+5,8,true);p.text(String(t.bundles),M+widths.slice(0,4).reduce((a,b)=>a+b,0)+3,y+5,8);p.text(String(t.pcs),M+widths.slice(0,5).reduce((a,b)=>a+b,0)+3,y+5,8);p.text(money(t.side1+t.side2+t.deadStock),M+widths.slice(0,10).reduce((a,b)=>a+b,0)+3,y+5,8);p.text(money(t.beforeQd),M+widths.slice(0,11).reduce((a,b)=>a+b,0)+3,y+5,8,true);y+=23;
+ if(y>H-275){p.newPage(title,d.reference,++page);y=tableHead(p,92,d.clean);}
+ p.box(M,y,W-2*M,19);p.text("SUBTOTAL",M+68,y+5,8,true);p.text(String(t.bundles),M+columns.slice(0,4).reduce((a,b)=>a+b,0)+3,y+5,8);p.text(String(t.pcs),M+columns.slice(0,5).reduce((a,b)=>a+b,0)+3,y+5,8);if(!d.clean)p.text(money(t.side1+t.side2+t.deadStock),M+widths.slice(0,10).reduce((a,b)=>a+b,0)+3,y+5,8);p.text(money(d.clean?t.basic:t.beforeQd),M+columns.slice(0,-1).reduce((a,b)=>a+b,0)+3,y+5,8,true);y+=23;
  const overflow=summary(p,d,y);if(overflow.length){p.newPage(title,d.reference,++page);let top=96;p.text("ORDER REMARKS / DELIVERY ACKNOWLEDGEMENT",M,top,10,true,480,blue);top+=23;for(const text of overflow){if(top>H-91){p.newPage(title,d.reference,++page);top=96;p.text("REMARKS CONTINUED",M,top,10,true,480,blue);top+=23;}p.text(text,M+8,top,8);top+=12;}signatures(p,d.kind);}
  return p.save();
 }

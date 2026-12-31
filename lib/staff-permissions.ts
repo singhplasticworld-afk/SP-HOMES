@@ -25,6 +25,7 @@ export function departmentState(s:State,role:Department):State{
  });
  const manufacturing=s.manufacturing?{...s.manufacturing,machines:s.manufacturing.machines.map(machine=>{const result={...machine};delete result.hourlyCost;return result;}),...(role==="Packing"?{standards:[]}: {})}:undefined;
  const productionPlans=s.productionPlans?.map(p=>role==="Packing"?{...p,processStandard:undefined}:p);
- const departmentData={...s};delete departmentData.primaryDiscounts;delete departmentData.dispatchPlans;if(role!=="Production")delete departmentData.mouldRepairs;
+ // Historical commercial settings are Admin-only, including the original archived snapshot.
+ const departmentData={...s};delete departmentData.primaryDiscounts;delete departmentData.discountArchive;delete departmentData.dispatchPlans;if(role!=="Production")delete departmentData.mouldRepairs;
  return {...departmentData,products,logs,manufacturing,productionPlans,productionSuggestions:productionSuggestions(s),orders:[...orders.values()],dispatch:[],attendanceEmployees:role==="Production"?s.attendanceEmployees:[],attendanceRecords:role==="Production"?s.attendanceRecords:[],stockTakes:role==="Packing"?s.stockTakes:[],packingContractor:s.packingContractor?{name:s.packingContractor.name}:undefined};
 }

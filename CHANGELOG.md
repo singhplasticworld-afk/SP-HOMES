@@ -1,5 +1,10 @@
 # SP HOMES 360° changelog
 
+## Existing primary discount system retired in staging (live blocked)
+- Removed active legacy Discount Management menus, editor screens and offer/discount inputs on new primary sales orders. Backend rejects stale discount fields and old management APIs; new orders use current master dealer rate and existing GST-inclusive calculations. No replacement system was added.
+- Added Admin-only historical discount archive and clean new-order/dispatch PDF layout while preserving historic saved prices, discounts and PDF values. Staging settings were copied to an immutable archive and disabled; no orders, product prices, stock or Tally data were rewritten.
+- Staging source/D1/R2 snapshots verified; targeted Worker/D1, browser, mobile, Tally snapshot, secondary, production/packing/stock tests passed after an archive staff-visibility fix. **No production activation** without a verified live backup and confirmed production target. See `memory/DISCOUNT_RETIREMENT_REPORT.md` for counts, totals, limits and rollback.
+
 ## Sample-matched commercial PDF and quantity slabs
 - Added authenticated Sales Order and confirmed Dispatch Note commercial PDFs in A4 landscape, plus a finance-free warehouse dispatch note. Saved prices, QD/FD snapshot, tax and cumulative partial allocations drive the output; no order, stock or Tally record is rewritten.
 - Added Admin quantity-discount slabs by SKU and total BDL to the existing versioned Discount Master. New primary orders snapshot the winning slab; old orders retain their recorded totals. Distributor receipts, Admin order details and confirmed dispatch plans link to the relevant PDFs.
