@@ -1,0 +1,38 @@
+{
+  "summary": "Read-only preview connectivity verification passed: 11/11 pytest items and all mobile browser checks at 390x844. New public tunnel serves the real React Native login; all five roles switch. Android/iOS SDK54 manifests and launch bundles return 200; QR PNGs, backend401/CORS204 and existing ERP200 verified. No login, business write, application edit or service restart performed.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": [], "react_native_issues": []},
+  "test_report_links": [
+    "/app/backend/tests/test_mobile_preview_connectivity.py",
+    "/app/tests/e2e_mobile_preview_connectivity_iter41.py",
+    "/app/test_reports/pytest/mobile_preview_connectivity_iter41.xml",
+    "/app/test_reports/browser_iter41/automation_output/20261231_101441_e2c1a2ea1ce8/console_20261231_101441.log"
+  ],
+  "action_items": [
+    "Share the new browser/iPhone Safari URL https://l5qurey-anonymous-8084.exp.direct and verified browser/Android QR links, not the old8083 tunnel.",
+    "Keep sp-homes-mobile-preview supervised. Tunnel URL remains temporary across workspace rebuilds; autorestart handles process exits, not necessarily a disconnected tunnel whose process stays alive.",
+    "Do not claim current App Store Expo Go iPhone compatibility or actual native device testing; Safari web preview is the supported iPhone route. Android manifest/bundle transport is verified, not phone installation.",
+    "Update stale preview status in PRD line18 when completing the handoff. Existing unrelated dirty package-lock.json contains PDF dependencies; preserve it and distinguish it from this preview-only change."
+  ],
+  "critical_code_review_comments": [
+    "Supervisor config has autostart=true, autorestart=true, startsecs8, startretries5 and process-group termination. Launcher execs the separate mobile Expo server on8084, unsets conflicting proxy URL and injects current ERP origin from supervisor. Existing ERP expo and backend remained RUNNING with unchanged PIDs throughout review.",
+    "Mobile logs show tunnel ready, successful web/Android/iOS bundling, and empty stderr. Logs contain two startup sequences, consistent with main agent's controlled restart; reviewer did not independently crash/restart a healthy service.",
+    "Both native manifests advertise sdkVersion54.0.0, backendUrl exactly equals the current ERP supervisor origin, and launchAsset URLs stay on the current tunnel host. Both JS assets return200 with JavaScript content types and nonempty bundles.",
+    "Anonymous GET /api/mobile/auth returns401 with Session expired. Sign in again. matching its source. Initial regression incorrectly expected the /state message; corrected test only and final11/11 pass. This was not an application failure or flaky test.",
+    "Exact tunnel CORS OPTIONS /api/mobile/auth returns204, empty body, ACAO* and allows authorization. No POST/login/session creation was attempted. Both supplied QR service variants return200 image/png with PNG signatures.",
+    "Browser verified real login heading/form, five exclusive role states, role targets at least44px, empty username/password focus, disabled empty submit, absent backend-config/login errors, no horizontal overflow and no runtime errors. API write guard observed zero writes. No API mocks.",
+    "No tracked application source diff was present. Pre-existing dirty root package-lock.json and .emergent metadata plus untracked dependencies/artifacts mean repository-wide only-preview-files claims cannot be certified from status alone; reviewer left all untouched. Preview launcher and external supervisor config are the focused infrastructure changes reviewed."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_mobile_preview_connectivity.py",
+    "/app/tests/e2e_mobile_preview_connectivity_iter41.py",
+    "/app/test_reports/pytest/mobile_preview_connectivity_iter41.xml",
+    "/app/test_reports/iteration_41.json"
+  ],
+  "success_rate": {"backend": "100%:11/11 focused connectivity tests", "frontend": "100% of executed read-only mobile login/role/focus/layout checks"},
+  "seed_data_creation": "None. No auth POSTs, sessions, accounts, database records, uploads, Tally operations or persistent user-data changes.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Actual stack is Vinext/Worker/D1 ERP plus separate Expo SDK54 /app/mobile. Use new8084 tunnel; never restart ERP just to repair mobile preview. Test URLs come through MOBILE_REVIEW_URL and QR_SERVICE_URL environment variables; backend origin is read from supervisor without printing private configuration. Browser screenshot mobile_preview_verified_iter41.jpeg attached in browser tool output. Only browser emulation, not physical Safari/Android/iOS, was tested. No requests to old offline tunnel were needed; no protected environment/config files modified.",
+  "rca_of_issue": "Main-agent incident history attributes ERR_NGROK_3200 to stopped manually launched Metro/ngrok on the old8083 URL. Historical stopped process was not independently reproducible after repair. Current inspected mitigation replaces ad-hoc lifecycle with a dedicated supervisor-owned8084 launcher and current-backend injection. Healthy tunnel, manifests, bundles, UI and backend connectivity independently verified; ephemeral tunnel permanence remains unguaranteed."
+}
