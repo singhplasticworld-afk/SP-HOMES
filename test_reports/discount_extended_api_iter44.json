@@ -1,0 +1,102 @@
+[
+  {
+    "name": "anonymous settings denied403",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "distributor settings denied403",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "stale revision rejected409 without writes",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "activation blocked absent approval",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "another existing distributor quote denied",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "anonymous quote denied403",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "zero quantity rejected400",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "fractional BDL rejected400",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "invalid color rejected400",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "impossible simulation date rejected400",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "disabled engine does not quote unactivated DD to distributor",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "future dispatch simulator uses selected date for FD",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "all read-only and rejected calls preserve revision/payload",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "FD eligibility invalid range rejected",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "FD eligibility validity saves and reads in disposable D1",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "simulator FD eligibility date 2026-12-01",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "simulator FD eligibility date 2026-12-02",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "simulator FD eligibility date 2026-12-03",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "simulator FD eligibility date 2026-12-04",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "simulator explicit FD opt out and registered state fallback",
+    "passed": true,
+    "details": ""
+  }
+]

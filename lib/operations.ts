@@ -15,12 +15,13 @@ import {type Material,validateMaterial,validateMaterialLines,packingMaterialUsag
 import {type PackingContractor,contractorSnapshot,optionalDecimal} from "./contractor-packing";
 import {type Component,type ComponentQty,type ProductionPlan,validateComponent,validateBom,buildPlan,activePlans,releasePlan,cancelPlan,planProduction,completeAssembly,recordComponent} from "./production-planning";
 import {dispatchPlanAction} from "./dispatch-plan-actions";
+import {DISCOUNT_ENGINE_VERSION} from "./discount-v2";
 import {productionLinks} from "./production-demand";
 import {deleteMasterColour} from "./colour-master";
 // Existing persisted operations include many heterogeneous entry shapes.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type Entry={ [key:string]:any };
-export type State={dispatchPlans?:import("./dispatch-plans").DispatchPlan[],productionSuggestions?:import("./production-demand").ProductionSuggestion[],primaryDiscounts?:import("./primary-discounts").PrimaryDiscountSettings,discountArchive?:{version:1;archivedAt:string;settings:import("./primary-discounts").PrimaryDiscountSettings},lastSalesOrderSerial?:number,colourMappingImport?:import("./colour-import").ColourMappingImport,weightMappingImport?:import("./weight-import").WeightMappingImport,rackMappingImport?:import("./rack-import").RackMappingImport,catalogueShadeMasterVersion?:number,products:Entry[],colors:string[],racks:string[],loose:Entry[],stock:Entry[],orders:Entry[],logs:Entry[],dispatch:Entry[],materials?:Material[],materialPlan?:Record<string,number>,packingContractor?:PackingContractor,components?:Component[],componentStock?:ComponentQty[],productionPlans?:ProductionPlan[],manufacturing?:Manufacturing,mouldRepairs?:MouldRepair[],stockTakes?:StockTake[],attendanceEmployees?:Employee[],attendanceRecords?:Attendance[]};
+export type State={discountV2?:import("./discount-v2").DiscountConfig,dispatchPlans?:import("./dispatch-plans").DispatchPlan[],productionSuggestions?:import("./production-demand").ProductionSuggestion[],primaryDiscounts?:import("./primary-discounts").PrimaryDiscountSettings,discountArchive?:{version:1;archivedAt:string;settings:import("./primary-discounts").PrimaryDiscountSettings},lastSalesOrderSerial?:number,colourMappingImport?:import("./colour-import").ColourMappingImport,weightMappingImport?:import("./weight-import").WeightMappingImport,rackMappingImport?:import("./rack-import").RackMappingImport,catalogueShadeMasterVersion?:number,products:Entry[],colors:string[],racks:string[],loose:Entry[],stock:Entry[],orders:Entry[],logs:Entry[],dispatch:Entry[],materials?:Material[],materialPlan?:Record<string,number>,packingContractor?:PackingContractor,components?:Component[],componentStock?:ComponentQty[],productionPlans?:ProductionPlan[],manufacturing?:Manufacturing,mouldRepairs?:MouldRepair[],stockTakes?:StockTake[],attendanceEmployees?:Employee[],attendanceRecords?:Attendance[]};
 export const MIXED = "Mixed Color";
 export const initial=():State=>({products:structuredClone(products),colors:[...colors],racks:["A-01","A-02","A-03","B-01","B-02","B-03","C-01","C-02"],loose:[],stock:[],orders:[],logs:[],dispatch:[],materials:[],materialPlan:{}});
 // Adapt existing persisted state without dropping stock or duplicating balances.
@@ -190,6 +191,7 @@ export function apply(s:State,a:Entry){
  case "saveDispatchPlan":case "submitDispatchPlan":case "approveDispatchPlan":case "rejectDispatchPlan":case "cancelDispatchPlan":case "executeDispatchPlan":{dispatchPlanAction(s,a);break;}
  case "dispatchBatch":{
   ensure(Array.isArray(a.lines)&&a.lines.length>=1&&a.lines.length<=100,"Select dispatch quantities");
+  ensure(!s.orders.some(o=>orderKey(o)===a.orderKey&&o.pricingVersion===DISCOUNT_ENGINE_VERSION),"New-engine orders must use the approved Dispatch Plan for freight.");
   const working=structuredClone(s),seen=new Set<string>(),dispatchId=id();let count=0;
   for(const line of a.lines){
    const q=Number(line.qty);ensure(Number.isSafeInteger(q)&&q>=0,"Invalid dispatch quantity");if(!q)continue;
@@ -201,7 +203,7 @@ export function apply(s:State,a:Entry){
   }
   ensure(count>0,"Enter quantity for at least one item");Object.assign(s,working);break;
  }
- case "dispatch":{const o=s.orders.find(o=>o.id===a.order);ensure(o&&o.remaining>0,"Choose pending order");const p=s.products.find(p=>p.code===o!.code)!;rk(rack);const pcs=positive(a.qty)*(a.unit==="BDL"?p.pack:1);ensure(pcs<=o!.remaining,"Quantity exceeds pending order");balance(s.stock,{code:o!.code,color:o!.color,rack},-pcs);o!.remaining-=pcs;const deliveryNote=str(a.invoice)||"DN-"+(a.dispatchId||id()).replace(/-/g,"").slice(0,12).toUpperCase();const entry={id:id(),date,ref:o!.ref,party:o!.party,deliveryNote,orderLineId:o!.id,orderKey:orderKey(o!),...(a.dispatchId?{dispatchId:a.dispatchId}:{}),code:o!.code,color:o!.color,rack,pcs,pack:p.pack,invoice:str(a.invoice),vehicle:str(a.vehicle)};s.dispatch.unshift(entry);log("Dispatch",entry);break;}
+ case "dispatch":{const o=s.orders.find(o=>o.id===a.order);ensure(o&&o.remaining>0,"Choose pending order");ensure(o?.pricingVersion!==DISCOUNT_ENGINE_VERSION,"New-engine orders must use the approved Dispatch Plan.");const p=s.products.find(p=>p.code===o!.code)!;rk(rack);const pcs=positive(a.qty)*(a.unit==="BDL"?p.pack:1);ensure(pcs<=o!.remaining,"Quantity exceeds pending order");balance(s.stock,{code:o!.code,color:o!.color,rack},-pcs);o!.remaining-=pcs;const deliveryNote=str(a.invoice)||"DN-"+(a.dispatchId||id()).replace(/-/g,"").slice(0,12).toUpperCase();const entry={id:id(),date,ref:o!.ref,party:o!.party,deliveryNote,orderLineId:o!.id,orderKey:orderKey(o!),...(a.dispatchId?{dispatchId:a.dispatchId}:{}),code:o!.code,color:o!.color,rack,pcs,pack:p.pack,invoice:str(a.invoice),vehicle:str(a.vehicle)};s.dispatch.unshift(entry);log("Dispatch",entry);break;}
  default:throw new Error("Unknown action");
  }
  // Archived discount settings are immutable; master-colour changes never rewrite historical rules.

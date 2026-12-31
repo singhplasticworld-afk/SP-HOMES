@@ -1,5 +1,7 @@
 import {priceLine} from "./pricing";
 import type {Entry,State} from "./operations";
+import {pricingVersion,DISCOUNT_ENGINE_VERSION} from "./discount-v2";
+import {pricePrimaryV2} from "./discount-v2-pricing";
 
 // Cutover gate for NEW primary orders only. Historic line snapshots are never repriced.
 export const NEW_PRIMARY_SALES_DISCOUNTS_ENABLED=false;
@@ -20,10 +22,11 @@ function rejectDiscontinuedFields(action:Entry){
  if(discontinued(action)||Array.isArray(action.lines)&&action.lines.some(discontinued))throw Error("Old discount fields are no longer accepted for new orders. Refresh and confirm the current undiscounted price.");
 }
 
-export function priceNewPrimaryOrder(state:State,created:Entry[],action:Entry){
- if(NEW_PRIMARY_SALES_DISCOUNTS_ENABLED)throw Error("New primary discounts must remain disabled until a separately approved replacement is implemented.");
- if(action.pricingVersion!==NEW_PRIMARY_PRICE_VERSION)throw Error("Order pricing changed. Refresh the order form and confirm the current undiscounted total.");
+export function priceNewPrimaryOrder(state:State,created:Entry[],action:Entry,distributorId=""){
+ const current=pricingVersion(state);
+ if(action.pricingVersion!==current)throw Error("Order pricing changed. Refresh the order form and confirm the current price.");
  rejectDiscontinuedFields(action);
+ if(current===DISCOUNT_ENGINE_VERSION){pricePrimaryV2(state,created,distributorId,new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()));return;}
  for(const order of created){
   const product=state.products.find(p=>p.code===order.code);
   if(!product||!product.colors.includes(order.color)||!Number.isSafeInteger(order.pcs)||order.pcs<1||product.pack!==order.packedAt||!product.dealerRate)throw Error("Product, colour, rate or packing changed. Refresh and confirm the current master price.");

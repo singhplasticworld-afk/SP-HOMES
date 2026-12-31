@@ -80,14 +80,14 @@ async def main():
                 await button('Submit Sales Order')
             response = await saved.value
             receipt = await response.json()
-            check('distributor full-page save receipt correct pricing', response.status == 200 and len(receipt.get('lines',[])) == 3 and sum(l['grossPaise'] for l in receipt['lines']) == 412250)
+            check('distributor full-page save receipt follows inactive undiscounted gate', response.status == 200 and len(receipt.get('lines',[])) == 3 and sum(l['grossPaise'] for l in receipt['lines']) == 500000)
             await expect(page.get_by_role('heading', name='Order received', exact=True)).to_be_visible()
             saved_rows = [r for r in (await state())['orders'] if r['ref'] == receipt['ref']]
-            check('distributor saved three lines actual state and BDL prices', len(saved_rows) == 3 and {r['code'] for r in saved_rows} == {'TEST_A','TEST_B'} and sum(r['pcs'] for r in saved_rows) == 70 and sum(r['grossPaise'] for r in saved_rows) == 412250 and all(r['submitter'] == 'distributor:TEST_DIST' for r in saved_rows))
+            check('distributor saved three lines actual state and BDL prices', len(saved_rows) == 3 and {r['code'] for r in saved_rows} == {'TEST_A','TEST_B'} and sum(r['pcs'] for r in saved_rows) == 70 and sum(r['grossPaise'] for r in saved_rows) == 500000 and all(r['submitter'] == 'distributor:TEST_DIST' for r in saved_rows))
             await page.reload()
             await expect(page.get_by_role('heading', name='My Orders', exact=True)).to_be_visible()
             history = (await get_api('/api/distributor-order'))['history']
-            check('distributor history persists reload with exact total', any(h['ref'] == receipt['ref'] and h['grossPaise'] == 412250 and h['lines'] == 3 and h['bdl'] == 5 for h in history) and receipt['ref'] in await page.locator('body').inner_text())
+            check('distributor history persists reload with exact total', any(h['ref'] == receipt['ref'] and h['grossPaise'] == 500000 and h['lines'] == 3 and h['bdl'] == 5 for h in history) and receipt['ref'] in await page.locator('body').inner_text())
             await page.get_by_test_id('distributor-order-sku').select_option('TEST_A')
             await page.get_by_test_id('distributor-order-quantity-0').fill('9')
             await button('Logout')
@@ -226,7 +226,7 @@ async def main():
             result = await response.json()
             check('admin actual operations save registered distributor', response.status == 200 and bool(result.get('orderRef')))
             saved_rows = [r for r in (await state())['orders'] if r['ref'] == result['orderRef']]
-            check('admin saved full-page three lines expected discounts and party', len(saved_rows) == 3 and sum(r['grossPaise'] for r in saved_rows) == 412250 and all(r['party']=='TEST Distributor' and r['submitter']=='distributor:TEST_DIST' for r in saved_rows))
+            check('admin saved full-page three lines undiscounted and party', len(saved_rows) == 3 and sum(r['grossPaise'] for r in saved_rows) == 500000 and all(r['party']=='TEST Distributor' and r['submitter']=='distributor:TEST_DIST' for r in saved_rows))
             await page.reload()
             await page.get_by_test_id('quick-entry-panel').wait_for()
             await page.get_by_test_id('dept-tab-sales').click(force=True)

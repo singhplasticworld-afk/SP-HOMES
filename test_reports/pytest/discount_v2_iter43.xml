@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="6" time="12.327" timestamp="2026-12-31T13:58:50.540998+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_discount_v2_review" name="test_isolated_discount_routes[discount-v2-api]" time="1.630" /><testcase classname="backend.tests.test_discount_v2_review" name="test_isolated_discount_routes[primary-discounts-api]" time="1.900" /><testcase classname="backend.tests.test_discount_v2_review" name="test_isolated_discount_routes[commercial-pdf-api]" time="1.879" /><testcase classname="backend.tests.test_discount_v2_review" name="test_isolated_discount_routes[dispatch-planning-api]" time="6.675" /><testcase classname="backend.tests.test_discount_v2_review" name="test_isolated_discount_routes[discount-v2-review-edges]" time="0.186"><failure message="AssertionError: FAIL FD allocation never produces a negative line deduction: AssertionError [ERR_ASSERTION]: {&quot;TEST_0&quot;:{&quot;pcs&quot;:1,&quot;remainingPcs&quot;:0,&quot;basicPaise&quot;:1,&quot;freightPaise&quot;:1,&quot;taxPaise&quot;:0},&quot;TEST_1&quot;:{&quot;pcs&quot;:1,&quot;remainingPcs&quot;:0,&quot;basicPaise&quot;:1,&quot;freightPaise&quot;:1,&quot;taxPaise&quot;:0},&quot;TEST_2&quot;:{&quot;pcs&quot;:1,&quot;remainingPcs&quot;:0,&quot;basicPaise&quot;:1,&quot;freightPaise&quot;:1,&quot;taxPaise&quot;:0},&quot;TEST_3&quot;:{&quot;pcs&quot;:1,&quot;remainingPcs&quot;:0,&quot;basicPaise&quot;:1,&quot;freightPaise&quot;:-1,&quot;taxPaise&quot;:0}}&#10;[+30 more lines; full report in element text]">backend/tests/test_discount_v2_review.py:20: in test_isolated_discount_routes
+    assert run.returncode == 0, run.stdout+run.stderr
+E   AssertionError: FAIL FD allocation never produces a negative line deduction: AssertionError [ERR_ASSERTION]: {"TEST_0":{"pcs":1,"remainingPcs":0,"basicPaise":1,"freightPaise":1,"taxPaise":0},"TEST_1":{"pcs":1,"remainingPcs":0,"basicPaise":1,"freightPaise":1,"taxPaise":0},"TEST_2":{"pcs":1,"remainingPcs":0,"basicPaise":1,"freightPaise":1,"taxPaise":0},"TEST_3":{"pcs":1,"remainingPcs":0,"basicPaise":1,"freightPaise":-1,"taxPaise":0}}
+E     FAIL Highest first-eligible QD slab wins independently of insertion order: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E     
+E     5 !== 10
+E     
+E     FAIL Partial PDF taxable reconciles to freight snapshot for all allocations: AssertionError [ERR_ASSERTION]: {"n":2,"pcs":1,"pdfBasic":31,"freightTaxable":32}
+E     
+E     31 !== 32
+E     
+E     PASS Generate V2 PDF with photo and retained order remarks
+E     node:internal/modules/run_main:107
+E         triggerUncaughtException(
+E         ^
+E     
+E     AssertionError [ERR_ASSERTION]: Independent edge failures; see discount_edges_iter43.json
+E     
+E     3 !== 0
+E     
+E         at file:///app/tests/.review43-discount-v2-review-edges.mjs:751:8 {
+E       generatedMessage: false,
+E       code: 'ERR_ASSERTION',
+E       actual: 3,
+E       expected: 0,
+E       operator: 'strictEqual',
+E       diff: 'simple'
+E     }
+E     
+E     Node.js v24.19.0
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['node', '/app/tests/.review43-discount-v2-review-edges.mjs'], returncode=1, stdout='FAIL FD allocation never produces a negative line deduction: AssertionError [ERR_ASSERTION]: {"TEST_0":{"pcs":1,"remainingPcs":0,"basicPaise":1,"freightPaise":1,"taxPaise":0},"TEST_1":{"pcs":1,"remainingPcs":0,"basicPaise":1,"freightPaise":1,"taxPaise":0},"TEST_2":{"pcs":1,"remainingPcs":0,"basicPaise":1,"freightPaise":1,"taxPaise":0},"TEST_3":{"pcs":1,"remainingPcs":0,"basicPaise":1,"freightPaise":-1,"taxPaise":0}}\nFAIL Highest first-eligible QD slab wins independently of insertion order: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n5 !== 10\n\nFAIL Partial PDF taxable reconciles to freight snapshot for all allocations: AssertionError [ERR_ASSERTION]: {"n":2,"pcs":1,"pdfBasic":31,"freightTaxable":32}\n\n31 !== 32\n\nPASS Generate V2 PDF with photo and retained order remarks\n', stderr="node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Independent edge failures; see discount_edges_iter43.json\n\n3 !== 0\n\n    at file:///app/tests/.review43-discount-v2-review-edges.mjs:751:8 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 3,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.19.0\n").returncode</failure></testcase><testcase classname="backend.tests.test_discount_v2_review" name="test_staging_unchanged_against_new_backup" time="0.005" /></testsuite></testsuites>

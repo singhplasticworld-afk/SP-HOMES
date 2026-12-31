@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path('/app')
-BACKUP = Path('/tmp/sp-homes-discount-backup-20261231T125607Z')
+BACKUP = Path('/tmp/sp-homes-new-discounts-backup-20261231T133528Z')
 
 def test_clean_pdf_pagination():
     output = ROOT/'tests/.clean-pagination-iter42.mjs'
@@ -40,7 +40,7 @@ def test_clean_pdf_geometry_and_historical_text():
 
 def test_staging_business_data_matches_protected_backup():
     candidates = list((ROOT/'.wrangler/state/v3/d1/miniflare-D1DatabaseObject').glob('*.sqlite'))
-    original = sqlite3.connect(f'file:{BACKUP / "staging-d1-before-discount-cutover.sqlite"}?mode=ro',uri=True)
+    original = sqlite3.connect(f'file:{BACKUP / "staging-d1-before-new-discounts.sqlite"}?mode=ro',uri=True)
     current = None
     try:
         for path in candidates:
@@ -55,11 +55,13 @@ def test_staging_business_data_matches_protected_backup():
         saved = original.execute('SELECT revision,payload FROM operations_state WHERE id=1').fetchone()
         actual = current.execute('SELECT revision,payload FROM operations_state WHERE id=1').fetchone()
         assert actual == saved
-        assert actual[0] == 69
+        assert actual[0] == 70
         data = json.loads(actual[1])
-        baseline = json.loads((BACKUP/'staging-baseline.json').read_text())
-        assert {k:len(data.get(k,[])) for k in baseline['counts']} == baseline['counts']
-        assert {k:sum(o.get(k,0) for o in data['orders']) for k in baseline['orderTotalsPaise']} == baseline['orderTotalsPaise']
+        baseline = json.loads(saved[1])
+        counts = {k:len(baseline.get(k,[])) for k in ['products','orders','dispatch','stock']}
+        assert {k:len(data.get(k,[])) for k in counts} == counts
+        order_totals = {k:sum(o.get(k,0) for o in baseline['orders']) for k in ['basicPaise','taxPaise','grossPaise']}
+        assert {k:sum(o.get(k,0) for o in data['orders']) for k in order_totals} == order_totals
         tables = [r[0] for r in original.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'")]
         checked = []
         for table in tables:
@@ -68,7 +70,7 @@ def test_staging_business_data_matches_protected_backup():
             query = 'SELECT * FROM "'+table.replace('"','""')+'"'
             assert sorted(original.execute(query).fetchall(),key=repr)==sorted(current.execute(query).fetchall(),key=repr), table
             checked.append(table)
-        result = {'revision':actual[0],'payload_sha256':hashlib.sha256(actual[1].encode()).hexdigest(),'counts':baseline['counts'],'financial_totals':baseline['orderTotalsPaise'],'exact_business_tables':checked,'auth_metadata_excluded':True}
+        result = {'revision':actual[0],'payload_sha256':hashlib.sha256(actual[1].encode()).hexdigest(),'counts':counts,'financial_totals':order_totals,'exact_business_tables':checked,'auth_metadata_excluded':True}
         (ROOT/'test_reports/preservation_iter42.json').write_text(json.dumps(result,indent=2))
     finally:
         original.close()

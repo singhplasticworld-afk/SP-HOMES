@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="4.120" timestamp="2026-12-31T14:32:18.264533+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_discount_independent_iter45" name="test_discount_independent_regressions" time="4.084"><failure message="AssertionError: Approved master imports completed {&quot;rack&quot;:{&quot;id&quot;:&quot;2026-12-24-3f6d05a5101cefc2&quot;,&quot;assignments&quot;:251,&quot;items&quot;:48,&quot;rackCodes&quot;:130,&quot;addedRacks&quot;:130,&quot;addedColours&quot;:2,&quot;addedProductColours&quot;:120,&quot;changedMappings&quot;:251,&quot;unchangedMappings&quot;:0},&quot;weight&quot;:{&quot;id&quot;:&quot;2026-12-24-55b5973ab1cde8b6&quot;,&quot;items&quot;:107,&quot;changedWeights&quot;:107,&quot;unchangedWeights&quot;:0,&quot;unit&quot;:&quot;g/PCS&quot;},&quot;colour&quot;:{&quot;id&quot;:&quot;2026-12-24-f4888a27643d0af1&quot;,&quot;items&quot;:107,&quot;options&quot;:597,&quot;mixedAllowed&quot;:89,&quot;mixedDisabled&quot;:18,&quot;newGlobalColours&quot;:4,&quot;changedItem...&#10;[+78 more lines; full report in element text]">backend/tests/test_discount_independent_iter45.py:15: in test_discount_independent_regressions
+    assert result.returncode==0,result.stdout+result.stderr
+E   AssertionError: Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}
+E     PASS anonymous settings denied403
+E     PASS distributor settings denied403
+E     PASS stale revision rejected409 without writes
+E     PASS activation blocked absent approval
+E     PASS another existing distributor quote denied
+E     PASS anonymous quote denied403
+E     PASS zero quantity rejected400
+E     PASS fractional BDL rejected400
+E     PASS invalid color rejected400
+E     PASS impossible simulation date rejected400
+E     PASS disabled engine does not quote unactivated DD to distributor
+E     PASS future dispatch simulator uses selected date for FD
+E     PASS all read-only and rejected calls preserve revision/payload
+E     PASS FD eligibility invalid range rejected
+E     PASS FD eligibility validity saves and reads in disposable D1
+E     PASS simulator FD eligibility date 2026-12-01
+E     PASS simulator FD eligibility date 2026-12-02
+E     PASS simulator FD eligibility date 2026-12-03
+E     PASS simulator FD eligibility date 2026-12-04
+E     PASS simulator explicit FD opt out and registered state fallback
+E     PASS report API uses actual transaction date while retaining confirmation timestamp
+E     PASS manual FD simulator explicit choice true
+E     PASS manual FD simulator explicit choice false
+E     PASS manual FD simulator explicit choice undefined
+E     PASS active catalogue own per-colour prices and scheme/date privacy
+E     PASS active catalogue cross-distributor denied and admin selection allowed
+E     PASS all management mutation actions reject distributor before parsing
+E     PASS mixed-category DN line item+FD totals are proportional
+E     PASS scheme performance keeps historical DD type despite changed master type
+E     FAIL report monetary cells use native numeric Excel types [('676.50', 's'), ('442.72', 's'), ('117.22', 's')]
+E     PASS rule export numeric percent/version and boolean native typing
+E     PASS export edit reupload yields explicit versioned update preview
+E     PASS invalid selection clears confirmation AND parsed payload
+E     PASS first colour catalogue price is explicitly colour-scoped and ex-GST
+E     PASS selected Red shows only its own offer and authoritative server quote
+E     PASS catalogue editor fits390px
+E     PASS no browser runtime errors
+E     PASS all independent browser checks preserve exact payload/revision
+E     PASS no business mutation attempted
+E     Traceback (most recent call last):
+E       File "/app/tests/e2e_discount_independent_iter45.py", line 94, in &lt;module&gt;
+E         if __name__=='__main__': asyncio.run(main())
+E                                  ^^^^^^^^^^^^^^^^^^^
+E       File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run
+E         return runner.run(main)
+E                ^^^^^^^^^^^^^^^^
+E       File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run
+E         return self._loop.run_until_complete(task)
+E                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       File "/usr/local/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+E         return future.result()
+E                ^^^^^^^^^^^^^^^
+E       File "/app/tests/e2e_discount_independent_iter45.py", line 92, in main
+E         assert all(c['passed'] for c in checks)
+E                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E     AssertionError
+E     node:internal/modules/run_main:107
+E         triggerUncaughtException(
+E         ^
+E     
+E     AssertionError [ERR_ASSERTION]: Independent isolated UI failures; see report
+E     
+E     1 !== 0
+E     
+E         at file:///app/tests/.review45-independent.mjs:553:10
+E         at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E       generatedMessage: false,
+E       code: 'ERR_ASSERTION',
+E       actual: 1,
+E       expected: 0,
+E       operator: 'strictEqual',
+E       diff: 'simple'
+E     }
+E     
+E     Node.js v24.19.0
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['node', '/app/tests/.review45-independent.mjs'], returncode=1, stdout='Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}\nPASS anonymous settings denied403\nPASS distributor settings denied403\nPASS stale revision rejected409 without writes\nPASS activation blocked absent approval\nPASS another existing distributor quote denied\nPASS anonymous quote denied403\nPASS zero quantity rejected400\nPASS fractional BDL rejected400\nPASS invalid color rejected400\nPASS impossible ... __name__==\'__main__\': asyncio.run(main())\n                             ^^^^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File "/app/tests/e2e_discount_independent_iter45.py", line 92, in main\n    assert all(c[\'passed\'] for c in checks)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\nnode:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Independent isolated UI failures; see report\n\n1 !== 0\n\n    at file:///app/tests/.review45-independent.mjs:553:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: false,\n  code: \'ERR_ASSERTION\',\n  actual: 1,\n  expected: 0,\n  operator: \'strictEqual\',\n  diff: \'simple\'\n}\n\nNode.js v24.19.0\n').returncode</failure></testcase></testsuite></testsuites>

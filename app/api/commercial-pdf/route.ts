@@ -5,6 +5,7 @@ import {orderItems} from "../../../lib/dispatch-plans";
 import {orderKey} from "../../../lib/order-groups";
 import {salesOrderDocument,dispatchDocument,warehouseDocument} from "../../../lib/commercial-documents";
 import {commercialPDF,warehousePDF} from "../../../lib/commercial-pdf";
+import {commercialPhotos} from "../../../lib/commercial-pdf-photos";
 
 const fail=(message:string,status:number)=>Response.json({error:message},{status,headers:{"Cache-Control":"no-store"}});
 export async function GET(req:Request){
@@ -19,13 +20,13 @@ export async function GET(req:Request){
    if(!matches.length||matches.length>1)return fail("Order not found or reference is ambiguous.",404);
    const rows=orderItems(state,matches[0]);
    if(!rows.length||account&&rows.some(o=>o.submitter!=="distributor:"+account.id))return fail("Order not found.",404);
-   const document=salesOrderDocument(state,matches[0]);reference=document.reference;pdf=await commercialPDF(document);
+   const document=salesOrderDocument(state,matches[0]);reference=document.reference;pdf=await commercialPDF(document,await commercialPhotos(state,document,req));
   }else{
    const plan=state.dispatchPlans?.find(p=>p.id===planId);
    const linked=plan?orderItems(state,plan.orderKey):[];
    if(!plan||account&&(!linked.length||linked.some(o=>o.submitter!=="distributor:"+account.id)))return fail("Dispatch not found.",404);
    if(kind==="warehouse"){const document=warehouseDocument(state,plan);reference=document.reference;pdf=await warehousePDF(document);}
-   else {const document=dispatchDocument(state,plan);reference=document.reference;pdf=await commercialPDF(document);}
+   else {const document=dispatchDocument(state,plan);reference=document.reference;pdf=await commercialPDF(document,await commercialPhotos(state,document,req));}
   }
   const filename=`SP_HOMES_${kind}_${reference.replace(/[^\w-]+/g,"_").slice(0,60)}.pdf`;
   return new Response(new Blob([pdf as unknown as BlobPart],{type:"application/pdf"}),{headers:{"Content-Type":"application/pdf","Content-Disposition":`inline; filename="${filename}"`,"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff"}});

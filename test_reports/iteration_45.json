@@ -1,0 +1,73 @@
+{
+  "summary": "Independent post-fix retest: fresh build/TypeScript pass; retained10/10 pytest wrappers, original browser54/54 and XLSX/report78/78 pass. Additional actual Worker/D1 API27/27 and browser11/12; one LOW report-export typing defect remains. PNG/JPEG embedding and documented WebP skip verified. Staging revision70/checkpoint unchanged. No application fixes or public business writes.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [{
+      "flow": "Discount Reports → Export filtered .xlsx",
+      "issue": "LOW: monetary Booked/Dispatched/FD columns remain Excel text cells, not native numbers. Monthly export independently decoded by openpyxl contains ('676.50','s'), ('442.72','s'), ('117.22','s'). Rule-export percent/version numbers and native booleans work correctly. Reports field() converts amounts to strings via toFixed(2) before passing them to the now-typed workbook writer; spreadsheet SUM/analysis will not treat these amounts as numbers without conversion.",
+      "affected_testIDs": ["detailed-reports-xlsx"]
+    }],
+    "design_issues": [{
+      "screen": "Discount dashboard / Excel templates (source review)",
+      "issues": ["Dashboard quick action still says Download Excel-compatible CSV although native XLSX is now available.", "Six templates are identical header-only sheets without type-specific examples/instructions; downloads are structurally valid."]
+    }],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/test_reports/pytest/discount_review_iter45.xml",
+    "/app/test_reports/pytest/discount_independent_iter45.xml",
+    "/app/test_reports/pytest/pdf_images_iter45.xml",
+    "/app/test_reports/pytest/preservation_privacy_iter45.xml",
+    "/app/test_reports/discount_independent_api_iter45.json",
+    "/app/test_reports/discount_independent_browser_iter45.json",
+    "/app/test_reports/discount_independent_iter45.log",
+    "/app/test_reports/xlsx_reports_browser_iter45.json",
+    "/app/test_reports/discount_fixture_browser_iter45.json",
+    "/app/test_reports/financial_extra_iter45.json",
+    "/app/test_reports/preservation_iter45.json",
+    "/app/test_reports/pdf_image_formats_iter45.json",
+    "/app/test_reports/report_numeric_iter45.xlsx",
+    "/app/test_reports/catalogue_red_iter45.jpeg",
+    "/app/test_reports/build_iter45.log",
+    "/app/test_reports/typecheck_final_iter45.log",
+    "/app/backend/tests/test_discount_independent_iter45.py",
+    "/app/tests/e2e_discount_independent_iter45.py",
+    "/app/tests/discount-pdf-images-iter45.mts"
+  ],
+  "action_items": [
+    "Pass numeric paise/100 values rather than toFixed strings to report XLSX exports, then rerun the retained independent wrapper; keep display formatting separate.",
+    "Declare fflate directly in package.json; it is directly imported by xlsx.ts but currently only available transitively. Current build passes; clean dependency isolation was not tested.",
+    "Optionally correct dashboard CSV wording and add six type-specific template guidance/examples.",
+    "Keep staging/live activation off until verified production backup, configured real rates, GST requirements and Tally/accounting sign-off; current preservation evidence is not production certification.",
+    "Public authenticated navigation/cookie behavior, actual managed-photo retrieval, native Excel desktop and physical devices remain unverified; coordinate safe checks separately."
+  ],
+  "critical_code_review_comments": [
+    "All retained iteration44 failures independently pass now: backdated actual dispatch FD0; native Excel booleanTRUE; invalid replacement clears confirm AND parsed payload; grouped SO/SKU, monthly/distributor and scheme/distributor filters; mixed-category inclusion and proportional actual total23322paise; actual transaction date with distinct confirmation timestamp; historical DD type despite deliberately anomalous current master metadata; explicit simulator FDtrue applies7% when automatic=false, false/omitted0.",
+    "Own-distributor active catalogue returns Blue6984paise net basic/PCS and Red7760; no competitor scheme/defaultDD/overrideDD/distributorId/rules/audit internals. Other distributorId denied403, admin-selected other account allowed. First colour card explicitly says excl.GST(Blue); selectedRed shows onlyRed with server quote basic77600/tax13968paise for10PCS. API returns own scheme name and validUntil2099-12-31. Expiring-soon badge boundary itself was not exercised.",
+    "Settings and all8 management mutation actions are Admin-only403 for distributor. Quote/catalogue intentionally support own distributor; freight intentionally supports Admin/Dispatch, not distributor. Established PDF/order/dispatch and Production/Packing privacy suites pass; no blanket claim that every V2 endpoint is Admin-only.",
+    "Six templates and five current-rule exports open independently with openpyxl. Master percentage/version=n and noExpiry=b; export→edit percentage→reupload previews1 explicit update. Real API import confirmation/version increment→GET, stale-version rejection and frozen historical snapshot are covered by discount-v2-api. Browser never confirms import, and guards reject other mutations.",
+    "Report writer itself supports native numeric cells; reports.tsx:38 serializes amounts to strings first. Reproduced twice without weakening assertion. Independent wrapper remains red only for this defect; its initial temporary-download filename/openpyxl test error was corrected in test code.",
+    "PNG andJPEG2x2 fixtures independently appear in pdfimages output; actualWebP yields no embedded image. Photo loader excludesWebP and>1MB files. No managed photo upload/retrieval or production PDF certification claimed. V2 pricing remains fixed18% GST with GST-inclusive118 conversion; mixed-GST master support cannot be certified.",
+    "Source/SQLite backup manifest SHA checks pass. Final staging revision70/full payloadSHA7b373b27d432559bb938780d464487f4b9ae78246af43267a74a8c6b7e985d26 and22business tables match checkpoint; archive remains and discountV2 absent. No stock/order/account/numbering/Tally business mutation in persistent data. Session/limit metadata excluded by established comparison.",
+    "Public read-only browser protected page redirects to Admin login at390x844, no overflow or visible errors. No public authentication attempted. Isolated component mounting is real UI/API integration but not public authenticated SSR/hydration proof. No API responses MOCKED."
+  ],
+  "updated_files": [
+    "/app/tests/discount-v2-review-fixture.mts",
+    "/app/tests/discount-v2-independent-fixture-iter45.tsx",
+    "/app/tests/e2e_discount_independent_iter45.py",
+    "/app/tests/discount-pdf-images-iter45.mts",
+    "/app/backend/tests/test_discount_independent_iter45.py",
+    "/app/auth_testing.md",
+    "/app/test_reports/iteration_45.json"
+  ],
+  "success_rate": {
+    "backend": "All API/financial/preservation/image assertions passed; retained10/10 wrappers, image1/1, final privacy+preservation2/2. Independent integration wrapper fails solely on browser-export typing, API27/27 passed.",
+    "frontend": "Retained54/54 + XLSX/report78/78 + independent11/12 =143/144(99.3%). Public anonymous login rendering passes; public authenticated flows not tested."
+  },
+  "seed_data_creation": "Generated TEST products/distributors/rules/orders/dispatches and catalogue activation only inside disposable in-memory Worker/D1 destroyed in finally. A deliberately anomalous current-rule type tests frozen historical attribution; not applied to persistent masters. Local XLSX/PNG/JPEG/WebP/PDF artifacts only. No public login, seed/reset/migration, staging import, activation, storage write or accounting call.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Vinext/Cloudflare Worker/D1, not Expo/FastAPI. Use existing preview_endpoint but no public writes. Read credentials privately. Build then run retained discount wrappers. New pytest file uses DISCOUNT_REVIEW_ITER45=1 in its own child fixture runner; generated address/cookie are supplied internally and database disposed. Independent fixture renders actual DiscountManagement and DistributorOrderEditor/hooks, no mocked responses. Run foreground. Needs system Python openpyxl/Pillow/Playwright, pdfimages. Existing runners overwrite iter43/44 artifact names; passing JSON copies saved asiter45. Retest independent wrapper after numeric report export fix. Do not treat historic iteration44/auth_testing sections as current failures.",
+  "rca_of_issue": "reports.tsx field() atline38 converts booked/dispatched/freight amounts using (paise/100).toFixed(2). This returns strings, so xlsx.ts sheet() correctly classifies them as inline text rather than numeric cells. Repro: Monthly discount comparison→Export filtered.xlsx→openpyxl worksheet row2 columns12–14 are type s. Mitigation: preserve numeric values for export and use display-only number formatting separately. No application fix made by reviewer."
+}

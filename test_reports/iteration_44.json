@@ -1,0 +1,118 @@
+{
+  "summary": "Fresh build/final TypeScript pass. Retained focused suite8/8 and separate privacy regression1/1 pass; original real-component browser54/54. New independent XLSX/report browser71/78; new financial edges1/2. Confirmed six defect groups: backdated FD date, native Excel boolean parsing, stale import confirmation, grouped report filters, mixed-category filtering, and source-only report date semantics. Six templates and five current-rule exports are valid OOXML; unfiltered booked/actual item+FD totals reconcile. Source/DB checkpoint intact. No application fixes or public business writes.",
+  "backend_issues": {
+    "critical": [
+      {
+        "endpoint": "dispatchPlanAction executeDispatchPlan / freightQuote",
+        "issue": "Backdated actual dispatch evaluates FD eligibility and rule dates using execution day, not saved dispatch date. Pure real-action repro: V2 order, FD7%, eligibility starts2026-12-31; execute approved plan with actual date2020-01-02. Dispatch succeeds and deducts70paise on1000paise although eligibility had not begun. lib/dispatch-plan-actions.ts:50 omits freightQuote atDate argument, unlike corrected simulator. Retained failing test in discount-financial-extra-iter44.mts.",
+        "priority": "HIGH"
+      }
+    ],
+    "minor": [
+      {
+        "endpoint": "GET /api/discount-management dispatch projection (source review)",
+        "issue": "Report date is p.dispatchedAt execution timestamp, while PDF/dispatch records use user-selected actual dispatch date. Allowed backdated shipments therefore appear in execution month/day reports instead of transaction date. Source-confirmed in route.ts:11; not independently exercised through authenticated HTTP with backdated fixture. Keep execution timestamp separately and derive transaction date from confirmed dispatch rows."
+      }
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "XLSX import file replacement",
+        "issue": "Upload valid string-valued FD workbook and Preview:1new/0rejected, Confirm visible. Select invalid XLSX bytes. Error appears but prior importText/preview and xlsx-confirm remain. No confirmation clicked. Catch in discount-management.tsx:74 only sets error; invalidate prior parsed content and confirmation on selection/read failure.",
+        "testID": "xlsx-upload / xlsx-confirm / discount-error",
+        "priority": "MEDIUM"
+      },
+      {
+        "component": "Grouped report filters",
+        "issue": "Filters run after aggregation discards dimensions. SO-wise report + SKU TEST_PRODUCT shows0 instead of526.50 booked; monthly + distributor TEST_A shows0 instead of325.50; scheme performance + distributor TEST_A likewise0 instead of325.50. Actual browser repro uses mixed3-line/2-party fixture. reports.tsx:42,45,48 blank SKU/party before displayed filter at50. Filter atomic records before grouping; derived XLSX inherits wrong empty results.",
+        "testID": "report-view / report-sku / report-distributor / report-booked",
+        "priority": "HIGH"
+      },
+      {
+        "component": "Dispatch report category filter",
+        "issue": "DN1 contains TEST and OTHER-category lines, DN2 TEST only. Dispatch-note view category TEST returns only DN2(1record), omitting matching DN1. reports.tsx:27 joins categories into 'TEST; OTHER' and line50 compares exact category equality. Retain per-line facts or category membership and define filtered item/FD allocation consistently.",
+        "testID": "report-category / report-count",
+        "priority": "MEDIUM"
+      }
+    ],
+    "integration_issues": [
+      {
+        "flow": "Native XLSX boolean import",
+        "issue": "Independent openpyxl workbook uses actual Excel boolean TRUE for noExpiry and no end date. Browser reader returns raw1 for type=b; CSV conversion/parser only recognizes true/yes. Server rejects valid row with 'Choose a valid end date.' Same workbook with text 'true' validates1new. Fix typed boolean conversion in xlsx.ts readWorkbook or normalize accepted boolean values without masking missing fields. Missing percentage, duplicate and existing-rule conflict checks PASS with valid textual noExpiry.",
+        "affected_testIDs": ["xlsx-upload", "xlsx-preview", "xlsx-preview-results"]
+      }
+    ],
+    "design_issues": [
+      {
+        "screen": "Excel Import / Export (source review)",
+        "issues": [
+          "CSV intro still tells users to save asCSV; dashboard quick action still says Download Excel-compatibleCSV despite new native XLSX panel. Six templates are identical header-only sheets, without target-specific examples/instructions.",
+          "Workbook writer encodes every number/boolean as inline text. ZIP/OOXML valid and readable, but exported monetary columns/percentages are text cells rather than native numeric Excel values.",
+          "Create-only current-rule export omits IDs; reupload cannot update existing rules and active duplicates reject. This limitation is stated in UI but not an editable roundtrip."
+        ]
+      }
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_discount_v2_review.py",
+    "/app/backend/tests/test_discount_xlsx_reports_review.py",
+    "/app/tests/discount-v2-review-fixture.mts",
+    "/app/tests/e2e_discount_xlsx_reports_iter44.py",
+    "/app/tests/discount-financial-extra-iter44.mts",
+    "/app/test_reports/pytest/discount_v2_iter44.xml",
+    "/app/test_reports/pytest/xlsx_reports_iter44.xml",
+    "/app/test_reports/pytest/privacy_iter44.xml",
+    "/app/test_reports/pytest/preservation_iter44.xml",
+    "/app/test_reports/xlsx_reports_browser_iter44.json",
+    "/app/test_reports/discount_extended_api_iter44.json",
+    "/app/test_reports/financial_extra_iter44.json",
+    "/app/test_reports/xlsx_reports_iter44.log",
+    "/app/test_reports/financial_extra_iter44.log",
+    "/app/test_reports/reports_390_iter44.jpeg",
+    "/app/test_reports/reports_1920_iter44.jpeg",
+    "/app/test_reports/public_initial_iter44.jpeg",
+    "/app/test_reports/build_iter44.log",
+    "/app/test_reports/typecheck_final_iter44.log",
+    "/app/test_reports/preservation_iter43.json"
+  ],
+  "action_items": [
+    "Keep live activation disabled pending verified production backup and Tally contract approval. Pass actual dispatch transaction date into FD selection/eligibility and preserve transaction-date report semantics.",
+    "Apply dimension filters before grouping; preserve mixed-category membership and define line-level filtered amounts. Retain independent grouped-filter failures and verify resulting XLSX totals.",
+    "Normalize native Excel booleans; invalidate old import content/preview immediately on file selection and errors. Never confirm imports to staging during regression.",
+    "Declare fflate as a direct dependency; consider typed Excel numeric cells, workbook relationship-aware sheet selection, date-cell support and bounded decompression.",
+    "Retest real public authenticated SSR/navigation once coordinated; isolated actual-component success is not public production hydration verification. No public auth attempted in this review.",
+    "Resolve or explicitly accept existing product GST and photo-format limits before rollout; real managed uploads and native Excel desktop application remain untested."
+  ],
+  "critical_code_review_comments": [
+    "Previously reported negative FD residual, first-eligible QD precedence, partial PDF taxable reconciliation, pre-activation distributor pricing leak, impossible dates, future FD simulation date, stale simulator results and V2 remarks now pass retained regressions. PNG is an actual embedded1x1 PDF image verified by pdfimages; saved remarks verified by pdftotext. Additional100%-FD allocations for1..50 tiny lines are bounded/nonnegative, sum exactly and leave zero taxable/tax/gross.",
+    "20/20 extended actual Worker/D1 API checks pass, including anonymous/distributor403, stale409, missing activation approval400, cross-distributor denial, date/quantity/colour validation, read-only invariance, saveFreight→GET persistence in disposable D1, reversed range400, inclusive start/end boundaries, out-of-range FD0, opt-out and registered-state fallback with remainingPcs0.",
+    "All6template and5current-rule downloads independently open with openpyxl and passZIP integrity. Independent openpyxl-generated XLSX is parsed by the actual browser DOMParser/fflate reader and sent to real Worker validation. Text-valued boolean valid preview, missing percentage, duplicate within file and conflict against existing rule pass; no importRules request issued. Search-filtered Dispatch XLSX includes exactly DN2. Formula/date/shared-string variants and desktop Microsoft Excel itself were NOT tested.",
+    "All15report options render at390x844 and1920x1080 with no horizontal document overflow(30checks). Independent unfiltered monthly totals: booked67650paise; actual44272paise=item32550+FD11722, not booked+dispatch double counting. Grouped dimension filters fail as documented. Simple search-filtered export passes.",
+    "Workbook read limits are checked after unzipSync inflates the whole2MB compressed input: inflated worksheet limits do not bound total decompression memory. Source-only hardening concern, no stress payload executed. Reader chooses lowest numbered sheet file instead of resolving workbook relationships/active sheet; native date cells are not formatted asISO dates. fflate imported directly but absent from package.json dependencies; current build succeeds only through transitive installation.",
+    "Scheme performance resolves historical applied types through current byId rule metadata, rather than snapshot ref.type/version; editing a rule's type can reattribute old booked/dispatch amounts. Grouped rows also retain arbitrary sample category/state/status. Source-only concerns beyond the four reproduced filter assertions.",
+    "Simulator applyFreight=true is converted to undefined by quote route; if Admin turns automatic=false, checked Apply eligible FD cannot explicitly force application. Source-only branch not exercised; default automatic=true and explicitfalse are tested working.",
+    "V2 pricing still uses global18% GST and GST-inclusive118 conversion; multiple-GST master support unavailable/unverified. V2 PDF tax labels remain generic. Photo loader silently skips managedWebP and>1MB images; supported syntheticPNG embedding passes, real managed upload/photo retrieval untested.",
+    "Admin navigation and unsaved5type editors work in real isolated component/browser; role permissions, automatic FD partial dispatch, archive privacy and baseline order/stock protection pass actual Worker regressions. git diff shows no changed Tally-named modules; no actual Tally entry or external accounting request made.",
+    "sha256sum -c protected new-discounts backup manifest verifies source archive and stagingSQLite unchanged. Staging revision70 exact payload and22business tables match backup, archive retained, engineabsent/disabled. These are staging checkpoint proofs, NOT a verified production backup. Auth/session/limit metadata excluded from business comparisons.",
+    "Extended runner first had one export click timing timeout; center scrolling and waiting for updated export label fixed test setup. Final repeated run reaches all78checks and retains failures unchanged. No application source edits. Legacy supplied runners regenerate artifacts with iter43 filenames; current run logs/JUnit are iter44. No APIs MOCKED."
+  ],
+  "updated_files": [
+    "/app/tests/discount-v2-review-fixture.mts",
+    "/app/tests/e2e_discount_xlsx_reports_iter44.py",
+    "/app/tests/discount-financial-extra-iter44.mts",
+    "/app/backend/tests/test_discount_xlsx_reports_review.py",
+    "/app/auth_testing.md",
+    "/app/test_reports/iteration_44.json"
+  ],
+  "success_rate": {
+    "backend": "Retained8/8 and privacy1/1 wrappers pass; new2/2 wrappers fail for documented defects, overall9/11(81.8%). Extended API checks20/20 pass; extra pure financial1/2. Separate final preservation/PDF retest2/2 pass.",
+    "frontend": "Original isolated54/54; extended71/78(91.0%), combined125/132(94.7%). Public anonymous hydrated login render passes; public authenticated features not tested."
+  },
+  "seed_data_creation": "Only generated TEST accounts/rules/orders/dispatches and saveFreight changes in disposable Miniflare D1 destroyed in finally; synthetic pure financial state and local Excel/PDF files. No seed/reset/migration against staging, public login, permanent rule, import confirmation, managed upload or Tally write. Browser guard permits quote/validateImport only and fixture payload/revision unchanged after uploads/reports.",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Actual app Vinext/Cloudflare Worker/D1, not Expo/FastAPI. Read auth_testing.md and credentials privately. Rebuild before retained suite, then new review wrapper; use foreground execution. Requires system Python openpyxl installed for independent workbook creation/reading. Do not point fixture variables at persistent URLs, do not confirm imports or activate live. Current staging revision70 must remain unchanged. No public429 encountered because no public login attempted this iteration; inherited public-auth limitation remains unverified.",
+  "rca_of_issue": "Financial date: executeDispatchPlan validates selected date but omits it when invoking freightQuote, whose default is clock today. Excel boolean: type=b value1 is returned verbatim, noExpiry parser accepts only textualtrue/yes. Stale import: file error catch leaves old importText/preview. Grouped filters: aggregate clears SKU/party before displayed filtering; multi-category strings fail exact equality. Repro inputs/observed paise and retained assertions are in iter44 test scripts and JSON logs."
+}

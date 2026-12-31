@@ -1,0 +1,66 @@
+{
+  "checks": [
+    {
+      "name": "mixed-category DN line item+FD totals are proportional",
+      "passed": true,
+      "details": "23322"
+    },
+    {
+      "name": "scheme performance keeps historical DD type despite changed master type",
+      "passed": true,
+      "details": "60000"
+    },
+    {
+      "name": "report monetary cells use native numeric Excel types",
+      "passed": true,
+      "details": "[(676.5, 'n'), (442.72, 'n'), (117.22, 'n')]"
+    },
+    {
+      "name": "rule export numeric percent/version and boolean native typing",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "export edit reupload yields explicit versioned update preview",
+      "passed": true,
+      "details": "{'accepted': 0, 'rejected': 0, 'skipped': 0, 'updated': 1, 'errors': []}"
+    },
+    {
+      "name": "invalid selection clears confirmation AND parsed payload",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "first colour catalogue price is explicitly colour-scoped and ex-GST",
+      "passed": true,
+      "details": "TEST_PRODUCT \u00b7 TEST Product\n10 PCS/BDL\n\u20b9118.00 / PCS incl. GST \u00b7 \u20b969.84 net/PCS before QD excl. GST (Blue)\n+ Select product"
+    },
+    {
+      "name": "selected Red shows only its own offer and authoritative server quote",
+      "passed": true,
+      "details": "Red\nNet basic \u20b977.60/PCS \u00b7 DD 20% \u00b7 SID 3% \u00b7 Colour 0%\nSPECIAL ITEM OFFER\nAt current order quantity: QD 0% \u00b7 after QD \u20b9776.00 \u00b7 GST \u20b9139.68"
+    },
+    {
+      "name": "catalogue editor fits390px",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "no browser runtime errors",
+      "passed": true,
+      "details": "[]"
+    },
+    {
+      "name": "all independent browser checks preserve exact payload/revision",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "no business mutation attempted",
+      "passed": true,
+      "details": "[]"
+    }
+  ],
+  "runtime_errors": [],
+  "blocked": []
+}

@@ -1,14 +1,11 @@
 {
-  "revision": 69,
-  "payload_sha256": "fa80fb3b85464b7dbcad61c917fbf12b8999545d7123ec76a4193d4f887ed655",
+  "revision": 70,
+  "payload_sha256": "7b373b27d432559bb938780d464487f4b9ae78246af43267a74a8c6b7e985d26",
   "counts": {
     "products": 111,
     "orders": 14,
     "dispatch": 2,
-    "stock": 7,
-    "loose": 7,
-    "logs": 31,
-    "dispatchPlans": 2
+    "stock": 7
   },
   "financial_totals": {
     "basicPaise": 9689579,

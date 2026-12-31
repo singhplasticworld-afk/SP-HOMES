@@ -1,0 +1,426 @@
+{
+  "checks": [
+    {
+      "name": "template 0 valid ZIP/OOXML independently read",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "template 0 contains type-specific guidance without sample rates",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "template 0 complete create/update header",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "template 1 valid ZIP/OOXML independently read",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "template 1 contains type-specific guidance without sample rates",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "template 1 complete create/update header",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "template 2 valid ZIP/OOXML independently read",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "template 2 contains type-specific guidance without sample rates",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "template 2 complete create/update header",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "template 3 valid ZIP/OOXML independently read",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "template 3 contains type-specific guidance without sample rates",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "template 3 complete create/update header",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "template 4 valid ZIP/OOXML independently read",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "template 4 contains type-specific guidance without sample rates",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "template 4 complete create/update header",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "template 5 valid ZIP/OOXML independently read",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "template 5 contains type-specific guidance without sample rates",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "template 5 complete create/update header",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "DD current-rule export valid ZIP/OOXML independently read",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "DD export matches actual current rules",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "SID current-rule export valid ZIP/OOXML independently read",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "SID export matches actual current rules",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "SKU current-rule export valid ZIP/OOXML independently read",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "SKU export matches actual current rules",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "QD current-rule export valid ZIP/OOXML independently read",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "QD export matches actual current rules",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "FD current-rule export valid ZIP/OOXML independently read",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "FD export matches actual current rules",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "native_excel_boolean_no_expiry browser upload/server validation",
+      "passed": true,
+      "details": "{\"accepted\": 1, \"rejected\": 0, \"skipped\": 0, \"updated\": 0, \"errors\": []}"
+    },
+    {
+      "name": "native_excel_boolean_no_expiry preview confirmation gating",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "valid_preview browser upload/server validation",
+      "passed": true,
+      "details": "{\"accepted\": 1, \"rejected\": 0, \"skipped\": 0, \"updated\": 0, \"errors\": []}"
+    },
+    {
+      "name": "valid_preview preview confirmation gating",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "missing_percentage browser upload/server validation",
+      "passed": true,
+      "details": "{\"accepted\": 0, \"rejected\": 1, \"skipped\": 0, \"updated\": 0, \"errors\": [{\"row\": 2, \"error\": \"Enter a discount percentage.\"}]}"
+    },
+    {
+      "name": "missing_percentage preview confirmation gating",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "missing percentage rejected, never converted to zero",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "duplicate_in_workbook browser upload/server validation",
+      "passed": true,
+      "details": "{\"accepted\": 1, \"rejected\": 1, \"skipped\": 0, \"updated\": 0, \"errors\": [{\"row\": 3, \"error\": \"Overlapping active rule already exists for this target and period.\"}]}"
+    },
+    {
+      "name": "duplicate_in_workbook preview confirmation gating",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "conflict_current_rule browser upload/server validation",
+      "passed": true,
+      "details": "{\"accepted\": 0, \"rejected\": 1, \"skipped\": 0, \"updated\": 0, \"errors\": [{\"row\": 2, \"error\": \"Overlapping active rule already exists for this target and period.\"}]}"
+    },
+    {
+      "name": "conflict_current_rule preview confirmation gating",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "valid_again browser upload/server validation",
+      "passed": true,
+      "details": "{\"accepted\": 1, \"rejected\": 0, \"skipped\": 0, \"updated\": 0, \"errors\": []}"
+    },
+    {
+      "name": "valid_again preview confirmation gating",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "invalid workbook selection clears prior successful import confirmation",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "15 report views provided",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "report0 fits390px",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "report1 fits390px",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "report2 fits390px",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "report3 fits390px",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "report4 fits390px",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "report5 fits390px",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "report6 fits390px",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "report7 fits390px",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "report8 fits390px",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "report9 fits390px",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "report10 fits390px",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "report11 fits390px",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "report12 fits390px",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "report13 fits390px",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "report14 fits390px",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "month totals separate booked and actual item+FD390px",
+      "passed": true,
+      "details": "{'booked': 67650, 'actual': 44272, 'expected': (67650, 44272)}"
+    },
+    {
+      "name": "report0 fits1920px",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "report1 fits1920px",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "report2 fits1920px",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "report3 fits1920px",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "report4 fits1920px",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "report5 fits1920px",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "report6 fits1920px",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "report7 fits1920px",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "report8 fits1920px",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "report9 fits1920px",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "report10 fits1920px",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "report11 fits1920px",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "report12 fits1920px",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "report13 fits1920px",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "report14 fits1920px",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "month totals separate booked and actual item+FD1920px",
+      "passed": true,
+      "details": "{'booked': 67650, 'actual': 44272, 'expected': (67650, 44272)}"
+    },
+    {
+      "name": "filtered dispatch export valid ZIP/OOXML independently read",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "export contains only filtered dispatch row",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "SO report SKU filter applied before aggregation",
+      "passed": true,
+      "details": "{'actual': 52650, 'expected': 52650}"
+    },
+    {
+      "name": "monthly distributor filter before aggregation",
+      "passed": true,
+      "details": "{'actual': 32550, 'expected': 32550}"
+    },
+    {
+      "name": "dispatch category filter includes matching mixed-category dispatch",
+      "passed": true,
+      "details": "2"
+    },
+    {
+      "name": "scheme performance distributor filter before aggregation",
+      "passed": true,
+      "details": "{'actual': 32550, 'expected': 32550}"
+    },
+    {
+      "name": "no runtime exceptions",
+      "passed": true,
+      "details": "[]"
+    },
+    {
+      "name": "every browser upload/preview/report preserves exact fixture payload and revision",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "no import confirmation or other business write attempted",
+      "passed": true,
+      "details": "[]"
+    }
+  ],
+  "runtime_errors": [],
+  "blocked": []
+}

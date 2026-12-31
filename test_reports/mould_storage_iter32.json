@@ -54,5 +54,12 @@
     "storage_path": "sp-homes-operations/mould-repairs/sp-homes-factory/4c245f01-9871-442b-a505-b2213c003898.png",
     "size": 78,
     "note": "New TEST object retained: storage provider has no documented DELETE endpoint. Disposable D1 destroyed."
+  },
+  {
+    "status": "verified real stored bytes",
+    "id": "bed605b8-b5a3-4e5c-85b3-0482808cb76a",
+    "storage_path": "sp-homes-operations/mould-repairs/sp-homes-factory/bed605b8-b5a3-4e5c-85b3-0482808cb76a.png",
+    "size": 78,
+    "note": "New TEST object retained: storage provider has no documented DELETE endpoint. Disposable D1 destroyed."
   }
 ]

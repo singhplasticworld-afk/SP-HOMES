@@ -8,6 +8,7 @@ import {productPhoto} from "../lib/product-photo-source";
 import {dispatchDraftPayload} from "../lib/dispatch-editor";
 import DispatchAddProduct from "./dispatch-add-product";
 import styles from "./dispatch-entry.module.css";
+import {shippingStates} from "../lib/primary-discounts";
 const n=(value:number)=>value.toLocaleString("en-IN");
 export default function DispatchPlanEditor({state,draft,setDraft,busy,onSave,onClose}:{state:State;draft:Entry;setDraft:(d:Entry)=>void;busy:boolean;onSave:(lines:Entry[])=>void;onClose:()=>void}){
  const scrollToAdded=useRef<number|null>(null);
@@ -32,6 +33,7 @@ export default function DispatchPlanEditor({state,draft,setDraft,busy,onSave,onC
  <DispatchAddProduct products={products} included={state.products.filter(p=>codes.includes(p.code))} busy={busy} onAdd={code=>{if(codes.includes(code))return;scrollToAdded.current=codes.length;patch("lines",[...draft.lines,{key:crypto.randomUUID(),code,color:"",qty:"",unit:"BDL",rack:""}]);}}/>
  <div className="erp-field-pair"><label>Planned date<input data-testid="dispatch-plan-date" disabled={busy} required type="date" value={draft.date} onChange={e=>patch("date",e.target.value)}/></label><label>Vehicle (optional)<input data-testid="dispatch-plan-vehicle" disabled={busy} maxLength={100} value={draft.vehicle} onChange={e=>patch("vehicle",e.target.value)}/></label></div>
  <label>Delivery reference (optional)<input data-testid="dispatch-plan-delivery-note" disabled={busy} value={draft.deliveryNote} maxLength={100} onChange={e=>patch("deliveryNote",e.target.value)}/></label>
+ <div className="erp-field-pair"><label>Ship To state (for eligible freight)<select data-testid="dispatch-ship-state" value={draft.shipToState||""} onChange={e=>patch("shipToState",e.target.value)}><option value="">Use registered state only if recorded</option>{shippingStates.map(x=><option key={x}>{x}</option>)}</select></label><label>Truck load<select data-testid="dispatch-truck-load" value={draft.truckLoad||"all"} onChange={e=>patch("truckLoad",e.target.value)}><option value="all">Unspecified</option><option value="full">Full truck</option><option value="part">Part load</option></select></label></div>
  <label>Dispatch notes (internal)<textarea data-testid="dispatch-plan-notes" maxLength={2000} rows={3} value={draft.notes} onChange={e=>patch("notes",e.target.value)} placeholder="Changes, delivery instructions or reasons for substitutions"/></label>
  {result.error&&<p className="warning" role="alert" data-testid="dispatch-draft-validation">{result.error}</p>}
  <p className="hint">Saving edits removes any previous approval. Submit the saved plan for admin approval before dispatch.</p><button className="primary" data-testid="dispatch-save-draft" disabled={busy||!!result.error}>{busy?"Saving…":"Save draft"}</button></fieldset></form>;

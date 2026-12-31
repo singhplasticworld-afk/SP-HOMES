@@ -1,0 +1,28 @@
+{
+  "revision": 70,
+  "sha256": "7b373b27d432559bb938780d464487f4b9ae78246af43267a74a8c6b7e985d26",
+  "checked_business_tables": [
+    "operations_state",
+    "distributors",
+    "staff_accounts",
+    "sfa_records",
+    "sfa_revisions",
+    "sfa_salesmen",
+    "admin_accounts",
+    "company_sales_records",
+    "company_sales_revision",
+    "company_salesmen",
+    "company_sales_phase1",
+    "company_sales_phase2",
+    "bizom_history",
+    "bizom_mapping",
+    "tally_debtor_links",
+    "tally_debtor_master",
+    "tally_invoice_connector",
+    "tally_invoice_snapshots",
+    "order_status_links",
+    "product_photos",
+    "plc_photo_records",
+    "plc_photo_shares"
+  ]
+}

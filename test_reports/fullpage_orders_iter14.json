@@ -1,7 +1,7 @@
 {
   "checks": {
     "distributor actual login fills firm": true,
-    "distributor full-page save receipt correct pricing": true,
+    "distributor full-page save receipt follows inactive undiscounted gate": true,
     "distributor saved three lines actual state and BDL prices": true,
     "distributor history persists reload with exact total": true,
     "distributor logout revokes session": true,
@@ -22,7 +22,7 @@
     "secondary logout clears draft despite retained open visit": true,
     "secondary no accidental draft orders and checkout outcome stored": true,
     "admin actual operations save registered distributor": true,
-    "admin saved full-page three lines expected discounts and party": true,
+    "admin saved full-page three lines undiscounted and party": true,
     "admin saved order visible after full page reload": true,
     "all actual saved page flows preserve stock loose dispatch": true,
     "full-page browser no uncaught errors": true

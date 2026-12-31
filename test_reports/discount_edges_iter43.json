@@ -1,0 +1,22 @@
+[
+  {
+    "name": "FD allocation never produces a negative line deduction",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Highest first-eligible QD slab wins independently of insertion order",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Partial PDF taxable reconciles to freight snapshot for all allocations",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "Generate V2 PDF with embedded PNG photo",
+    "passed": true,
+    "details": ""
+  }
+]

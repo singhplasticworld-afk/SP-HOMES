@@ -1,0 +1,89 @@
+{
+  "summary": "Fresh build and final TypeScript pass. All four supplied isolated Worker/D1 suites pass, including15 calculation scenarios and new order→partial dispatch→automatic FD→PDF. Independent review reproduced7 backend/PDF defects plus1 simulator UI defect. Final focused pytest5/8 wrappers pass; separate archive privacy regression1/1 passes. Actual isolated component browser53/54 checks pass at390/1920. Public anonymous mobile login loads; one public login returned429, so authenticated public coverage stopped. Staging revision70 and all22 business tables exactly match protected backup; no public business writes or application fixes.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "freightQuote / dispatch FD allocation", "issue": "HIGH: independently rounded proportional deductions can make the final line's FD negative. Four1-paise lines with50% FD produce [1,1,1,-1] deductions for a2-paise total. lib/discount-v2-pricing.ts:58 assigns all rounding residual to the last line without bounds. Reproduced in discount-v2-review-edges.mts.", "priority": "HIGH"},
+      {"endpoint": "quoteV2 / QD slab selection", "issue": "HIGH: >=5BDL at5% followed by >5BDL at10% returns5% at6BDL. Both rules validate because first eligible quantities differ, but pricing sorts raw threshold only; equal thresholds use insertion order. Sort normalized first-eligible quantities consistently with conflict validation. lib/discount-v2-pricing.ts:23,28.", "priority": "HIGH"},
+      {"endpoint": "dispatchDocument / commercial PDF partial dispatch", "issue": "HIGH: PDF taxable value differs from saved freight snapshot. Repro: rate1.18,2PCS, pack1; DD13.33%, SID7.77%, SKU11.11%, QD9.99%, FD50%, dispatch1PCS. Freight snapshot taxable32paise; PDF taxable31paise. freightQuote proportionally allocates afterQdPaise, while pricedLine separately allocates original and each discount then subtracts. PDF uses snapshot tax with its different taxable amount. Both allocations must reconcile to one authoritative saved line value.", "priority": "HIGH"},
+      {"endpoint": "POST /api/discount-management/quote (distributor)", "issue": "Unactivated prices exposed to distributor: with settings.enabled=false and configured active DD15%, own distributor quote returns active:false but DD15% and gross100300paise for118x10PCS, while undiscounted checkout is118000. Owner preview intentionally bypasses activation; same bypass currently also applies to distributor quotes. Cross-distributor IDs are correctly denied. Reproduced against disposable actual Worker/D1.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "commercialPDF V2 summary", "issue": "Saved Sales Order remarks disappear from V2 PDFs. Synthetic order contains TEST_REMARK_MUST_APPEAR; extracted PDF text omits it. V2 summary returns at lib/commercial-pdf.ts:74 before the existing remarks renderer at86. PNG photo embedding itself is verified with pdfimages."},
+      {"endpoint": "POST /api/discount-management/quote", "issue": "Admin date2100-02-31 returns200 and calculations, not validation400. Route validates only YYYY-MM-DD syntax. Actual dates must be validated, not just matched."},
+      {"endpoint": "POST /api/discount-management/quote mode=dispatch", "issue": "Future-date simulation mixes dates: date2100-01-02 and an FD7% rule starting2100-01-01 still returns no active freight rule/0%, because freightQuote selects FD with today's date rather than supplied simulation date. Also simulator byOrderLine.remainingPcs is negative(-10 for a10PCS full simulation) because synthetic orders omit remaining. Date bug is an independently failing assertion; negative remaining is observed response detail."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Discount Simulator", "issue": "Calculate a valid2BDL quote, then enter0BDL and Calculate. Server validation error appears but previous successful calculation remains visible. Error path never clears simResult; input edits also leave an unlabelled stale result. Reproduced twice in isolated real component/API browser;53/54 final checks pass.", "testID": "sim-result / sim-calculate / discount-error", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [
+      {"flow": "Public existing Admin login", "issue": "One correctly hydrated form login returned429 with 'Too many attempts. Try again after15 minutes.' Server logs independently confirm429. No retry, bypass, reset, role/password change or rate-limit modification. Public authenticated Sales/editor/simulator checks therefore NOT completed; equivalent isolated real-component/Worker checks completed. Existing rate limiter checks10/IP and20/Admin per15-minute window; exact exhausted bucket not independently identified.", "affected_testIDs": ["admin-login-submit", "admin-login-error"]}
+    ],
+    "design_issues": [
+      {"screen": "Rule tables (source review)", "issues": ["rowActions button min-height34px and selection checkboxes18x18px in discounts.module.css fall below44px mobile target guidance. Not independently measured in browser."]},
+      {"screen": "Excel Import / Export (source review)", "issues": ["Only CSV supported: accept=.csv,text/csv; downloads use text/csv and .csv filenames. Native XLSX workbook import/export is not implemented.", "Import/export exposes create-only behavior (0 updated/0 skipped), no ID-based update roundtrip. Blank percentage cells convert toNumber('')=0 before server validation; missing numeric value can become a real zero override rather than a required-field error."]},
+      {"screen": "Discount Reports (source review)", "issues": ["Only booked order/actual dispatch ledger and text search are implemented. No date-range, distributor/SKU/state/scheme grouping or broader report suite. Export includes all data rather than current search filter."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_discount_v2_review.py",
+    "/app/tests/discount-v2-review-edges.mts",
+    "/app/tests/discount-v2-review-fixture.mts",
+    "/app/tests/discount-v2-review-fixture.tsx",
+    "/app/tests/e2e_discount_v2_readonly_iter43.py",
+    "/app/test_reports/pytest/discount_v2_final_iter43.xml",
+    "/app/test_reports/pytest/discount_v2_final_iter43.log",
+    "/app/test_reports/pytest/privacy_iter43.xml",
+    "/app/test_reports/discount_edges_iter43.json",
+    "/app/test_reports/discount_api_edges_iter43.json",
+    "/app/test_reports/discount_fixture_browser_iter43.json",
+    "/app/test_reports/discount_browser_iter43.log",
+    "/app/test_reports/discount_failure_iter43.jpeg",
+    "/app/test_reports/discount_mobile_iter43.jpeg",
+    "/app/test_reports/discount_desktop_iter43.jpeg",
+    "/app/test_reports/v2_photo_remarks_iter43.pdf",
+    "/app/test_reports/preservation_iter43.json",
+    "/app/test_reports/build_iter43.log",
+    "/app/test_reports/typecheck_iter43.log"
+  ],
+  "action_items": [
+    "Keep activation disabled. Fix negative FD residuals, normalized QD ordering and partial PDF/snapshot reconciliation before financial rollout; retain failing independent regressions.",
+    "Restrict pre-activation simulation to Admin; ensure distributor quote matches the active order-pricing gate.",
+    "Preserve V2 order remarks; validate calendar dates; consistently use requested simulation date for FD and correct synthetic remaining quantity.",
+    "Clear or visibly invalidate simulator results on edits, pending calculations and errors.",
+    "Complete or explicitly agree scope for XLSX import/export, report breadth, product GST-rate support and supported PDF image formats.",
+    "After the ordinary preview login limit window expires, coordinate one public Admin session and replay read-only UI script. Do not reset credentials, alter limits or invoke activation/business saves.",
+    "No live production backup or Tally approval was independently available; do not deploy/activate on the strength of staging backup or these isolated tests."
+  ],
+  "critical_code_review_comments": [
+    "All four specifically requested scripts passed after fresh build: discount-v2-api.mts, primary-discounts-api.mts, commercial-pdf-api.mts, dispatch-planning-api.mts. Verified15 supplied financial scenarios, zero overrides, same-SKU cross-colour QD, no implicit Mixed Color discount, FD-before-GST, opt-out, frozen order snapshots, partial stock deduction and actual route PDF generation. Additional independent adversarial cases expose gaps not covered by these happy paths.",
+    "Actual isolated API negatives: anonymous/distributor settings403, stale revision409, missing server approval activation400, other EXISTING distributor quote400, anonymous quote403, zero/non-BDL quantities and invalid colour400 all pass. Exact payload/revision unchanged after these calls once established automatic master imports finish. Explicit approval+Tally-approved activation branch and its Tally-flag rejection branch not independently invoked.",
+    "Production and Packing archive privacy regression now passes in retained dead-stock-api.mts. New discountV2 deletion is present in the shared non-Dispatch state projection. No new archive exposure reproduced.",
+    "Pricing still hardcodesGST_RATE18 and GST-inclusive conversion118. Mixed product GST rates are not supported by V2 quote inputs/master pricing; dispatch uses saved per-line rates but ||GST_RATE also treats a valid0% as18. V2 PDF shows genericGST aggregate, not mixed-rate/IGST/CGST-SGST breakdown. Scope limitation from source; no real product tax configuration changed.",
+    "V2 photo embedding implemented and synthetic PNG verified as an actual PDF image. Loader supports onlyJPEG/PNG and skips managed images above1MB; valid uploadedWebP images are silently excluded. Managed-storage retrieval/photo endpoint persistence and real uploaded images were NOT tested. No managed objects created.",
+    "Staging exact revision70 payload SHA256 7b373b27d432559bb938780d464487f4b9ae78246af43267a74a8c6b7e985d26 and22 business tables match the protected new-discounts backup, including order/dispatch/stock arrays and Tally/account tables. Auth session/limit metadata excluded. Archive retained, V2 absent/disabled. No production backup or live Tally integration claim.",
+    "Test-only initial fixture failures were caused by established getState automatic master imports incrementing fixture revision70→71. Baseline now captured AFTER those imports, preserving real409/400 semantics; application assertions were not weakened. Public login429 is a separate actual environment block, not a selector/hydration failure.",
+    "Isolated browser uses actual Operations/DiscountManagement/SearchableSelectLayer and real Miniflare routes; no API/auth/save mocks. Its hydration marker is test-shell React-mount readiness, not proof of production SSR hydration. Public initial anonymous page waited for realwindow.__VINEXT_HYDRATED_AT. Public authenticated feature coverage remains unverified.",
+    "No application implementation edits, migrations, seeding/reset of persistent state, account changes, storage uploads, production deployments or actual Tally requests. Existing generated PDF artifacts were regenerated by supplied suites. Compressed one-line feature files make review/maintenance difficult despite being below700 physical lines."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_discount_v2_review.py",
+    "/app/tests/discount-v2-review-edges.mts",
+    "/app/tests/discount-v2-review-fixture.mts",
+    "/app/tests/discount-v2-review-fixture.tsx",
+    "/app/tests/e2e_discount_v2_readonly_iter43.py",
+    "/app/auth_testing.md",
+    "/app/test_reports/iteration_43.json"
+  ],
+  "success_rate": {
+    "backend": "62.5% final focused pytest wrappers(5/8); supplied suites4/4 pass; independent API checks10/13 pass; independent money/PDF generation1/4 pass; separate archive privacy wrapper1/1 pass. Wrappers aggregate many assertions, not endpoint-level percentages.",
+    "frontend": "98.1% isolated actual-component browser(53/54 checks). Public anonymous login render passes, authenticated public review blocked by429 and NOT counted as completed."
+  },
+  "seed_data_creation": "Generated-password TEST accounts and synthetic business records exist only inside disposable in-memory Miniflare D1, destroyed in finally. No persistent seed/reset/business write, rule save or activation. One public auth login attempt returned429; own-context logout200 issued afterwards, with no successful reviewer public login session created. Synthetic PDF/PNG used locally only.",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Actual stack: Vinext web ERP/Cloudflare Worker/D1, not separate Expo preview. Read auth_testing.md and credentials privately. Run fresh yarn build, then focused8-item pytest and retained privacy test. Preserve all failing independent assertions. Public script uses preview_endpoint and guards business writes; do not pass DISCOUNT_FIXTURE_URL except through the disposable fixture runner. Public429 must expire normally; no repeated logins. Main-agent source was not fixed by reviewer. No APIs MOCKED.",
+  "rca_of_issue": "Financial RCAs: FD rounds each proportional share then forces potentially negative residual onto last line; QD selection sorts threshold rather than threshold+(strict?1:0); PDF separately rounds saved discount components while freight allocates saved net afterQD. Pricing/privacy RCA: owner-only pre-activation exception is not scoped to owner before quoteV2 invocation. Simulator RCA: catch sets error only and retains simResult. PDF remarks RCA: V2 summary early return skips shared remarks renderer. Reproduction inputs and actual observations are retained in independent test scripts/JSON logs."
+}

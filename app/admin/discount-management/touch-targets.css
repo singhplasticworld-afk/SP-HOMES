@@ -1,0 +1,2 @@
+[data-testid="rules-select-all"], [data-testid^="rule-"] input[type="checkbox"] {box-sizing:content-box!important;width:18px!important;min-width:18px!important;height:18px!important;padding:13px!important;cursor:pointer}
+[data-testid^="edit-rule-"], [data-testid^="duplicate-rule-"], [data-testid^="archive-rule-"], [data-testid^="restore-default-"] {min-width:44px!important;min-height:44px!important;padding:8px!important}

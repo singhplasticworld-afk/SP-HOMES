@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="8" time="17.961" timestamp="2026-12-31T14:01:37.259294+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_discount_v2_review" name="test_isolated_discount_routes[discount-v2-api]" time="1.632" /><testcase classname="backend.tests.test_discount_v2_review" name="test_isolated_discount_routes[primary-discounts-api]" time="1.918" /><testcase classname="backend.tests.test_discount_v2_review" name="test_isolated_discount_routes[commercial-pdf-api]" time="1.900" /><testcase classname="backend.tests.test_discount_v2_review" name="test_isolated_discount_routes[dispatch-planning-api]" time="6.471" /><testcase classname="backend.tests.test_discount_v2_review" name="test_isolated_discount_routes[discount-v2-review-edges]" time="0.189"><failure message="AssertionError: FAIL FD allocation never produces a negative line deduction: AssertionError [ERR_ASSERTION]: {&quot;TEST_0&quot;:{&quot;pcs&quot;:1,&quot;remainingPcs&quot;:0,&quot;basicPaise&quot;:1,&quot;freightPaise&quot;:1,&quot;taxPaise&quot;:0},&quot;TEST_1&quot;:{&quot;pcs&quot;:1,&quot;remainingPcs&quot;:0,&quot;basicPaise&quot;:1,&quot;freightPaise&quot;:1,&quot;taxPaise&quot;:0},&quot;TEST_2&quot;:{&quot;pcs&quot;:1,&quot;remainingPcs&quot;:0,&quot;basicPaise&quot;:1,&quot;freightPaise&quot;:1,&quot;taxPaise&quot;:0},&quot;TEST_3&quot;:{&quot;pcs&quot;:1,&quot;remainingPcs&quot;:0,&quot;basicPaise&quot;:1,&quot;freightPaise&quot;:-1,&quot;taxPaise&quot;:0}}&#10;[+30 more lines; full report in element text]">backend/tests/test_discount_v2_review.py:20: in test_isolated_discount_routes
+    assert run.returncode == 0, run.stdout+run.stderr
+E   AssertionError: FAIL FD allocation never produces a negative line deduction: AssertionError [ERR_ASSERTION]: {"TEST_0":{"pcs":1,"remainingPcs":0,"basicPaise":1,"freightPaise":1,"taxPaise":0},"TEST_1":{"pcs":1,"remainingPcs":0,"basicPaise":1,"freightPaise":1,"taxPaise":0},"TEST_2":{"pcs":1,"remainingPcs":0,"basicPaise":1,"freightPaise":1,"taxPaise":0},"TEST_3":{"pcs":1,"remainingPcs":0,"basicPaise":1,"freightPaise":-1,"taxPaise":0}}
+E     FAIL Highest first-eligible QD slab wins independently of insertion order: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E     
+E     5 !== 10
+E     
+E     FAIL Partial PDF taxable reconciles to freight snapshot for all allocations: AssertionError [ERR_ASSERTION]: {"n":2,"pcs":1,"pdfBasic":31,"freightTaxable":32}
+E     
+E     31 !== 32
+E     
+E     PASS Generate V2 PDF with embedded PNG photo
+E     node:internal/modules/run_main:107
+E         triggerUncaughtException(
+E         ^
+E     
+E     AssertionError [ERR_ASSERTION]: Independent edge failures; see discount_edges_iter43.json
+E     
+E     3 !== 0
+E     
+E         at file:///app/tests/.review43-discount-v2-review-edges.mjs:751:8 {
+E       generatedMessage: false,
+E       code: 'ERR_ASSERTION',
+E       actual: 3,
+E       expected: 0,
+E       operator: 'strictEqual',
+E       diff: 'simple'
+E     }
+E     
+E     Node.js v24.19.0
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['node', '/app/tests/.review43-discount-v2-review-edges.mjs'], returncode=1, stdout='FAIL FD allocation never produces a negative line deduction: AssertionError [ERR_ASSERTION]: {"TEST_0":{"pcs":1,"remainingPcs":0,"basicPaise":1,"freightPaise":1,"taxPaise":0},"TEST_1":{"pcs":1,"remainingPcs":0,"basicPaise":1,"freightPaise":1,"taxPaise":0},"TEST_2":{"pcs":1,"remainingPcs":0,"basicPaise":1,"freightPaise":1,"taxPaise":0},"TEST_3":{"pcs":1,"remainingPcs":0,"basicPaise":1,"freightPaise":-1,"taxPaise":0}}\nFAIL Highest first-eligible QD slab wins independently of insertion order: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n5 !== 10\n\nFAIL Partial PDF taxable reconciles to freight snapshot for all allocations: AssertionError [ERR_ASSERTION]: {"n":2,"pcs":1,"pdfBasic":31,"freightTaxable":32}\n\n31 !== 32\n\nPASS Generate V2 PDF with embedded PNG photo\n', stderr="node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Independent edge failures; see discount_edges_iter43.json\n\n3 !== 0\n\n    at file:///app/tests/.review43-discount-v2-review-edges.mjs:751:8 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 3,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.19.0\n").returncode</failure></testcase><testcase classname="backend.tests.test_discount_v2_review" name="test_isolated_discount_routes[discount-v2-review-fixture]" time="5.782"><failure message="AssertionError: Approved master imports completed {&quot;rack&quot;:{&quot;id&quot;:&quot;2026-12-24-3f6d05a5101cefc2&quot;,&quot;assignments&quot;:251,&quot;items&quot;:48,&quot;rackCodes&quot;:130,&quot;addedRacks&quot;:130,&quot;addedColours&quot;:2,&quot;addedProductColours&quot;:120,&quot;changedMappings&quot;:251,&quot;unchangedMappings&quot;:0},&quot;weight&quot;:{&quot;id&quot;:&quot;2026-12-24-55b5973ab1cde8b6&quot;,&quot;items&quot;:107,&quot;changedWeights&quot;:107,&quot;unchangedWeights&quot;:0,&quot;unit&quot;:&quot;g/PCS&quot;},&quot;colour&quot;:{&quot;id&quot;:&quot;2026-12-24-f4888a27643d0af1&quot;,&quot;items&quot;:107,&quot;options&quot;:597,&quot;mixedAllowed&quot;:89,&quot;mixedDisabled&quot;:18,&quot;newGlobalColours&quot;:4,&quot;changedItem...&#10;[+115 more lines; full report in element text]">backend/tests/test_discount_v2_review.py:20: in test_isolated_discount_routes
+    assert run.returncode == 0, run.stdout+run.stderr
+E   AssertionError: Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}
+E     PASS anonymous settings denied403
+E     PASS distributor settings denied403
+E     PASS stale revision rejected409 without writes
+E     PASS activation blocked absent approval
+E     PASS another existing distributor quote denied
+E     PASS anonymous quote denied403
+E     PASS zero quantity rejected400
+E     PASS fractional BDL rejected400
+E     PASS invalid color rejected400
+E     FAIL impossible simulation date rejected400: AssertionError [ERR_ASSERTION]: {"active":false,"mode":"order","date":"2100-02-31","distributor":"TEST Buyer TEST_A","registeredState":"Rajasthan","lines":[{"code":"TEST_PRODUCT","color":"Blue","pcs":10,"pack":10,"rate":118,"basicRate":85,"gstRate":18,"basicPaise":85000,"taxPaise":15300,"grossPaise":100300,"discountV2":{"version":"PRIMARY_DISCOUNTS_V2","at":"2026-12-31T14:01:50.585Z","priceSource":"Item Master dealerRate (GST inclusive)","originalRate":118,"originalBasicPaise":100000,"pack":10,"code":"TEST_PRODUCT","color":"Blue","productId":"TEST_PRODUCT","defaultDD":15,"overrideDD":null,"dd":15,"ddPaise":15000,"sid":0,"sidPaise":0,"sku":0,"skuPaise":0,"qd":0,"qdPaise":0,"qualifyingBdl":1,"qdRuleId":"","beforeQdPaise":85000,"afterQdPaise":85000,"rules":[{"type":"DD","id":"e87a41b3-136d-4605-bd5d-9cfb33277127","version":1}],"taxPaise":15300,"roundOffPaise":0},"nextSlab":null}],"freight":null,"totals":{"basicPaise":85000,"taxPaise":15300,"grossPaise":100300}}
+E     
+E     200 !== 400
+E     
+E     FAIL disabled engine does not quote unactivated DD to distributor: AssertionError [ERR_ASSERTION]: {"active":false,"mode":"order","date":"2026-12-31","lines":[{"code":"TEST_PRODUCT","color":"Blue","pcs":10,"pack":10,"rate":118,"basicRate":85,"basicPaise":85000,"taxPaise":15300,"grossPaise":100300,"discountV2":{"originalBasicPaise":100000,"dd":15,"ddPaise":15000,"sid":0,"sidPaise":0,"sku":0,"skuPaise":0,"qd":0,"qdPaise":0,"qualifyingBdl":1,"beforeQdPaise":85000,"afterQdPaise":85000},"nextSlab":null}],"freight":null,"totals":{"basicPaise":85000,"taxPaise":15300,"grossPaise":100300}}
+E     
+E     15 !== 0
+E     
+E     FAIL future dispatch simulator uses selected date for FD: AssertionError [ERR_ASSERTION]: {"version":"PRIMARY_DISCOUNTS_V2","at":"2026-12-31T14:01:50.615Z","stateSource":"ship-to","registeredState":"Rajasthan","deliveryState":"Rajasthan","stateDefault":null,"distributorOverride":null,"ruleId":"","ruleVersion":0,"ruleSource":"none","eligible":false,"reason":"No active freight rule for this distributor or delivery state.","applied":false,"percent":0,"eligiblePaise":85000,"discountPaise":0,"taxablePaise":85000,"taxPaise":15300,"grossPaise":100300,"byOrderLine":{"0":{"pcs":10,"remainingPcs":-10,"basicPaise":85000,"freightPaise":0,"taxPaise":15300}},"actor":"Simulator"}
+E     
+E     0 !== 7
+E     
+E     PASS all read-only and rejected calls preserve revision/payload
+E     PASS Admin authenticated dashboard loads (isolated)
+E     PASS expected revision and legacy archive retained
+E     PASS mobile Sales → Discounts navigation succeeds
+E     PASS all11 sections available on mobile
+E     PASS engine visibly inactive
+E     PASS Admin settings read succeeds without activation
+E     PASS section0 renders
+E     PASS section0 fits390px
+E     PASS section1 renders
+E     PASS section1 fits390px
+E     PASS section2 renders
+E     PASS section2 fits390px
+E     PASS section3 renders
+E     PASS section3 fits390px
+E     PASS section4 renders
+E     PASS section4 fits390px
+E     PASS section5 renders
+E     PASS section5 fits390px
+E     PASS section6 renders
+E     PASS section6 fits390px
+E     PASS section7 renders
+E     PASS section7 fits390px
+E     PASS section8 renders
+E     PASS section8 fits390px
+E     PASS section9 renders
+E     PASS section9 fits390px
+E     PASS section10 renders
+E     PASS section10 fits390px
+E     PASS DD unsaved editor opens
+E     PASS DD editor cancels without saving
+E     PASS SID unsaved editor opens
+E     PASS SID product master preview renders
+E     PASS SID editor cancels without saving
+E     PASS SKU unsaved editor opens
+E     PASS SKU product master preview renders
+E     PASS SKU editor cancels without saving
+E     PASS QD unsaved editor opens
+E     PASS QD product master preview renders
+E     PASS QD above4 displays first eligible5BDL
+E     PASS QD editor cancels without saving
+E     PASS FD unsaved editor opens
+E     PASS FD editor cancels without saving
+E     PASS existing rule edit prepopulates
+E     PASS invalid simulator input produces server validation
+E     PASS real server simulator calculates master product quantities
+E     PASS inactive configuration gives undiscounted master total
+E     FAIL invalid recalculation clears stale successful result
+E     PASS desktop Sales sidebar → Discounts navigation succeeds
+E     PASS desktop displays11 section tabs
+E     PASS activation blocked warning present; no activation attempted
+E     PASS no browser runtime errors
+E     No error messages found on the page
+E     PASS exact public business state and revision unchanged
+E     PASS zero public business writes attempted
+E     PASS own Admin session logged out
+E     Traceback (most recent call last):
+E       File "/app/tests/e2e_discount_v2_readonly_iter43.py", line 169, in &lt;module&gt;
+E         asyncio.run(main())
+E       File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run
+E         return runner.run(main)
+E                ^^^^^^^^^^^^^^^^
+E       File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run
+E         return self._loop.run_until_complete(task)
+E                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       File "/usr/local/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+E         return future.result()
+E                ^^^^^^^^^^^^^^^
+E       File "/app/tests/e2e_discount_v2_readonly_iter43.py", line 166, in main
+E         assert all(c['passed'] for c in checks)
+E                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E     AssertionError
+E     node:internal/modules/run_main:107
+E         triggerUncaughtException(
+E         ^
+E     
+E     AssertionError [ERR_ASSERTION]: Independent isolated UI failures; see report
+E     
+E     1 !== 0
+E     
+E         at file:///app/tests/.review43-discount-v2-review-fixture.mjs:358:10
+E         at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E       generatedMessage: false,
+E       code: 'ERR_ASSERTION',
+E       actual: 1,
+E       expected: 0,
+E       operator: 'strictEqual',
+E       diff: 'simple'
+E     }
+E     
+E     Node.js v24.19.0
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['node', '/app/tests/.review43-discount-v2-review-fixture.mjs'], returncode=1, stdout='Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}\nPASS anonymous settings denied403\nPASS distributor settings denied403\nPASS stale revision rejected409 without writes\nPASS activation blocked absent approval\nPASS another existing distributor quote denied\nPASS anonymous quote denied403\nPASS zero quantity rejected400\nPASS fractional BDL rejected400\nPASS invalid color rejected400\nF...iscount_v2_readonly_iter43.py", line 169, in &lt;module&gt;\n    asyncio.run(main())\n  File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File "/app/tests/e2e_discount_v2_readonly_iter43.py", line 166, in main\n    assert all(c[\'passed\'] for c in checks)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\nnode:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Independent isolated UI failures; see report\n\n1 !== 0\n\n    at file:///app/tests/.review43-discount-v2-review-fixture.mjs:358:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: false,\n  code: \'ERR_ASSERTION\',\n  actual: 1,\n  expected: 0,\n  operator: \'strictEqual\',\n  diff: \'simple\'\n}\n\nNode.js v24.19.0\n').returncode</failure></testcase><testcase classname="backend.tests.test_discount_v2_review" name="test_staging_unchanged_against_new_backup" time="0.005" /><testcase classname="backend.tests.test_discount_v2_review" name="test_v2_pdf_preserves_order_remarks" time="0.009"><failure message="AssertionError: V2 summary returns before rendering saved remarks&#10;[+2 more lines; full report in element text]">backend/tests/test_discount_v2_review.py:52: in test_v2_pdf_preserves_order_remarks
+    assert 'TEST_REMARK_MUST_APPEAR' in result.stdout, 'V2 summary returns before rendering saved remarks'
+E   AssertionError: V2 summary returns before rendering saved remarks
+E   assert 'TEST_REMARK_MUST_APPEAR' in '    SP HOMES®                                                                           SALES ORDER\n    MFG BY : SACHIN PLASTIC             DECORATE HOMES WITH DURABILITY                                                                                         TEST_SO\n\n\nR.S. 208/4, Opp. Reliance Petrol Pump                                                                           Sales order no.                                 Order date\nHalol-Kalol Road, Madhvas, Kalol, Gujarat                                                                       TEST_SO                                         31 Dec 2026\nsphomes.sachin@gmail.com | www.sphomes.in\n                                                                                                                Price basis                                     Currency\n                                                                                                                Basic rate / PCS                                INR\nBUYER / BILL TO &amp; SHIP TO\n\nTEST Buyer\nAddress not recorded\n\n\n\nSr.      Description of Goods / Photo                     Part No.       HSN   Alt.     Qty.       Basic            Per   DD       S...                      GST                                                                       0.23\n\nLess Special Item Discount                                                      -0.13                           Round Off                                                                 0.49\n\nLess SKU Discount                                                               -0.18\n\nQuantity Discount (Already Applied)                                             -0.14\n\nTotal Amount After QD                                                           1.28\n\n\nAMOUNT IN WORDS\n                                                                                                                                                     GRAND TOTAL / INR             2.00\n      INR Two Only\n\n\n\n\n                     Prepared by                                                               Buyer confirmation                                                        For Sachin Plastics\n\nCOMMERCIAL COPY / NOT A TAX INVOICE                                                                                                                                                              Page 1 of 1\n\x0c'
+E    +  where '    SP HOMES®                                                                           SALES ORDER\n    MFG BY : SACHIN PLASTIC             DECORATE HOMES WITH DURABILITY                                                                                         TEST_SO\n\n\nR.S. 208/4, Opp. Reliance Petrol Pump                                                                           Sales order no.                                 Order date\nHalol-Kalol Road, Madhvas, Kalol, Gujarat                                                                       TEST_SO                                         31 Dec 2026\nsphomes.sachin@gmail.com | www.sphomes.in\n                                                                                                                Price basis                                     Currency\n                                                                                                                Basic rate / PCS                                INR\nBUYER / BILL TO &amp; SHIP TO\n\nTEST Buyer\nAddress not recorded\n\n\n\nSr.      Description of Goods / Photo                     Part No.       HSN   Alt.     Qty.       Basic            Per   DD       S...                      GST                                                                       0.23\n\nLess Special Item Discount                                                      -0.13                           Round Off                                                                 0.49\n\nLess SKU Discount                                                               -0.18\n\nQuantity Discount (Already Applied)                                             -0.14\n\nTotal Amount After QD                                                           1.28\n\n\nAMOUNT IN WORDS\n                                                                                                                                                     GRAND TOTAL / INR             2.00\n      INR Two Only\n\n\n\n\n                     Prepared by                                                               Buyer confirmation                                                        For Sachin Plastics\n\nCOMMERCIAL COPY / NOT A TAX INVOICE                                                                                                                                                              Page 1 of 1\n\x0c' = CompletedProcess(args=['pdftotext', '-layout', '/app/test_reports/v2_photo_remarks_iter43.pdf', '-'], returncode=0, stdout='    SP HOMES®                                                                           SALES ORDER\n    MFG BY : SACHIN PLASTIC             DECORATE HOMES WITH DURABILITY                                                                                         TEST_SO\n\n\nR.S. 208/4, Opp. Reliance Petrol Pump                                                                           Sales order no.                                 Order date\nHalol-Kalol Road, Madhvas, Kalol, Gujarat                                                                       TEST_SO                                         31 Dec 2026\nsphomes.sachin@gmail.com | www.sphomes.in\n                                                                                                                Price basis                                     Currency\n                                                                                                                Basic rate / PCS                                INR\nBUYER / BILL TO &amp; SHIP TO\n\nTEST Buyer\nAddress not recorded\n\n\n\nSr.      ...          GST                                                                       0.23\n\nLess Special Item Discount                                                      -0.13                           Round Off                                                                 0.49\n\nLess SKU Discount                                                               -0.18\n\nQuantity Discount (Already Applied)                                             -0.14\n\nTotal Amount After QD                                                           1.28\n\n\nAMOUNT IN WORDS\n                                                                                                                                                     GRAND TOTAL / INR             2.00\n      INR Two Only\n\n\n\n\n                     Prepared by                                                               Buyer confirmation                                                        For Sachin Plastics\n\nCOMMERCIAL COPY / NOT A TAX INVOICE                                                                                                                                                              Page 1 of 1\n\x0c', stderr='').stdout</failure></testcase></testsuite></testsuites>

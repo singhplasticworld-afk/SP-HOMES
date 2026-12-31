@@ -1,0 +1,10 @@
+[
+  {
+    "name": "100% tiny FD allocations are bounded, nonnegative and sum exactly",
+    "passed": true
+  },
+  {
+    "name": "backdated actual dispatch uses transaction date, not execution clock, for FD eligibility",
+    "passed": true
+  }
+]

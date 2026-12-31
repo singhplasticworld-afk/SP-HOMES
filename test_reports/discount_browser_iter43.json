@@ -1,0 +1,18 @@
+{
+  "checks": [
+    {
+      "name": "execution: Locator.wait_for: Timeout 45000ms exceeded.\nCall log:\n  - waiting for get_by_test_id(\"quick-entry-panel\") to be visible\n",
+      "passed": false
+    },
+    {
+      "name": "zero public business writes attempted",
+      "passed": true
+    },
+    {
+      "name": "own Admin session logged out",
+      "passed": true
+    }
+  ],
+  "runtime_errors": [],
+  "blocked_business_writes": []
+}

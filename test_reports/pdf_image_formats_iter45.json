@@ -1,0 +1,5 @@
+{
+  "png": "page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio\n--------------------------------------------------------------------------------------------\n   1     0 image       2     2  rgb     3   8  image  no         6  0     4     4   13B 108%\n",
+  "jpeg": "page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio\n--------------------------------------------------------------------------------------------\n   1     0 image       2     2  rgb     3   8  jpeg   no         6  0     4     4  633B 5275%\n",
+  "webp": "page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio\n--------------------------------------------------------------------------------------------\n"
+}

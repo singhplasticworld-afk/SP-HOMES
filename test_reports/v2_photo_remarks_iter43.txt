@@ -1,0 +1,52 @@
+    SP HOMES®                                                                           SALES ORDER
+    MFG BY : SACHIN PLASTIC             DECORATE HOMES WITH DURABILITY                                                                                         TEST_SO
+
+
+R.S. 208/4, Opp. Reliance Petrol Pump                                                                           Sales order no.                                 Order date
+Halol-Kalol Road, Madhvas, Kalol, Gujarat                                                                       TEST_SO                                         31 Dec 2026
+sphomes.sachin@gmail.com | www.sphomes.in
+                                                                                                                Price basis                                     Currency
+                                                                                                                Basic rate / PCS                                INR
+BUYER / BILL TO & SHIP TO
+
+TEST Buyer
+Address not recorded
+
+
+
+Sr.      Description of Goods / Photo                     Part No.       HSN   Alt.     Qty.       Basic            Per   DD       SID     SKU      Discount     Net Rate            QD        Amount
+No.      Batch / Colour                                   SKU                  BDL      PCS        Rate                   %        %       %        Amount       / PCS               %         After QD
+
+
+1                   TEST Edge                             TEST_ED...     —     2        2          1.00             PCS   13.33%   7.77%   11.11%   0.58         0.71                9.99%     1.28
+                    Batch: Blue
+                    1 PCS / BDL
+
+
+                    SUBTOTAL                                                   2        2                                                           0.58                                       1.28
+
+DISCOUNT DETAILS
+Gross Basic Value                                                               2.00                            Taxable Value                                                             1.28
+
+Less Distributor Discount                                                       -0.27                           GST                                                                       0.23
+
+Less Special Item Discount                                                      -0.13                           Round Off                                                                 0.49
+
+Less SKU Discount                                                               -0.18
+
+Quantity Discount (Already Applied)                                             -0.14
+
+Total Amount After QD                                                           1.28
+
+
+AMOUNT IN WORDS
+                                                                                                                                                     GRAND TOTAL / INR             2.00
+      INR Two Only
+
+
+
+
+                     Prepared by                                                               Buyer confirmation                                                        For Sachin Plastics
+
+COMMERCIAL COPY / NOT A TAX INVOICE                                                                                                                                                              Page 1 of 1
+

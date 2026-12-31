@@ -25,8 +25,8 @@ try{
  const imported=(await api('/api/state',undefined,admin)).d.state;
  imported.products=state.products;imported.stock=state.stock;
  await db.prepare('UPDATE operations_state SET payload=? WHERE id=1').bind(JSON.stringify(imported)).run();
- const master=(await api('/api/primary-discounts',undefined,admin)).d;
- await api('/api/primary-discounts',{version:master.settings.version,settings:{...master.settings,enabled:true,distributorPercent:15,items:{TEST_A:{minPcs:20,percent:5}}}},admin);
+ const retired=await mf.dispatchFetch(base+'/api/primary-discounts',{headers:{Origin:base,Cookie:admin}});
+ assert.equal(retired.status,410,'The retired discount API cannot reactivate legacy discounts');
  await api('/api/sfa',{action:'createSalesman',distributorId:'TEST_DIST',username:'test_secondary',name:'TEST Secondary',phone:'000',territory:'TEST',password},admin);
  await api('/api/sfa',{action:'retailer',distributorId:'TEST_DIST',name:'TEST Secondary Shop',phone:'000',city:'TEST City',address:'TEST Street'},admin);
  await api('/api/company-sales',{action:'saveEmployee',name:'TEST Company',phone:'000',territory:'TEST',username:'test_company',password,assignments:['TEST_DIST'],policy:{salary:500,perKm:3,localDaily:100,outDaily:200,localFood:50,outFood:100,target:1,incentive:100,maxDiscount:10,basis:'booked'}},admin);

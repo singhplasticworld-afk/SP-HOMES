@@ -1,0 +1,10 @@
+# SP HOMES V2 / existing Tally compatibility — BLOCKED, not live-verified
+
+**Current decision: do not activate new financial rules.** The source comparison shows no edits to the Tally connector, XML contracts, company settings, ledgers, mappings, schedules, authentication, or voucher exchange. No Tally entries or test vouchers were sent. No live Tally access or production D1 backup was available, so accounting compatibility is **unverified**, not assumed.
+
+## What must be reconciled before approval
+1. V2 new order line basic rate is derived from the existing GST-inclusive Item Master dealer rate, then DD → SID → SKU → QD apply sequentially. Order taxable/GST/grand total are saved. Current product master uses a fixed 18% GST path; verify if live products require other HSN/GST rates before activation.
+2. Dispatch uses saved confirmed-order item entitlements at actual shipped quantities, then eligible FD is deducted once **before GST**, allocated across taxable lines. Tally may expect a freight ledger, discount voucher line, or a different taxable base. Do not infer a ledger, rewrite XML, or create a voucher.
+3. Compare an authorised read-only sample of existing live invoice/dispatch ledger, round-off, GST rates, stock movement, returns/reversals and Tally sync import fields. Have the accounting owner approve how FD is represented within the unchanged contract. If the existing XML cannot represent V2 financial totals safely, document the required separate Tally change and **leave V2 inactive**.
+
+The Admin activation endpoint requires explicit server-side `SP_DISCOUNT_ACTIVATION_APPROVED=true` **and** `SP_DISCOUNT_TALLY_COMPATIBLE=true`, plus the archived legacy policy and an active actual default DD. Both approvals must follow a verified live backup and accounting sign-off; neither is set in this preview. Disabling activation later affects future orders only; confirmed snapshots and dispatches remain immutable. No test script edits the Tally integration.

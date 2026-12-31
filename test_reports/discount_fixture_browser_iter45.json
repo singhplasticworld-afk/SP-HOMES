@@ -1,0 +1,222 @@
+{
+  "checks": [
+    {
+      "name": "Admin authenticated dashboard loads (isolated)",
+      "passed": true
+    },
+    {
+      "name": "expected revision and legacy archive retained",
+      "passed": true
+    },
+    {
+      "name": "mobile Sales \u2192 Discounts navigation succeeds",
+      "passed": true
+    },
+    {
+      "name": "all11 sections available on mobile",
+      "passed": true
+    },
+    {
+      "name": "engine visibly inactive",
+      "passed": true
+    },
+    {
+      "name": "Admin settings read succeeds without activation",
+      "passed": true
+    },
+    {
+      "name": "section0 renders",
+      "passed": true
+    },
+    {
+      "name": "section0 fits390px",
+      "passed": true
+    },
+    {
+      "name": "section1 renders",
+      "passed": true
+    },
+    {
+      "name": "section1 fits390px",
+      "passed": true
+    },
+    {
+      "name": "section2 renders",
+      "passed": true
+    },
+    {
+      "name": "section2 fits390px",
+      "passed": true
+    },
+    {
+      "name": "section3 renders",
+      "passed": true
+    },
+    {
+      "name": "section3 fits390px",
+      "passed": true
+    },
+    {
+      "name": "section4 renders",
+      "passed": true
+    },
+    {
+      "name": "section4 fits390px",
+      "passed": true
+    },
+    {
+      "name": "section5 renders",
+      "passed": true
+    },
+    {
+      "name": "section5 fits390px",
+      "passed": true
+    },
+    {
+      "name": "section6 renders",
+      "passed": true
+    },
+    {
+      "name": "section6 fits390px",
+      "passed": true
+    },
+    {
+      "name": "section7 renders",
+      "passed": true
+    },
+    {
+      "name": "section7 fits390px",
+      "passed": true
+    },
+    {
+      "name": "section8 renders",
+      "passed": true
+    },
+    {
+      "name": "section8 fits390px",
+      "passed": true
+    },
+    {
+      "name": "section9 renders",
+      "passed": true
+    },
+    {
+      "name": "section9 fits390px",
+      "passed": true
+    },
+    {
+      "name": "section10 renders",
+      "passed": true
+    },
+    {
+      "name": "section10 fits390px",
+      "passed": true
+    },
+    {
+      "name": "DD unsaved editor opens",
+      "passed": true
+    },
+    {
+      "name": "DD editor cancels without saving",
+      "passed": true
+    },
+    {
+      "name": "SID unsaved editor opens",
+      "passed": true
+    },
+    {
+      "name": "SID product master preview renders",
+      "passed": true
+    },
+    {
+      "name": "SID editor cancels without saving",
+      "passed": true
+    },
+    {
+      "name": "SKU unsaved editor opens",
+      "passed": true
+    },
+    {
+      "name": "SKU product master preview renders",
+      "passed": true
+    },
+    {
+      "name": "SKU editor cancels without saving",
+      "passed": true
+    },
+    {
+      "name": "QD unsaved editor opens",
+      "passed": true
+    },
+    {
+      "name": "QD product master preview renders",
+      "passed": true
+    },
+    {
+      "name": "QD above4 displays first eligible5BDL",
+      "passed": true
+    },
+    {
+      "name": "QD editor cancels without saving",
+      "passed": true
+    },
+    {
+      "name": "FD unsaved editor opens",
+      "passed": true
+    },
+    {
+      "name": "FD editor cancels without saving",
+      "passed": true
+    },
+    {
+      "name": "existing rule edit prepopulates",
+      "passed": true
+    },
+    {
+      "name": "invalid simulator input produces server validation",
+      "passed": true
+    },
+    {
+      "name": "real server simulator calculates master product quantities",
+      "passed": true
+    },
+    {
+      "name": "inactive configuration gives undiscounted master total",
+      "passed": true
+    },
+    {
+      "name": "invalid recalculation clears stale successful result",
+      "passed": true
+    },
+    {
+      "name": "desktop Sales sidebar \u2192 Discounts navigation succeeds",
+      "passed": true
+    },
+    {
+      "name": "desktop displays11 section tabs",
+      "passed": true
+    },
+    {
+      "name": "activation blocked warning present; no activation attempted",
+      "passed": true
+    },
+    {
+      "name": "no browser runtime errors",
+      "passed": true
+    },
+    {
+      "name": "exact public business state and revision unchanged",
+      "passed": true
+    },
+    {
+      "name": "zero public business writes attempted",
+      "passed": true
+    },
+    {
+      "name": "own Admin session logged out",
+      "passed": true
+    }
+  ],
+  "runtime_errors": [],
+  "blocked_business_writes": []
+}
