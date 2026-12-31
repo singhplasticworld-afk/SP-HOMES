@@ -1,0 +1,66 @@
+{
+  "checks": [
+    {
+      "name": "authenticated state loads",
+      "passed": true
+    },
+    {
+      "name": "QD editor opens",
+      "passed": true
+    },
+    {
+      "name": "empty QD validation appears",
+      "passed": true
+    },
+    {
+      "name": "real product list loads",
+      "passed": true
+    },
+    {
+      "name": "unsaved QD slab appears",
+      "passed": true
+    },
+    {
+      "name": "duplicate threshold rejected",
+      "passed": true
+    },
+    {
+      "name": "duplicate did not add row",
+      "passed": true
+    },
+    {
+      "name": "QD controls have 44px touch targets",
+      "passed": true
+    },
+    {
+      "name": "390px no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "unsaved slab removal works",
+      "passed": true
+    },
+    {
+      "name": "320px QD editor fits",
+      "passed": true
+    },
+    {
+      "name": "390px QD editor fits",
+      "passed": true
+    },
+    {
+      "name": "no uncaught browser errors",
+      "passed": true
+    },
+    {
+      "name": "exact public state/revision unchanged",
+      "passed": true
+    },
+    {
+      "name": "zero attempted public business writes",
+      "passed": true
+    }
+  ],
+  "runtime_errors": [],
+  "blocked_business_writes": []
+}

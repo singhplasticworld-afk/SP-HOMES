@@ -1,5 +1,10 @@
 # SP HOMES 360° changelog
 
+## Sample-matched commercial PDF and quantity slabs
+- Added authenticated Sales Order and confirmed Dispatch Note commercial PDFs in A4 landscape, plus a finance-free warehouse dispatch note. Saved prices, QD/FD snapshot, tax and cumulative partial allocations drive the output; no order, stock or Tally record is rewritten.
+- Added Admin quantity-discount slabs by SKU and total BDL to the existing versioned Discount Master. New primary orders snapshot the winning slab; old orders retain their recorded totals. Distributor receipts, Admin order details and confirmed dispatch plans link to the relevant PDFs.
+- Disposable Worker/D1 tests passed sample totals, authorization, partial dispatch, read-only behavior, 1/15/50-item pages and historical pricing. Public mobile-width QD controls pass after a 44px Remove-button fix; no live discount changes were saved. Legal master data, verification-based FD/CD, native sharing and Tally integration remain pending.
+
 ## Phase 1 mobile foundation (current increment)
 - Produced a signed Android internal-test APK from the separate native app and verified its download/integrity; iPhone signing requires Apple Developer setup. The Android APK currently points to the preview backend for login testing, not a stable production origin.
 - Added a dedicated iPhone TestFlight build/submit configuration. The first iOS build attempt confirmed Apple Developer signing credentials are missing; no iOS artifact or invitation has been claimed.

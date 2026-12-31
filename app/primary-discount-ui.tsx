@@ -2,6 +2,7 @@
 import {useEffect,useState} from "react";
 import {money,rateText} from "../lib/pricing";
 import {DeadStockRulesEditor,DeadStockSavings,type OfferProduct} from "./dead-stock-rules";
+import QuantityDiscountEditor from "./quantity-discount-editor";
 import {emptyPrimaryDiscounts,shippingStates,primaryTotals,validatePrimaryDiscounts,type DiscountChoices,type PrimaryDiscountPolicy,type PrimaryDiscountSettings,type PrimaryDiscountBreakdown,type ItemDiscountRule} from "../lib/primary-discounts";
 
 type MasterProduct=OfferProduct;
@@ -31,8 +32,9 @@ export function PrimaryDiscountSummary({lines,showRuleTable=true}:{lines:Summary
   <div className="priceSummary">
    <span>Basic before discounts <b>{money(t.originalBasicPaise)}</b></span>
    <span>Distributor discount {first?.distributorPercent??0}% <b>− {money(t.distributorDiscountPaise)}</b></span>
-   <span>Item quantity discount <b>− {money(t.itemDiscountPaise)}</b></span>
+   <span>Item discount <b>− {money(t.itemDiscountPaise)}</b></span>
    {lines.some(l=>(l.discount?.deadStockPercent||0)>0)&&<span data-testid="dead-stock-total">Extra colour discount <b>− {money(t.deadStockDiscountPaise)}</b></span>}
+   {t.quantityDiscountPaise>0&&<span data-testid="quantity-discount-total">Quantity discount <b>− {money(t.quantityDiscountPaise)}</b></span>}
    <span>Freight discount {first?.freightPercent??0}% <b>− {money(t.freightDiscountPaise)}</b></span>
    <span>Cash discount {first?.cashPercent??0}% <b>− {money(t.cashDiscountPaise)}</b></span>
    <span>Net taxable value <b>{money(t.basicPaise)}</b></span>
@@ -44,7 +46,7 @@ export function PrimaryDiscountSummary({lines,showRuleTable=true}:{lines:Summary
  </div>
 }
 export default function PrimaryDiscountManager({onSaved}:{onSaved?:()=>void}){
- const [settings,setSettings]=useState<PrimaryDiscountSettings>(emptyPrimaryDiscounts),[products,setProducts]=useState<MasterProduct[]>([]),[distributors,setDistributors]=useState<MasterDistributor[]>([]),[search,setSearch]=useState(""),[configured,setConfigured]=useState(false),[tab,setTab]=useState<"Items"|"Distributors"|"Dead stock">("Items"),[loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState(""),[dirty,setDirty]=useState(false);
+ const [settings,setSettings]=useState<PrimaryDiscountSettings>(emptyPrimaryDiscounts),[products,setProducts]=useState<MasterProduct[]>([]),[distributors,setDistributors]=useState<MasterDistributor[]>([]),[search,setSearch]=useState(""),[configured,setConfigured]=useState(false),[tab,setTab]=useState<"Items"|"Distributors"|"Dead stock"|"Quantity QD">("Items"),[loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState(""),[dirty,setDirty]=useState(false);
  const refresh=async()=>{
   setLoading(true);setError("");setNotice("");
   try{const r=await fetch("/api/primary-discounts",{cache:"no-store"}),d=await r.json() as {error?:string;settings:PrimaryDiscountSettings;products:MasterProduct[];distributors:MasterDistributor[]};if(!r.ok)throw Error(d.error);setSettings(d.settings);setProducts(d.products);setDistributors(d.distributors);setDirty(false)}
@@ -73,13 +75,13 @@ export default function PrimaryDiscountManager({onSaved}:{onSaved?:()=>void}){
    <label>Freight discount %<input type="number" min="0" max="100" step=".01" required value={settings.freightPercent} onChange={e=>change({freightPercent:Number(e.target.value)})}/><small>Out-of-state direct full truck only.</small></label>
    <label>Cash discount %<input type="number" min="0" max="100" step=".01" required value={settings.cashPercent} onChange={e=>change({cashPercent:Number(e.target.value)})}/><small>Advance payment selection only.</small></label>
   </div>
-  <p className="hint" data-testid="discount-calculation-help"><b>Calculation:</b> Basic DP → distributor discount → SKU item discount → extra colour discount → freight discount → cash discount → GST. Percentages apply one after another, not by addition: 10% then an extra 20% means 28% off, not 30%. Item eligibility adds PCS across all colours; extra colour offers affect only the selected SKU and colour.</p>
-  <div className="tabs"><button data-testid="discount-tab-items" type="button" className={tab==="Items"?"selected":""} onClick={()=>setTab("Items")}>Item-wise rules ({Object.keys(settings.items).length})</button><button data-testid="discount-tab-dead-stock" type="button" className={tab==="Dead stock"?"selected":""} onClick={()=>setTab("Dead stock")}>Dead-stock colours ({settings.deadStock?.length||0})</button><button data-testid="discount-tab-distributors" type="button" className={tab==="Distributors"?"selected":""} onClick={()=>setTab("Distributors")}>Distributor overrides ({Object.keys(settings.overrides).length})</button></div>
+  <p className="hint" data-testid="discount-calculation-help"><b>Calculation:</b> Basic DP → distributor discount → SKU item discount → extra colour discount → quantity discount (QD) → freight discount → cash discount → GST. Percentages apply one after another, not by addition: 10% then an extra 20% means 28% off, not 30%. Item eligibility adds PCS across all colours; QD slabs use SKU BDL totals.</p>
+  <div className="tabs"><button data-testid="discount-tab-items" type="button" className={tab==="Items"?"selected":""} onClick={()=>setTab("Items")}>Item-wise rules ({Object.keys(settings.items).length})</button><button data-testid="discount-tab-quantity" type="button" className={tab==="Quantity QD"?"selected":""} onClick={()=>setTab("Quantity QD")}>Quantity QD ({settings.quantityRules?.length||0})</button><button data-testid="discount-tab-dead-stock" type="button" className={tab==="Dead stock"?"selected":""} onClick={()=>setTab("Dead stock")}>Dead-stock colours ({settings.deadStock?.length||0})</button><button data-testid="discount-tab-distributors" type="button" className={tab==="Distributors"?"selected":""} onClick={()=>setTab("Distributors")}>Distributor overrides ({Object.keys(settings.overrides).length})</button></div>
   {tab==="Items"?<>
    <div className="discountSearch"><input aria-label="Search item master" placeholder="Search item code or product name" value={search} onChange={e=>setSearch(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")e.preventDefault()}}/><label className="discountCheck"><input type="checkbox" checked={configured} onChange={e=>setConfigured(e.target.checked)}/> Configured only</label></div>
    <p className="hint">{visible.length} of {products.length} products. Enter the minimum total PCS and discount % for each item to configure it. Leave both blank for no item rule.</p>
    <div className="tablewrap discountMasterTable"><table><thead><tr><th>Item code / name</th><th>PCS / BDL</th><th>DP / PCS incl. GST</th><th>Minimum PCS</th><th>Discount %</th><th>Action</th></tr></thead><tbody>{visible.map(p=>{const rule=settings.items[p.code];return <tr key={p.code}><td><b>{p.code}</b><br/>{p.name}</td><td>{p.pack}</td><td>{p.dealerRate?rateText(p.dealerRate):"—"}</td><td><input aria-label={p.code+" minimum PCS"} type="number" inputMode="numeric" min="1" max="100000000" step="1" placeholder="Not set" value={rule?.minPcs||""} onChange={e=>setRule(p.code,{minPcs:Number(e.target.value)})}/>{rule?.minPcs>0&&<small>{n(Math.ceil(rule.minPcs/p.pack))} BDL min.</small>}</td><td><input aria-label={p.code+" discount %"} type="number" min="0" max="100" step=".01" placeholder="Not set" value={rule?.percent??""} onChange={e=>setRule(p.code,{percent:Number(e.target.value)})}/></td><td><button type="button" className="secondary" disabled={!rule} onClick={()=>removeRule(p.code)}>Clear</button></td></tr>})}</tbody></table></div>
-  </>:tab==="Dead stock"?<DeadStockRulesEditor products={products} rules={settings.deadStock||[]} onChange={deadStock=>change({deadStock})} schemeEnabled={settings.enabled}/>:<>
+  </>:tab==="Quantity QD"?<QuantityDiscountEditor products={products} rules={settings.quantityRules||[]} onChange={quantityRules=>change({quantityRules})}/>:tab==="Dead stock"?<DeadStockRulesEditor products={products} rules={settings.deadStock||[]} onChange={deadStock=>change({deadStock})} schemeEnabled={settings.enabled}/>:<>
    <p className="hint">Leave blank to use the standard distributor discount. Set an individual rate to override it, including 0% if required.</p>
    <div className="tablewrap discountMasterTable"><table><thead><tr><th>Distributor</th><th>Status</th><th>Default %</th><th>Override %</th></tr></thead><tbody>{distributors.map(d=><tr key={d.id}><td><b>{d.firm}</b></td><td>{d.status}</td><td>{settings.distributorPercent}%</td><td><input aria-label={d.firm+" override discount %"} type="number" min="0" max="100" step=".01" placeholder="Use default" value={settings.overrides[d.id]??""} onChange={e=>setOverride(d.id,e.target.value)}/></td></tr>)}</tbody></table></div>
   </>}

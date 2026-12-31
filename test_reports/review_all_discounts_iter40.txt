@@ -1,0 +1,54 @@
+    SP HOMES                                                           SALES ORDER
+    SACHIN PLASTICS                                                                                                                           TEST_REVIEW
+
+
+R.S. 208/4, Opp. Reliance Petrol Pump                                                          Sales order no.                                     Order date
+Halol-Kalol Road, Madhvas, Kalol, Gujarat                                                      TEST_REVIEW                                         31 Dec 2026
+sphomes.sachin@gmail.com | www.sphomes.in
+                                                                                               Price basis                                         Currency
+                                                                                               Basic rate / PCS                                    INR
+BUYER / BILL TO & SHIP TO
+
+TEST Buyer
+TEST Road
+
+GSTIN: 03ABCDE1234F1Z5
+
+Sr.      Description of goods               Part no.   HSN             Alt.      Qty.        Basic               Per   Disc. 1   Disc. 2   Side disc.                 Amount
+No.      Batch / colour                     SKU                        BDL       PCS         rate                      %         %         amount                     before QD
+
+
+1        TEST Product                       TEST_SKU   3924            1         25          4.00                PCS   —         —         30.00                      100.00
+         Batch: Blue / Rack A-01
+         25 PCS / BDL / QD 0%
+
+                     SUBTOTAL                                          1         25                                                        30.00                      100.00
+
+DISCOUNT DETAILS                                                                               Less: QD DISCOUNT                                                           -10.00
+
+Gross basic value                                             150.00                           Less: FREIGHT DISCOUNT                                                      -5.00
+
+Less side discount 1                                          -10.00                           Less: CASH DISCOUNT                                                         -5.00
+
+Less side discount 2                                          -10.00                           Taxable value                                                               100.00
+
+Less extra colour discount                                    -10.00                           IGST A/c (18%)                                                              18.00
+
+                                                                                               Round off                                                                   0.00
+
+
+
+AMOUNT IN WORDS
+                                                                                                                                 GRAND TOTAL / INR                  118.00
+      INR One Hundred Eighteen Only
+
+ORDER REMARKS
+      TEST Remarks
+
+
+
+
+                      Prepared by                                             Buyer confirmation                                                          For Sachin Plastics
+
+COMMERCIAL COPY / NOT A TAX INVOICE                                                                                                                                                Page 1 of 1
+

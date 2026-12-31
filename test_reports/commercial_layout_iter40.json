@@ -1,0 +1,38 @@
+[
+  {
+    "file": "review_1_items_iter40.pdf",
+    "a4_pages": 1,
+    "out_of_page_words": [],
+    "overlapping_words": []
+  },
+  {
+    "file": "review_15_items_iter40.pdf",
+    "a4_pages": 2,
+    "out_of_page_words": [],
+    "overlapping_words": []
+  },
+  {
+    "file": "review_50_items_iter40.pdf",
+    "a4_pages": 5,
+    "out_of_page_words": [],
+    "overlapping_words": []
+  },
+  {
+    "file": "commercial_sample_sales_order.pdf",
+    "a4_pages": 1,
+    "out_of_page_words": [],
+    "overlapping_words": []
+  },
+  {
+    "file": "commercial_sample_dispatch_note.pdf",
+    "a4_pages": 1,
+    "out_of_page_words": [],
+    "overlapping_words": []
+  },
+  {
+    "file": "commercial_sample_warehouse_note.pdf",
+    "a4_pages": 1,
+    "out_of_page_words": [],
+    "overlapping_words": []
+  }
+]

@@ -1,5 +1,13 @@
 # SP HOMES preview authentication regression
 
+## Commercial PDF / QD review (iteration40)
+
+Read `memory/test_credentials.md` privately. Current web ERP preview only; old Expo tunnel is intentionally offline. Run `yarn build`, then `pytest backend/tests/test_commercial_pdf_review.py backend/tests/test_dead_stock_regression.py -v --junitxml=test_reports/pytest/commercial_full_iter40.xml`: 15/15 pass with real disposable Worker/D1, no API mocks or Tally calls. Additional checks cover every unconfirmed dispatch state, anonymous/Production/Packing/Dispatch document restrictions, warehouse error privacy, Admin QD pricing, stale CAS and unchanged saved orders/PDF text after a later QD rule version.
+
+Public read-only script: `preview_endpoint=<current web preview> /usr/local/bin/python3 tests/e2e_commercial_readonly_iter40.py`. Auth login/logout are the only permitted POSTs; business writes are blocked, settings never saved, exact state/revision equality verified. Final 14/15 checks pass at390/320px; retained failure is QD Remove button42px high rather than44px. First two runs had incorrect test-only dashboard selectors; final runner uses existing `admin-manage-discounts` testID. All three own sessions logged out200. No auth failure or application patch. Browser QD Save and document-link clicks were not exercised; actual persistence/document responses are covered in isolated API fixtures. Native hardware/share behavior remains outside this increment.
+
+`/usr/local/bin/python3 tests/audit_commercial_layout_iter40.py` audits generated A4 text geometry; zero out-of-page/overlapping words across1/15/50-line documents and three sample document types. Rasters of all five50-line pages and1/15-line pages inspected; repeated headings and one final total pass. Report `test_reports/iteration_40.json`. No protected env files, live masters, business records or accounts changed.
+
 ## Public Expo browser preview (iteration39)
 
 Read `/app/memory/test_credentials.md` privately before auth; never print credentials/tokens. The temporary public Expo tunnel renders the actual mobile app, not the original web ERP. At390x844 all31 checks in `tests/e2e_mobile_web_preview_iter39.py` pass: five role selectors/checked state/44px targets, editable inputs/masked password, existing Admin login, live111-product Home, real C310 item/search, unchanged exact business state/revision, sign-out/Login and revoked401. Runtime API origin matches `preview_endpoint`; no credentials in URL or screenshots. All business writes are blocked by the test; none attempted. No API responses MOCKED.

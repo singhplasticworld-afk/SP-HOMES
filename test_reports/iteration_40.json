@@ -1,0 +1,53 @@
+{
+  "summary": "Fresh production build and TypeScript pass. 15/15 pytest items pass against disposable real Worker/D1 plus pricing/legacy regressions. Sample arithmetic, permissions, confirmation gates, QD CAS/snapshots and A4 pagination pass. Public web preview loads at390x844; final QD browser checks14/15 pass, with one minor42px Remove touch target. No application source changes or public business writes.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [{"component": "QuantityDiscountEditor Remove slab button", "issue": "At390x844 the Remove button is312x42px, below the44px minimum height. It remains tappable and removes only the unsaved draft slab correctly.", "testID": "quantity-discount-remove-C310-99999", "priority": "LOW"}],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_commercial_pdf_review.py",
+    "/app/tests/commercial-pdf-api.mts",
+    "/app/tests/primary-discounts-api.mts",
+    "/app/tests/commercial-review-iter40.mts",
+    "/app/tests/e2e_commercial_readonly_iter40.py",
+    "/app/tests/audit_commercial_layout_iter40.py",
+    "/app/test_reports/pytest/commercial_full_iter40.xml",
+    "/app/test_reports/pytest/commercial_full_iter40.log",
+    "/app/test_reports/commercial_public_iter40.json",
+    "/app/test_reports/commercial_public_iter40.log",
+    "/app/test_reports/qd_public_iter40.jpeg",
+    "/app/test_reports/commercial_layout_iter40.json",
+    "/app/test_reports/browser_iter40/public_mobile.jpeg"
+  ],
+  "action_items": [
+    "Give QD slab Remove a scoped minimum height of44px, then rerun the retained public read-only test; do not weaken the failing touch assertion.",
+    "Optional further coverage: browser Save/reload in an isolated D1 UI fixture and browser document-link clicks. API save/persistence and document endpoints passed, but these specific browser actions were not exercised."
+  ],
+  "critical_code_review_comments": [
+    "RCA: app/quantity-discount-editor.tsx Remove uses shared secondary class; app/globals.css sets its min-height to42px. QD inputs are48px and Add is46px; only Remove fails the measured control set. No application fix made by reviewer.",
+    "Verified expected three-line totals in paise: gross1522900, side105080, beforeQD1417820, QD27453, FD27807, taxable1362560, IGST245261, rounded1607800; one-line PDF contains2958.78,88.76,516.60,3387.00. No Tally integration invoked: single-line arithmetic fixture only.",
+    "Actual Worker document responses enforce submitting-distributor/Admin commercial access and reject foreign distributors and all tested department roles. Warehouse is accessible to Dispatch and denied to distributor/anonymous/Production/Packing. Draft/Submitted/Approved/Cancelled PDFs409; only confirmed dispatch succeeds. Additional/substituted lines409 with actionable warehouse-note advice. Warehouse extracted content and malformed-quantity error contain no tested financial fields/values. Partial cumulative amounts reconcile exactly to saved order components.",
+    "Real API checks confirm highest reached SKU BDL threshold across colours, including lower-percent higher tiers and0% suppression; invalid thresholds/rates/unknown SKU and duplicate thresholds rejected. Admin/distributor fresh orders snapshot QD; later settings version leaves every saved order and old PDF text unchanged. Existing item/dead-stock/freight/cash regressions pass. No API responses MOCKED.",
+    "Generated1/15/50-line documents have1/2/5 A4 landscape pages, repeat table headings and one final grand total. Poppler bounds show no overlapping/out-of-page words for six audited PDFs; all five50-line raster pages plus1/15-line and order/dispatch/warehouse samples inspected cleanly. These results cover the supplied fixtures, not arbitrary long/Unicode records. Renderer explicitly rejects unsupported non-English characters.",
+    "Public UI exercised QD open, empty/duplicate validation, unsaved add/remove, real product list,390/320px fit and runtime errors. Exact public state/revision unchanged; no attempted business writes. PDF links were code-reviewed but not clicked in public UI; QD Save was intentionally not clicked. Original private source PDFs were not independently located or opened; generated supplied samples and requested arithmetic were reviewed."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_commercial_pdf_review.py",
+    "/app/tests/commercial-review-iter40.mts",
+    "/app/tests/commercial-pdf-api.mts",
+    "/app/tests/primary-discounts-api.mts",
+    "/app/tests/e2e_commercial_readonly_iter40.py",
+    "/app/tests/audit_commercial_layout_iter40.py",
+    "/app/auth_testing.md",
+    "/app/test_reports/iteration_40.json"
+  ],
+  "success_rate": {"backend": "100%:15/15 pytest items (primary API fixture runs in two wrappers); build/typecheck and six-PDF geometry audit pass", "frontend": "93.3%:14/15 final QD checks; anonymous390x844 public preview also loads without runtime errors"},
+  "seed_data_creation": "Only disposable in-memory D1 fixtures/generated sessions and synthetic PDF artifacts. D1 disposed in finally. No production reset/seed, live settings save, business write, upload, password/account edit or Tally call. Three own public Admin sessions all logged out200; final exact state/revision equality verified.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Use actual Vinext/Cloudflare Worker/D1 repository, not inherited FastAPI/Mongo template. Root yarn build is npm build equivalent. Old exp.direct tunnel intentionally not tested/restarted; protected env files untouched. Final public browser run completed with one genuine touch-target failure. Earlier two runs timed out on test-only dashboard text selectors despite successful login; fixed to existing admin-manage-discounts testID, no further selector retries needed. NO MOCKED APIs. No native/device/share-sheet claim. The full historical backend suite was not run, only15 selected items. Existing reference PDFs regenerated by their original isolated fixture. Fix only scoped Remove sizing and self-test; preserve all live business data.",
+  "rca_of_issue": "Reproduce at390x844: Admin dashboard Manage discounts -> Quantity QD -> choose SKU -> enter unique threshold99999 and3% -> Add slab without saving -> measure Remove. Bounding box height42px follows shared secondary CSS min-height42px. Add is46px and inputs48px. Suggested mitigation is scoped min-height44px for QD Remove; no navigation, pricing or backend changes needed."
+}

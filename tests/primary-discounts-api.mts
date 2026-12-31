@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import {randomBytes,pbkdf2Sync,randomUUID} from "node:crypto";
+import {execFileSync} from "node:child_process";
 import {Miniflare} from "miniflare";
 import {initial} from "../lib/operations";
 const salt=randomBytes(32).toString("hex"),password="QA-"+randomBytes(12).toString("hex"),hash=pbkdf2Sync(password,salt,100000,32,"sha256").toString("hex");
@@ -54,5 +55,29 @@ try{
  assert.equal(adminOrder.state.orders[0].discount.cashPercent,3);
  assert.equal(adminOrder.state.orders.find((o:any)=>o.ref===original.ref).discount,undefined);
  assert.deepEqual((await db.prepare("SELECT * FROM distributors ORDER BY id").all()).results,accountsBefore);
- console.log("Isolated primary discount API tests passed: Admin-only configuration, draft, CAS, no data mutation except new config, primary distributor and Admin orders, colour thresholds, sequential rates, freight validation and idempotency.");
+ const qdConfig={...saved,quantityRules:[{code:p.code,minBdl:1,percent:3},{code:p.code,minBdl:2,percent:5}]};
+ await api("/api/primary-discounts",{version:1,settings:{...qdConfig,quantityRules:[...qdConfig.quantityRules,qdConfig.quantityRules[0]]}},admin,400);
+ const qdSaved=(await api("/api/primary-discounts",{version:1,settings:qdConfig},admin)).d.settings;
+ assert.equal(qdSaved.version,2);assert.equal(qdSaved.quantityRules.length,2);
+ const fresh=(await api("/api/distributor-order",{...book,requestId:randomUUID(),discountVersion:2},dist)).d;
+ assert.ok(fresh.lines.every((l:any)=>l.discount.quantityPercent===5&&l.discount.quantityDiscountPaise>0));
+ for(let i=0;i<fresh.lines.length;i++)assert.equal(fresh.lines[i].grossPaise,Math.round(order.lines[i].grossPaise*.95));
+ const pdf=await mf.dispatchFetch(base+"/api/commercial-pdf?kind=order&ref="+encodeURIComponent(fresh.ref),{headers:{Cookie:dist}});
+ assert.equal(pdf.status,200);const printable=execFileSync("pdftotext",["-layout","-","-"],{input:Buffer.from(await pdf.arrayBuffer()),encoding:"utf8"});
+ assert.match(printable,/QD 5%/);assert.match(printable,/Less: QD DISCOUNT/);
+ // Review: Admin-created orders also use backend QD, and later master versions never reprice saved PDFs.
+ const qdState=(await api("/api/state",undefined,admin)).d;
+ const qdAdmin=(await api("/api/state",{type:"orderBatch",date:"2026-12-27",party:"Beta",distributorId:"B",lines,revision:qdState.revision,discountVersion:2,discountChoices:{destinationState:"Maharashtra",directTruck:true,advancePayment:true}},admin)).d;
+ assert.equal(qdAdmin.state.orders[0].discount.quantityPercent,5);
+ assert.ok(qdAdmin.state.orders[0].discount.quantityDiscountPaise>0);
+ const savedOrders=structuredClone(qdAdmin.state.orders);
+ await api("/api/primary-discounts",{version:1,settings:qdConfig},admin,409);
+ const revised=(await api("/api/primary-discounts",{version:2,settings:{...qdSaved,quantityRules:[{code:p.code,minBdl:1,percent:9}]}},admin)).d.settings;
+ assert.equal(revised.version,3);
+ assert.deepEqual((await api("/api/state",undefined,admin)).d.state.orders,savedOrders);
+ const oldPdf=await mf.dispatchFetch(base+"/api/commercial-pdf?kind=order&ref="+encodeURIComponent(fresh.ref),{headers:{Cookie:dist}});
+ assert.equal(oldPdf.status,200);
+ assert.equal(execFileSync("pdftotext",["-layout","-","-"],{input:Buffer.from(await oldPdf.arrayBuffer()),encoding:"utf8"}),printable);
+ assert.equal((await api("/api/distributor-order",{...book,discountVersion:0},dist)).d.ref,order.ref);
+ console.log("Isolated primary discount API tests passed: old orders unchanged, Admin CAS, no unrelated data mutation, QD winning BDL slab, PDF snapshot and distributor/Admin pricing.");
 }finally{await mf.dispose()}
