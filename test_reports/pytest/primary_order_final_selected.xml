@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="52" time="112.832" timestamp="2026-12-31T19:48:49.573199+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_dead_stock_regression" name="test_native_regression[tests/primary-discounts.test.ts]" time="0.053" /><testcase classname="backend.tests.test_dead_stock_regression" name="test_native_regression[tests/operations.test.ts]" time="0.135" /><testcase classname="backend.tests.test_dead_stock_regression" name="test_native_regression[tests/dead-stock.test.ts]" time="0.055" /><testcase classname="backend.tests.test_dead_stock_regression" name="test_native_regression[tests/dead-stock-batch.test.ts]" time="0.037" /><testcase classname="backend.tests.test_dead_stock_regression" name="test_native_regression[tests/dead-stock-ui.test.tsx]" time="0.182" /><testcase classname="backend.tests.test_dead_stock_regression" name="test_native_regression[tests/primary-discounts-api.mts]" time="1.928" /><testcase classname="backend.tests.test_dead_stock_regression" name="test_native_regression[tests/dead-stock-api.mts]" time="1.532" /><testcase classname="backend.tests.test_dead_stock_regression" name="test_native_regression[tests/colour-master.test.ts]" time="0.064" /><testcase classname="backend.tests.test_dead_stock_regression" name="test_native_regression[tests/colour-master-api.mts]" time="1.486" /><testcase classname="backend.tests.test_dead_stock_regression" name="test_native_regression[tests/dispatch-bdl.test.ts]" time="0.050" /><testcase classname="backend.tests.test_dead_stock_regression" name="test_native_regression[tests/production-flexibility.test.ts]" time="0.066" /><testcase classname="backend.tests.test_dead_stock_regression" name="test_native_regression[tests/production-flexibility-api.mts]" time="1.531" /><testcase classname="backend.tests.test_unified_workflow_regression" name="test_unified_workflow[tests/unified-workflow.test.ts]" time="0.067" /><testcase classname="backend.tests.test_unified_workflow_regression" name="test_unified_workflow[tests/stock-report-api.mts]" time="4.383" /><testcase classname="backend.tests.test_unified_workflow_regression" name="test_unified_workflow[tests/unified-workflow-browser.mts]" time="22.141" /><testcase classname="backend.tests.test_unified_workflow_regression" name="test_unified_workflow[tests/fullpage-orders-browser.mts]" time="6.938" /><testcase classname="backend.tests.test_unified_workflow_regression" name="test_unified_workflow[tests/distributor-order-editor.test.tsx]" time="0.155" /><testcase classname="backend.tests.test_unified_workflow_regression" name="test_unified_workflow[tests/company-order-editor.test.tsx]" time="0.156" /><testcase classname="backend.tests.test_unified_workflow_regression" name="test_unified_workflow[tests/colour-orders.test.ts]" time="0.057" /><testcase classname="backend.tests.test_unified_workflow_regression" name="test_unified_workflow[tests/company-phase1.test.ts]" time="0.054" /><testcase classname="backend.tests.test_unified_workflow_regression" name="test_unified_workflow[tests/company-phase2.test.ts]" time="0.056" /><testcase classname="backend.tests.test_unified_workflow_regression" name="test_unified_workflow[tests/company-sales.test.ts]" time="0.059" /><testcase classname="backend.tests.test_unified_workflow_regression" name="test_unified_workflow[tests/sfa.test.ts]" time="0.058" /><testcase classname="backend.tests.test_unified_workflow_regression" name="test_unified_workflow[tests/sales-order-number.test.ts]" time="0.059" /><testcase classname="backend.tests.test_unified_workflow_regression" name="test_unified_workflow[tests/company-sales-api.mts]" time="4.613" /><testcase classname="backend.tests.test_unified_workflow_regression" name="test_unified_workflow[tests/sales-order-number-api.mts]" time="1.353" /><testcase classname="backend.tests.test_dispatch_planning_regression" name="test_dispatch_planning_routes_and_browser" time="6.433" /><testcase classname="backend.tests.test_commercial_pdf_review" name="test_commercial_regression[commercial-pdf-api]" time="1.873" /><testcase classname="backend.tests.test_commercial_pdf_review" name="test_commercial_regression[primary-discounts-api]" time="1.870" /><testcase classname="backend.tests.test_commercial_pdf_review" name="test_commercial_regression[commercial-review-iter40]" time="0.239" /><testcase classname="backend.tests.test_product_photos_regression" name="test_photo_regression[tests/product-photos.test.ts]" time="0.040" /><testcase classname="backend.tests.test_product_photos_regression" name="test_photo_regression[tests/product-photos-api.mts]" time="1.936" /><testcase classname="backend.tests.test_discount_preservation_iter42" name="test_clean_pdf_pagination" time="0.267" /><testcase classname="backend.tests.test_discount_preservation_iter42" name="test_clean_pdf_geometry_and_historical_text" time="0.162" /><testcase classname="backend.tests.test_discount_preservation_iter42" name="test_staging_business_data_matches_protected_backup" time="0.003"><failure message="assert (77, '{&quot;colou... scheme&quot;}]}}') == (70, '{&quot;colou...713959048}}}')&#10;  &#10;  At index 0 diff: 77 != 70&#10;  Use -v to get more diff">def test_staging_business_data_matches_protected_backup():
+        candidates = list((ROOT/'.wrangler/state/v3/d1/miniflare-D1DatabaseObject').glob('*.sqlite'))
+        original = sqlite3.connect(f'file:{BACKUP / "staging-d1-before-new-discounts.sqlite"}?mode=ro',uri=True)
+        current = None
+        try:
+            for path in candidates:
+                connection = sqlite3.connect(f'file:{path}?mode=ro',uri=True)
+                if connection.execute("SELECT count(*) FROM sqlite_master WHERE name='operations_state'").fetchone()[0]:
+                    current = connection
+                    break
+                connection.close()
+            assert current is not None
+            assert original.execute('PRAGMA quick_check').fetchone()[0] == 'ok'
+            assert original.execute("SELECT type,name,sql FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY type,name").fetchall() == current.execute("SELECT type,name,sql FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY type,name").fetchall()
+            saved = original.execute('SELECT revision,payload FROM operations_state WHERE id=1').fetchone()
+            actual = current.execute('SELECT revision,payload FROM operations_state WHERE id=1').fetchone()
+&gt;           assert actual == saved
+E           assert (77, '{"colou... scheme"}]}}') == (70, '{"colou...713959048}}}')
+E             
+E             At index 0 diff: 77 != 70
+E             Use -v to get more diff
+
+backend/tests/test_discount_preservation_iter42.py:57: AssertionError</failure></testcase><testcase classname="backend.tests.test_discount_independent_iter45" name="test_discount_independent_regressions" time="1.768"><failure message="AssertionError: Approved master imports completed {&quot;rack&quot;:{&quot;id&quot;:&quot;2026-12-24-3f6d05a5101cefc2&quot;,&quot;assignments&quot;:251,&quot;items&quot;:48,&quot;rackCodes&quot;:130,&quot;addedRacks&quot;:130,&quot;addedColours&quot;:2,&quot;addedProductColours&quot;:120,&quot;changedMappings&quot;:251,&quot;unchangedMappings&quot;:0},&quot;weight&quot;:{&quot;id&quot;:&quot;2026-12-24-55b5973ab1cde8b6&quot;,&quot;items&quot;:107,&quot;changedWeights&quot;:107,&quot;unchangedWeights&quot;:0,&quot;unit&quot;:&quot;g/PCS&quot;},&quot;colour&quot;:{&quot;id&quot;:&quot;2026-12-24-f4888a27643d0af1&quot;,&quot;items&quot;:107,&quot;options&quot;:597,&quot;mixedAllowed&quot;:89,&quot;mixedDisabled&quot;:18,&quot;newGlobalColours&quot;:4,&quot;changedItem...&#10;[+53 more lines; full report in element text]">def test_discount_independent_regressions():
+        bundle=ROOT/'tests/.review45-independent.mjs'
+        try:
+            subprocess.run([str(ROOT/'node_modules/.bin/esbuild'),'tests/discount-v2-review-fixture.mts','--bundle','--platform=node','--format=esm','--packages=external',f'--outfile={bundle}'],cwd=ROOT,capture_output=True,text=True,check=True)
+            result=subprocess.run(['node',str(bundle)],cwd=ROOT,capture_output=True,text=True,timeout=260,env={**os.environ,'DISCOUNT_EXTENDED_REVIEW':'1','DISCOUNT_REVIEW_ITER45':'1','DISCOUNT_REVIEW_BROWSER_SCRIPT':'tests/e2e_discount_independent_iter45.py'})
+            (ROOT/'test_reports/discount_independent_iter45.log').write_text(result.stdout+result.stderr)
+            print(result.stdout)
+&gt;           assert result.returncode==0,result.stdout+result.stderr
+E           AssertionError: Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}
+E             PASS anonymous settings denied403
+E             PASS distributor settings denied403
+E             PASS stale revision rejected409 without writes
+E             PASS activation blocked absent approval
+E             PASS another existing distributor quote denied
+E             PASS anonymous quote denied403
+E             PASS zero quantity rejected400
+E             PASS fractional BDL rejected400
+E             PASS invalid color rejected400
+E             PASS impossible simulation date rejected400
+E             PASS disabled engine does not quote unactivated DD to distributor
+E             PASS future dispatch simulator uses selected date for FD
+E             PASS all read-only and rejected calls preserve revision/payload
+E             PASS FD eligibility invalid range rejected
+E             PASS FD eligibility validity saves and reads in disposable D1
+E             PASS simulator FD eligibility date 2026-12-01
+E             PASS simulator FD eligibility date 2026-12-02
+E             PASS simulator FD eligibility date 2026-12-03
+E             PASS simulator FD eligibility date 2026-12-04
+E             PASS simulator explicit FD opt out and registered state fallback
+E             PASS report API uses actual transaction date while retaining confirmation timestamp
+E             PASS manual FD simulator explicit choice true
+E             PASS manual FD simulator explicit choice false
+E             PASS manual FD simulator explicit choice undefined
+E             PASS active catalogue own per-colour prices and scheme/date privacy
+E             PASS active catalogue cross-distributor denied and admin selection allowed
+E             PASS all management mutation actions reject distributor before parsing
+E             Traceback (most recent call last):
+E               File "/app/tests/e2e_discount_independent_iter45.py", line 7, in &lt;module&gt;
+E                 from openpyxl import load_workbook
+E             ModuleNotFoundError: No module named 'openpyxl'
+E             node:internal/modules/run_main:107
+E                 triggerUncaughtException(
+E                 ^
+E             
+E             AssertionError [ERR_ASSERTION]: Independent isolated UI failures; see report
+E             
+E             1 !== 0
+E             
+E                 at file:///app/tests/.review45-independent.mjs:553:10
+E                 at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E               generatedMessage: false,
+E               code: 'ERR_ASSERTION',
+E               actual: 1,
+E               expected: 0,
+E               operator: 'strictEqual',
+E               diff: 'simple'
+E             }
+E             
+E             Node.js v24.19.0
+E             
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['node', '/app/tests/.review45-independent.mjs'], returncode=1, stdout='Approved master imports ...ASSERTION\',\n  actual: 1,\n  expected: 0,\n  operator: \'strictEqual\',\n  diff: \'simple\'\n}\n\nNode.js v24.19.0\n').returncode
+
+backend/tests/test_discount_independent_iter45.py:15: AssertionError</failure></testcase><testcase classname="backend.tests.test_discount_independent_iter45" name="test_v2_pdf_supported_image_formats" time="0.288" /><testcase classname="backend.tests.test_discount_xlsx_reports_review" name="test_additional_financial_edges" time="0.072" /><testcase classname="backend.tests.test_discount_xlsx_reports_review" name="test_isolated_xlsx_and_report_browser" time="1.764"><failure message="AssertionError: Approved master imports completed {&quot;rack&quot;:{&quot;id&quot;:&quot;2026-12-24-3f6d05a5101cefc2&quot;,&quot;assignments&quot;:251,&quot;items&quot;:48,&quot;rackCodes&quot;:130,&quot;addedRacks&quot;:130,&quot;addedColours&quot;:2,&quot;addedProductColours&quot;:120,&quot;changedMappings&quot;:251,&quot;unchangedMappings&quot;:0},&quot;weight&quot;:{&quot;id&quot;:&quot;2026-12-24-55b5973ab1cde8b6&quot;,&quot;items&quot;:107,&quot;changedWeights&quot;:107,&quot;unchangedWeights&quot;:0,&quot;unit&quot;:&quot;g/PCS&quot;},&quot;colour&quot;:{&quot;id&quot;:&quot;2026-12-24-f4888a27643d0af1&quot;,&quot;items&quot;:107,&quot;options&quot;:597,&quot;mixedAllowed&quot;:89,&quot;mixedDisabled&quot;:18,&quot;newGlobalColours&quot;:4,&quot;changedItem...&#10;[+46 more lines; full report in element text]">def test_isolated_xlsx_and_report_browser():
+        bundle=ROOT/'tests/.review44-xlsx-reports.mjs'
+        try:
+            subprocess.run([str(ROOT/'node_modules/.bin/esbuild'),'tests/discount-v2-review-fixture.mts','--bundle','--platform=node','--format=esm','--packages=external',f'--outfile={bundle}'],cwd=ROOT,capture_output=True,text=True,check=True)
+            result=subprocess.run(['node',str(bundle)],cwd=ROOT,capture_output=True,text=True,timeout=260,env={**os.environ,'DISCOUNT_EXTENDED_REVIEW':'1','DISCOUNT_REVIEW_BROWSER_SCRIPT':'tests/e2e_discount_xlsx_reports_iter44.py'})
+            (ROOT/'test_reports/xlsx_reports_iter44.log').write_text(result.stdout+result.stderr)
+            print(result.stdout)
+&gt;           assert result.returncode==0,result.stdout+result.stderr
+E           AssertionError: Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}
+E             PASS anonymous settings denied403
+E             PASS distributor settings denied403
+E             PASS stale revision rejected409 without writes
+E             PASS activation blocked absent approval
+E             PASS another existing distributor quote denied
+E             PASS anonymous quote denied403
+E             PASS zero quantity rejected400
+E             PASS fractional BDL rejected400
+E             PASS invalid color rejected400
+E             PASS impossible simulation date rejected400
+E             PASS disabled engine does not quote unactivated DD to distributor
+E             PASS future dispatch simulator uses selected date for FD
+E             PASS all read-only and rejected calls preserve revision/payload
+E             PASS FD eligibility invalid range rejected
+E             PASS FD eligibility validity saves and reads in disposable D1
+E             PASS simulator FD eligibility date 2026-12-01
+E             PASS simulator FD eligibility date 2026-12-02
+E             PASS simulator FD eligibility date 2026-12-03
+E             PASS simulator FD eligibility date 2026-12-04
+E             PASS simulator explicit FD opt out and registered state fallback
+E             Traceback (most recent call last):
+E               File "/app/tests/e2e_discount_xlsx_reports_iter44.py", line 8, in &lt;module&gt;
+E                 from openpyxl import Workbook, load_workbook
+E             ModuleNotFoundError: No module named 'openpyxl'
+E             node:internal/modules/run_main:107
+E                 triggerUncaughtException(
+E                 ^
+E             
+E             AssertionError [ERR_ASSERTION]: Independent isolated UI failures; see report
+E             
+E             1 !== 0
+E             
+E                 at file:///app/tests/.review44-xlsx-reports.mjs:553:10
+E                 at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E               generatedMessage: false,
+E               code: 'ERR_ASSERTION',
+E               actual: 1,
+E               expected: 0,
+E               operator: 'strictEqual',
+E               diff: 'simple'
+E             }
+E             
+E             Node.js v24.19.0
+E             
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['node', '/app/tests/.review44-xlsx-reports.mjs'], returncode=1, stdout='Approved master imports...ASSERTION\',\n  actual: 1,\n  expected: 0,\n  operator: \'strictEqual\',\n  diff: \'simple\'\n}\n\nNode.js v24.19.0\n').returncode
+
+backend/tests/test_discount_xlsx_reports_review.py:25: AssertionError</failure></testcase><testcase classname="backend.tests.test_discount_v2_review" name="test_isolated_discount_routes[discount-v2-api]" time="1.887" /><testcase classname="backend.tests.test_discount_v2_review" name="test_isolated_discount_routes[primary-discounts-api]" time="1.911" /><testcase classname="backend.tests.test_discount_v2_review" name="test_isolated_discount_routes[commercial-pdf-api]" time="1.887" /><testcase classname="backend.tests.test_discount_v2_review" name="test_isolated_discount_routes[dispatch-planning-api]" time="6.490" /><testcase classname="backend.tests.test_discount_v2_review" name="test_isolated_discount_routes[discount-v2-review-edges]" time="0.222" /><testcase classname="backend.tests.test_discount_v2_review" name="test_isolated_discount_routes[discount-v2-review-fixture]" time="5.842" /><testcase classname="backend.tests.test_discount_v2_review" name="test_staging_unchanged_against_new_backup" time="0.002"><failure message="assert (77, '{&quot;colou... scheme&quot;}]}}') == (70, '{&quot;colou...713959048}}}')&#10;  &#10;  At index 0 diff: 77 != 70&#10;  Use -v to get more diff">def test_staging_unchanged_against_new_backup():
+        backup = Path('/tmp/sp-homes-new-discounts-backup-20261231T133528Z/staging-d1-before-new-discounts.sqlite')
+        with sqlite3.connect(f'file:{backup}?mode=ro',uri=True) as original:
+            expected = original.execute('SELECT revision,payload FROM operations_state WHERE id=1').fetchone()
+            assert expected[0] == 70
+            assert hashlib.sha256(expected[1].encode()).hexdigest() == '7b373b27d432559bb938780d464487f4b9ae78246af43267a74a8c6b7e985d26'
+            for path in (ROOT/'.wrangler/state/v3/d1/miniflare-D1DatabaseObject').glob('*.sqlite'):
+                with sqlite3.connect(f'file:{path}?mode=ro',uri=True) as current:
+                    if not current.execute("SELECT count(*) FROM sqlite_master WHERE name='operations_state'").fetchone()[0]:
+                        continue
+&gt;                   assert current.execute('SELECT revision,payload FROM operations_state WHERE id=1').fetchone() == expected
+E                   assert (77, '{"colou... scheme"}]}}') == (70, '{"colou...713959048}}}')
+E                     
+E                     At index 0 diff: 77 != 70
+E                     Use -v to get more diff
+
+backend/tests/test_discount_v2_review.py:34: AssertionError</failure></testcase><testcase classname="backend.tests.test_discount_v2_review" name="test_v2_pdf_preserves_order_remarks" time="0.008" /><testcase classname="backend.tests.test_primary_order_submit_review" name="test_primary_submission[tests/sales-order-number-api.mts]" time="1.314" /><testcase classname="backend.tests.test_primary_order_submit_review" name="test_primary_submission[tests/primary-discounts-api.mts]" time="1.886" /><testcase classname="backend.tests.test_primary_order_submit_review" name="test_primary_submission[tests/discount-v2-api.mts]" time="1.844" /><testcase classname="backend.tests.test_primary_order_submit_review" name="test_primary_submission[tests/primary-submit-review-iter46.mts]" time="25.456" /><testcase classname="backend.tests.test_primary_order_submit_review" name="test_current_staging_readonly_revision77" time="0.002" /></testsuite></testsuites>

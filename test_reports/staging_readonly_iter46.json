@@ -1,0 +1,14 @@
+{
+  "revision": 77,
+  "payload_sha256": "e796ded86f25fc8e7cad37de3e2019af87986f47b069df688f6fd52d8b718638",
+  "counts": {
+    "products": 111,
+    "orders": 14,
+    "dispatch": 2,
+    "stock": 7
+  },
+  "lastSalesOrderSerial": 4,
+  "discountV2_present": true,
+  "discountV2_enabled": false,
+  "mode": "SQLite mode=ro; no public login or business writes"
+}

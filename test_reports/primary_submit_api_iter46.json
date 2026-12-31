@@ -1,0 +1,52 @@
+[
+  {
+    "name": "41 BDL mixed colour exact saved paise and empty remarks",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "same request preserves original receipt and snapshot",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "changed lines and remarks both rejected409",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "own status, foreign status and admin chosen distributor",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "history and admin state show same order",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "saved PDF is actual PDF",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "invalid quantities sku colour and duplicate rows rejected with no serial consumption",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "simultaneous identical requests commit once",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "unexpected internal error is generic JSON",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "stock dispatch and historic baseline unchanged",
+    "passed": true,
+    "details": ""
+  }
+]

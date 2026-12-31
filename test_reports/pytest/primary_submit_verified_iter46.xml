@@ -1,0 +1,511 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="5" time="26.084" timestamp="2026-12-31T19:42:37.502424+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_primary_order_submit_review" name="test_primary_submission[tests/sales-order-number-api.mts]" time="1.275" /><testcase classname="backend.tests.test_primary_order_submit_review" name="test_primary_submission[tests/primary-discounts-api.mts]" time="1.822" /><testcase classname="backend.tests.test_primary_order_submit_review" name="test_primary_submission[tests/discount-v2-api.mts]" time="1.792" /><testcase classname="backend.tests.test_primary_order_submit_review" name="test_primary_submission[tests/primary-submit-review-iter46.mts]" time="21.147"><failure message="AssertionError: Approved master imports completed {&quot;rack&quot;:{&quot;id&quot;:&quot;2026-12-24-3f6d05a5101cefc2&quot;,&quot;assignments&quot;:251,&quot;items&quot;:48,&quot;rackCodes&quot;:130,&quot;addedRacks&quot;:130,&quot;addedColours&quot;:2,&quot;addedProductColours&quot;:120,&quot;changedMappings&quot;:251,&quot;unchangedMappings&quot;:0},&quot;weight&quot;:{&quot;id&quot;:&quot;2026-12-24-55b5973ab1cde8b6&quot;,&quot;items&quot;:107,&quot;changedWeights&quot;:107,&quot;unchangedWeights&quot;:0,&quot;unit&quot;:&quot;g/PCS&quot;},&quot;colour&quot;:{&quot;id&quot;:&quot;2026-12-24-f4888a27643d0af1&quot;,&quot;items&quot;:107,&quot;options&quot;:597,&quot;mixedAllowed&quot;:89,&quot;mixedDisabled&quot;:18,&quot;newGlobalColours&quot;:4,&quot;changedItem...&#10;[+497 more lines; full report in element text]">source = 'tests/primary-submit-review-iter46.mts'
+
+    @pytest.mark.parametrize('source', ['tests/sales-order-number-api.mts', 'tests/primary-discounts-api.mts', 'tests/discount-v2-api.mts', 'tests/primary-submit-review-iter46.mts'])
+    def test_primary_submission(source):
+        output = ROOT / 'tests' / ('.generated-review46-' + Path(source).stem + '.mjs')
+        try:
+            build = subprocess.run([str(ROOT/'node_modules/.bin/esbuild'), source, '--bundle', '--platform=node', '--format=esm', '--packages=external', '--jsx=automatic', '--loader:.css=empty', f'--outfile={output}'], cwd=ROOT, capture_output=True, text=True)
+            assert build.returncode == 0, build.stdout + build.stderr
+            run = subprocess.run(['node',str(output)], cwd=ROOT, env=os.environ.copy(), capture_output=True, text=True, timeout=260)
+            print(run.stdout)
+&gt;           assert run.returncode == 0, run.stdout + run.stderr
+E           AssertionError: Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}
+E             PASS 41 BDL mixed colour exact saved paise and empty remarks
+E             PASS same request preserves original receipt and snapshot
+E             PASS changed lines and remarks both rejected409
+E             PASS own status, foreign status and admin chosen distributor
+E             PASS history and admin state show same order
+E             PASS saved PDF is actual PDF
+E             PASS invalid quantities sku colour and duplicate rows rejected with no serial consumption
+E             PASS simultaneous identical requests commit once
+E             PASS unexpected internal error is generic JSON
+E             PASS webkit-phone actual login single/multi SKU 41BDL receipt PDF persisted history
+E             PASS transport plain503 cart retry reconciliation
+E             PASS transport html503 cart retry reconciliation
+E             PASS transport network cart retry reconciliation
+E             PASS transport committed-html503 cart retry reconciliation
+E             PASS three immediate clicks send one POST
+E             PASS stale pricing cached catalogue failure visible retry restores cart
+E             PASS active V2 quote failure retry saves DD SID SKU QD only
+E             FAIL actual dealer rate change offers in-place catalogue recovery: Locator expected to be visible
+E             Actual value: None
+E             Error: element(s) not found 
+E             Call log:
+E               - Expect "to_be_visible" get_by_test_id("sales-order-retry-catalogue") with timeout 2500ms
+E               - waiting for get_by_test_id("sales-order-retry-catalogue")
+E             
+E             Aria snapshot:
+E             - img "SP HOMES registered logo"
+E             - strong: SP HOMES
+E             - text: Distributor Sales Order
+E             - link "Secondary Sales":
+E               - /url: /sfa
+E             - button "Logout"
+E             - heading "Place your order" [level=1]
+E             - paragraph: Order quantity in BDL only
+E             - heading "Distributor Details" [level=2]
+E             - text: Order Number
+E             - textbox "Order Number": Automatically assigned on submission
+E             - text: Firm / Distributor name
+E             - textbox "Firm / Distributor name":
+E               - /placeholder: Firm name
+E               - text: TEST Buyer TEST_A
+E             - text: Distributor address
+E             - textbox "Distributor address":
+E               - /placeholder: Address not available
+E               - text: Jaipur, Rajasthan
+E             - text: GST number / GSTIN
+E             - textbox "GST number / GSTIN":
+E               - /placeholder: GST number not available
+E             - paragraph: Full address is not saved; showing the saved city. Check the linked ledger in Distributor Login → Tally Distributor Master for any missing details.
+E             - heading "Add New Product" [level=2]
+E             - paragraph: Select a SKU, enter BDL for its colours, then add it to the order.
+E             - status: TEST_318 added to order.
+E             - text: Select item
+E             - button "Remove product" [disabled]
+E             - text: Product / Item code
+E             - combobox "Product / Item code":
+E               - option "Select product code" [selected]
+E               - option "TEST_318 — TEST Mixed Bucket" [disabled]
+E               - option "TEST_OTHER — TEST Other Bucket"
+E             - button "Add Product to Order" [disabled]
+E             - group: Browse Product Catalogue
+E             - heading "Order Items" [level=2]
+E             - paragraph: 1 product added
+E             - button "Add New Product"
+E             - article:
+E               - text: TEST_318 · TEST Mixed Bucket 25 PCS/BDL
+E               - button "Edit TEST_318": Edit
+E               - button "Remove TEST_318"
+E               - text: Blue 20 BDL · 500 PCS Red 21 BDL · 525 PCS 41 BDL · 1,025 PCS ₹3,25,950.00 incl. GST
+E             - text: Remarks (optional)
+E             - textbox "Remarks (optional)":
+E               - /placeholder: Special instructions, transport preference…
+E             - text: Total bundles 41 BDL Total pieces 1,025 PCS Taxable value ₹2,76,228.81 GST @ 18% ₹49,721.19 Grand total incl. GST ₹3,25,950.00
+E             - paragraph: New primary sales orders use the current undiscounted dealer rate. Dealer price includes GST; basic and tax use the existing 18% conversion and paise rounding. Previously saved orders keep their agreed prices.
+E             - alert: Dealer rate or packing changed. Refresh the form and confirm the current rate.
+E             - button "Submit Sales Order"
+E             - heading "My Orders" [level=2]
+E             - table:
+E               - rowgroup:
+E                 - row "Order ref Date Items BDL Total":
+E                   - columnheader "Order ref"
+E                   - columnheader "Date"
+E                   - columnheader "Items"
+E                   - columnheader "BDL"
+E                   - columnheader "Total"
+E               - rowgroup:
+E                 - row "SO15 2027-01-01 2 41 ₹2,67,689.30":
+E                   - cell "SO15"
+E                   - cell "2027-01-01"
+E                   - cell "2"
+E                   - cell "41"
+E                   - cell "₹2,67,689.30"
+E                 - row "SO14 2027-01-01 2 41 ₹3,25,950.00":
+E                   - cell "SO14"
+E                   - cell "2027-01-01"
+E                   - cell "2"
+E                   - cell "41"
+E                   - cell "₹3,25,950.00"
+E                 - row "SO13 2027-01-01 2 41 ₹3,25,950.00":
+E                   - cell "SO13"
+E                   - cell "2027-01-01"
+E                   - cell "2"
+E                   - cell "41"
+E                   - cell "₹3,25,950.00"
+E                 - row "SO12 2027-01-01 2 41 ₹3,25,950.00":
+E                   - cell "SO12"
+E                   - cell "2027-01-01"
+E                   - cell "2"
+E                   - cell "41"
+E                   - cell "₹3,25,950.00"
+E                 - row "SO11 2027-01-01 2 41 ₹3,25,950.00":
+E                   - cell "SO11"
+E                   - cell "2027-01-01"
+E                   - cell "2"
+E                   - cell "41"
+E                   - cell "₹3,25,950.00"
+E                 - row "SO10 2027-01-01 2 41 ₹3,25,950.00":
+E                   - cell "SO10"
+E                   - cell "2027-01-01"
+E                   - cell "2"
+E                   - cell "41"
+E                   - cell "₹3,25,950.00"
+E                 - row "SO9 2027-01-01 2 41 ₹3,25,950.00":
+E                   - cell "SO9"
+E                   - cell "2027-01-01"
+E                   - cell "2"
+E                   - cell "41"
+E                   - cell "₹3,25,950.00"
+E                 - row "SO8 2027-01-01 3 41 ₹3,25,950.00":
+E                   - cell "SO8"
+E                   - cell "2027-01-01"
+E                   - cell "3"
+E                   - cell "41"
+E                   - cell "₹3,25,950.00"
+E                 - row "SO7 2027-01-01 2 41 ₹3,25,950.00":
+E                   - cell "SO7"
+E                   - cell "2027-01-01"
+E                   - cell "2"
+E                   - cell "41"
+E                   - cell "₹3,25,950.00"
+E                 - row "SO6 2027-01-01 2 41 ₹3,25,950.00":
+E                   - cell "SO6"
+E                   - cell "2027-01-01"
+E                   - cell "2"
+E                   - cell "41"
+E                   - cell "₹3,25,950.00"
+E                 - row "SO5 2027-01-01 2 41 ₹3,25,950.00":
+E                   - cell "SO5"
+E                   - cell "2027-01-01"
+E                   - cell "2"
+E                   - cell "41"
+E                   - cell "₹3,25,950.00"
+E             - contentinfo: SP HOMES · Sachin Plastics
+E             No error messages found on the page
+E             PASS chromium-phone actual login single/multi SKU 41BDL receipt PDF persisted history
+E             PASS transport plain503 cart retry reconciliation
+E             PASS transport html503 cart retry reconciliation
+E             PASS transport network cart retry reconciliation
+E             PASS transport committed-html503 cart retry reconciliation
+E             PASS three immediate clicks send one POST
+E             PASS stale pricing cached catalogue failure visible retry restores cart
+E             PASS active V2 quote failure retry saves DD SID SKU QD only
+E             FAIL actual dealer rate change offers in-place catalogue recovery: Locator expected to be visible
+E             Actual value: None
+E             Error: element(s) not found 
+E             Call log:
+E               - Expect "to_be_visible" get_by_test_id("sales-order-retry-catalogue") with timeout 2500ms
+E               - waiting for get_by_test_id("sales-order-retry-catalogue")
+E             
+E             Aria snapshot:
+E             - img "SP HOMES registered logo"
+E             - strong: SP HOMES
+E             - text: Distributor Sales Order
+E             - link "Secondary Sales":
+E               - /url: /sfa
+E             - button "Logout"
+E             - heading "Place your order" [level=1]
+E             - paragraph: Order quantity in BDL only
+E             - heading "Distributor Details" [level=2]
+E             - text: Order Number
+E             - textbox "Order Number": Automatically assigned on submission
+E             - text: Firm / Distributor name
+E             - textbox "Firm / Distributor name":
+E               - /placeholder: Firm name
+E               - text: TEST Buyer TEST_A
+E             - text: Distributor address
+E             - textbox "Distributor address":
+E               - /placeholder: Address not available
+E               - text: Jaipur, Rajasthan
+E             - text: GST number / GSTIN
+E             - textbox "GST number / GSTIN":
+E               - /placeholder: GST number not available
+E             - paragraph: Full address is not saved; showing the saved city. Check the linked ledger in Distributor Login → Tally Distributor Master for any missing details.
+E             - heading "Add New Product" [level=2]
+E             - paragraph: Select a SKU, enter BDL for its colours, then add it to the order.
+E             - status: TEST_318 added to order.
+E             - text: Select item
+E             - button "Remove product" [disabled]
+E             - text: Product / Item code
+E             - combobox "Product / Item code":
+E               - option "Select product code" [selected]
+E               - option "TEST_318 — TEST Mixed Bucket" [disabled]
+E               - option "TEST_OTHER — TEST Other Bucket"
+E             - button "Add Product to Order" [disabled]
+E             - group: Browse Product Catalogue
+E             - heading "Order Items" [level=2]
+E             - paragraph: 1 product added
+E             - button "Add New Product"
+E             - article:
+E               - text: TEST_318 · TEST Mixed Bucket 25 PCS/BDL
+E               - button "Edit TEST_318": Edit
+E               - button "Remove TEST_318"
+E               - text: Blue 20 BDL · 500 PCS Red 21 BDL · 525 PCS 41 BDL · 1,025 PCS ₹3,25,950.00 incl. GST
+E             - text: Remarks (optional)
+E             - textbox "Remarks (optional)":
+E               - /placeholder: Special instructions, transport preference…
+E             - text: Total bundles 41 BDL Total pieces 1,025 PCS Taxable value ₹2,76,228.81 GST @ 18% ₹49,721.19 Grand total incl. GST ₹3,25,950.00
+E             - paragraph: New primary sales orders use the current undiscounted dealer rate. Dealer price includes GST; basic and tax use the existing 18% conversion and paise rounding. Previously saved orders keep their agreed prices.
+E             - alert: Dealer rate or packing changed. Refresh the form and confirm the current rate.
+E             - button "Submit Sales Order"
+E             - heading "My Orders" [level=2]
+E             - table:
+E               - rowgroup:
+E                 - row "Order ref Date Items BDL Total":
+E                   - columnheader "Order ref"
+E                   - columnheader "Date"
+E                   - columnheader "Items"
+E                   - columnheader "BDL"
+E                   - columnheader "Total"
+E               - rowgroup:
+E                 - row "SO24 2027-01-01 2 41 ₹2,67,689.30":
+E                   - cell "SO24"
+E                   - cell "2027-01-01"
+E                   - cell "2"
+E                   - cell "41"
+E                   - cell "₹2,67,689.30"
+E                 - row "SO23 2027-01-01 2 41 ₹3,25,950.00":
+E                   - cell "SO23"
+E                   - cell "2027-01-01"
+E                   - cell "2"
+E                   - cell "41"
+E                   - cell "₹3,25,950.00"
+E                 - row "SO22 2027-01-01 2 41 ₹3,25,950.00":
+E                   - cell "SO22"
+E                   - cell "2027-01-01"
+E                   - cell "2"
+E                   - cell "41"
+E                   - cell "₹3,25,950.00"
+E                 - row "SO21 2027-01-01 2 41 ₹3,25,950.00":
+E                   - cell "SO21"
+E                   - cell "2027-01-01"
+E                   - cell "2"
+E                   - cell "41"
+E                   - cell "₹3,25,950.00"
+E                 - row "SO20 2027-01-01 2 41 ₹3,25,950.00":
+E                   - cell "SO20"
+E                   - cell "2027-01-01"
+E                   - cell "2"
+E                   - cell "41"
+E                   - cell "₹3,25,950.00"
+E                 - row "SO19 2027-01-01 2 41 ₹3,25,950.00":
+E                   - cell "SO19"
+E                   - cell "2027-01-01"
+E                   - cell "2"
+E                   - cell "41"
+E                   - cell "₹3,25,950.00"
+E                 - row "SO18 2027-01-01 2 41 ₹3,25,950.00":
+E                   - cell "SO18"
+E                   - cell "2027-01-01"
+E                   - cell "2"
+E                   - cell "41"
+E                   - cell "₹3,25,950.00"
+E                 - row "SO17 2027-01-01 3 41 ₹3,25,950.00":
+E                   - cell "SO17"
+E                   - cell "2027-01-01"
+E                   - cell "3"
+E                   - cell "41"
+E                   - cell "₹3,25,950.00"
+E                 - row "SO16 2027-01-01 2 41 ₹3,25,950.00":
+E                   - cell "SO16"
+E                   - cell "2027-01-01"
+E                   - cell "2"
+E                   - cell "41"
+E                   - cell "₹3,25,950.00"
+E                 - row "SO15 2027-01-01 2 41 ₹2,67,689.30":
+E                   - cell "SO15"
+E                   - cell "2027-01-01"
+E                   - cell "2"
+E                   - cell "41"
+E                   - cell "₹2,67,689.30"
+E                 - row "SO14 2027-01-01 2 41 ₹3,25,950.00":
+E                   - cell "SO14"
+E                   - cell "2027-01-01"
+E                   - cell "2"
+E                   - cell "41"
+E                   - cell "₹3,25,950.00"
+E                 - row "SO13 2027-01-01 2 41 ₹3,25,950.00":
+E                   - cell "SO13"
+E                   - cell "2027-01-01"
+E                   - cell "2"
+E                   - cell "41"
+E                   - cell "₹3,25,950.00"
+E                 - row "SO12 2027-01-01 2 41 ₹3,25,950.00":
+E                   - cell "SO12"
+E                   - cell "2027-01-01"
+E                   - cell "2"
+E                   - cell "41"
+E                   - cell "₹3,25,950.00"
+E                 - row "SO11 2027-01-01 2 41 ₹3,25,950.00":
+E                   - cell "SO11"
+E                   - cell "2027-01-01"
+E                   - cell "2"
+E                   - cell "41"
+E                   - cell "₹3,25,950.00"
+E                 - row "SO10 2027-01-01 2 41 ₹3,25,950.00":
+E                   - cell "SO10"
+E                   - cell "2027-01-01"
+E                   - cell "2"
+E                   - cell "41"
+E                   - cell "₹3,25,950.00"
+E                 - row "SO9 2027-01-01 2 41 ₹3,25,950.00":
+E                   - cell "SO9"
+E                   - cell "2027-01-01"
+E                   - cell "2"
+E                   - cell "41"
+E                   - cell "₹3,25,950.00"
+E                 - row "SO8 2027-01-01 3 41 ₹3,25,950.00":
+E                   - cell "SO8"
+E                   - cell "2027-01-01"
+E                   - cell "3"
+E                   - cell "41"
+E                   - cell "₹3,25,950.00"
+E                 - row "SO7 2027-01-01 2 41 ₹3,25,950.00":
+E                   - cell "SO7"
+E                   - cell "2027-01-01"
+E                   - cell "2"
+E                   - cell "41"
+E                   - cell "₹3,25,950.00"
+E                 - row "SO6 2027-01-01 2 41 ₹3,25,950.00":
+E                   - cell "SO6"
+E                   - cell "2027-01-01"
+E                   - cell "2"
+E                   - cell "41"
+E                   - cell "₹3,25,950.00"
+E                 - row "SO5 2027-01-01 2 41 ₹3,25,950.00":
+E                   - cell "SO5"
+E                   - cell "2027-01-01"
+E                   - cell "2"
+E                   - cell "41"
+E                   - cell "₹3,25,950.00"
+E             - contentinfo: SP HOMES · Sachin Plastics
+E             No error messages found on the page
+E             PASS chromium-desktop actual login single/multi SKU 41BDL receipt PDF persisted history
+E             No error messages found on the page
+E             PASS stock dispatch and historic baseline unchanged
+E             [distributor-order] submission failed {
+E               name: 'OrderInputError',
+E               message: 'Select valid product, colour and BDL quantity for every item.',
+E               stack: 'OrderInputError: Select valid product, colour and BDL quantity for every item.\n' +
+E                 '    at y (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:969)\n' +
+E                 '    at Object.S [as handlerFn] (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:4531)\n' +
+E                 '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18345)\n' +
+E                 '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18631)\n' +
+E                 '    at async Do.route (file:///app/dist/server/index.js:2:26398)\n' +
+E                 '    at async t (file:///app/dist/server/index.js:2:26607)\n' +
+E                 '    at async Dh (file:///app/dist/server/index.js:14:214358)'
+E             }
+E             [distributor-order] submission failed {
+E               name: 'OrderInputError',
+E               message: 'Select valid product, colour and BDL quantity for every item.',
+E               stack: 'OrderInputError: Select valid product, colour and BDL quantity for every item.\n' +
+E                 '    at y (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:969)\n' +
+E                 '    at Object.S [as handlerFn] (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:4531)\n' +
+E                 '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18345)\n' +
+E                 '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18631)\n' +
+E                 '    at async Do.route (file:///app/dist/server/index.js:2:26398)\n' +
+E                 '    at async t (file:///app/dist/server/index.js:2:26607)\n' +
+E                 '    at async Dh (file:///app/dist/server/index.js:14:214358)'
+E             }
+E             [distributor-order] submission failed {
+E               name: 'OrderInputError',
+E               message: 'Select valid product, colour and BDL quantity for every item.',
+E               stack: 'OrderInputError: Select valid product, colour and BDL quantity for every item.\n' +
+E                 '    at y (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:969)\n' +
+E                 '    at Object.S [as handlerFn] (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:4531)\n' +
+E                 '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18345)\n' +
+E                 '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18631)\n' +
+E                 '    at async Do.route (file:///app/dist/server/index.js:2:26398)\n' +
+E                 '    at async t (file:///app/dist/server/index.js:2:26607)\n' +
+E                 '    at async Dh (file:///app/dist/server/index.js:14:214358)'
+E             }
+E             [distributor-order] submission failed {
+E               name: 'OrderInputError',
+E               message: 'Select valid product, colour and BDL quantity for every item.',
+E               stack: 'OrderInputError: Select valid product, colour and BDL quantity for every item.\n' +
+E                 '    at y (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:969)\n' +
+E                 '    at Object.S [as handlerFn] (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:4531)\n' +
+E                 '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18345)\n' +
+E                 '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18631)\n' +
+E                 '    at async Do.route (file:///app/dist/server/index.js:2:26398)\n' +
+E                 '    at async t (file:///app/dist/server/index.js:2:26607)\n' +
+E                 '    at async Dh (file:///app/dist/server/index.js:14:214358)'
+E             }
+E             [distributor-order] submission failed {
+E               name: 'OrderInputError',
+E               message: 'Select valid product, colour and BDL quantity for every item.',
+E               stack: 'OrderInputError: Select valid product, colour and BDL quantity for every item.\n' +
+E                 '    at y (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:969)\n' +
+E                 '    at Object.S [as handlerFn] (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:4531)\n' +
+E                 '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18345)\n' +
+E                 '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18631)\n' +
+E                 '    at async Do.route (file:///app/dist/server/index.js:2:26398)\n' +
+E                 '    at async t (file:///app/dist/server/index.js:2:26607)\n' +
+E                 '    at async Dh (file:///app/dist/server/index.js:14:214358)'
+E             }
+E             [distributor-order] submission failed {
+E               name: 'OrderInputError',
+E               message: 'Select valid product, colour and BDL quantity for every item.',
+E               stack: 'OrderInputError: Select valid product, colour and BDL quantity for every item.\n' +
+E                 '    at y (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:969)\n' +
+E                 '    at Object.S [as handlerFn] (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:4531)\n' +
+E                 '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18345)\n' +
+E                 '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18631)\n' +
+E                 '    at async Do.route (file:///app/dist/server/index.js:2:26398)\n' +
+E                 '    at async t (file:///app/dist/server/index.js:2:26607)\n' +
+E                 '    at async Dh (file:///app/dist/server/index.js:14:214358)'
+E             }
+E             [distributor-order] submission failed {
+E               name: 'OrderInputError',
+E               message: 'Duplicate product and colour. Combine quantities into one line.',
+E               stack: 'OrderInputError: Duplicate product and colour. Combine quantities into one line.\n' +
+E                 '    at y (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:969)\n' +
+E                 '    at Object.S [as handlerFn] (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:4796)\n' +
+E                 '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18345)\n' +
+E                 '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18631)\n' +
+E                 '    at async Do.route (file:///app/dist/server/index.js:2:26398)\n' +
+E                 '    at async t (file:///app/dist/server/index.js:2:26607)\n' +
+E                 '    at async Dh (file:///app/dist/server/index.js:14:214358)'
+E             }
+E             [distributor-order] submission failed {
+E               name: 'TypeError',
+E               message: "Cannot read properties of null (reading 'map')",
+E               stack: "TypeError: Cannot read properties of null (reading 'map')\n" +
+E                 '    at an (file:///app/dist/server/_next/static/state-server-C2L525Je.js:108:40531)\n' +
+E                 '    at Sn (file:///app/dist/server/_next/static/state-server-C2L525Je.js:108:77449)\n' +
+E                 '    at async Object.S [as handlerFn] (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:3970)\n' +
+E                 '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18345)\n' +
+E                 '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18631)\n' +
+E                 '    at async Do.route (file:///app/dist/server/index.js:2:26398)\n' +
+E                 '    at async t (file:///app/dist/server/index.js:2:26607)\n' +
+E                 '    at async Dh (file:///app/dist/server/index.js:14:214358)'
+E             }
+E             [distributor-order] submission failed {
+E               name: 'OrderInputError',
+E               message: 'Dealer rate or packing changed. Refresh the form and confirm the current rate.',
+E               stack: 'OrderInputError: Dealer rate or packing changed. Refresh the form and confirm the current rate.\n' +
+E                 '    at y (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:969)\n' +
+E                 '    at Object.S [as handlerFn] (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:4677)\n' +
+E                 '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18345)\n' +
+E                 '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18631)\n' +
+E                 '    at async Do.route (file:///app/dist/server/index.js:2:26398)\n' +
+E                 '    at async t (file:///app/dist/server/index.js:2:26607)\n' +
+E                 '    at async Dh (file:///app/dist/server/index.js:14:214358)'
+E             }
+E             [distributor-order] submission failed {
+E               name: 'OrderInputError',
+E               message: 'Dealer rate or packing changed. Refresh the form and confirm the current rate.',
+E               stack: 'OrderInputError: Dealer rate or packing changed. Refresh the form and confirm the current rate.\n' +
+E                 '    at y (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:969)\n' +
+E                 '    at Object.S [as handlerFn] (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:4677)\n' +
+E                 '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18345)\n' +
+E                 '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18631)\n' +
+E                 '    at async Do.route (file:///app/dist/server/index.js:2:26398)\n' +
+E                 '    at async t (file:///app/dist/server/index.js:2:26607)\n' +
+E                 '    at async Dh (file:///app/dist/server/index.js:14:214358)'
+E             }
+E             node:internal/modules/run_main:107
+E                 triggerUncaughtException(
+E                 ^
+E             
+E             AssertionError [ERR_ASSERTION]: Browser review found failures; see JSON
+E             
+E             1 !== 0
+E             
+E                 at file:///app/tests/.generated-review46-primary-submit-review-iter46.mjs:421:10
+E                 at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E               generatedMessage: false,
+E               code: 'ERR_ASSERTION',
+E               actual: 1,
+E               expected: 0,
+E               operator: 'strictEqual',
+E               diff: 'simple'
+E             }
+E             
+E             Node.js v24.19.0
+E             
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['node', '/app/tests/.generated-review46-primary-submit-review-iter46.mjs'], returncode=1, stdout='Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}\nPASS 41 BDL mixed colour exact saved paise and empty remarks\nPASS same request preserves original receipt and snapshot\nPASS changed lines and remarks both rejected409\nPASS own status, foreign status and admin chosen distributor\nPASS history and admin state show same order\nPASS saved PDF is actual PDF\nPASS invalid quanti...efresh the form and confirm the current rate.\\n\' +\n    \'    at y (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:969)\\n\' +\n    \'    at Object.S [as handlerFn] (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:4677)\\n\' +\n    \'    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18345)\\n\' +\n    \'    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18631)\\n\' +\n    \'    at async Do.route (file:///app/dist/server/index.js:2:26398)\\n\' +\n    \'    at async t (file:///app/dist/server/index.js:2:26607)\\n\' +\n    \'    at async Dh (file:///app/dist/server/index.js:14:214358)\'\n}\nnode:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Browser review found failures; see JSON\n\n1 !== 0\n\n    at file:///app/tests/.generated-review46-primary-submit-review-iter46.mjs:421:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: false,\n  code: \'ERR_ASSERTION\',\n  actual: 1,\n  expected: 0,\n  operator: \'strictEqual\',\n  diff: \'simple\'\n}\n\nNode.js v24.19.0\n').returncode
+
+backend/tests/test_primary_order_submit_review.py:20: AssertionError</failure></testcase><testcase classname="backend.tests.test_primary_order_submit_review" name="test_current_staging_readonly_revision77" time="0.003" /></testsuite></testsuites>

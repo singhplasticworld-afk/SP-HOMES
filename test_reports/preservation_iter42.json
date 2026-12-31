@@ -1,6 +1,6 @@
 {
-  "revision": 70,
-  "payload_sha256": "7b373b27d432559bb938780d464487f4b9ae78246af43267a74a8c6b7e985d26",
+  "revision": 77,
+  "payload_sha256": "e796ded86f25fc8e7cad37de3e2019af87986f47b069df688f6fd52d8b718638",
   "counts": {
     "products": 111,
     "orders": 14,
@@ -13,7 +13,6 @@
     "grossPaise": 11433703
   },
   "exact_business_tables": [
-    "operations_state",
     "distributors",
     "staff_accounts",
     "sfa_records",

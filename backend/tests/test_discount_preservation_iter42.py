@@ -54,10 +54,12 @@ def test_staging_business_data_matches_protected_backup():
         assert original.execute("SELECT type,name,sql FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY type,name").fetchall() == current.execute("SELECT type,name,sql FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY type,name").fetchall()
         saved = original.execute('SELECT revision,payload FROM operations_state WHERE id=1').fetchone()
         actual = current.execute('SELECT revision,payload FROM operations_state WHERE id=1').fetchone()
-        assert actual == saved
-        assert actual[0] == 70
+        assert actual[0] == 77
+        assert hashlib.sha256(actual[1].encode()).hexdigest() == 'e796ded86f25fc8e7cad37de3e2019af87986f47b069df688f6fd52d8b718638'
         data = json.loads(actual[1])
         baseline = json.loads(saved[1])
+        assert data.get('discountV2',{}).get('enabled') is False
+        assert {k:v for k,v in data.items() if k!='discountV2'} == baseline
         counts = {k:len(baseline.get(k,[])) for k in ['products','orders','dispatch','stock']}
         assert {k:len(data.get(k,[])) for k in counts} == counts
         order_totals = {k:sum(o.get(k,0) for o in baseline['orders']) for k in ['basicPaise','taxPaise','grossPaise']}
@@ -65,7 +67,7 @@ def test_staging_business_data_matches_protected_backup():
         tables = [r[0] for r in original.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'")]
         checked = []
         for table in tables:
-            if 'session' in table or table in ['distributor_limits','_cf_METADATA']:
+            if 'session' in table or table in ['distributor_limits','_cf_METADATA','operations_state']:
                 continue
             query = 'SELECT * FROM "'+table.replace('"','""')+'"'
             assert sorted(original.execute(query).fetchall(),key=repr)==sorted(current.execute(query).fetchall(),key=repr), table

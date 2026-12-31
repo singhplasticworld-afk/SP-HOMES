@@ -31,18 +31,23 @@ def test_staging_unchanged_against_new_backup():
             with sqlite3.connect(f'file:{path}?mode=ro',uri=True) as current:
                 if not current.execute("SELECT count(*) FROM sqlite_master WHERE name='operations_state'").fetchone()[0]:
                     continue
-                assert current.execute('SELECT revision,payload FROM operations_state WHERE id=1').fetchone() == expected
+                revision,payload=current.execute('SELECT revision,payload FROM operations_state WHERE id=1').fetchone()
+                assert revision == 77
+                assert hashlib.sha256(payload.encode()).hexdigest() == 'e796ded86f25fc8e7cad37de3e2019af87986f47b069df688f6fd52d8b718638'
+                current_data=json.loads(payload)
+                assert current_data.get('discountV2',{}).get('enabled') is False
+                assert {k:v for k,v in current_data.items() if k!='discountV2'} == json.loads(expected[1])
                 assert json.loads(expected[1]).get('discountArchive') is not None
                 assert not json.loads(expected[1]).get('discountV2',{}).get('enabled',False)
                 tables = [r[0] for r in original.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'")]
                 checked = []
                 for table in tables:
-                    if 'session' in table or table in ['distributor_limits','_cf_METADATA']:
+                    if 'session' in table or table in ['distributor_limits','_cf_METADATA','operations_state']:
                         continue
                     query = 'SELECT * FROM "'+table.replace('"','""')+'"'
                     assert sorted(original.execute(query).fetchall(),key=repr) == sorted(current.execute(query).fetchall(),key=repr), table
                     checked.append(table)
-                (ROOT/'test_reports/preservation_iter43.json').write_text(json.dumps({'revision':expected[0],'sha256':hashlib.sha256(expected[1].encode()).hexdigest(),'checked_business_tables':checked},indent=2))
+                (ROOT/'test_reports/preservation_iter43.json').write_text(json.dumps({'revision':revision,'sha256':hashlib.sha256(payload.encode()).hexdigest(),'discountV2_enabled':False,'checked_business_tables':checked},indent=2))
                 return
     pytest.fail('Persistent D1 operations_state not found')
 

@@ -1,0 +1,1067 @@
+{
+  "checks": [
+    {
+      "name": "webkit-phone actual login single/multi SKU 41BDL receipt PDF persisted history",
+      "passed": true
+    },
+    {
+      "name": "transport plain503 cart retry reconciliation",
+      "passed": true
+    },
+    {
+      "name": "transport html503 cart retry reconciliation",
+      "passed": true
+    },
+    {
+      "name": "transport network cart retry reconciliation",
+      "passed": true
+    },
+    {
+      "name": "transport committed-html503 cart retry reconciliation",
+      "passed": true
+    },
+    {
+      "name": "three immediate clicks send one POST",
+      "passed": true
+    },
+    {
+      "name": "stale pricing cached catalogue failure visible retry restores cart",
+      "passed": true
+    },
+    {
+      "name": "active V2 quote failure retry saves DD SID SKU QD only",
+      "passed": true
+    },
+    {
+      "name": "actual dealer rate change offers in-place catalogue recovery",
+      "passed": true
+    },
+    {
+      "name": "chromium-phone actual login single/multi SKU 41BDL receipt PDF persisted history",
+      "passed": true
+    },
+    {
+      "name": "transport plain503 cart retry reconciliation",
+      "passed": true
+    },
+    {
+      "name": "transport html503 cart retry reconciliation",
+      "passed": true
+    },
+    {
+      "name": "transport network cart retry reconciliation",
+      "passed": true
+    },
+    {
+      "name": "transport committed-html503 cart retry reconciliation",
+      "passed": true
+    },
+    {
+      "name": "three immediate clicks send one POST",
+      "passed": true
+    },
+    {
+      "name": "stale pricing cached catalogue failure visible retry restores cart",
+      "passed": true
+    },
+    {
+      "name": "active V2 quote failure retry saves DD SID SKU QD only",
+      "passed": true
+    },
+    {
+      "name": "actual dealer rate change offers in-place catalogue recovery",
+      "passed": true
+    },
+    {
+      "name": "chromium-desktop actual login single/multi SKU 41BDL receipt PDF persisted history",
+      "passed": true
+    }
+  ],
+  "requests_responses": [
+    {
+      "method": "POST",
+      "payload": "{\"party\":\"TEST Buyer TEST_A\",\"contact\":\"000\",\"city\":\"Jaipur, Rajasthan\",\"remarks\":\"\",\"pricingVersion\":\"PRIMARY_UNDISCOUNTED_V1\",\"lines\":[{\"code\":\"TEST_318\",\"color\":\"Blue\",\"qty\":\"20\",\"dealerRate\":318,\"pack\":25},{\"code\":\"TEST_318\",\"color\":\"Red\",\"qty\":\"21\",\"dealerRate\":318,\"pack\":25}],\"requestId\":\"c9127b4a-31cc-44e4-b98d-1bef2a129eb9\"}"
+    },
+    {
+      "engine": "webkit-phone",
+      "status": 200,
+      "response": {
+        "requestId": "c9127b4a-31cc-44e4-b98d-1bef2a129eb9",
+        "ref": "SO7",
+        "date": "2027-01-01",
+        "party": "TEST Buyer TEST_A",
+        "city": "Jaipur, Rajasthan",
+        "address": "",
+        "gstin": "",
+        "lines": [
+          {
+            "code": "TEST_318",
+            "color": "Blue",
+            "bdl": 20,
+            "pcs": 500,
+            "pack": 25,
+            "rate": 318,
+            "basicRate": 269.49152542372883,
+            "gstRate": 18,
+            "basicPaise": 13474576,
+            "taxPaise": 2425424,
+            "grossPaise": 15900000
+          },
+          {
+            "code": "TEST_318",
+            "color": "Red",
+            "bdl": 21,
+            "pcs": 525,
+            "pack": 25,
+            "rate": 318,
+            "basicRate": 269.49152542372883,
+            "gstRate": 18,
+            "basicPaise": 14148305,
+            "taxPaise": 2546695,
+            "grossPaise": 16695000
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "payload": "{\"party\":\"TEST Buyer TEST_A\",\"contact\":\"000\",\"city\":\"Jaipur, Rajasthan\",\"remarks\":\"\",\"pricingVersion\":\"PRIMARY_UNDISCOUNTED_V1\",\"lines\":[{\"code\":\"TEST_318\",\"color\":\"Blue\",\"qty\":\"20\",\"dealerRate\":318,\"pack\":25},{\"code\":\"TEST_318\",\"color\":\"Red\",\"qty\":\"10\",\"dealerRate\":318,\"pack\":25},{\"code\":\"TEST_OTHER\",\"color\":\"Blue\",\"qty\":\"11\",\"dealerRate\":318,\"pack\":25}],\"requestId\":\"a72a8517-93aa-4b97-b4f5-35d8d005cc4d\"}"
+    },
+    {
+      "engine": "webkit-phone",
+      "status": 200,
+      "response": {
+        "requestId": "a72a8517-93aa-4b97-b4f5-35d8d005cc4d",
+        "ref": "SO8",
+        "date": "2027-01-01",
+        "party": "TEST Buyer TEST_A",
+        "city": "Jaipur, Rajasthan",
+        "address": "",
+        "gstin": "",
+        "lines": [
+          {
+            "code": "TEST_318",
+            "color": "Blue",
+            "bdl": 20,
+            "pcs": 500,
+            "pack": 25,
+            "rate": 318,
+            "basicRate": 269.49152542372883,
+            "gstRate": 18,
+            "basicPaise": 13474576,
+            "taxPaise": 2425424,
+            "grossPaise": 15900000
+          },
+          {
+            "code": "TEST_318",
+            "color": "Red",
+            "bdl": 10,
+            "pcs": 250,
+            "pack": 25,
+            "rate": 318,
+            "basicRate": 269.49152542372883,
+            "gstRate": 18,
+            "basicPaise": 6737288,
+            "taxPaise": 1212712,
+            "grossPaise": 7950000
+          },
+          {
+            "code": "TEST_OTHER",
+            "color": "Blue",
+            "bdl": 11,
+            "pcs": 275,
+            "pack": 25,
+            "rate": 318,
+            "basicRate": 269.49152542372883,
+            "gstRate": 18,
+            "basicPaise": 7411017,
+            "taxPaise": 1333983,
+            "grossPaise": 8745000
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "payload": "{\"party\":\"TEST Buyer TEST_A\",\"contact\":\"000\",\"city\":\"Jaipur, Rajasthan\",\"remarks\":\"\",\"pricingVersion\":\"PRIMARY_UNDISCOUNTED_V1\",\"lines\":[{\"code\":\"TEST_318\",\"color\":\"Blue\",\"qty\":\"20\",\"dealerRate\":318,\"pack\":25},{\"code\":\"TEST_318\",\"color\":\"Red\",\"qty\":\"21\",\"dealerRate\":318,\"pack\":25}],\"requestId\":\"e42d5132-e224-4140-888e-1bbfb9d26e55\"}"
+    },
+    {
+      "method": "POST",
+      "payload": "{\"party\":\"TEST Buyer TEST_A\",\"contact\":\"000\",\"city\":\"Jaipur, Rajasthan\",\"remarks\":\"\",\"pricingVersion\":\"PRIMARY_UNDISCOUNTED_V1\",\"lines\":[{\"code\":\"TEST_318\",\"color\":\"Blue\",\"qty\":\"20\",\"dealerRate\":318,\"pack\":25},{\"code\":\"TEST_318\",\"color\":\"Red\",\"qty\":\"21\",\"dealerRate\":318,\"pack\":25}],\"requestId\":\"e42d5132-e224-4140-888e-1bbfb9d26e55\"}"
+    },
+    {
+      "engine": "webkit-phone",
+      "fault": "plain503",
+      "attempts": [
+        {
+          "party": "TEST Buyer TEST_A",
+          "contact": "000",
+          "city": "Jaipur, Rajasthan",
+          "remarks": "",
+          "pricingVersion": "PRIMARY_UNDISCOUNTED_V1",
+          "lines": [
+            {
+              "code": "TEST_318",
+              "color": "Blue",
+              "qty": "20",
+              "dealerRate": 318,
+              "pack": 25
+            },
+            {
+              "code": "TEST_318",
+              "color": "Red",
+              "qty": "21",
+              "dealerRate": 318,
+              "pack": 25
+            }
+          ],
+          "requestId": "e42d5132-e224-4140-888e-1bbfb9d26e55"
+        },
+        {
+          "party": "TEST Buyer TEST_A",
+          "contact": "000",
+          "city": "Jaipur, Rajasthan",
+          "remarks": "",
+          "pricingVersion": "PRIMARY_UNDISCOUNTED_V1",
+          "lines": [
+            {
+              "code": "TEST_318",
+              "color": "Blue",
+              "qty": "20",
+              "dealerRate": 318,
+              "pack": 25
+            },
+            {
+              "code": "TEST_318",
+              "color": "Red",
+              "qty": "21",
+              "dealerRate": 318,
+              "pack": 25
+            }
+          ],
+          "requestId": "e42d5132-e224-4140-888e-1bbfb9d26e55"
+        }
+      ],
+      "ref": "SO9"
+    },
+    {
+      "method": "POST",
+      "payload": "{\"party\":\"TEST Buyer TEST_A\",\"contact\":\"000\",\"city\":\"Jaipur, Rajasthan\",\"remarks\":\"\",\"pricingVersion\":\"PRIMARY_UNDISCOUNTED_V1\",\"lines\":[{\"code\":\"TEST_318\",\"color\":\"Blue\",\"qty\":\"20\",\"dealerRate\":318,\"pack\":25},{\"code\":\"TEST_318\",\"color\":\"Red\",\"qty\":\"21\",\"dealerRate\":318,\"pack\":25}],\"requestId\":\"37e5c488-d56c-4786-b878-cffc1d7eaa55\"}"
+    },
+    {
+      "method": "POST",
+      "payload": "{\"party\":\"TEST Buyer TEST_A\",\"contact\":\"000\",\"city\":\"Jaipur, Rajasthan\",\"remarks\":\"\",\"pricingVersion\":\"PRIMARY_UNDISCOUNTED_V1\",\"lines\":[{\"code\":\"TEST_318\",\"color\":\"Blue\",\"qty\":\"20\",\"dealerRate\":318,\"pack\":25},{\"code\":\"TEST_318\",\"color\":\"Red\",\"qty\":\"21\",\"dealerRate\":318,\"pack\":25}],\"requestId\":\"37e5c488-d56c-4786-b878-cffc1d7eaa55\"}"
+    },
+    {
+      "engine": "webkit-phone",
+      "fault": "html503",
+      "attempts": [
+        {
+          "party": "TEST Buyer TEST_A",
+          "contact": "000",
+          "city": "Jaipur, Rajasthan",
+          "remarks": "",
+          "pricingVersion": "PRIMARY_UNDISCOUNTED_V1",
+          "lines": [
+            {
+              "code": "TEST_318",
+              "color": "Blue",
+              "qty": "20",
+              "dealerRate": 318,
+              "pack": 25
+            },
+            {
+              "code": "TEST_318",
+              "color": "Red",
+              "qty": "21",
+              "dealerRate": 318,
+              "pack": 25
+            }
+          ],
+          "requestId": "37e5c488-d56c-4786-b878-cffc1d7eaa55"
+        },
+        {
+          "party": "TEST Buyer TEST_A",
+          "contact": "000",
+          "city": "Jaipur, Rajasthan",
+          "remarks": "",
+          "pricingVersion": "PRIMARY_UNDISCOUNTED_V1",
+          "lines": [
+            {
+              "code": "TEST_318",
+              "color": "Blue",
+              "qty": "20",
+              "dealerRate": 318,
+              "pack": 25
+            },
+            {
+              "code": "TEST_318",
+              "color": "Red",
+              "qty": "21",
+              "dealerRate": 318,
+              "pack": 25
+            }
+          ],
+          "requestId": "37e5c488-d56c-4786-b878-cffc1d7eaa55"
+        }
+      ],
+      "ref": "SO10"
+    },
+    {
+      "method": "POST",
+      "payload": "{\"party\":\"TEST Buyer TEST_A\",\"contact\":\"000\",\"city\":\"Jaipur, Rajasthan\",\"remarks\":\"\",\"pricingVersion\":\"PRIMARY_UNDISCOUNTED_V1\",\"lines\":[{\"code\":\"TEST_318\",\"color\":\"Blue\",\"qty\":\"20\",\"dealerRate\":318,\"pack\":25},{\"code\":\"TEST_318\",\"color\":\"Red\",\"qty\":\"21\",\"dealerRate\":318,\"pack\":25}],\"requestId\":\"bda5075c-90e5-4fbc-9537-6845d86bccec\"}"
+    },
+    {
+      "method": "POST",
+      "payload": "{\"party\":\"TEST Buyer TEST_A\",\"contact\":\"000\",\"city\":\"Jaipur, Rajasthan\",\"remarks\":\"\",\"pricingVersion\":\"PRIMARY_UNDISCOUNTED_V1\",\"lines\":[{\"code\":\"TEST_318\",\"color\":\"Blue\",\"qty\":\"20\",\"dealerRate\":318,\"pack\":25},{\"code\":\"TEST_318\",\"color\":\"Red\",\"qty\":\"21\",\"dealerRate\":318,\"pack\":25}],\"requestId\":\"bda5075c-90e5-4fbc-9537-6845d86bccec\"}"
+    },
+    {
+      "engine": "webkit-phone",
+      "fault": "network",
+      "attempts": [
+        {
+          "party": "TEST Buyer TEST_A",
+          "contact": "000",
+          "city": "Jaipur, Rajasthan",
+          "remarks": "",
+          "pricingVersion": "PRIMARY_UNDISCOUNTED_V1",
+          "lines": [
+            {
+              "code": "TEST_318",
+              "color": "Blue",
+              "qty": "20",
+              "dealerRate": 318,
+              "pack": 25
+            },
+            {
+              "code": "TEST_318",
+              "color": "Red",
+              "qty": "21",
+              "dealerRate": 318,
+              "pack": 25
+            }
+          ],
+          "requestId": "bda5075c-90e5-4fbc-9537-6845d86bccec"
+        },
+        {
+          "party": "TEST Buyer TEST_A",
+          "contact": "000",
+          "city": "Jaipur, Rajasthan",
+          "remarks": "",
+          "pricingVersion": "PRIMARY_UNDISCOUNTED_V1",
+          "lines": [
+            {
+              "code": "TEST_318",
+              "color": "Blue",
+              "qty": "20",
+              "dealerRate": 318,
+              "pack": 25
+            },
+            {
+              "code": "TEST_318",
+              "color": "Red",
+              "qty": "21",
+              "dealerRate": 318,
+              "pack": 25
+            }
+          ],
+          "requestId": "bda5075c-90e5-4fbc-9537-6845d86bccec"
+        }
+      ],
+      "ref": "SO11"
+    },
+    {
+      "method": "POST",
+      "payload": "{\"party\":\"TEST Buyer TEST_A\",\"contact\":\"000\",\"city\":\"Jaipur, Rajasthan\",\"remarks\":\"\",\"pricingVersion\":\"PRIMARY_UNDISCOUNTED_V1\",\"lines\":[{\"code\":\"TEST_318\",\"color\":\"Blue\",\"qty\":\"20\",\"dealerRate\":318,\"pack\":25},{\"code\":\"TEST_318\",\"color\":\"Red\",\"qty\":\"21\",\"dealerRate\":318,\"pack\":25}],\"requestId\":\"59da566b-80df-4b45-ab73-93bfadcaf5b1\"}"
+    },
+    {
+      "engine": "webkit-phone",
+      "fault": "committed-html503",
+      "attempts": [
+        {
+          "party": "TEST Buyer TEST_A",
+          "contact": "000",
+          "city": "Jaipur, Rajasthan",
+          "remarks": "",
+          "pricingVersion": "PRIMARY_UNDISCOUNTED_V1",
+          "lines": [
+            {
+              "code": "TEST_318",
+              "color": "Blue",
+              "qty": "20",
+              "dealerRate": 318,
+              "pack": 25
+            },
+            {
+              "code": "TEST_318",
+              "color": "Red",
+              "qty": "21",
+              "dealerRate": 318,
+              "pack": 25
+            }
+          ],
+          "requestId": "59da566b-80df-4b45-ab73-93bfadcaf5b1"
+        }
+      ],
+      "ref": "SO12"
+    },
+    {
+      "method": "POST",
+      "payload": "{\"party\":\"TEST Buyer TEST_A\",\"contact\":\"000\",\"city\":\"Jaipur, Rajasthan\",\"remarks\":\"\",\"pricingVersion\":\"PRIMARY_UNDISCOUNTED_V1\",\"lines\":[{\"code\":\"TEST_318\",\"color\":\"Blue\",\"qty\":\"20\",\"dealerRate\":318,\"pack\":25},{\"code\":\"TEST_318\",\"color\":\"Red\",\"qty\":\"21\",\"dealerRate\":318,\"pack\":25}],\"requestId\":\"4cfc378e-5c00-4b01-8257-f54f588ad7d6\"}"
+    },
+    {
+      "method": "POST",
+      "payload": "{\"party\":\"TEST Buyer TEST_A\",\"contact\":\"000\",\"city\":\"Jaipur, Rajasthan\",\"remarks\":\"\",\"pricingVersion\":\"PRIMARY_UNDISCOUNTED_V1\",\"lines\":[{\"code\":\"TEST_318\",\"color\":\"Blue\",\"qty\":\"20\",\"dealerRate\":318,\"pack\":25},{\"code\":\"TEST_318\",\"color\":\"Red\",\"qty\":\"21\",\"dealerRate\":318,\"pack\":25}],\"requestId\":\"f98cb581-cd30-44df-ac1a-de986afdc244\"}"
+    },
+    {
+      "method": "POST",
+      "payload": "{\"party\":\"TEST Buyer TEST_A\",\"contact\":\"000\",\"city\":\"Jaipur, Rajasthan\",\"remarks\":\"\",\"pricingVersion\":\"PRIMARY_UNDISCOUNTED_V1\",\"lines\":[{\"code\":\"TEST_318\",\"color\":\"Blue\",\"qty\":\"20\",\"dealerRate\":318,\"pack\":25},{\"code\":\"TEST_318\",\"color\":\"Red\",\"qty\":\"21\",\"dealerRate\":318,\"pack\":25}],\"requestId\":\"f98cb581-cd30-44df-ac1a-de986afdc244\"}"
+    },
+    {
+      "method": "POST",
+      "payload": "{\"party\":\"TEST Buyer TEST_A\",\"contact\":\"000\",\"city\":\"Jaipur, Rajasthan\",\"remarks\":\"\",\"pricingVersion\":\"PRIMARY_DISCOUNTS_V2\",\"lines\":[{\"code\":\"TEST_318\",\"color\":\"Blue\",\"qty\":\"20\",\"dealerRate\":318,\"pack\":25},{\"code\":\"TEST_318\",\"color\":\"Red\",\"qty\":\"21\",\"dealerRate\":318,\"pack\":25}],\"requestId\":\"4aed97db-0a08-445e-a27b-4ac40bdb2932\"}"
+    },
+    {
+      "method": "POST",
+      "payload": "{\"party\":\"TEST Buyer TEST_A\",\"contact\":\"000\",\"city\":\"Jaipur, Rajasthan\",\"remarks\":\"\",\"pricingVersion\":\"PRIMARY_UNDISCOUNTED_V1\",\"lines\":[{\"code\":\"TEST_318\",\"color\":\"Blue\",\"qty\":\"20\",\"dealerRate\":318,\"pack\":25},{\"code\":\"TEST_318\",\"color\":\"Red\",\"qty\":\"21\",\"dealerRate\":318,\"pack\":25}],\"requestId\":\"c90ecb61-2add-472d-9a35-3e1140a13b38\"}"
+    },
+    {
+      "method": "POST",
+      "payload": "{\"party\":\"TEST Buyer TEST_A\",\"contact\":\"000\",\"city\":\"Jaipur, Rajasthan\",\"remarks\":\"\",\"pricingVersion\":\"PRIMARY_UNDISCOUNTED_V1\",\"lines\":[{\"code\":\"TEST_318\",\"color\":\"Blue\",\"qty\":\"20\",\"dealerRate\":319,\"pack\":25},{\"code\":\"TEST_318\",\"color\":\"Red\",\"qty\":\"21\",\"dealerRate\":319,\"pack\":25}],\"requestId\":\"c90ecb61-2add-472d-9a35-3e1140a13b38\"}"
+    },
+    {
+      "method": "POST",
+      "payload": "{\"party\":\"TEST Buyer TEST_A\",\"contact\":\"000\",\"city\":\"Jaipur, Rajasthan\",\"remarks\":\"\",\"pricingVersion\":\"PRIMARY_UNDISCOUNTED_V1\",\"lines\":[{\"code\":\"TEST_318\",\"color\":\"Blue\",\"qty\":\"20\",\"dealerRate\":318,\"pack\":25},{\"code\":\"TEST_318\",\"color\":\"Red\",\"qty\":\"21\",\"dealerRate\":318,\"pack\":25}],\"requestId\":\"c5428e2c-4fc9-4407-aac5-5023f40316ee\"}"
+    },
+    {
+      "engine": "chromium-phone",
+      "status": 200,
+      "response": {
+        "requestId": "c5428e2c-4fc9-4407-aac5-5023f40316ee",
+        "ref": "SO17",
+        "date": "2027-01-01",
+        "party": "TEST Buyer TEST_A",
+        "city": "Jaipur, Rajasthan",
+        "address": "",
+        "gstin": "",
+        "lines": [
+          {
+            "code": "TEST_318",
+            "color": "Blue",
+            "bdl": 20,
+            "pcs": 500,
+            "pack": 25,
+            "rate": 318,
+            "basicRate": 269.49152542372883,
+            "gstRate": 18,
+            "basicPaise": 13474576,
+            "taxPaise": 2425424,
+            "grossPaise": 15900000
+          },
+          {
+            "code": "TEST_318",
+            "color": "Red",
+            "bdl": 21,
+            "pcs": 525,
+            "pack": 25,
+            "rate": 318,
+            "basicRate": 269.49152542372883,
+            "gstRate": 18,
+            "basicPaise": 14148305,
+            "taxPaise": 2546695,
+            "grossPaise": 16695000
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "payload": "{\"party\":\"TEST Buyer TEST_A\",\"contact\":\"000\",\"city\":\"Jaipur, Rajasthan\",\"remarks\":\"\",\"pricingVersion\":\"PRIMARY_UNDISCOUNTED_V1\",\"lines\":[{\"code\":\"TEST_318\",\"color\":\"Blue\",\"qty\":\"20\",\"dealerRate\":318,\"pack\":25},{\"code\":\"TEST_318\",\"color\":\"Red\",\"qty\":\"10\",\"dealerRate\":318,\"pack\":25},{\"code\":\"TEST_OTHER\",\"color\":\"Blue\",\"qty\":\"11\",\"dealerRate\":318,\"pack\":25}],\"requestId\":\"1bca6067-4b71-4b8f-aa52-6c2159547f93\"}"
+    },
+    {
+      "engine": "chromium-phone",
+      "status": 200,
+      "response": {
+        "requestId": "1bca6067-4b71-4b8f-aa52-6c2159547f93",
+        "ref": "SO18",
+        "date": "2027-01-01",
+        "party": "TEST Buyer TEST_A",
+        "city": "Jaipur, Rajasthan",
+        "address": "",
+        "gstin": "",
+        "lines": [
+          {
+            "code": "TEST_318",
+            "color": "Blue",
+            "bdl": 20,
+            "pcs": 500,
+            "pack": 25,
+            "rate": 318,
+            "basicRate": 269.49152542372883,
+            "gstRate": 18,
+            "basicPaise": 13474576,
+            "taxPaise": 2425424,
+            "grossPaise": 15900000
+          },
+          {
+            "code": "TEST_318",
+            "color": "Red",
+            "bdl": 10,
+            "pcs": 250,
+            "pack": 25,
+            "rate": 318,
+            "basicRate": 269.49152542372883,
+            "gstRate": 18,
+            "basicPaise": 6737288,
+            "taxPaise": 1212712,
+            "grossPaise": 7950000
+          },
+          {
+            "code": "TEST_OTHER",
+            "color": "Blue",
+            "bdl": 11,
+            "pcs": 275,
+            "pack": 25,
+            "rate": 318,
+            "basicRate": 269.49152542372883,
+            "gstRate": 18,
+            "basicPaise": 7411017,
+            "taxPaise": 1333983,
+            "grossPaise": 8745000
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "payload": "{\"party\":\"TEST Buyer TEST_A\",\"contact\":\"000\",\"city\":\"Jaipur, Rajasthan\",\"remarks\":\"\",\"pricingVersion\":\"PRIMARY_UNDISCOUNTED_V1\",\"lines\":[{\"code\":\"TEST_318\",\"color\":\"Blue\",\"qty\":\"20\",\"dealerRate\":318,\"pack\":25},{\"code\":\"TEST_318\",\"color\":\"Red\",\"qty\":\"21\",\"dealerRate\":318,\"pack\":25}],\"requestId\":\"3d879435-0582-470a-8501-4d7dab7ad615\"}"
+    },
+    {
+      "method": "POST",
+      "payload": "{\"party\":\"TEST Buyer TEST_A\",\"contact\":\"000\",\"city\":\"Jaipur, Rajasthan\",\"remarks\":\"\",\"pricingVersion\":\"PRIMARY_UNDISCOUNTED_V1\",\"lines\":[{\"code\":\"TEST_318\",\"color\":\"Blue\",\"qty\":\"20\",\"dealerRate\":318,\"pack\":25},{\"code\":\"TEST_318\",\"color\":\"Red\",\"qty\":\"21\",\"dealerRate\":318,\"pack\":25}],\"requestId\":\"3d879435-0582-470a-8501-4d7dab7ad615\"}"
+    },
+    {
+      "engine": "chromium-phone",
+      "fault": "plain503",
+      "attempts": [
+        {
+          "party": "TEST Buyer TEST_A",
+          "contact": "000",
+          "city": "Jaipur, Rajasthan",
+          "remarks": "",
+          "pricingVersion": "PRIMARY_UNDISCOUNTED_V1",
+          "lines": [
+            {
+              "code": "TEST_318",
+              "color": "Blue",
+              "qty": "20",
+              "dealerRate": 318,
+              "pack": 25
+            },
+            {
+              "code": "TEST_318",
+              "color": "Red",
+              "qty": "21",
+              "dealerRate": 318,
+              "pack": 25
+            }
+          ],
+          "requestId": "3d879435-0582-470a-8501-4d7dab7ad615"
+        },
+        {
+          "party": "TEST Buyer TEST_A",
+          "contact": "000",
+          "city": "Jaipur, Rajasthan",
+          "remarks": "",
+          "pricingVersion": "PRIMARY_UNDISCOUNTED_V1",
+          "lines": [
+            {
+              "code": "TEST_318",
+              "color": "Blue",
+              "qty": "20",
+              "dealerRate": 318,
+              "pack": 25
+            },
+            {
+              "code": "TEST_318",
+              "color": "Red",
+              "qty": "21",
+              "dealerRate": 318,
+              "pack": 25
+            }
+          ],
+          "requestId": "3d879435-0582-470a-8501-4d7dab7ad615"
+        }
+      ],
+      "ref": "SO19"
+    },
+    {
+      "method": "POST",
+      "payload": "{\"party\":\"TEST Buyer TEST_A\",\"contact\":\"000\",\"city\":\"Jaipur, Rajasthan\",\"remarks\":\"\",\"pricingVersion\":\"PRIMARY_UNDISCOUNTED_V1\",\"lines\":[{\"code\":\"TEST_318\",\"color\":\"Blue\",\"qty\":\"20\",\"dealerRate\":318,\"pack\":25},{\"code\":\"TEST_318\",\"color\":\"Red\",\"qty\":\"21\",\"dealerRate\":318,\"pack\":25}],\"requestId\":\"36591250-d569-4750-a4d4-0c3778df5683\"}"
+    },
+    {
+      "method": "POST",
+      "payload": "{\"party\":\"TEST Buyer TEST_A\",\"contact\":\"000\",\"city\":\"Jaipur, Rajasthan\",\"remarks\":\"\",\"pricingVersion\":\"PRIMARY_UNDISCOUNTED_V1\",\"lines\":[{\"code\":\"TEST_318\",\"color\":\"Blue\",\"qty\":\"20\",\"dealerRate\":318,\"pack\":25},{\"code\":\"TEST_318\",\"color\":\"Red\",\"qty\":\"21\",\"dealerRate\":318,\"pack\":25}],\"requestId\":\"36591250-d569-4750-a4d4-0c3778df5683\"}"
+    },
+    {
+      "engine": "chromium-phone",
+      "fault": "html503",
+      "attempts": [
+        {
+          "party": "TEST Buyer TEST_A",
+          "contact": "000",
+          "city": "Jaipur, Rajasthan",
+          "remarks": "",
+          "pricingVersion": "PRIMARY_UNDISCOUNTED_V1",
+          "lines": [
+            {
+              "code": "TEST_318",
+              "color": "Blue",
+              "qty": "20",
+              "dealerRate": 318,
+              "pack": 25
+            },
+            {
+              "code": "TEST_318",
+              "color": "Red",
+              "qty": "21",
+              "dealerRate": 318,
+              "pack": 25
+            }
+          ],
+          "requestId": "36591250-d569-4750-a4d4-0c3778df5683"
+        },
+        {
+          "party": "TEST Buyer TEST_A",
+          "contact": "000",
+          "city": "Jaipur, Rajasthan",
+          "remarks": "",
+          "pricingVersion": "PRIMARY_UNDISCOUNTED_V1",
+          "lines": [
+            {
+              "code": "TEST_318",
+              "color": "Blue",
+              "qty": "20",
+              "dealerRate": 318,
+              "pack": 25
+            },
+            {
+              "code": "TEST_318",
+              "color": "Red",
+              "qty": "21",
+              "dealerRate": 318,
+              "pack": 25
+            }
+          ],
+          "requestId": "36591250-d569-4750-a4d4-0c3778df5683"
+        }
+      ],
+      "ref": "SO20"
+    },
+    {
+      "method": "POST",
+      "payload": "{\"party\":\"TEST Buyer TEST_A\",\"contact\":\"000\",\"city\":\"Jaipur, Rajasthan\",\"remarks\":\"\",\"pricingVersion\":\"PRIMARY_UNDISCOUNTED_V1\",\"lines\":[{\"code\":\"TEST_318\",\"color\":\"Blue\",\"qty\":\"20\",\"dealerRate\":318,\"pack\":25},{\"code\":\"TEST_318\",\"color\":\"Red\",\"qty\":\"21\",\"dealerRate\":318,\"pack\":25}],\"requestId\":\"304ba80e-5dce-450d-9799-de764e4cbd11\"}"
+    },
+    {
+      "method": "POST",
+      "payload": "{\"party\":\"TEST Buyer TEST_A\",\"contact\":\"000\",\"city\":\"Jaipur, Rajasthan\",\"remarks\":\"\",\"pricingVersion\":\"PRIMARY_UNDISCOUNTED_V1\",\"lines\":[{\"code\":\"TEST_318\",\"color\":\"Blue\",\"qty\":\"20\",\"dealerRate\":318,\"pack\":25},{\"code\":\"TEST_318\",\"color\":\"Red\",\"qty\":\"21\",\"dealerRate\":318,\"pack\":25}],\"requestId\":\"304ba80e-5dce-450d-9799-de764e4cbd11\"}"
+    },
+    {
+      "engine": "chromium-phone",
+      "fault": "network",
+      "attempts": [
+        {
+          "party": "TEST Buyer TEST_A",
+          "contact": "000",
+          "city": "Jaipur, Rajasthan",
+          "remarks": "",
+          "pricingVersion": "PRIMARY_UNDISCOUNTED_V1",
+          "lines": [
+            {
+              "code": "TEST_318",
+              "color": "Blue",
+              "qty": "20",
+              "dealerRate": 318,
+              "pack": 25
+            },
+            {
+              "code": "TEST_318",
+              "color": "Red",
+              "qty": "21",
+              "dealerRate": 318,
+              "pack": 25
+            }
+          ],
+          "requestId": "304ba80e-5dce-450d-9799-de764e4cbd11"
+        },
+        {
+          "party": "TEST Buyer TEST_A",
+          "contact": "000",
+          "city": "Jaipur, Rajasthan",
+          "remarks": "",
+          "pricingVersion": "PRIMARY_UNDISCOUNTED_V1",
+          "lines": [
+            {
+              "code": "TEST_318",
+              "color": "Blue",
+              "qty": "20",
+              "dealerRate": 318,
+              "pack": 25
+            },
+            {
+              "code": "TEST_318",
+              "color": "Red",
+              "qty": "21",
+              "dealerRate": 318,
+              "pack": 25
+            }
+          ],
+          "requestId": "304ba80e-5dce-450d-9799-de764e4cbd11"
+        }
+      ],
+      "ref": "SO21"
+    },
+    {
+      "method": "POST",
+      "payload": "{\"party\":\"TEST Buyer TEST_A\",\"contact\":\"000\",\"city\":\"Jaipur, Rajasthan\",\"remarks\":\"\",\"pricingVersion\":\"PRIMARY_UNDISCOUNTED_V1\",\"lines\":[{\"code\":\"TEST_318\",\"color\":\"Blue\",\"qty\":\"20\",\"dealerRate\":318,\"pack\":25},{\"code\":\"TEST_318\",\"color\":\"Red\",\"qty\":\"21\",\"dealerRate\":318,\"pack\":25}],\"requestId\":\"0efd6b26-c6dc-443a-ad5c-391969470c5c\"}"
+    },
+    {
+      "engine": "chromium-phone",
+      "fault": "committed-html503",
+      "attempts": [
+        {
+          "party": "TEST Buyer TEST_A",
+          "contact": "000",
+          "city": "Jaipur, Rajasthan",
+          "remarks": "",
+          "pricingVersion": "PRIMARY_UNDISCOUNTED_V1",
+          "lines": [
+            {
+              "code": "TEST_318",
+              "color": "Blue",
+              "qty": "20",
+              "dealerRate": 318,
+              "pack": 25
+            },
+            {
+              "code": "TEST_318",
+              "color": "Red",
+              "qty": "21",
+              "dealerRate": 318,
+              "pack": 25
+            }
+          ],
+          "requestId": "0efd6b26-c6dc-443a-ad5c-391969470c5c"
+        }
+      ],
+      "ref": "SO22"
+    },
+    {
+      "method": "POST",
+      "payload": "{\"party\":\"TEST Buyer TEST_A\",\"contact\":\"000\",\"city\":\"Jaipur, Rajasthan\",\"remarks\":\"\",\"pricingVersion\":\"PRIMARY_UNDISCOUNTED_V1\",\"lines\":[{\"code\":\"TEST_318\",\"color\":\"Blue\",\"qty\":\"20\",\"dealerRate\":318,\"pack\":25},{\"code\":\"TEST_318\",\"color\":\"Red\",\"qty\":\"21\",\"dealerRate\":318,\"pack\":25}],\"requestId\":\"8a4b17a9-3ded-4c44-85c6-7f51499062b6\"}"
+    },
+    {
+      "method": "POST",
+      "payload": "{\"party\":\"TEST Buyer TEST_A\",\"contact\":\"000\",\"city\":\"Jaipur, Rajasthan\",\"remarks\":\"\",\"pricingVersion\":\"PRIMARY_UNDISCOUNTED_V1\",\"lines\":[{\"code\":\"TEST_318\",\"color\":\"Blue\",\"qty\":\"20\",\"dealerRate\":318,\"pack\":25},{\"code\":\"TEST_318\",\"color\":\"Red\",\"qty\":\"21\",\"dealerRate\":318,\"pack\":25}],\"requestId\":\"eeb8866a-59df-46ee-9066-298aced6c165\"}"
+    },
+    {
+      "method": "POST",
+      "payload": "{\"party\":\"TEST Buyer TEST_A\",\"contact\":\"000\",\"city\":\"Jaipur, Rajasthan\",\"remarks\":\"\",\"pricingVersion\":\"PRIMARY_UNDISCOUNTED_V1\",\"lines\":[{\"code\":\"TEST_318\",\"color\":\"Blue\",\"qty\":\"20\",\"dealerRate\":318,\"pack\":25},{\"code\":\"TEST_318\",\"color\":\"Red\",\"qty\":\"21\",\"dealerRate\":318,\"pack\":25}],\"requestId\":\"eeb8866a-59df-46ee-9066-298aced6c165\"}"
+    },
+    {
+      "method": "POST",
+      "payload": "{\"party\":\"TEST Buyer TEST_A\",\"contact\":\"000\",\"city\":\"Jaipur, Rajasthan\",\"remarks\":\"\",\"pricingVersion\":\"PRIMARY_DISCOUNTS_V2\",\"lines\":[{\"code\":\"TEST_318\",\"color\":\"Blue\",\"qty\":\"20\",\"dealerRate\":318,\"pack\":25},{\"code\":\"TEST_318\",\"color\":\"Red\",\"qty\":\"21\",\"dealerRate\":318,\"pack\":25}],\"requestId\":\"17e2bdb2-a986-4259-875a-ad9fe6989da3\"}"
+    },
+    {
+      "method": "POST",
+      "payload": "{\"party\":\"TEST Buyer TEST_A\",\"contact\":\"000\",\"city\":\"Jaipur, Rajasthan\",\"remarks\":\"\",\"pricingVersion\":\"PRIMARY_UNDISCOUNTED_V1\",\"lines\":[{\"code\":\"TEST_318\",\"color\":\"Blue\",\"qty\":\"20\",\"dealerRate\":318,\"pack\":25},{\"code\":\"TEST_318\",\"color\":\"Red\",\"qty\":\"21\",\"dealerRate\":318,\"pack\":25}],\"requestId\":\"308f158c-36e6-424b-a4ba-7db6a0028be1\"}"
+    },
+    {
+      "method": "POST",
+      "payload": "{\"party\":\"TEST Buyer TEST_A\",\"contact\":\"000\",\"city\":\"Jaipur, Rajasthan\",\"remarks\":\"\",\"pricingVersion\":\"PRIMARY_UNDISCOUNTED_V1\",\"lines\":[{\"code\":\"TEST_318\",\"color\":\"Blue\",\"qty\":\"20\",\"dealerRate\":319,\"pack\":25},{\"code\":\"TEST_318\",\"color\":\"Red\",\"qty\":\"21\",\"dealerRate\":319,\"pack\":25}],\"requestId\":\"308f158c-36e6-424b-a4ba-7db6a0028be1\"}"
+    },
+    {
+      "method": "POST",
+      "payload": "{\"party\":\"TEST Buyer TEST_A\",\"contact\":\"000\",\"city\":\"Jaipur, Rajasthan\",\"remarks\":\"\",\"pricingVersion\":\"PRIMARY_UNDISCOUNTED_V1\",\"lines\":[{\"code\":\"TEST_318\",\"color\":\"Blue\",\"qty\":\"20\",\"dealerRate\":318,\"pack\":25},{\"code\":\"TEST_318\",\"color\":\"Red\",\"qty\":\"21\",\"dealerRate\":318,\"pack\":25}],\"requestId\":\"f951aba7-f8d9-4979-9078-2252cbafa2b8\"}"
+    },
+    {
+      "engine": "chromium-desktop",
+      "status": 200,
+      "response": {
+        "requestId": "f951aba7-f8d9-4979-9078-2252cbafa2b8",
+        "ref": "SO27",
+        "date": "2027-01-01",
+        "party": "TEST Buyer TEST_A",
+        "city": "Jaipur, Rajasthan",
+        "address": "",
+        "gstin": "",
+        "lines": [
+          {
+            "code": "TEST_318",
+            "color": "Blue",
+            "bdl": 20,
+            "pcs": 500,
+            "pack": 25,
+            "rate": 318,
+            "basicRate": 269.49152542372883,
+            "gstRate": 18,
+            "basicPaise": 13474576,
+            "taxPaise": 2425424,
+            "grossPaise": 15900000
+          },
+          {
+            "code": "TEST_318",
+            "color": "Red",
+            "bdl": 21,
+            "pcs": 525,
+            "pack": 25,
+            "rate": 318,
+            "basicRate": 269.49152542372883,
+            "gstRate": 18,
+            "basicPaise": 14148305,
+            "taxPaise": 2546695,
+            "grossPaise": 16695000
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "payload": "{\"party\":\"TEST Buyer TEST_A\",\"contact\":\"000\",\"city\":\"Jaipur, Rajasthan\",\"remarks\":\"\",\"pricingVersion\":\"PRIMARY_UNDISCOUNTED_V1\",\"lines\":[{\"code\":\"TEST_318\",\"color\":\"Blue\",\"qty\":\"20\",\"dealerRate\":318,\"pack\":25},{\"code\":\"TEST_318\",\"color\":\"Red\",\"qty\":\"10\",\"dealerRate\":318,\"pack\":25},{\"code\":\"TEST_OTHER\",\"color\":\"Blue\",\"qty\":\"11\",\"dealerRate\":318,\"pack\":25}],\"requestId\":\"06fa42d9-fdd5-4001-8551-9f311cf0f172\"}"
+    },
+    {
+      "engine": "chromium-desktop",
+      "status": 200,
+      "response": {
+        "requestId": "06fa42d9-fdd5-4001-8551-9f311cf0f172",
+        "ref": "SO28",
+        "date": "2027-01-01",
+        "party": "TEST Buyer TEST_A",
+        "city": "Jaipur, Rajasthan",
+        "address": "",
+        "gstin": "",
+        "lines": [
+          {
+            "code": "TEST_318",
+            "color": "Blue",
+            "bdl": 20,
+            "pcs": 500,
+            "pack": 25,
+            "rate": 318,
+            "basicRate": 269.49152542372883,
+            "gstRate": 18,
+            "basicPaise": 13474576,
+            "taxPaise": 2425424,
+            "grossPaise": 15900000
+          },
+          {
+            "code": "TEST_318",
+            "color": "Red",
+            "bdl": 10,
+            "pcs": 250,
+            "pack": 25,
+            "rate": 318,
+            "basicRate": 269.49152542372883,
+            "gstRate": 18,
+            "basicPaise": 6737288,
+            "taxPaise": 1212712,
+            "grossPaise": 7950000
+          },
+          {
+            "code": "TEST_OTHER",
+            "color": "Blue",
+            "bdl": 11,
+            "pcs": 275,
+            "pack": 25,
+            "rate": 318,
+            "basicRate": 269.49152542372883,
+            "gstRate": 18,
+            "basicPaise": 7411017,
+            "taxPaise": 1333983,
+            "grossPaise": 8745000
+          }
+        ]
+      }
+    }
+  ],
+  "console": [
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    },
+    {
+      "type": "error",
+      "text": "[primary-order] unexpected response format {path: /api/distributor-order, status: 503, contentType: text/plain}"
+    },
+    {
+      "type": "error",
+      "text": "[primary-order] submit did not return a verified receipt {kind: response, status: 503, cause: OrderApiError: The order service is temporarily unavailable. Your items are still here; please try a\u2026}"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    },
+    {
+      "type": "error",
+      "text": "[primary-order] unexpected response format {path: /api/distributor-order, status: 503, contentType: text/html}"
+    },
+    {
+      "type": "error",
+      "text": "[primary-order] submit did not return a verified receipt {kind: response, status: 503, cause: OrderApiError: The order service is temporarily unavailable. Your items are still here; please try a\u2026}"
+    },
+    {
+      "type": "info",
+      "text": "Web Inspector blocked https://127.0.0.1:32843/api/distributor-order from loading"
+    },
+    {
+      "type": "error",
+      "text": "[primary-order] network request failed {path: /api/distributor-order, method: POST, error: TypeError: Load failed}"
+    },
+    {
+      "type": "error",
+      "text": "[primary-order] submit did not return a verified receipt {kind: network, status: 0, cause: OrderApiError: Could not connect to the order service. Your items are still here; please try again.}"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    },
+    {
+      "type": "error",
+      "text": "[primary-order] unexpected response format {path: /api/distributor-order, status: 503, contentType: text/html}"
+    },
+    {
+      "type": "error",
+      "text": "[primary-order] submit did not return a verified receipt {kind: response, status: 503, cause: OrderApiError: The order service is temporarily unavailable. Your items are still here; please try a\u2026}"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "type": "error",
+      "text": "[primary-order] submit did not return a verified receipt {kind: stale-price, status: 400, cause: OrderApiError: Pricing changed while this order was open. Review the updated prices, then submit aga\u2026}"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    },
+    {
+      "type": "error",
+      "text": "[primary-order] unexpected response format {path: /api/distributor-order, status: 503, contentType: text/plain}"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    },
+    {
+      "type": "error",
+      "text": "[primary-order] unexpected response format {path: /api/discount-management/quote, status: 503, contentType: text/html}"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    },
+    {
+      "type": "error",
+      "text": "[primary-order] unexpected response format {path: /api/discount-management/quote, status: 503, contentType: text/html}"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "type": "error",
+      "text": "[primary-order] submit did not return a verified receipt {kind: stale-price, status: 400, cause: OrderApiError: Pricing changed while this order was open. Review the updated prices, then submit aga\u2026}"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    },
+    {
+      "type": "error",
+      "text": "[primary-order] unexpected response format {path: /api/distributor-order, status: 503, contentType: text/plain}"
+    },
+    {
+      "type": "error",
+      "text": "[primary-order] submit did not return a verified receipt {kind: response, status: 503, cause: OrderApiError: The order service is temporarily unavailable. Your items are still here; please try \u2026}"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    },
+    {
+      "type": "error",
+      "text": "[primary-order] unexpected response format {path: /api/distributor-order, status: 503, contentType: text/html}"
+    },
+    {
+      "type": "error",
+      "text": "[primary-order] submit did not return a verified receipt {kind: response, status: 503, cause: OrderApiError: The order service is temporarily unavailable. Your items are still here; please try \u2026}"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "type": "error",
+      "text": "[primary-order] network request failed {path: /api/distributor-order, method: POST, error: TypeError: Failed to fetch\n    at wu (https://127.0.0.1:32843/sales-order:94:59234)\n    at qa (http\u2026}"
+    },
+    {
+      "type": "error",
+      "text": "[primary-order] submit did not return a verified receipt {kind: network, status: 0, cause: OrderApiError: Could not connect to the order service. Your items are still here; please try again.\u2026}"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    },
+    {
+      "type": "error",
+      "text": "[primary-order] unexpected response format {path: /api/distributor-order, status: 503, contentType: text/html}"
+    },
+    {
+      "type": "error",
+      "text": "[primary-order] submit did not return a verified receipt {kind: response, status: 503, cause: OrderApiError: The order service is temporarily unavailable. Your items are still here; please try \u2026}"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "type": "error",
+      "text": "[primary-order] submit did not return a verified receipt {kind: stale-price, status: 400, cause: OrderApiError: Pricing changed while this order was open. Review the updated prices, then submit ag\u2026}"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    },
+    {
+      "type": "error",
+      "text": "[primary-order] unexpected response format {path: /api/distributor-order, status: 503, contentType: text/plain}"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    },
+    {
+      "type": "error",
+      "text": "[primary-order] unexpected response format {path: /api/discount-management/quote, status: 503, contentType: text/html}"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    },
+    {
+      "type": "error",
+      "text": "[primary-order] unexpected response format {path: /api/discount-management/quote, status: 503, contentType: text/html}"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "type": "error",
+      "text": "[primary-order] submit did not return a verified receipt {kind: stale-price, status: 400, cause: OrderApiError: Pricing changed while this order was open. Review the updated prices, then submit ag\u2026}"
+    }
+  ],
+  "uncaught_errors": [],
+  "scope": "Real actual page and Worker/D1; fault transport responses MOCKED only inside disposable fixture; no public orders; emulation not physical Safari"
+}

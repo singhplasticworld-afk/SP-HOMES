@@ -1,0 +1,72 @@
+{
+  "summary": "Independent primary-order review: build and TypeScript pass; three requested API suites and existing full-page regression pass. New real Worker/D1 API10/10 passes; HTTPS WebKit/iPhone390px, Chromium/Pixel390px and desktop1280px browser17/19 pass. Two failures reproduce one HIGH stale-dealer-rate recovery defect. No application functionality changed; no public business writes.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {
+        "flow": "Primary order: dealer rate or packing changes after cart catalogue loaded",
+        "issue": "HIGH, reproduced on WebKit/iPhone and Chromium/Pixel: cart at318, isolated actual master changed to319, POST returns400 'Dealer rate or packing changed. Refresh the form and confirm the current rate.' UI keeps318 totals, leaves Submit enabled and offers no Retry product list. Repeated submission cannot refresh stale data; browser reload loses the in-memory cart. orderApi classifies this message as validation rather than stale-price because /pricing changed|refresh.*price/ does not match it. Actual backend rejection was used, not an injected response.",
+        "affected_testIDs": ["sales-order-submit", "sales-order-submit-error", "sales-order-retry-catalogue"]
+      }
+    ],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_primary_order_submit_review.py",
+    "/app/tests/primary-submit-review-iter46.mts",
+    "/app/tests/e2e_primary_submit_iter46.py",
+    "/app/test_reports/pytest/primary_submit_devices_iter46.xml",
+    "/app/test_reports/primary_submit_devices_iter46.log",
+    "/app/test_reports/primary_submit_api_iter46.json",
+    "/app/test_reports/primary_submit_browser_iter46.json",
+    "/app/test_reports/webkit-phone_stale_rate_iter46.jpeg",
+    "/app/test_reports/chromium-phone_stale_rate_iter46.jpeg",
+    "/app/test_reports/pytest/fullpage_iter46.xml",
+    "/app/test_reports/fullpage_iter46.log",
+    "/app/test_reports/staging_readonly_iter46.json",
+    "/app/test_reports/build_iter46.log",
+    "/app/test_reports/typecheck_final_iter46.log",
+    "/app/test_reports/lint_iter46.log",
+    "/app/test_reports/lint_all_iter46.log",
+    "/app/test_reports/public_order_login_iter46.jpeg"
+  ],
+  "action_items": [
+    "Classify rate/packing/master-change errors with a structured stale-price code, or consistently recognize existing messages. Refresh catalogue in place, preserve quantities/colours/requestId, allow explicit updated-price review and retry; expose Retry product list if refresh fails. Retain the new failing assertions.",
+    "Resolve focused ESLint5 errors/5 warnings or document accepted baseline. Whole-repository lint currently fails461 errors/2199 warnings; do not claim lint passes.",
+    "Bound reconciliation/catalogue/quote GET waits: status lookup currently receives no timeout signal, unlike POST. This is a source-review risk, not an executed stalled-request reproduction.",
+    "Consider safe parsing for distributor-auth GET/login too: sales-order/page.tsx32–33 still call response.json unchecked. Auth nonJSON faults were not exercised in this review; do not generalize orderApi coverage to all login requests.",
+    "Obtain physical iPhone Safari confirmation separately and, if available, original incident-time HTTP/server evidence. No fork logs prove whether the user's original POST reached the server. Do not activate discounts or test live Tally to close those gaps."
+  ],
+  "critical_code_review_comments": [
+    "Confirmed exact mixed-colour41BDL at25PCS/BDL and318 incl.GST: Blue20BDL500PCS gives basic13474576/tax2425424paise, Red21BDL525PCS gives14148305/2546695; total basic27622881/tax4972119/gross32595000paise. Blank remarks accepted. Single-SKU and multi-SKU saves return actual references, persist in distributor history after reload and in admin GET state, with valid PDF bytes. Per-line priceLine rounding preserved; multi-SKU basic totals may differ by one paisa from aggregation and were not incorrectly forced equal.",
+    "WebKit with iPhone13 UA and Chromium with Pixel7 UA/touch both390x844; desktopChromium1280x844. Actual form login and Secure cookies tested via disposable HTTPS server with generated local self-signed certificate. Browser trust exception applies only to that local fixture. Initial missing WebKit/dependencies installed; initial HTTP-only WebKit fixture did not retain Secure session, corrected to HTTPS. A test-only indentation NameError was corrected before final run. These setup failures are not product auth failures.",
+    "Both phone engines pass text/plain503, HTML503, failed-network POST, actual committed-order response replaced by HTML503, immediate triple clicks, stale-price rejection then failed cached-catalogue reload and successful explicit retry, activeV2 quote failure/retry. Transport faults are MOCKED only against disposable fixture. Real Worker commits and real GET status reconcile; requestId reused on retry, one serial consumed, no duplicate saved lines. No uncaught browser errors in final run.",
+    "API10/10 covers original receipt retry, lines/remarks mismatch409, own status, cross-distributor403/null, anonymous401, admin-selected lookup, history/admin persistence, PDF, invalid0/negative/fraction/over-limit quantities, unknown SKU/colour, duplicate rows, simultaneous same-request writes and unchanged stock/loose/dispatch. Unexpected internal error deliberately induced only in fixture returns generic500 JSON; technical TypeError/stack appears privately in captured Worker logs. Different concurrent request serial uniqueness additionally passes existing sales-order-number-api.",
+    "Current staging checked directly with SQLite mode=ro: revision77, products111/orders14/dispatch2/stock7, last serial4, discountV2 exists and enabled=false. PayloadSHA256 e796ded86f25fc8e7cad37de3e2019af87986f47b069df688f6fd52d8b718638 matches both read-only inspections. No comparison to obsolete revision70 backup, no public authentication, and no business mutation. This is staging evidence, not a production backup certification.",
+    "Actual isolated activeV2 submission verifies DD10/SID3/SKU Blue2 Red0/QD5 with FD excluded from order snapshot. Existing discount-v2-api verifies dispatch-only FD, frozen historical snapshots, financial examples and partial dispatch. Existing primary-discounts-api verifies no-discount path and historical preservation. Existing full-page suite26/26 verifies distributor/company/secondary/admin workflows and admin UI persisted visibility. Exact41BDL admin state was checked; exact41BDL admin UI navigation was not separately executed.",
+    "Focused lint failure: sales-order/page.tsx32–33 explicit-any, effect state update at48; use-catalogue-offers.ts9 effect update; use-primary-quote.ts9 non-simple memo dependency. Warnings include unused NEW_PRIMARY_PRICE_VERSION import and hook dependencies. Whole lint includes repository/test/generated-artifact debt; no clean baseline comparison made.",
+    "Public browser coverage was anonymous distributor login rendering only. Real original Safari incident, physical devices, public authenticated SSR/proxy and live accounting were not reproduced/certified. Original screenshot's raw Safari message is consistent with prior unchecked JSON parsing, but historical causal attribution remains unproven without original response/logs."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_primary_order_submit_review.py",
+    "/app/tests/primary-submit-review-iter46.mts",
+    "/app/tests/e2e_primary_submit_iter46.py",
+    "/app/auth_testing.md",
+    "/app/test_reports/iteration_46.json",
+    "Regression runners regenerated existing fullpage_orders_iter14.json/fullpage_saved_orders_iter14.jpg and discount_cutover_new_order.pdf/discount_cutover_new_dispatch.pdf test artifacts only."
+  ],
+  "success_rate": {
+    "backend": "New API10/10 (100%); three requested existing API suites pass; read-only staging check passes. Final focused pytest4/5 because browser wrapper retains confirmed UI defect; existing fullpage pytest1/1 passes.",
+    "frontend": "New17/19(89.5%); two failures are same stale-rate bug on two engines. Existing fullpage26/26. Combined43/45(95.6%). Public anonymous load passes."
+  },
+  "seed_data_creation": "TEST distributors/products/orders/rules and enabled discount config only inside disposable in-memory D1 destroyed in finally. No public/staging business POST, seed/reset, persistent account change, live Tally or managed-storage call. Fixture-local temporary HTTPS key/cert directory removed at teardown. Browser transport faults are MOCKED; successful saves, auth, status, PDF and persistence are real Worker routes.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Actual app is Vinext/Worker/D1, not separate Expo. Read memory/test_credentials.md and auth_testing.md. Existing preview_endpoint only supplies synthetic dispatch origin; all mutations use disposable Miniflare. Build first; run /root/.venv/bin/python -m pytest backend/tests/test_primary_order_submit_review.py -v -s -p no:cacheprovider -n0 --junitxml=test_reports/pytest/primary_submit_devices_iter46.xml. System Python Playwright requires installed webkit and install-deps webkit. Fixture binds generated loopback HTTPS address automatically; never replace ORDER_FIXTURE_URL with public URL. Final wrapper intentionally red for real stale-rate failure; do not weaken assertions. Existing -k fullpage wrapper passes. No application source fixes made by reviewer.",
+  "rca_of_issue": "Repro actual isolated data: open sales-order at dealerRate318, add Blue20/Red21BDL, update fixture master to319 while keeping pricingVersion PRIMARY_UNDISCOUNTED_V1, submit. route.ts75 returns400 with 'Dealer rate or packing changed. Refresh the form and confirm the current rate.' order-api.ts35 only recognizes 'pricing changed' or 'refresh.*price'; message says 'rate', so kind=validation. page.tsx80 refreshes only kind=stale-price, leaving catalogReady=true/products stale. Retry button at89 requires !catalogReady and never appears. No new order appears, cart remains but cannot be repriced in place. Fix classification/recovery, not formulas or bypassing validation. This defect is independently reproduced; it is not asserted to be the user's historical Safari root cause."
+}

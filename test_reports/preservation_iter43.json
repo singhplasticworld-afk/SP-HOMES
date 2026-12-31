@@ -1,8 +1,8 @@
 {
-  "revision": 70,
-  "sha256": "7b373b27d432559bb938780d464487f4b9ae78246af43267a74a8c6b7e985d26",
+  "revision": 77,
+  "sha256": "e796ded86f25fc8e7cad37de3e2019af87986f47b069df688f6fd52d8b718638",
+  "discountV2_enabled": false,
   "checked_business_tables": [
-    "operations_state",
     "distributors",
     "staff_accounts",
     "sfa_records",

@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="5" time="12.864" timestamp="2026-12-31T19:42:03.582587+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_primary_order_submit_review" name="test_primary_submission[tests/sales-order-number-api.mts]" time="1.360" /><testcase classname="backend.tests.test_primary_order_submit_review" name="test_primary_submission[tests/primary-discounts-api.mts]" time="1.906" /><testcase classname="backend.tests.test_primary_order_submit_review" name="test_primary_submission[tests/discount-v2-api.mts]" time="1.865" /><testcase classname="backend.tests.test_primary_order_submit_review" name="test_primary_submission[tests/primary-submit-review-iter46.mts]" time="7.686"><failure message="AssertionError: Approved master imports completed {&quot;rack&quot;:{&quot;id&quot;:&quot;2026-12-24-3f6d05a5101cefc2&quot;,&quot;assignments&quot;:251,&quot;items&quot;:48,&quot;rackCodes&quot;:130,&quot;addedRacks&quot;:130,&quot;addedColours&quot;:2,&quot;addedProductColours&quot;:120,&quot;changedMappings&quot;:251,&quot;unchangedMappings&quot;:0},&quot;weight&quot;:{&quot;id&quot;:&quot;2026-12-24-55b5973ab1cde8b6&quot;,&quot;items&quot;:107,&quot;changedWeights&quot;:107,&quot;unchangedWeights&quot;:0,&quot;unit&quot;:&quot;g/PCS&quot;},&quot;colour&quot;:{&quot;id&quot;:&quot;2026-12-24-f4888a27643d0af1&quot;,&quot;items&quot;:107,&quot;options&quot;:597,&quot;mixedAllowed&quot;:89,&quot;mixedDisabled&quot;:18,&quot;newGlobalColours&quot;:4,&quot;changedItem...&#10;[+135 more lines; full report in element text]">source = 'tests/primary-submit-review-iter46.mts'
+
+    @pytest.mark.parametrize('source', ['tests/sales-order-number-api.mts', 'tests/primary-discounts-api.mts', 'tests/discount-v2-api.mts', 'tests/primary-submit-review-iter46.mts'])
+    def test_primary_submission(source):
+        output = ROOT / 'tests' / ('.generated-review46-' + Path(source).stem + '.mjs')
+        try:
+            build = subprocess.run([str(ROOT/'node_modules/.bin/esbuild'), source, '--bundle', '--platform=node', '--format=esm', '--packages=external', '--jsx=automatic', '--loader:.css=empty', f'--outfile={output}'], cwd=ROOT, capture_output=True, text=True)
+            assert build.returncode == 0, build.stdout + build.stderr
+            run = subprocess.run(['node',str(output)], cwd=ROOT, env=os.environ.copy(), capture_output=True, text=True, timeout=260)
+            print(run.stdout)
+&gt;           assert run.returncode == 0, run.stdout + run.stderr
+E           AssertionError: Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}
+E             PASS 41 BDL mixed colour exact saved paise and empty remarks
+E             PASS same request preserves original receipt and snapshot
+E             PASS changed lines and remarks both rejected409
+E             PASS own status, foreign status and admin chosen distributor
+E             PASS history and admin state show same order
+E             PASS saved PDF is actual PDF
+E             PASS invalid quantities sku colour and duplicate rows rejected with no serial consumption
+E             PASS simultaneous identical requests commit once
+E             PASS unexpected internal error is generic JSON
+E             PASS webkit-phone actual login single/multi SKU 41BDL receipt PDF persisted history
+E             FAIL webkit-phone setup: name 'attempts' is not defined
+E             PASS chromium-phone actual login single/multi SKU 41BDL receipt PDF persisted history
+E             FAIL chromium-phone setup: name 'attempts' is not defined
+E             PASS chromium-desktop actual login single/multi SKU 41BDL receipt PDF persisted history
+E             No error messages found on the page
+E             PASS stock dispatch and historic baseline unchanged
+E             [distributor-order] submission failed {
+E               name: 'OrderInputError',
+E               message: 'Select valid product, colour and BDL quantity for every item.',
+E               stack: 'OrderInputError: Select valid product, colour and BDL quantity for every item.\n' +
+E                 '    at y (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:969)\n' +
+E                 '    at Object.S [as handlerFn] (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:4531)\n' +
+E                 '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18345)\n' +
+E                 '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18631)\n' +
+E                 '    at async Do.route (file:///app/dist/server/index.js:2:26398)\n' +
+E                 '    at async t (file:///app/dist/server/index.js:2:26607)\n' +
+E                 '    at async Dh (file:///app/dist/server/index.js:14:214358)'
+E             }
+E             [distributor-order] submission failed {
+E               name: 'OrderInputError',
+E               message: 'Select valid product, colour and BDL quantity for every item.',
+E               stack: 'OrderInputError: Select valid product, colour and BDL quantity for every item.\n' +
+E                 '    at y (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:969)\n' +
+E                 '    at Object.S [as handlerFn] (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:4531)\n' +
+E                 '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18345)\n' +
+E                 '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18631)\n' +
+E                 '    at async Do.route (file:///app/dist/server/index.js:2:26398)\n' +
+E                 '    at async t (file:///app/dist/server/index.js:2:26607)\n' +
+E                 '    at async Dh (file:///app/dist/server/index.js:14:214358)'
+E             }
+E             [distributor-order] submission failed {
+E               name: 'OrderInputError',
+E               message: 'Select valid product, colour and BDL quantity for every item.',
+E               stack: 'OrderInputError: Select valid product, colour and BDL quantity for every item.\n' +
+E                 '    at y (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:969)\n' +
+E                 '    at Object.S [as handlerFn] (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:4531)\n' +
+E                 '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18345)\n' +
+E                 '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18631)\n' +
+E                 '    at async Do.route (file:///app/dist/server/index.js:2:26398)\n' +
+E                 '    at async t (file:///app/dist/server/index.js:2:26607)\n' +
+E                 '    at async Dh (file:///app/dist/server/index.js:14:214358)'
+E             }
+E             [distributor-order] submission failed {
+E               name: 'OrderInputError',
+E               message: 'Select valid product, colour and BDL quantity for every item.',
+E               stack: 'OrderInputError: Select valid product, colour and BDL quantity for every item.\n' +
+E                 '    at y (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:969)\n' +
+E                 '    at Object.S [as handlerFn] (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:4531)\n' +
+E                 '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18345)\n' +
+E                 '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18631)\n' +
+E                 '    at async Do.route (file:///app/dist/server/index.js:2:26398)\n' +
+E                 '    at async t (file:///app/dist/server/index.js:2:26607)\n' +
+E                 '    at async Dh (file:///app/dist/server/index.js:14:214358)'
+E             }
+E             [distributor-order] submission failed {
+E               name: 'OrderInputError',
+E               message: 'Select valid product, colour and BDL quantity for every item.',
+E               stack: 'OrderInputError: Select valid product, colour and BDL quantity for every item.\n' +
+E                 '    at y (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:969)\n' +
+E                 '    at Object.S [as handlerFn] (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:4531)\n' +
+E                 '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18345)\n' +
+E                 '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18631)\n' +
+E                 '    at async Do.route (file:///app/dist/server/index.js:2:26398)\n' +
+E                 '    at async t (file:///app/dist/server/index.js:2:26607)\n' +
+E                 '    at async Dh (file:///app/dist/server/index.js:14:214358)'
+E             }
+E             [distributor-order] submission failed {
+E               name: 'OrderInputError',
+E               message: 'Select valid product, colour and BDL quantity for every item.',
+E               stack: 'OrderInputError: Select valid product, colour and BDL quantity for every item.\n' +
+E                 '    at y (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:969)\n' +
+E                 '    at Object.S [as handlerFn] (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:4531)\n' +
+E                 '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18345)\n' +
+E                 '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18631)\n' +
+E                 '    at async Do.route (file:///app/dist/server/index.js:2:26398)\n' +
+E                 '    at async t (file:///app/dist/server/index.js:2:26607)\n' +
+E                 '    at async Dh (file:///app/dist/server/index.js:14:214358)'
+E             }
+E             [distributor-order] submission failed {
+E               name: 'OrderInputError',
+E               message: 'Duplicate product and colour. Combine quantities into one line.',
+E               stack: 'OrderInputError: Duplicate product and colour. Combine quantities into one line.\n' +
+E                 '    at y (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:969)\n' +
+E                 '    at Object.S [as handlerFn] (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:4796)\n' +
+E                 '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18345)\n' +
+E                 '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18631)\n' +
+E                 '    at async Do.route (file:///app/dist/server/index.js:2:26398)\n' +
+E                 '    at async t (file:///app/dist/server/index.js:2:26607)\n' +
+E                 '    at async Dh (file:///app/dist/server/index.js:14:214358)'
+E             }
+E             [distributor-order] submission failed {
+E               name: 'TypeError',
+E               message: "Cannot read properties of null (reading 'map')",
+E               stack: "TypeError: Cannot read properties of null (reading 'map')\n" +
+E                 '    at an (file:///app/dist/server/_next/static/state-server-C2L525Je.js:108:40531)\n' +
+E                 '    at Sn (file:///app/dist/server/_next/static/state-server-C2L525Je.js:108:77449)\n' +
+E                 '    at async Object.S [as handlerFn] (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:3970)\n' +
+E                 '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18345)\n' +
+E                 '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18631)\n' +
+E                 '    at async Do.route (file:///app/dist/server/index.js:2:26398)\n' +
+E                 '    at async t (file:///app/dist/server/index.js:2:26607)\n' +
+E                 '    at async Dh (file:///app/dist/server/index.js:14:214358)'
+E             }
+E             node:internal/modules/run_main:107
+E                 triggerUncaughtException(
+E                 ^
+E             
+E             AssertionError [ERR_ASSERTION]: Browser review found failures; see JSON
+E             
+E             1 !== 0
+E             
+E                 at file:///app/tests/.generated-review46-primary-submit-review-iter46.mjs:421:10
+E                 at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E               generatedMessage: false,
+E               code: 'ERR_ASSERTION',
+E               actual: 1,
+E               expected: 0,
+E               operator: 'strictEqual',
+E               diff: 'simple'
+E             }
+E             
+E             Node.js v24.19.0
+E             
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['node', '/app/tests/.generated-review46-primary-submit-review-iter46.mjs'], returncode=1, stdout='Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}\nPASS 41 BDL mixed colour exact saved paise and empty remarks\nPASS same request preserves original receipt and snapshot\nPASS changed lines and remarks both rejected409\nPASS own status, foreign status and admin chosen distributor\nPASS history and admin state show same order\nPASS saved PDF is actual PDF\nPASS invalid quanti...rver-C2L525Je.js:108:40531)\\n\' +\n    \'    at Sn (file:///app/dist/server/_next/static/state-server-C2L525Je.js:108:77449)\\n\' +\n    \'    at async Object.S [as handlerFn] (file:///app/dist/server/_next/static/route-LNUh8OQl.js:1:3970)\\n\' +\n    \'    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18345)\\n\' +\n    \'    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-BrNSbfp5.js:1:18631)\\n\' +\n    \'    at async Do.route (file:///app/dist/server/index.js:2:26398)\\n\' +\n    \'    at async t (file:///app/dist/server/index.js:2:26607)\\n\' +\n    \'    at async Dh (file:///app/dist/server/index.js:14:214358)\'\n}\nnode:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Browser review found failures; see JSON\n\n1 !== 0\n\n    at file:///app/tests/.generated-review46-primary-submit-review-iter46.mjs:421:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: false,\n  code: \'ERR_ASSERTION\',\n  actual: 1,\n  expected: 0,\n  operator: \'strictEqual\',\n  diff: \'simple\'\n}\n\nNode.js v24.19.0\n').returncode
+
+backend/tests/test_primary_order_submit_review.py:20: AssertionError</failure></testcase><testcase classname="backend.tests.test_primary_order_submit_review" name="test_current_staging_readonly_revision77" time="0.003" /></testsuite></testsuites>
