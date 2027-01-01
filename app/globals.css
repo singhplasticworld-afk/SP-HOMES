@@ -503,3 +503,13 @@ details[data-testid="previous-numeric-standards"]>summary{box-sizing:border-box;
  .shell>main>header:has(.accountMenu) .breadcrumb{flex:0 0 44px}
  .shell>main>header:has(.accountMenu) .breadcrumb b{display:none}
 }
+/* Keep the original distributor login fully usable on compact phones. */
+@media(max-width:380px){
+ .distributor .authBody{width:100%;max-width:100%;min-width:0}
+ .distributor .authBody .panel{min-width:0;padding:16px}
+ .distributor .authBody form{width:100%;min-width:0;grid-template-columns:minmax(0,1fr)}
+ .distributor .authBody form>*{min-width:0;max-width:100%}
+ .distributor .authBody form .primary,.distributor .authBody form .secondary{white-space:normal;overflow-wrap:anywhere;min-width:0;min-height:48px}
+ .distributor .authBody .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .distributor .authBody .tabs a{white-space:normal;text-align:center;min-width:0;padding:8px 4px;font-size:13px}
+}

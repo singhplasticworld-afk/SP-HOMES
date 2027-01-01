@@ -1,0 +1,59 @@
+{
+  "summary": "Independent login/bookmark follow-up: 3/3 real disposable Worker/D1 login, retained portal and original PDF wrappers pass; 3/3 read-only preservation checks pass. Login browser7/7, retained portal API18/18 and browser14/14 pass. New public anonymous login320px overflow reproduced; actual preview dashboard still blocked by missing verified mapping.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [{"component": "Anonymous Sales Order distributor login form", "issue": "At320px the document is364px wide; Login ID, Password, Login and Create-account controls extend to x363.844 and are clipped without horizontal scrolling. Reproduced twice on public preview;390px fits. authBody implicit grid track remains326.844px, driven by nowrap Create-account button with min-width:auto. app/globals.css authBody grid/shared button rules; app/sales-order/page.tsx85. No app code changed.", "testID": "Missing on login controls; selected existing exact labels/roles", "priority": "MEDIUM"}],
+    "integration_issues": [{"flow": "Real preview distributor dashboard", "issue": "Read-only inspection confirms1 active distributor,0 linked active distributors,0 debtor masters. Full real dashboard remains intentionally unavailable until authorized Admin verifies/imports legitimate company ledger and maps the existing account. Routing fixes do not repair this business prerequisite; no mapping or public sign-in was attempted.", "affected_testIDs": ["portal-account-setup", "portal-retry-dashboard"]}],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/test_reports/pytest/dashboard_followup_iter63.xml",
+    "/app/test_reports/dashboard_followup_iter63.log",
+    "/app/test_reports/dashboard_login_browser_iter62.json",
+    "/app/test_reports/dashboard_bookmark_320_iter63.jpeg",
+    "/app/test_reports/pytest/dashboard_preservation_iter63.xml",
+    "/app/test_reports/staging_final_iter63.json",
+    "/app/test_reports/dashboard_mapping_readonly_iter63.json",
+    "/app/test_reports/public_login_layout_iter63.json",
+    "/app/test_reports/public_login_layout_iter63.log",
+    "/app/test_reports/public_login_overflow_320_iter63.jpeg",
+    "/app/test_reports/browser_iter63",
+    "/app/test_reports/build_iter63.log",
+    "/app/test_reports/typecheck_iter63.log",
+    "/app/test_reports/lint_scoped_iter63.log",
+    "/tmp/TEST_dashboard63_baseline.json"
+  ],
+  "action_items": [
+    "Fix anonymous login320px form grid sizing/nowrap intrinsic minimum without changing auth behavior; keep public layout regression red until corrected.",
+    "Authorized verified Admin must complete legitimate company/ledger mapping before claiming actual distributor dashboard availability. Do not invent a ledger, alter credentials or bypass the gate.",
+    "After approved mapping, separately verify existing distributor authenticated public SSR/hydration and a physical phone. No real order, activation or Tally call is needed for login verification."
+  ],
+  "critical_code_review_comments": [
+    "New existing-session GET effect redirects any valid distributor account to /distributor unless exact view=classic; exercised with mapped and unmapped returning bookmarks. Classic form remains signed in without loops at390/320.",
+    "Built Worker root307 redirects mapped/unmapped distributors and anonymous users appropriately; Admin-only and combined Admin/distributor cookies retain200 Admin priority. API anonymous401, unmapped403 ACCOUNT_NOT_LINKED, mapped200 correct identity all pass.",
+    "Generated real form login, catalogue navigation, root return, bookmark, unmapped denied quote/submit, original form/retry, fixture-only synthetic mapping, disabled/pending login and direct portal gate, logout old-cookie revocation and no private response pass. No API responses MOCKED.",
+    "Retained portal18 API/14 browser groups pass, including delayed/reversed real-response privacy checks, private preferences, loss warning, single order submission, PDF/GST and320px portal layouts. Targeted original primary-discounts-api PDF wrapper now passes existing managed SO4 contract without renderer changes.",
+    "Build/TypeScript pass; scoped four-file ESLint0 errors/6 warnings. Warnings retain unused order-filter setter, effect dependencies/cleanup refs and internal document navigation advice; no new demonstrated functional failure.",
+    "Shared revision106, exact SHA0286f759fc528b16fecc969bfe9d6c845bf250e4165318c6357fd1e234c708fb, V2off and28 business/auth table hashes match both pre-run baseline and iteration62. Current-run application source hashes also match; prior intentional source hash edits are ignored only in cross-iteration comparison. Internal runtime metadata excluded by established audit.",
+    "Public coverage is anonymous gate/API/navigation/layout only. Fixture mounts actual client pages for genuine full-document navigation but does not certify full Vinext Sales Order/portal SSR/hydration. Admin priority checked via real SSR response, not authenticated public browser. Physical devices unverified.",
+    "Missing testIDs on existing login inputs/buttons required exact labels/roles; no application edits permitted. New failing layout regression preserves evidence instead of forcing a pass."
+  ],
+  "updated_files": [
+    "/app/tests/e2e_dashboard_login_iter62.py",
+    "/app/backend/tests/test_dashboard_preservation_iter63.py",
+    "/app/tests/e2e_dashboard_public_layout_iter63.py",
+    "/app/auth_testing.md",
+    "/app/memory/PRD.md",
+    "/app/test_reports/iteration_63.json",
+    "Generated logs/JUnit/screenshots/read-only evidence listed above; retained fixtures refreshed their existing report artifacts. No application/config/dependency/credential/shared-state edits."
+  ],
+  "success_rate": {"backend": "100%: requested3/3 wrappers plus3/3 read-only preservation checks; retained portal18/18 API groups", "frontend": "Login7/7 and retained portal14/14 browser groups; public gate/API/login navigation pass; public anonymous layout1/2 (390 pass,320 fail)"},
+  "seed_data_creation": "SYNTHETIC generated TEST accounts, mappings, financial/order fixtures and sessions only in disposable Miniflare/D1, destroyed by fixture teardown. APIs NOT MOCKED. No persistent seed/reset/migration, account/credential or business-state change, public authentication, Tally, activation or storage upload.",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Read auth_testing.md iteration63 and memory/test_credentials.md privately. Fresh build precedes real Worker tests. Retain added bookmark checks in existing iteration62 browser fixture. Core3/3 and preservation3/3 pass; new GET-only public layout script intentionally fails320px. Preview1/0/0 mapping remains blocker. Do not restore older state, map preview accounts, change credentials, call Tally or activate V2. Same-run baseline /tmp/TEST_dashboard63_baseline.json is exclusively captured; never overwrite it.",
+  "rca_of_issue": "Original order page did not navigate after login, and existing-session bookmark GET previously only set local form state. Both now navigate valid distributors to portal except exact classic opt-in; no redirect regression reproduced. Actual preview has no verified company/debtor link, so real account must remain setup403. Separate320px defect: authBody form uses an implicit auto-minimum grid track; shared nowrap Create-account button min-width:auto enforces326.844px content width despite available246px, pushing controls right to363.844px. Fix responsive form track/minimum/wrapping in application layer; report-only reviewer did not alter CSS.",
+  "flaky_tests": [],
+  "test_credentials": "Required credentials file read privately before auth; no reusable credentials used or exposed. Disposable fixture generates passwords per run. Initial public request helper used a relative URL unsupported by APIRequestContext; corrected to absolute URL and401 passed. Subsequent320px assertion is a genuine reproducible UI failure, not selector/auth failure."
+}

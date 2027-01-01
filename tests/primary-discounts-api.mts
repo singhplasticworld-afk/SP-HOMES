@@ -72,8 +72,8 @@ try{
  const cleanPdf=await pdf("/api/commercial-pdf?kind=order&ref="+encodeURIComponent(submitted.ref),distributor);
  const cleanResponse=await mf.dispatchFetch(base+"/api/commercial-pdf?kind=order&ref="+encodeURIComponent(submitted.ref),{headers:{Cookie:distributor}});
  fs.mkdirSync("test_reports",{recursive:true});fs.writeFileSync("test_reports/discount_cutover_new_order.pdf",Buffer.from(await cleanResponse.arrayBuffer()));
- assert.ok(cleanPdf.includes("ORDER SUMMARY"),"new PDF should include the clean order summary");
- assert.ok(cleanPdf.includes("Taxable value")&&cleanPdf.includes("Basic amount"),"new PDF should include saved basic and taxable values");
+ assert.ok(cleanPdf.includes("SALES ORDER")&&cleanPdf.includes("BUYER / BILL TO & SHIP TO")&&cleanPdf.includes("GRAND TOTAL / INR"),"new managed order should use the approved SO4 Sales Order document");
+ assert.ok(cleanPdf.includes("Taxable value")&&cleanPdf.includes("Gross basic value")&&cleanPdf.includes("GST @"),"new SO4 PDF should include saved basic, taxable and GST values");
  for(const token of ["DISCOUNT DETAILS","Disc. 1","Disc. 2","before QD","QD 0%","FD 0%","CD 0%"])assert.ok(!cleanPdf.includes(token),"New PDF contains old discount label "+token);
  const newPdf=await pdf("/api/commercial-pdf?kind=order&ref=SO-LEGACY-SAVED",distributor);assert.equal(newPdf,originalPdf);
  const snapshot=(await api("/api/state",undefined,admin)).d.state as State,newLine=snapshot.orders.find(o=>o.ref===submitted.ref)!;

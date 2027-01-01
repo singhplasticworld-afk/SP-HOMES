@@ -1,0 +1,88 @@
+[
+  {
+    "name": "anonymous login 390px no document overflow",
+    "passed": true,
+    "evidence": {
+      "width": 390,
+      "documentWidth": 390,
+      "formColumns": "326.844px",
+      "controls": [
+        {
+          "text": "",
+          "x": 37,
+          "right": 363.84375,
+          "width": 326.84375,
+          "whiteSpace": "normal",
+          "minWidth": "0px"
+        },
+        {
+          "text": "",
+          "x": 37,
+          "right": 363.84375,
+          "width": 326.84375,
+          "whiteSpace": "normal",
+          "minWidth": "0px"
+        },
+        {
+          "text": "Login",
+          "x": 37,
+          "right": 363.84375,
+          "width": 326.84375,
+          "whiteSpace": "nowrap",
+          "minWidth": "auto"
+        },
+        {
+          "text": "New distributor? Create account",
+          "x": 37,
+          "right": 363.84375,
+          "width": 326.84375,
+          "whiteSpace": "nowrap",
+          "minWidth": "auto"
+        }
+      ]
+    }
+  },
+  {
+    "name": "anonymous login 320px no document overflow",
+    "passed": true,
+    "evidence": {
+      "width": 320,
+      "documentWidth": 320,
+      "formColumns": "262px",
+      "controls": [
+        {
+          "text": "",
+          "x": 29,
+          "right": 291,
+          "width": 262,
+          "whiteSpace": "normal",
+          "minWidth": "0px"
+        },
+        {
+          "text": "",
+          "x": 29,
+          "right": 291,
+          "width": 262,
+          "whiteSpace": "normal",
+          "minWidth": "0px"
+        },
+        {
+          "text": "Login",
+          "x": 29,
+          "right": 291,
+          "width": 262,
+          "whiteSpace": "normal",
+          "minWidth": "0px"
+        },
+        {
+          "text": "New distributor? Create account",
+          "x": 29,
+          "right": 291,
+          "width": 262,
+          "whiteSpace": "normal",
+          "minWidth": "0px"
+        }
+      ]
+    }
+  }
+]

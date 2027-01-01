@@ -1,0 +1,74 @@
+{
+  "summary": "Login landing bug verification passes with generated disposable accounts: real form login navigates to portal; root307 resumes distributor; Admin root priority preserved; unmapped403 shows setup notice with working classic/retry actions; classic login, disabled/pending guards and logout revocation pass. Retained portal/legacy suite8/8 wrappers; new full-page wrapper1/1; selected original booking regression1/2. Build and final TypeScript pass; scoped/full lint fail. Current preview remains unmapped and cannot provide a usable real dashboard.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [{"endpoint": "/api/commercial-pdf?kind=order&ref=...", "issue": "Retained primary-discounts-api.mts fails twice at line75 expecting ORDER SUMMARY. Actual successful PDF is the managed SO4 format with DD/SID/SKU/QD columns. Route selects so4PDF for workflowVersion1 orders at app/api/commercial-pdf/route.ts26-29, whereas this historical cutover test expects commercialPDF clean layout. Retain failure for main-agent review; no demonstrated new login or pricing failure, and current commercial/portal PDF suites pass."}]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [{"flow": "Existing preview distributor dashboard availability", "issue": "Read-only counts confirm1 active distributor,0 linked active distributors,0 debtor masters. Login landing/setup handling is fixed in disposable tests, but actual preview full dashboard remains intentionally gated until Admin verifies/imports and maps a real company/ledger. No mapping or credential was created on preview; no public authenticated login performed.", "affected_testIDs": ["portal-account-setup", "portal-retry-dashboard"]}],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_dashboard_login_iter62.py",
+    "/app/tests/dashboard-login-fixture-iter62.tsx",
+    "/app/tests/dashboard-login-runner-iter62.txt",
+    "/app/tests/e2e_dashboard_login_iter62.py",
+    "/app/tests/audit_dashboard_iter62.py",
+    "/app/test_reports/dashboard_login_iter62.log",
+    "/app/test_reports/dashboard_login_browser_iter62.json",
+    "/app/test_reports/pytest/dashboard_login_iter62.xml",
+    "/app/test_reports/portal_regression_iter62.log",
+    "/app/test_reports/pytest/portal_iter62.xml",
+    "/app/test_reports/booking_auth_iter62.log",
+    "/app/test_reports/pytest/booking_auth_iter62.xml",
+    "/app/test_reports/legacy_pdf_recheck_iter62.log",
+    "/app/test_reports/pytest/legacy_pdf_recheck_iter62.xml",
+    "/app/test_reports/discount_cutover_new_order_iter62.txt",
+    "/app/test_reports/dashboard_mapping_readonly_iter62.json",
+    "/app/test_reports/dashboard_login_setup_390_iter62.jpeg",
+    "/app/test_reports/dashboard_login_mapped_390_iter62.jpeg",
+    "/app/test_reports/browser_iter62/public_anonymous_390.jpeg",
+    "/app/test_reports/build_iter62.log",
+    "/app/test_reports/typecheck_final_iter62.log",
+    "/app/test_reports/lint_scoped_iter62.log",
+    "/app/test_reports/lint_full_iter62.log",
+    "/tmp/TEST_portal62_baseline.json",
+    "/app/test_reports/staging_final_iter62.json"
+  ],
+  "action_items": [
+    "Explain that existing login now lands on the distributor setup/dashboard, but real dashboard availability requires verified Admin company/ledger mapping; do not auto-map, create credentials or bypass the guard.",
+    "Resolve scoped lint failure at app/distributor/page.tsx24 (react-hooks/set-state-in-effect); identical useEffect/load call existed in HEAD. Scoped lint has1 error/7 warnings. Full lint also fails with755 errors/2229 warnings across repository, including inherited application/test/dependency-tree findings; no clean lint claim.",
+    "Review the retained primary-discounts-api PDF assertion against intentionally managed SO4 rendering; keep it red until the document contract/test is explicitly reconciled. No application source was modified.",
+    "After an authorized real Admin mapping, separately verify real authenticated preview SSR/hydration with the existing distributor. Do not post a real order or call Tally for verification."
+  ],
+  "critical_code_review_comments": [
+    "Same custom auth endpoint/cookie/password verification retained. Login redirects only after valid account confirmation and excludes exact view=classic; existing signed-in root uses server distributor session and retains Admin priority.",
+    "Explicit API checks: anonymous401, active-unmapped403 with ACCOUNT_NOT_LINKED, mapped200/accountTEST_A; quote/submit deny unmapped sessions. Disabled/pending real form attempts return their intended messages and no session.",
+    "Built Worker root307 checked with redirect:manual for mapped, unmapped and anonymous; Admin-only and combined Admin/distributor cookies return200 without redirect. Browser returning mapped root follows genuine307 to portal.",
+    "New browser6/6 groups: actual login input -> full-document portal navigation, catalogue, returning root,390/320/1920 no overflow for portal/setup/classic, setup actions>=44px, classic session retained, fixture-only mapping and Retry load, classic opt-in, logout cookie revocation/no private leak, pending/disabled gates.",
+    "Retained18 API groups plus browser14/14, expanded API20/20 and six cart/SO4/discount/PDF/dispatch wrappers pass unchanged. Actual current APIs are NOT MOCKED. Financial fixture rules/transactions and mapping exist only in disposable D1; no live activation/Tally.",
+    "Public browser checked anonymous portal gate, portal401/no private preferences and navigation to original login. Every scripted non-GET browser request was blocked; no public authenticated POST or business write. No runtime page error observed in successful new isolated browser checks.",
+    "Initial test-only failures resolved: Miniflare follows redirects unless manual; menu CSS transitions need400ms before forced clicks; fixture mapping initially reversed debtor/distributor positional columns and reused occupied debtor, corrected with explicit columns and its own synthetic master. Public tool request initially lacked an absolute URL. These were harness errors, not application defects or flaky product passes.",
+    "New full-page fixture mounts actual page components and uses real document requests/routes; it is not complete Vinext SSR/hydration certification for Sales Order/portal. Admin priority was checked at real Worker SSR response level, not an Admin browser workflow. Physical devices/native builds, live Tally and authenticated public portal remain unverified."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_dashboard_login_iter62.py",
+    "/app/tests/dashboard-login-fixture-iter62.tsx",
+    "/app/tests/dashboard-login-runner-iter62.txt",
+    "/app/tests/e2e_dashboard_login_iter62.py",
+    "/app/tests/audit_dashboard_iter62.py",
+    "/app/auth_testing.md",
+    "/app/test_reports/iteration_62.json",
+    "Generated iteration62 JUnit/logs/screenshots/read-only evidence; retained suites refreshed their original iteration60/61 and PDF artifacts. No application source/config/dependency edits."
+  ],
+  "success_rate": {"backend": "10/11 final wrapper cases pass (8 retained +1 new +1/2 selected original); failing original PDF assertion reproduced once", "frontend": "100% executed final groups: new6/6; retained14/14; public gate/API/navigation pass"},
+  "seed_data_creation": "Generated SYNTHETIC TEST identities and real auth sessions exclusively in disposable Miniflare D1, destroyed in finally. Existing retained suites create synthetic orders and financial/ledger fixtures in disposable databases only. New fixture-only mapping inserts its own TEST debtor/link after setup-gate checks. NO MOCKED API responses. No persistent account/ledger/credential, public order, activation, managed upload or Tally call.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Read auth_testing.md iteration62 and memory/test_credentials.md. Build before Worker tests. Root API assertions must use redirect:manual. PORTAL_BROWSER=1 retained suite8/8 and new dashboard wrapper1/1 pass. Original primary-discounts-api PDF wrapper remains red; do not weaken blindly. Preserve baseline /tmp/TEST_portal62_baseline.json and verify same file; revision106 SHA0286f759fc528b16fecc969bfe9d6c845bf250e4165318c6357fd1e234c708fb, V2false, all28 business/auth table hashes and application source hashes unchanged. Runtime _cf_METADATA recorded separately. Preview mapping counts1/0/0 remain blocker; never write preview mappings or credentials.",
+  "rca_of_issue": "Original login set local Sales Order account state without navigating. New successful-login document navigation and server root307 now reach portal. Unmapped account has no verified company/ledger; new structured403 lets UI distinguish setup-required from signed-out rather than hiding behind the old order screen. Real preview missing mapping is not repaired by routing and is deliberately not bypassed. Remaining PDF assertion is tied to old renderer expectations; lint error is preexisting effect/load pattern confirmed in HEAD.",
+  "flaky_tests": [],
+  "test_credentials": "Required files read before auth. Existing preview credentials unchanged and not used for public authentication. All login verification uses generated disposable passwords; no credentials published in reports."
+}

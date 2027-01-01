@@ -1,0 +1,50 @@
+                                                ®                                                                                                                                                              SO1
+      SP HOMES
+      (DECORATE HOMES WITH DURABILITY)                                                                SALES ORDER                                                                                                       02 Jan 2027
+      MFG BY : SACHIN PLASTIC
+
+
+BUYER / BILL TO & SHIP TO                                                                                                                                                      SALES ORDER NO.                ORDER DATE
+
+Fixture Buyer                                                                                                                                                                  SO1                            02 Jan 2027
+Halol
+
+Sr.      Description of goods                                                Part no.        HSN          Alt.          Qty.       Basic rate           DD            SID   SKU      Discount    Net rate        QD          Amount (INR)
+No.      Batch / colour                                                      SKU                          BDL           PCS        INR/PSC              %             %     %        Amount      / PCS           %           after QD
+
+
+                          Champion Mug 1000ml
+ 1                                                                           C310                         2             576        24.58                                             0.00        24.58                       14,155.94
+          PHOTO           288 PCS / BDL
+          NOT ON FILE        Blue x 1               Orange x 1
+
+
+
+             SUBTOTAL                                                                                     2             576                                                          0.00                                    14,155.94
+
+DD = Distributor discount / SID = Special item discount / SKU % = Colour-specific discount / QD = Quantity discount
+Product photograph unavailable; no image was substituted. Each colour label identifies the ordered shade. Rates are rounded for display. Final amounts exclude GST.
+
+
+ Gross basic value                                                                                 14,155.94                                    Total discounts including QD                                          0.00
+
+ Less distributor discount                                                                         0.00                                         Taxable value                                                         14,155.94
+
+ Less special item discount                                                                        0.00                                         GST @ 18%                                                             2,548.06
+
+ Less SKU colour discount                                                                          0.00                                         Round off                                                             0.00
+
+ Quantity discount (already applied)                                                               0.00
+                                                                                                                                                GRAND TOTAL / INR                                               16,704.00
+
+AMOUNT IN WORDS
+
+INR Sixteen Thousand Seven Hundred Four Only
+
+                   Prepared by                                                                         Buyer confirmation                                                                                   For Sachin Plastic
+
+
+
+
+COMMERCIAL COPY / NOT A TAX INVOICE                                                                              sphomes.sachin@gmail.com | www.sphomes.in                                                                        Page 1 of 1
+

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="1.755" timestamp="2027-01-01T18:59:51.868320+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_primary_order_submit_review" name="test_primary_submission[tests/primary-discounts-api.mts]" time="1.714"><failure message="AssertionError: Approved master imports completed {&quot;rack&quot;:{&quot;id&quot;:&quot;2026-12-24-3f6d05a5101cefc2&quot;,&quot;assignments&quot;:251,&quot;items&quot;:48,&quot;rackCodes&quot;:130,&quot;addedRacks&quot;:130,&quot;addedColours&quot;:2,&quot;addedProductColours&quot;:120,&quot;changedMappings&quot;:251,&quot;unchangedMappings&quot;:0},&quot;weight&quot;:{&quot;id&quot;:&quot;2026-12-24-55b5973ab1cde8b6&quot;,&quot;items&quot;:107,&quot;changedWeights&quot;:107,&quot;unchangedWeights&quot;:0,&quot;unit&quot;:&quot;g/PCS&quot;},&quot;colour&quot;:{&quot;id&quot;:&quot;2026-12-24-f4888a27643d0af1&quot;,&quot;items&quot;:107,&quot;options&quot;:597,&quot;mixedAllowed&quot;:89,&quot;mixedDisabled&quot;:18,&quot;newGlobalColours&quot;:4,&quot;changedItem...&#10;[+103 more lines; full report in element text]">source = 'tests/primary-discounts-api.mts'
+
+    @pytest.mark.parametrize('source', ['tests/sales-order-number-api.mts', 'tests/primary-discounts-api.mts', 'tests/discount-v2-api.mts', 'tests/primary-submit-review-iter46.mts'])
+    def test_primary_submission(source):
+        output = ROOT / 'tests' / ('.generated-review46-' + Path(source).stem + '.mjs')
+        try:
+            build = subprocess.run([str(ROOT/'node_modules/.bin/esbuild'), source, '--bundle', '--platform=node', '--format=esm', '--packages=external', '--jsx=automatic', '--loader:.css=empty', f'--outfile={output}'], cwd=ROOT, capture_output=True, text=True)
+            assert build.returncode == 0, build.stdout + build.stderr
+            run = subprocess.run(['node',str(output)], cwd=ROOT, env=os.environ.copy(), capture_output=True, text=True, timeout=260)
+            print(run.stdout)
+&gt;           assert run.returncode == 0, run.stdout + run.stderr
+E           AssertionError: Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}
+E             [distributor-order] submission failed {
+E               name: 'OrderInputError',
+E               message: 'Order pricing changed. Refresh the order form and confirm the current price.',
+E               stack: 'OrderInputError: Order pricing changed. Refresh the order form and confirm the current price.\n' +
+E                 '    at L (file:///app/dist/server/_next/static/route-DrzNTAYA.js:1:1380)\n' +
+E                 '    at Object.B [as handlerFn] (file:///app/dist/server/_next/static/route-DrzNTAYA.js:1:6793)\n' +
+E                 '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-BKlbPG2q.js:1:18345)\n' +
+E                 '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-BKlbPG2q.js:1:18631)\n' +
+E                 '    at async Do.route (file:///app/dist/server/index.js:2:26401)\n' +
+E                 '    at async t (file:///app/dist/server/index.js:2:26610)\n' +
+E                 '    at async Ih (file:///app/dist/server/index.js:14:225992)'
+E             }
+E             [distributor-order] submission failed {
+E               name: 'OrderInputError',
+E               message: 'Old discount fields are no longer accepted for new orders. Refresh and confirm the current undiscounted price.',
+E               stack: 'OrderInputError: Old discount fields are no longer accepted for new orders. Refresh and confirm the current undiscounted price.\n' +
+E                 '    at L (file:///app/dist/server/_next/static/route-DrzNTAYA.js:1:1380)\n' +
+E                 '    at Object.B [as handlerFn] (file:///app/dist/server/_next/static/route-DrzNTAYA.js:1:6793)\n' +
+E                 '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-BKlbPG2q.js:1:18345)\n' +
+E                 '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-BKlbPG2q.js:1:18631)\n' +
+E                 '    at async Do.route (file:///app/dist/server/index.js:2:26401)\n' +
+E                 '    at async t (file:///app/dist/server/index.js:2:26610)\n' +
+E                 '    at async Ih (file:///app/dist/server/index.js:14:225992)'
+E             }
+E             [distributor-order] submission failed {
+E               name: 'OrderInputError',
+E               message: 'Old discount fields are no longer accepted for new orders. Refresh and confirm the current undiscounted price.',
+E               stack: 'OrderInputError: Old discount fields are no longer accepted for new orders. Refresh and confirm the current undiscounted price.\n' +
+E                 '    at L (file:///app/dist/server/_next/static/route-DrzNTAYA.js:1:1380)\n' +
+E                 '    at Object.B [as handlerFn] (file:///app/dist/server/_next/static/route-DrzNTAYA.js:1:6793)\n' +
+E                 '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-BKlbPG2q.js:1:18345)\n' +
+E                 '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-BKlbPG2q.js:1:18631)\n' +
+E                 '    at async Do.route (file:///app/dist/server/index.js:2:26401)\n' +
+E                 '    at async t (file:///app/dist/server/index.js:2:26610)\n' +
+E                 '    at async Ih (file:///app/dist/server/index.js:14:225992)'
+E             }
+E             [distributor-order] submission failed {
+E               name: 'OrderInputError',
+E               message: 'Order pricing changed. Refresh the order form and confirm the current price.',
+E               stack: 'OrderInputError: Order pricing changed. Refresh the order form and confirm the current price.\n' +
+E                 '    at L (file:///app/dist/server/_next/static/route-DrzNTAYA.js:1:1380)\n' +
+E                 '    at Object.B [as handlerFn] (file:///app/dist/server/_next/static/route-DrzNTAYA.js:1:6793)\n' +
+E                 '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-BKlbPG2q.js:1:18345)\n' +
+E                 '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-BKlbPG2q.js:1:18631)\n' +
+E                 '    at async Do.route (file:///app/dist/server/index.js:2:26401)\n' +
+E                 '    at async t (file:///app/dist/server/index.js:2:26610)\n' +
+E                 '    at async Ih (file:///app/dist/server/index.js:14:225992)'
+E             }
+E             [distributor-order] submission failed {
+E               name: 'OrderInputError',
+E               message: 'Old discount fields are no longer accepted for new orders. Refresh and confirm the current undiscounted price.',
+E               stack: 'OrderInputError: Old discount fields are no longer accepted for new orders. Refresh and confirm the current undiscounted price.\n' +
+E                 '    at L (file:///app/dist/server/_next/static/route-DrzNTAYA.js:1:1380)\n' +
+E                 '    at Object.B [as handlerFn] (file:///app/dist/server/_next/static/route-DrzNTAYA.js:1:6793)\n' +
+E                 '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-BKlbPG2q.js:1:18345)\n' +
+E                 '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-BKlbPG2q.js:1:18631)\n' +
+E                 '    at async Do.route (file:///app/dist/server/index.js:2:26401)\n' +
+E                 '    at async t (file:///app/dist/server/index.js:2:26610)\n' +
+E                 '    at async Ih (file:///app/dist/server/index.js:14:225992)'
+E             }
+E             [distributor-order] submission failed {
+E               name: 'OrderInputError',
+E               message: 'Old discount fields are no longer accepted for new orders. Refresh and confirm the current undiscounted price.',
+E               stack: 'OrderInputError: Old discount fields are no longer accepted for new orders. Refresh and confirm the current undiscounted price.\n' +
+E                 '    at L (file:///app/dist/server/_next/static/route-DrzNTAYA.js:1:1380)\n' +
+E                 '    at Object.B [as handlerFn] (file:///app/dist/server/_next/static/route-DrzNTAYA.js:1:6793)\n' +
+E                 '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-BKlbPG2q.js:1:18345)\n' +
+E                 '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-BKlbPG2q.js:1:18631)\n' +
+E                 '    at async Do.route (file:///app/dist/server/index.js:2:26401)\n' +
+E                 '    at async t (file:///app/dist/server/index.js:2:26610)\n' +
+E                 '    at async Ih (file:///app/dist/server/index.js:14:225992)'
+E             }
+E             [distributor-order] submission failed {
+E               name: 'OrderInputError',
+E               message: 'Old discount fields are no longer accepted for new orders. Refresh and confirm the current undiscounted price.',
+E               stack: 'OrderInputError: Old discount fields are no longer accepted for new orders. Refresh and confirm the current undiscounted price.\n' +
+E                 '    at L (file:///app/dist/server/_next/static/route-DrzNTAYA.js:1:1380)\n' +
+E                 '    at Object.B [as handlerFn] (file:///app/dist/server/_next/static/route-DrzNTAYA.js:1:6793)\n' +
+E                 '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-BKlbPG2q.js:1:18345)\n' +
+E                 '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-BKlbPG2q.js:1:18631)\n' +
+E                 '    at async Do.route (file:///app/dist/server/index.js:2:26401)\n' +
+E                 '    at async t (file:///app/dist/server/index.js:2:26610)\n' +
+E                 '    at async Ih (file:///app/dist/server/index.js:14:225992)'
+E             }
+E             node:internal/modules/run_main:107
+E                 triggerUncaughtException(
+E                 ^
+E             
+E             AssertionError [ERR_ASSERTION]: new PDF should include the clean order summary
+E                 at file:///app/tests/.generated-review46-primary-discounts-api.mjs:652:10
+E                 at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E               generatedMessage: false,
+E               code: 'ERR_ASSERTION',
+E               actual: false,
+E               expected: true,
+E               operator: '==',
+E               diff: 'simple'
+E             }
+E             
+E             Node.js v24.19.0
+E             
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['node', '/app/tests/.generated-review46-primary-discounts-api.mjs'], returncode=1, stdout='Appr...: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.19.0\n").returncode
+
+backend/tests/test_primary_order_submit_review.py:20: AssertionError</failure></testcase></testsuite></testsuites>

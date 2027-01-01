@@ -1,0 +1,30 @@
+[
+  {
+    "name": "mapped form login -> dashboard/catalogue; returning root -> portal",
+    "passed": true
+  },
+  {
+    "name": "signed-in mapped bookmark -> portal390/320; classic bookmark stays without loop",
+    "passed": true
+  },
+  {
+    "name": "mapped portal390/320/desktop no document overflow",
+    "passed": true
+  },
+  {
+    "name": "unmapped403 setup, denied quote/submit, original form session retained, fixture mapping retry",
+    "passed": true
+  },
+  {
+    "name": "explicit classic login stays old form and dashboard link works",
+    "passed": true
+  },
+  {
+    "name": "logout revokes old cookie and anonymous gate leaks no private data",
+    "passed": true
+  },
+  {
+    "name": "disabled/pending form login remains guarded without session",
+    "passed": true
+  }
+]
