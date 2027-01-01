@@ -1,0 +1,8 @@
+import type {QuoteLine} from "./booking-types";
+import {rupees} from "./booking-types";
+import styles from "./booking-cart.module.css";
+
+export default function BookingBreakdown({line,id}:{line:QuoteLine;id:string}){
+ const fields=[{name:"Original DP / PCS · incl. GST",amount:rupees(Math.round(line.rate*100))},{name:"Original gross · incl. GST",amount:rupees(line.originalGrossPaise)},{name:"Original basic · excl. GST",amount:rupees(line.originalBasicPaise)},{name:`DD · ${line.ddPercent}%`,amount:`− ${rupees(line.ddPaise)}`},{name:`SID · ${line.sidPercent}%`,amount:`− ${rupees(line.sidPaise)}`},{name:`SKU colour · ${line.skuPercent}%`,amount:`− ${rupees(line.skuPaise)}`},{name:`QD · ${line.qdPercent}%`,amount:`− ${rupees(line.qdPaise)}`},{name:"Taxable / net value",amount:rupees(line.basicPaise)},{name:`GST · ${line.gstRate}%`,amount:rupees(line.taxPaise)},{name:"Final line amount · incl. GST",amount:rupees(line.grossPaise)},{name:"Net / PCS · excl. GST",amount:rupees(line.netRatePcsPaise)},{name:"Net / BDL · excl. GST",amount:rupees(line.netRateBdlPaise)},{name:"Potential FD at dispatch · not in SO",amount:rupees(line.fdEstimatePaise)}];
+ return <div className={styles.breakdown} data-testid={`calculation-${id}`}><div className={styles.breakdownHeading}><strong>{line.code} · {line.color}</strong><span>{line.qty} BDL / {line.pcs} PCS{line.batchRef?` · Batch ${line.batchRef.slice(0,8)}`:""}</span></div><div className={styles.breakdownGrid}>{fields.map(f=><div key={f.name}><span>{f.name}</span><strong>{f.amount}</strong></div>)}</div></div>;
+}

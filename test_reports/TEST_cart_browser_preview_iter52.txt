@@ -1,0 +1,95 @@
+                                                ®                                                                                                                     DRAFT - NOT SUBMITTED
+      SP HOMES
+      (DECORATE HOMES WITH DURABILITY)                                   SALES ORDER                                                                                         01 Jan 2027
+      MFG BY : SACHIN PLASTIC
+
+
+BUYER / BILL TO & SHIP TO                                                                                                          SALES ORDER NO.                    ORDER DATE
+
+TEST Buyer TEST_A                                                                                                                  DRAFT - NOT SUBMITTED              01 Jan 2027
+TEST Jaipur, Rajasthan
+
+Sr.      Description of goods                        Part no.      HSN    Alt.          Qty.       Basic rate         DD     SID   SKU   Discount          Net rate     QD      Amount (INR)
+No.      Batch / colour                              SKU                  BDL           PCS        INR/PSC            %      %     %     Amount            / PCS        %       after QD
+
+
+                          TEST Tub
+ 1                                                   TEST_SEC...          2             10         200.00             10%                200.00            180.00               1,800.00
+          PHOTO           5 PCS / BDL
+          NOT ON FILE        Blue x 2
+
+
+
+                          TEST Basket
+ 2                                                   TEST_SKU             2             20         100.00             10%    3%    2%    288.92            85.55        4%      1,642.64
+          PHOTO           10 PCS / BDL
+          NOT ON FILE        Red x 2
+
+
+
+                          TEST Basket
+ 3                                                   TEST_SKU             1             10         100.00             10%    3%          127.00            87.30        4%      838.08
+          PHOTO           10 PCS / BDL
+          NOT ON FILE
+                          Packing batch TEST_LOT_2
+
+                             Blue x 1
+
+
+
+                          TEST Basket
+ 4                                                   TEST_SKU             2             20         100.00             10%    3%          254.00            87.30        4%      1,676.16
+          PHOTO           10 PCS / BDL
+          NOT ON FILE
+                          Packing batch TEST_LOT_1
+
+                             Blue x 2
+
+
+
+
+COMMERCIAL COPY / NOT A TAX INVOICE                                              sphomes.sachin@gmail.com | www.sphomes.in                                                           Page 1 of 2
+                                                ®                                                                                                                                                                      DRAFT - NOT SUBMITTED
+      SP HOMES
+      (DECORATE HOMES WITH DURABILITY)                                                                SALES ORDER                                                                                                               01 Jan 2027
+                                                                                                                                                                            CONTINUED
+      MFG BY : SACHIN PLASTIC
+
+
+BUYER / BILL TO & SHIP TO                                                                                                                                                        SALES ORDER NO.                      ORDER DATE
+
+TEST Buyer TEST_A                                                                                                                                                                DRAFT - NOT SUBMITTED                01 Jan 2027
+TEST Jaipur, Rajasthan
+
+Sr.      Description of goods                                                Part no.        HSN            Alt.          Qty.       Basic rate           DD          SID    SKU       Discount          Net rate        QD           Amount (INR)
+No.      Batch / colour                                                      SKU                            BDL           PCS        INR/PSC              %           %      %         Amount            / PCS           %            after QD
+
+
+             SUBTOTAL                                                                                       7             60                                                           869.92                                         5,956.88
+
+DD = Distributor discount / SID = Special item discount / SKU % = Colour-specific discount / QD = Quantity discount
+Product photograph unavailable; no image was substituted. Each colour label identifies the ordered shade. Rates are rounded for display. Final amounts exclude GST.
+
+
+ Gross basic value                                                                                 7,000.00                                       Total discounts including QD                                                1,043.12
+
+ Less distributor discount (10%)                                                                   -700.00                                        Taxable value                                                               5,956.88
+
+ Less special item discount (3%)                                                                   -135.00                                        GST @ 18%                                                                   1,072.23
+
+ Less SKU colour discount (Red only, 2%)                                                           -34.92                                         Round off                                                                   -0.11
+
+ Quantity discount (4%) (already applied)                                                          -173.20
+                                                                                                                                                  GRAND TOTAL / INR                                                     7,029.00
+
+AMOUNT IN WORDS
+
+INR Seven Thousand Twenty-Nine Only
+
+                  Prepared by                                                                          Buyer confirmation                                                                                           For Sachin Plastic
+
+
+
+
+COMMERCIAL COPY / NOT A TAX INVOICE                                                                                sphomes.sachin@gmail.com | www.sphomes.in                                                                               Page 2 of 2
+

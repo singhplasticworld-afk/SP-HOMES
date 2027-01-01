@@ -3,7 +3,7 @@ import {orderItems,type DispatchPlan} from "./dispatch-plans";
 import {NEW_PRIMARY_PRICE_VERSION} from "./new-primary-pricing";
 import {DISCOUNT_ENGINE_VERSION} from "./discount-v2";
 
-export type CommercialLine={code:string;name:string;hsn:string;color:string;rack:string;pack:number;pcs:number;basicRatePaise:number;discount1:number;discount2:number;deadStockPercent:number;qdPercent:number;originalBasicPaise:number;side1Paise:number;side2Paise:number;deadStockPaise:number;beforeQdPaise:number;qdPaise:number;freightPaise:number;cashPaise:number;basicPaise:number;taxPaise:number;gstRate:number;v2?:boolean;photoId?:string|null};
+export type CommercialLine={code:string;name:string;hsn:string;color:string;batchRef?:string;rack:string;pack:number;pcs:number;basicRatePaise:number;discount1:number;discount2:number;deadStockPercent:number;qdPercent:number;originalBasicPaise:number;side1Paise:number;side2Paise:number;deadStockPaise:number;beforeQdPaise:number;qdPaise:number;freightPaise:number;cashPaise:number;basicPaise:number;taxPaise:number;gstRate:number;v2?:boolean;photoId?:string|null};
 export type CommercialDocument={kind:"order"|"dispatch";reference:string;date:string;orderRef:string;orderDate:string;party:string;address:string;city:string;gstin:string;remarks:string;vehicle:string;deliveryNote:string;lines:CommercialLine[];partial:boolean;clean?:boolean;v2?:boolean;fdPercent?:number;so4?:boolean;company?:string;transporter?:string;lr?:string;preparedBy?:string};
 export type WarehouseLine={code:string;name:string;color:string;rack:string;pack:number;pcs:number};
 export type WarehouseDocument={kind:"warehouse";reference:string;date:string;orderRef:string;party:string;vehicle:string;deliveryNote:string;lines:WarehouseLine[]};
@@ -30,7 +30,7 @@ export function pricedLine(state:State,order:Entry,prior=0,shipped=order.pcs,rac
   const dd=allocatedOriginal-afterDD,sid=afterDD-afterSID,sku=afterSID-before,qd=before-afterQD,fd=fdSnapshot?.freightPaise||0,net=afterQD-fd;
   if(net<0)throw Error("Saved freight deduction exceeds the dispatch taxable amount.");
   const product=state.products.find(p=>p.code===order.code);
-  return {code:String(order.code),name:String(product?.name||order.code),hsn:String(order.hsn||product?.hsn||""),color:String(order.color||""),rack,pack,pcs:shipped,basicRatePaise:Math.round(original/pcs),discount1:v.dd,discount2:v.sid,deadStockPercent:v.sku,qdPercent:v.qd,originalBasicPaise:allocatedOriginal,side1Paise:dd,side2Paise:sid,deadStockPaise:sku,beforeQdPaise:before,qdPaise:qd,freightPaise:fd,cashPaise:0,basicPaise:net,taxPaise:fdSnapshot?fdSnapshot.taxPaise:alloc(tax),gstRate:order.gstRate===0?0:Number(order.gstRate||18),v2:true,photoId:v.photoId};
+  return {code:String(order.code),name:String(product?.name||order.code),hsn:String(order.hsn||product?.hsn||""),color:String(order.color||""),batchRef:String(order.batchRef||""),rack,pack,pcs:shipped,basicRatePaise:Math.round(original/pcs),discount1:v.dd,discount2:v.sid,deadStockPercent:v.sku,qdPercent:v.qd,originalBasicPaise:allocatedOriginal,side1Paise:dd,side2Paise:sid,deadStockPaise:sku,beforeQdPaise:before,qdPaise:qd,freightPaise:fd,cashPaise:0,basicPaise:net,taxPaise:fdSnapshot?fdSnapshot.taxPaise:alloc(tax),gstRate:order.gstRate===0?0:Number(order.gstRate||18),v2:true,photoId:v.photoId};
  }
  const original=safe(d?.originalBasicPaise??basic,"original basic price");
  const amounts=[d?.distributorDiscountPaise??0,d?.itemDiscountPaise??0,d?.deadStockDiscountPaise??0,d?.quantityDiscountPaise??0,d?.freightDiscountPaise??0,d?.cashDiscountPaise??0].map((v,i)=>safe(v,`discount ${i+1}`));
@@ -39,7 +39,7 @@ export function pricedLine(state:State,order:Entry,prior=0,shipped=order.pcs,rac
  const taxable=before-qd-freight-cash,taxableTax=alloc(tax);
  if(taxable<0)throw Error("Saved order discount exceeds its basic price.");
  const product=state.products.find(p=>p.code===order.code);
- return {code:String(order.code),name:String(product?.name||order.code),hsn:String(order.hsn||product?.hsn||""),color:String(order.color||""),rack,pack,pcs:shipped,basicRatePaise:Math.round(original/pcs),discount1:Number(d?.distributorPercent||0),discount2:Number(d?.itemPercent||0),deadStockPercent:Number(d?.deadStockPercent||0),qdPercent:Number(d?.quantityPercent||0),originalBasicPaise:alloc(original),side1Paise:side1,side2Paise:side2,deadStockPaise:dead,beforeQdPaise:before,qdPaise:qd,freightPaise:freight,cashPaise:cash,basicPaise:taxable,taxPaise:taxableTax,gstRate:Number(order.gstRate||18)};
+ return {code:String(order.code),name:String(product?.name||order.code),hsn:String(order.hsn||product?.hsn||""),color:String(order.color||""),batchRef:String(order.batchRef||""),rack,pack,pcs:shipped,basicRatePaise:Math.round(original/pcs),discount1:Number(d?.distributorPercent||0),discount2:Number(d?.itemPercent||0),deadStockPercent:Number(d?.deadStockPercent||0),qdPercent:Number(d?.quantityPercent||0),originalBasicPaise:alloc(original),side1Paise:side1,side2Paise:side2,deadStockPaise:dead,beforeQdPaise:before,qdPaise:qd,freightPaise:freight,cashPaise:cash,basicPaise:taxable,taxPaise:taxableTax,gstRate:Number(order.gstRate||18)};
 }
 
 export function salesOrderDocument(state:State,key:string):CommercialDocument{

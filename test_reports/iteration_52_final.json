@@ -1,0 +1,19 @@
+{
+  "feature": "SP HOMES Admin live multi-SKU Primary Sales cart",
+  "result": "passed in disposable Worker/D1 and actual bundled Admin UI",
+  "supersedes": "iteration_52.json (pre-fix findings)",
+  "cart_api": "11/11 passed",
+  "cart_browser": "38/38 passed",
+  "retained_regressions": "6/6 passed",
+  "typescript": "passed",
+  "build": "passed (non-fatal large-chunk warning)",
+  "focused_lint": "passed",
+  "initial_findings_fixed": ["Admin draft reopen canonical order key", "stale Save draft retains draft intent", "cart and modal touch targets >=44px"],
+  "additional_improvements": ["actual Packing lot suffix distinguished with full ID visible in cart", "PDF row pagination measures batch-reference height"],
+  "preservation": "staging revision 83 and JSON SHA-256 680bd7ad74d36df4cd557ff0c5665fa31a4a439f6b5913d21e3f1e48fee5c6d8 unchanged; integrity ok; 28/28 application tables equal to saved checkpoint",
+  "screenshots": ["cart_320_summary_iter52.jpeg", "cart_390_summary_iter52.jpeg", "cart_768_summary_iter52.jpeg", "cart_1920_summary_iter52.jpeg", "cart_390_cart_iter52.jpeg", "cart_reprice_confirmation_iter52.jpeg"],
+  "evidence": ["cart_api_iter52.json", "cart_browser_iter52.json", "cart_browser_final_iter52.log", "TEST_cart_browser_preview_iter52.pdf", "../memory/PRIMARY_CART_DELIVERY.md"],
+  "limitations": ["public preview protected-login read only; no authenticated public business write", "no live Tally validation/posting or production discount activation", "physical iOS/Android walkthrough not performed"],
+  "mocked_apis": false,
+  "fixture_records": "synthetic temporary D1 only"
+}

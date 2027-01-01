@@ -8,6 +8,7 @@ import {evaluateCredit} from "./primary-workflow-credit";
 import {blankManagedNote,requiresCommercialReview} from "./primary-workflow-blank-document";
 import {preserveOrderVersion,scaleSavedOrderLine} from "./primary-workflow-amendments";
 import {priceNewPrimaryOrder} from "./new-primary-pricing";
+import {cartSignature} from "./primary-sales-cart";
 import {policyKey,validatePolicy} from "./primary-workflow-policy";
 import {workflow,existingWorkflow,orderRows,stockAvailability,integer,inputText,event,now,openNote,pendingPcs,type ManagedWorkflow,type ManagedNote,type ManagedOrder,type NoteLine,type Reservation} from "./primary-workflow-model";
 
@@ -29,6 +30,7 @@ function lineOf(s:State,lineId:unknown){const row=s.orders.find(x=>x.id===lineId
 function reserve(s:State,o:ManagedOrder,line:Entry,qty:number,rack:string,actor:Actor){
  const w=workflow(s),previous=w.reservations.filter(r=>r.orderLineId===line.id).reduce((n,r)=>n+r.pcs,0);
  if(qty>pendingPcs(line)-previous)throw Error("Reservation exceeds the pending order balance.");
+ if(line.batchRef){const lot=s.logs.find(l=>l.type==="Packing"&&l.id===line.batchRef&&l.code===line.code&&l.color===line.color);if(!lot||lot.rack!==rack)throw Error("Selected rack does not match the saved Packing lot. Verify the physical batch before reserving.");const held=w.reservations.filter(r=>s.orders.some(x=>x.id===r.orderLineId&&x.batchRef===line.batchRef)).reduce((n,r)=>n+r.pcs,0),issued=w.postings.flatMap(p=>p.lines).filter(r=>s.orders.some(x=>x.id===r.orderLineId&&x.batchRef===line.batchRef)).reduce((n,r)=>n+r.pcs,0);if(held+issued+qty>lot.pcs)throw Error("This Packing lot has insufficient uncommitted PCS. Confirm the physical batch before reserving.");}
  const stock=availableFor(s,line).find(x=>x.rack===rack);if(!stock||stock.free<qty)throw Error("Stock changed or is already reserved. Reload before confirming.");
  w.reservations.push({id:crypto.randomUUID(),orderLineId:line.id,code:line.code,color:line.color,rack,pack:line.packedAt,pcs:qty,createdAt:now(),createdBy:actorName(actor)});
 }
@@ -50,7 +52,7 @@ const settingsIdentity=(settings:ManagedWorkflow["credit"][string]|undefined)=>s
 export function primaryAction(s:State,a:Action,who:Actor){
  const w=workflow(s),action=inputText(a.action,60,"action",true);
  if(action==="submitOrder"||action==="requestAmendment"||action==="requestCancellation"){
-  const o=order(s,a,who);if(action==="submitOrder"){required(o.status==="Draft","Only a saved draft can be submitted.");mutateOrder(s,o,"Submitted",who);return {order:o};}
+  const o=order(s,a,who);if(action==="submitOrder"){required(o.status==="Draft","Only a saved draft can be submitted.");if(o.source==="Admin")required(!!o.cartQuoteSignature&&o.cartQuoteSignature===cartSignature(s,orderRows(s,o.key),o.distributorId),"Pricing or Item Master changed. Reopen this Admin draft, review current totals and save it before final submission.");mutateOrder(s,o,"Submitted",who);return {order:o};}
   required(["Submitted","Approved"].includes(o.status),"This order is closed for requests.");const reason=inputText(a.reason,500,"request reason",true);event(w,actorName(who),who.role,action==="requestAmendment"?"Amendment requested":"Cancellation requested",[o.key],undefined,reason);return {order:o};
  }
  admin(who);
@@ -98,7 +100,7 @@ export function primaryAction(s:State,a:Action,who:Actor){
   const o=order(s,a,who);required(o.status==="Approved","Approve the sales order before reserving stock.");
   let count=0;if(action==="reserveAll")for(const l of orderRows(s,o.key)){
    let need=pendingPcs(l)-w.reservations.filter(r=>r.orderLineId===l.id).reduce((n,r)=>n+r.pcs,0);
-   for(const r of availableFor(s,l)){const pcs=Math.min(need,r.free);if(pcs>0){reserve(s,o,l,pcs,r.rack,who);count+=pcs;need-=pcs;}if(!need)break;}
+   for(const r of availableFor(s,l).filter(r=>!l.batchRef||s.logs.some(log=>log.type==="Packing"&&log.id===l.batchRef&&log.rack===r.rack))){const lot=l.batchRef?s.logs.find(log=>log.type==="Packing"&&log.id===l.batchRef):null,held=lot?w.reservations.filter(x=>s.orders.some(row=>row.id===x.orderLineId&&row.batchRef===lot.id)).reduce((n,x)=>n+x.pcs,0):0,issued=lot?w.postings.flatMap(p=>p.lines).filter(x=>s.orders.some(row=>row.id===x.orderLineId&&row.batchRef===lot.id)).reduce((n,x)=>n+x.pcs,0):0,pcs=Math.max(0,Math.min(need,r.free,lot?lot.pcs-held-issued:need));if(pcs>0){reserve(s,o,l,pcs,r.rack,who);count+=pcs;need-=pcs;}if(!need)break;}
   }else{
    required(Array.isArray(a.lines)&&a.lines.length>0&&a.lines.length<=100,"Select reservations to confirm.");
    for(const input of a.lines){const l=lineOf(s,input.orderLineId);required(orderKey(l)===o.key,"Selected line belongs to another sales order.");const pcs=number(input.pcs,"reservation");reserve(s,o,l,pcs,input.rack,who);count+=pcs;}
@@ -116,7 +118,7 @@ export function primaryAction(s:State,a:Action,who:Actor){
   const proposal=w.allocationProposals?.find(p=>p.id===a.proposalId);required(proposal?.status==="Review","Packing proposal already handled or missing.");
   required(Array.isArray(a.lines)&&a.lines.length<=proposal.candidates.length,"Select proposed order lines or leave all stock free.");
   const ids=new Set<string>();let count=0;for(const input of a.lines){const candidate=proposal.candidates.find(c=>c.orderLineId===input.orderLineId);required(candidate&&!ids.has(candidate.orderLineId),"Select each eligible SO line once.");ids.add(candidate.orderLineId);
-   const pcs=number(input.pcs,"packing allocation");required(count+pcs<=proposal.pcs,"Allocation exceeds actual packed PCS.");const l=lineOf(s,candidate.orderLineId),o=w.orders[orderKey(l)];required(o?.status==="Approved","Order changed; review packing allocation.");reserve(s,o,l,pcs,proposal.rack,who);count+=pcs;}
+   const pcs=number(input.pcs,"packing allocation");required(count+pcs<=proposal.pcs,"Allocation exceeds actual packed PCS.");const l=lineOf(s,candidate.orderLineId),o=w.orders[orderKey(l)];required(o?.status==="Approved","Order changed; review packing allocation.");required(!l.batchRef||l.batchRef===proposal.packingLogId,"This packing entry is a different batch from the one saved on the SO. Review the batch before allocation.");reserve(s,o,l,pcs,proposal.rack,who);count+=pcs;}
   proposal.status="Confirmed";proposal.actor=who.name;proposal.allocated=a.lines.map(line=>({orderLineId:line.orderLineId,pcs:line.pcs}));event(w,who.name,who.role,"Packing allocation confirmed",[...new Set(proposal.candidates.filter(c=>ids.has(c.orderLineId)).map(c=>orderKey(lineOf(s,c.orderLineId))))],undefined,undefined,`${count} PCS reserved by Admin; ${proposal.pcs-count} PCS stays free.`);return {reservedPcs:count,freePcs:proposal.pcs-count};
  }
  if(action==="pushProduction"){
@@ -166,7 +168,7 @@ export function primaryAction(s:State,a:Action,who:Actor){
   const first=linked[0];required(!!first.distributorId&&!!first.company&&linked.every(o=>o.distributorId===first.distributorId&&o.company===first.company),"Orders must share a verified distributor and company before one DN can be issued.");
   const delivery=orderRows(s,first.key)[0];required(!!delivery&&linked.every(o=>{const row=orderRows(s,o.key)[0];return row&&row.party===delivery.party&&row.address===delivery.address&&row.city===delivery.city&&row.gstin===delivery.gstin}),"Orders with different buyer, ship-to or GST details need separate DNs.");
   required(Array.isArray(a.lines)&&a.lines.length>0&&a.lines.length<=100,"Select reserved lines for dispatch.");
-  const lines:NoteLine[]=[];for(const row of a.lines){const r=w.reservations.find(x=>x.id===row.reservationId);required(r,"Reservation changed. Reload.");const l=lineOf(s,r.orderLineId);required(orderKeys.includes(orderKey(l)),"Reservation belongs to a different order.");const pcs=number(row.pcs,"DN quantity");required(pcs<=r.pcs-reservedForNote(w,r.id)-lines.filter(x=>x.reservationId===r.id).reduce((n,x)=>n+x.pcs,0),"DN exceeds uncommitted reserved stock.");lines.push({id:crypto.randomUUID(),orderLineId:l.id,reservationId:r.id,code:r.code,color:r.color,rack:r.rack,pack:r.pack,pcs,matchedPcs:0});}
+  const lines:NoteLine[]=[];for(const row of a.lines){const r=w.reservations.find(x=>x.id===row.reservationId);required(r,"Reservation changed. Reload.");const l=lineOf(s,r.orderLineId);required(orderKeys.includes(orderKey(l)),"Reservation belongs to a different order.");const pcs=number(row.pcs,"DN quantity");required(pcs<=r.pcs-reservedForNote(w,r.id)-lines.filter(x=>x.reservationId===r.id).reduce((n,x)=>n+x.pcs,0),"DN exceeds uncommitted reserved stock.");lines.push({id:crypto.randomUUID(),orderLineId:l.id,reservationId:r.id,code:r.code,color:r.color,batchRef:l.batchRef||"",rack:r.rack,pack:r.pack,pcs,matchedPcs:0});}
   const terms=new Map<string,string>();for(const l of lines){const source=lineOf(s,l.orderLineId),key=JSON.stringify([source.code,source.color,source.packedAt]),value=JSON.stringify([source.pricingVersion,source.basicPaise/source.pcs,source.taxPaise/source.pcs,source.gstRate,source.discountV2?.dd,source.discountV2?.sid,source.discountV2?.sku,source.discountV2?.qd]);if(terms.has(key)&&terms.get(key)!==value)throw Error("Same SKU and colour has different saved prices or tax terms. Split these DNs.");terms.set(key,value);}
   const id=crypto.randomUUID(),date=inputText(a.date,10,"dispatch date",true);required(/^\d{4}-\d{2}-\d{2}$/.test(date)&&!Number.isNaN(Date.parse(date)),"Choose a valid dispatch date.");
   const n:ManagedNote={id,ref:`DN-${id.replace(/-/g,"").slice(0,12).toUpperCase()}`,orderKeys:[...new Set(orderKeys)],distributorId:first.distributorId,company:first.company,status:"Draft",lines,shipToState:inputText(a.shipToState??"",80,"delivery state"),transporter:inputText(a.transporter??"",100,"transporter"),vehicle:inputText(a.vehicle??"",50,"vehicle number"),lr:inputText(a.lr??"",100,"LR number"),date,deliveryContext:inputText(a.deliveryContext??"",200,"delivery context"),version:1,createdAt:now(),updatedAt:now()};

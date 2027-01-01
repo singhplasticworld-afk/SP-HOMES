@@ -1,0 +1,558 @@
+{
+  "results": [
+    {
+      "name": "empty cart cannot submit",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "selected account, Rajasthan and saved DD override",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "SKU search loads saved master rate and colours",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Blue choices are two genuine Packing lots only",
+      "passed": true,
+      "details": [
+        "",
+        "TEST_LOT_1",
+        "TEST_LOT_2"
+      ]
+    },
+    {
+      "name": "fractional BDL rejected without order write",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "QD below threshold and next slab live",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "same colour second batch crosses QD with correct auto PCS",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "ADD TO CART groups one SKU with three separate colour/batch lines",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "inline quantity falling below QD reprices all SKU lines",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "invalid inline BDL reverts without changing accepted totals",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "remove colour line lowers QD eligibility",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "cart calculation drawer opens",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "multi-SKU totals and retained account metadata",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "edit SKU replaces rather than doubles original lines",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "remove SKU recalculates totals",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "distributor-change cancel preserves selected account and cart",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "distributor change reprices retained multi-SKU cart using saved standard DD",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "FD explicitly conditional, separate from saved SO",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "sticky emphasis equals saved SO payable, not FD estimate",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "320px no page horizontal overflow",
+      "passed": true,
+      "details": {
+        "w": 320,
+        "scroll": 320
+      }
+    },
+    {
+      "name": "390px no page horizontal overflow",
+      "passed": true,
+      "details": {
+        "w": 390,
+        "scroll": 390
+      }
+    },
+    {
+      "name": "768px no page horizontal overflow",
+      "passed": true,
+      "details": {
+        "w": 768,
+        "scroll": 768
+      }
+    },
+    {
+      "name": "1920px no page horizontal overflow",
+      "passed": true,
+      "details": {
+        "w": 1920,
+        "scroll": 1920
+      }
+    },
+    {
+      "name": "cart controls have minimum 44px touch targets",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "preview actual PDF is read-only",
+      "passed": true,
+      "details": {
+        "status": 200,
+        "bytes": 7702,
+        "headers": {
+          "transfer-encoding": "chunked",
+          "cache-control": "private, no-store",
+          "connection": "keep-alive",
+          "x-content-type-options": "nosniff",
+          "keep-alive": "timeout=5",
+          "date": "Fri, 01 Jan 2027 09:17:32 GMT",
+          "content-disposition": "inline; filename=SP_HOMES_DRAFT_PREVIEW.pdf",
+          "content-type": "application/pdf",
+          "vary": "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch, Next-Url, X-Vinext-Interception-Context, X-Vinext-Mounted-Slots, X-Vinext-Rsc-Render-Mode"
+        },
+        "revisionBefore": 111,
+        "revisionAfter": 111
+      }
+    },
+    {
+      "name": "draft persists one SO with metadata",
+      "passed": true,
+      "details": {
+        "requestId": "428103ec-3e62-4102-8e63-cd08fe2ef2c3",
+        "key": "order:fad50934-9a03-4e84-8d86-c9e673e47b01",
+        "ref": "SO5",
+        "date": "2027-01-01",
+        "party": "TEST Buyer TEST_A",
+        "city": "Jaipur, Rajasthan",
+        "address": "TEST Jaipur, Rajasthan",
+        "gstin": "",
+        "status": "Draft",
+        "lines": [
+          {
+            "code": "TEST_SKU",
+            "color": "Blue",
+            "batchRef": "TEST_LOT_1",
+            "bdl": 2,
+            "pcs": 20,
+            "pack": 10,
+            "rate": 118,
+            "basicRate": 83.80799999999999,
+            "gstRate": 18,
+            "basicPaise": 167616,
+            "taxPaise": 30171,
+            "grossPaise": 197787,
+            "discountV2": {
+              "originalBasicPaise": 200000,
+              "dd": 10,
+              "ddPaise": 20000,
+              "sid": 3,
+              "sidPaise": 5400,
+              "sku": 0,
+              "skuPaise": 0,
+              "qd": 4,
+              "qdPaise": 6984,
+              "qualifyingBdl": 5,
+              "beforeQdPaise": 174600,
+              "afterQdPaise": 167616
+            }
+          },
+          {
+            "code": "TEST_SKU",
+            "color": "Blue",
+            "batchRef": "TEST_LOT_2",
+            "bdl": 1,
+            "pcs": 10,
+            "pack": 10,
+            "rate": 118,
+            "basicRate": 83.80799999999999,
+            "gstRate": 18,
+            "basicPaise": 83808,
+            "taxPaise": 15085,
+            "grossPaise": 98893,
+            "discountV2": {
+              "originalBasicPaise": 100000,
+              "dd": 10,
+              "ddPaise": 10000,
+              "sid": 3,
+              "sidPaise": 2700,
+              "sku": 0,
+              "skuPaise": 0,
+              "qd": 4,
+              "qdPaise": 3492,
+              "qualifyingBdl": 5,
+              "beforeQdPaise": 87300,
+              "afterQdPaise": 83808
+            }
+          },
+          {
+            "code": "TEST_SKU",
+            "color": "Red",
+            "batchRef": "",
+            "bdl": 2,
+            "pcs": 20,
+            "pack": 10,
+            "rate": 118,
+            "basicRate": 82.13184,
+            "gstRate": 18,
+            "basicPaise": 164264,
+            "taxPaise": 29567,
+            "grossPaise": 193831,
+            "discountV2": {
+              "originalBasicPaise": 200000,
+              "dd": 10,
+              "ddPaise": 20000,
+              "sid": 3,
+              "sidPaise": 5400,
+              "sku": 2,
+              "skuPaise": 3492,
+              "qd": 4,
+              "qdPaise": 6844,
+              "qualifyingBdl": 5,
+              "beforeQdPaise": 171108,
+              "afterQdPaise": 164264
+            }
+          },
+          {
+            "code": "TEST_SECOND",
+            "color": "Blue",
+            "batchRef": "",
+            "bdl": 2,
+            "pcs": 10,
+            "pack": 5,
+            "rate": 236,
+            "basicRate": 180,
+            "gstRate": 18,
+            "basicPaise": 180000,
+            "taxPaise": 32400,
+            "grossPaise": 212400,
+            "discountV2": {
+              "originalBasicPaise": 200000,
+              "dd": 10,
+              "ddPaise": 20000,
+              "sid": 0,
+              "sidPaise": 0,
+              "sku": 0,
+              "skuPaise": 0,
+              "qd": 0,
+              "qdPaise": 0,
+              "qualifyingBdl": 2,
+              "beforeQdPaise": 180000,
+              "afterQdPaise": 180000
+            }
+          }
+        ],
+        "version": 1,
+        "signature": "[\"PRIMARY_DISCOUNTS_V2\",0,\"TEST_A\",[[\"TEST_SECOND\",\"Blue\",\"\",10,5,\"TEST Buyer TEST_A\",\"TEST Jaipur, Rajasthan\",\"Jaipur, Rajasthan\",\"\",236,5,180000,32400,212400,[[\"56f44d78-9fa1-401e-9a2e-01d9de90ddd2\",1]]],[\"TEST_SKU\",\"Blue\",\"TEST_LOT_1\",20,10,\"TEST Buyer TEST_A\",\"TEST Jaipur, Rajasthan\",\"Jaipur, Rajasthan\",\"\",118,10,167616,30171,197787,[[\"56f44d78-9fa1-401e-9a2e-01d9de90ddd2\",1],[\"bc3f1047-4c2f-4a29-8d3b-ceaf41d9434e\",1],[\"8c010d1f-7e06-41ef-91a6-c0a3e5467914\",1]]],[\"TEST_SKU\",\"Blue\",\"TEST_LOT_2\",10,10,\"TEST Buyer TEST_A\",\"TEST Jaipur, Rajasthan\",\"Jaipur, Rajasthan\",\"\",118,10,83808,15085,98893,[[\"56f44d78-9fa1-401e-9a2e-01d9de90ddd2\",1],[\"bc3f1047-4c2f-4a29-8d3b-ceaf41d9434e\",1],[\"8c010d1f-7e06-41ef-91a6-c0a3e5467914\",1]]],[\"TEST_SKU\",\"Red\",\"\",20,10,\"TEST Buyer TEST_A\",\"TEST Jaipur, Rajasthan\",\"Jaipur, Rajasthan\",\"\",118,10,164264,29567,193831,[[\"56f44d78-9fa1-401e-9a2e-01d9de90ddd2\",1],[\"bc3f1047-4c2f-4a29-8d3b-ceaf41d9434e\",1],[\"a0ad5067-4374-41bd-be0b-cc65cc29aa12\",1],[\"8c010d1f-7e06-41ef-91a6-c0a3e5467914\",1]]]]]"
+      }
+    },
+    {
+      "name": "draft revision keeps SO identity",
+      "passed": true,
+      "details": {
+        "requestId": "428103ec-3e62-4102-8e63-cd08fe2ef2c3",
+        "key": "order:fad50934-9a03-4e84-8d86-c9e673e47b01",
+        "ref": "SO5",
+        "date": "2027-01-01",
+        "party": "TEST Buyer TEST_A",
+        "city": "Jaipur, Rajasthan",
+        "address": "TEST Jaipur, Rajasthan",
+        "gstin": "",
+        "status": "Draft",
+        "lines": [
+          {
+            "code": "TEST_SKU",
+            "color": "Blue",
+            "batchRef": "TEST_LOT_1",
+            "bdl": 3,
+            "pcs": 30,
+            "pack": 10,
+            "rate": 118,
+            "basicRate": 83.80799999999999,
+            "gstRate": 18,
+            "basicPaise": 251424,
+            "taxPaise": 45256,
+            "grossPaise": 296680,
+            "discountV2": {
+              "originalBasicPaise": 300000,
+              "dd": 10,
+              "ddPaise": 30000,
+              "sid": 3,
+              "sidPaise": 8100,
+              "sku": 0,
+              "skuPaise": 0,
+              "qd": 4,
+              "qdPaise": 10476,
+              "qualifyingBdl": 6,
+              "beforeQdPaise": 261900,
+              "afterQdPaise": 251424
+            }
+          },
+          {
+            "code": "TEST_SKU",
+            "color": "Blue",
+            "batchRef": "TEST_LOT_2",
+            "bdl": 1,
+            "pcs": 10,
+            "pack": 10,
+            "rate": 118,
+            "basicRate": 83.80799999999999,
+            "gstRate": 18,
+            "basicPaise": 83808,
+            "taxPaise": 15085,
+            "grossPaise": 98893,
+            "discountV2": {
+              "originalBasicPaise": 100000,
+              "dd": 10,
+              "ddPaise": 10000,
+              "sid": 3,
+              "sidPaise": 2700,
+              "sku": 0,
+              "skuPaise": 0,
+              "qd": 4,
+              "qdPaise": 3492,
+              "qualifyingBdl": 6,
+              "beforeQdPaise": 87300,
+              "afterQdPaise": 83808
+            }
+          },
+          {
+            "code": "TEST_SKU",
+            "color": "Red",
+            "batchRef": "",
+            "bdl": 2,
+            "pcs": 20,
+            "pack": 10,
+            "rate": 118,
+            "basicRate": 82.13184,
+            "gstRate": 18,
+            "basicPaise": 164264,
+            "taxPaise": 29567,
+            "grossPaise": 193831,
+            "discountV2": {
+              "originalBasicPaise": 200000,
+              "dd": 10,
+              "ddPaise": 20000,
+              "sid": 3,
+              "sidPaise": 5400,
+              "sku": 2,
+              "skuPaise": 3492,
+              "qd": 4,
+              "qdPaise": 6844,
+              "qualifyingBdl": 6,
+              "beforeQdPaise": 171108,
+              "afterQdPaise": 164264
+            }
+          },
+          {
+            "code": "TEST_SECOND",
+            "color": "Blue",
+            "batchRef": "",
+            "bdl": 2,
+            "pcs": 10,
+            "pack": 5,
+            "rate": 236,
+            "basicRate": 180,
+            "gstRate": 18,
+            "basicPaise": 180000,
+            "taxPaise": 32400,
+            "grossPaise": 212400,
+            "discountV2": {
+              "originalBasicPaise": 200000,
+              "dd": 10,
+              "ddPaise": 20000,
+              "sid": 0,
+              "sidPaise": 0,
+              "sku": 0,
+              "skuPaise": 0,
+              "qd": 0,
+              "qdPaise": 0,
+              "qualifyingBdl": 2,
+              "beforeQdPaise": 180000,
+              "afterQdPaise": 180000
+            }
+          }
+        ],
+        "version": 2,
+        "signature": "[\"PRIMARY_DISCOUNTS_V2\",0,\"TEST_A\",[[\"TEST_SECOND\",\"Blue\",\"\",10,5,\"TEST Buyer TEST_A\",\"TEST Jaipur, Rajasthan\",\"Jaipur, Rajasthan\",\"\",236,5,180000,32400,212400,[[\"56f44d78-9fa1-401e-9a2e-01d9de90ddd2\",1]]],[\"TEST_SKU\",\"Blue\",\"TEST_LOT_1\",30,10,\"TEST Buyer TEST_A\",\"TEST Jaipur, Rajasthan\",\"Jaipur, Rajasthan\",\"\",118,10,251424,45256,296680,[[\"56f44d78-9fa1-401e-9a2e-01d9de90ddd2\",1],[\"bc3f1047-4c2f-4a29-8d3b-ceaf41d9434e\",1],[\"8c010d1f-7e06-41ef-91a6-c0a3e5467914\",1]]],[\"TEST_SKU\",\"Blue\",\"TEST_LOT_2\",10,10,\"TEST Buyer TEST_A\",\"TEST Jaipur, Rajasthan\",\"Jaipur, Rajasthan\",\"\",118,10,83808,15085,98893,[[\"56f44d78-9fa1-401e-9a2e-01d9de90ddd2\",1],[\"bc3f1047-4c2f-4a29-8d3b-ceaf41d9434e\",1],[\"8c010d1f-7e06-41ef-91a6-c0a3e5467914\",1]]],[\"TEST_SKU\",\"Red\",\"\",20,10,\"TEST Buyer TEST_A\",\"TEST Jaipur, Rajasthan\",\"Jaipur, Rajasthan\",\"\",118,10,164264,29567,193831,[[\"56f44d78-9fa1-401e-9a2e-01d9de90ddd2\",1],[\"bc3f1047-4c2f-4a29-8d3b-ceaf41d9434e\",1],[\"a0ad5067-4374-41bd-be0b-cc65cc29aa12\",1],[\"8c010d1f-7e06-41ef-91a6-c0a3e5467914\",1]]]]]",
+        "revision": 113
+      }
+    },
+    {
+      "name": "stale revision prevents unchanged draft final submission",
+      "passed": true,
+      "details": {
+        "status": 409,
+        "body": {
+          "error": "Orders changed on another device. Reload before trying again.",
+          "revision": 114
+        }
+      }
+    },
+    {
+      "name": "reload/reopen restores multi-SKU draft and metadata",
+      "passed": true,
+      "details": "01 / ORDER CONTEXT\nDistributor & order details\nADMIN BOOKING\nActive distributor\nSelect a distributor\nTEST Buyer TEST_A \u00b7 Jaipur, Rajasthan\nTEST Buyer TEST_B \u00b7 Jaipur, Rajasthan\nPriority\nNormal\nUrgent\nHigh\nCommitted date\nDistributor\nTEST Buyer TEST_A\nTEST Jaipur, Rajasthan\nGST NUMBER\nNot recorded\nSTATE\nRajasthan\nAPPLICABLE DD\n10% \u00b7 Distributor override\nFinal eligibility is confirmed by server pricing.\nRemarks\nCONTINUE AN ADMIN DRAFT\nSO5 \u00b7 unsent\nChoose saved draft\nSO5 \u00b7 2027-01-01\n02 / LIVE SALES ORDER\nSales Order preview\n2 SKU \u00b7 4 lines\n#\tPHOTO / SKU / PRODUCT\tBATCH & COLOUR\tBDL / PCS\tDP / PCS\tDD \u00b7 SID \u00b7 SKU \u00b7 QD\tNET / PCS\tNET / BDL\tLINE TOTAL\tACTIONS\n1\t\nNO PHOTO\nTEST_SECOND \u00b7 TEST Tub\nTEST Bath Small \u00b7 5 PCS / BDL\n\tEditRemove\n\tTEST_SECOND\tBlue\nNo batch\n\t\n10 PCS\n\t\u20b9236.00\tDD 10% \u00b7 SID 0%\nSKU 0% \u00b7 QD 0%\t\u20b9180.00\t\u20b9900.00\t\u20b92,124.00\tRemove colour\n\tSKU subtotal \u00b7 2 BDL / 10 PCS\tGross \u20b92,360.00 \u00b7 DD \u2212\u20b9200.00 \u00b7 SID \u2212\u20b90.00 \u00b7 SKU \u2212\u20b90.00 \u00b7 QD \u2212\u20b90.00 \u00b7 FD estimate \u20b9126.00\t\u20b92,124.00\tView calculation\n2\t\nNO PHOTO\nTEST_SKU \u00b7 TEST Basket\nTEST Storage Large \u00b7 10 PCS / BDL\n\tEditRemove\n\tTEST_SKU\tRed\nNo batch\nlot _LOT_RED \u00b7 2027-01-01 \u00b7 TEST_R1\n\t\n20 PCS\n\t\u20b9119.00\tDD 10% \u00b7 SID 3%\nSKU 2% \u00b7 QD 4%\t\u20b982.83\t\u20b9828.28\t\u20b91,954.74\tRemove colour\n\tTEST_SKU\tBlue\nNo batch\nlot ST_LOT_1 \u00b7 2027-01-01 \u00b7 TEST_R1\nlot ST_LOT_2 \u00b7 2027-01-02 \u00b7 TEST_R2\nBatch: TEST_LOT_2\n\t\n10 PCS\n\t\u20b9119.00\tDD 10% \u00b7 SID 3%\nSKU 0% \u00b7 QD 4%\t\u20b984.52\t\u20b9845.18\t\u20b9997.32\tRemove colour\n\tTEST_SKU\tBlue\nNo batch\nlot ST_LOT_1 \u00b7 2027-01-01 \u00b7 TEST_R1\nlot ST_LOT_2 \u00b7 2027-01-02 \u00b7 TEST_R2\nBatch: TEST_LOT_1\n\t\n30 PCS\n\t\u20b9119.00\tDD 10% \u00b7 SID 3%\nSKU 0% \u00b7 QD 4%\t\u20b984.52\t\u20b9845.18\t\u20b92,991.95\tRemove colour\n\tSKU subtotal \u00b7 6 BDL / 60 PCS\tGross \u20b97,140.00 \u00b7 DD \u2212\u20b9605.08 \u00b7 SID \u2212\u20b9163.37 \u00b7 SKU \u2212\u20b935.22 \u00b7 QD \u2212\u20b9209.88 \u00b7 FD estimate \u20b9352.61\t\u20b95,944.01\tView calculation\nSaved SO payable excludes conditional dispatch Freight Discount.\n\u20b98,068.00\n03 / ITEM MASTER\nAdd a new product\nOne SKU \u00b7 multiple colour lines\nSearch SKU, product, category or size\n\nReopened SO5. Changes are not saved until Save draft.\n\n06 / ORDER TOTAL\nLive order summary\nDRAFT SO5\nUNIQUE SKUS\n2\nCOLOUR / BATCH LINES\n4\nTOTAL BDL\n8\nTOTAL PCS\n70\nGross DP \u00b7 incl. GST\n\u20b99,500.00\nOriginal basic \u00b7 excl. GST\n\u20b98,050.84\nDD\n\u2212\u20b9805.08\nSID\n\u2212\u20b9163.37\nSKU colour\n\u2212\u20b935.22\nQD\n\u2212\u20b9209.88\nTotal savings on basic\n\u2212\u20b91,213.55\nTaxable value\n\u20b96,837.29\nGST total\n\u20b91,230.72\nRounding adjustment\n\u2212\u20b90.01\nGST 18% \u00b7 on \u20b96,837.29\n\u20b91,230.72\nSaved Sales Order payable \u00b7 incl. GST\n\u20b98,068.00\nConditional Freight Discount\n7% \u00b7 potential \u20b9478.61 at dispatch\nFD is not included in the saved SO/PDF. Potential dispatch payable: \u20b97,503.00. The dispatch workflow determines final FD.\nSAVED SO PAYABLE\n\u20b98,068.00\nSave draft\nPreview Sales Order\nSubmit final order"
+    },
+    {
+      "name": "stale new-cart master triggers confirmation with zero business write",
+      "passed": true,
+      "details": {
+        "error": "Dealer rate or packing changed. Refresh the form and confirm the current rate.",
+        "code": "STALE_PRICING"
+      }
+    },
+    {
+      "name": "reprice dialog shows old and current saved payable",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "cancel repricing retains cart",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "rapid final double-click creates exactly one SO",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "all cart/draft/final operations leave physical stock unchanged",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "stale draft PATCH opens real UI repricing confirmation",
+      "passed": true,
+      "details": {
+        "error": "Item Master packing or DP changed. Refresh prices and confirm before saving.",
+        "code": "STALE_PRICING"
+      }
+    },
+    {
+      "name": "confirming stale Save draft preserves Draft intent",
+      "passed": true,
+      "details": {
+        "status": "Draft",
+        "ref": "SO7"
+      }
+    },
+    {
+      "name": "all browser writes isolated to loopback real Worker",
+      "passed": true,
+      "details": {
+        "write_count": 10
+      }
+    },
+    {
+      "name": "no React runtime errors",
+      "passed": true,
+      "details": []
+    }
+  ],
+  "screenshots": [
+    "/app/test_reports/cart_320_summary_iter52.jpeg",
+    "/app/test_reports/cart_390_summary_iter52.jpeg",
+    "/app/test_reports/cart_768_summary_iter52.jpeg",
+    "/app/test_reports/cart_1920_summary_iter52.jpeg",
+    "/app/test_reports/cart_390_cart_iter52.jpeg",
+    "/app/test_reports/cart_reprice_confirmation_iter52.jpeg",
+    "/app/test_reports/cart_stale_draft_save_result_iter52.jpeg"
+  ],
+  "writes": [
+    {
+      "url": "http://127.0.0.1:32969/api/distributor-order",
+      "method": "POST",
+      "body": "{\"distributorId\":\"TEST_A\",\"requestId\":\"428103ec-3e62-4102-8e63-cd08fe2ef2c3\",\"pricingVersion\":\"PRIMARY_DISCOUNTS_V2\",\"expectedQuote\":\"[\\\"PRIMARY_DISCOUNTS_V2\\\",0,\\\"TEST_A\\\",[[\\\"TEST_SECOND\\\",\\\"Blue\\\",\\\"\\\",10,5,\\\"TEST Buyer TEST_A\\\",\\\"TEST Jaipur, Rajasthan\\\",\\\"Jaipur, Rajasthan\\\",\\\"\\\",236,5,180000,32400,212400,[[\\\"56f44d78-9fa1-401e-9a2e-01d9de90ddd2\\\",1]]],[\\\"TEST_SKU\\\",\\\"Blue\\\",\\\"TEST_LOT_1\\\",20,10,\\\"TEST Buyer TEST_A\\\",\\\"TEST Jaipur, Rajasthan\\\",\\\"Jaipur, Rajasthan\\\",\\\"\\\",118,10,167616,30171,197787,[[\\\"56f44d78-9fa1-401e-9a2e-01d9de90ddd2\\\",1],[\\\"bc3f1047-4c2f-4a29-8d3b-ceaf41d9434e\\\",1],[\\\"8c010d1f-7e06-41ef-91a6-c0a3e5467914\\\",1]]],[\\\"TEST_SKU\\\",\\\"Blue\\\",\\\"TEST_LOT_2\\\",10,10,\\\"TEST Buyer TEST_A\\\",\\\"TEST Jaipur, Rajasthan\\\",\\\"Jaipur, Rajasthan\\\",\\\"\\\",118,10,83808,15085,98893,[[\\\"56f44d78-9fa1-401e-9a2e-01d9de90ddd2\\\",1],[\\\"bc3f1047-4c2f-4a29-8d3b-ceaf41d9434e\\\",1],[\\\"8c010d1f-7e06-41ef-91a6-c0a3e5467914\\\",1]]],[\\\"TEST_SKU\\\",\\\"Red\\\",\\\"\\\",20,10,\\\"TEST Buyer TEST_A\\\",\\\"TEST Jaipur, Rajasthan\\\",\\\"Jaipur, Rajasthan\\\",\\\"\\\",118,10,164264,29567,193831,[[\\\"56f44d78-9fa1-401e-9a2e-01d9de90ddd2\\\",1],[\\\"bc3f1047-4c2f-4a29-8d3b-ceaf41d9434e\\\",1],[\\\"a0ad5067-4374-41bd-be0b-cc65cc29aa12\\\",1],[\\\"8c010d1f-7e06-41ef-91a6-c0a3e5467914\\\",1]]]]]\",\"lines\":[{\"code\":\"TEST_SKU\",\"color\":\"Blue\",\"batchRef\":\"TEST_LOT_1\",\"qty\":2,\"pack\":10,\"dealerRate\":118},{\"code\":\"TEST_SKU\",\"color\":\"Blue\",\"batchRef\":\"TEST_LOT_2\",\"qty\":1,\"pack\":10,\"dealerRate\":118},{\"code\":\"TEST_SKU\",\"color\":\"Red\",\"batchRef\":\"\",\"qty\":2,\"pack\":10,\"dealerRate\":118},{\"code\":\"TEST_SECOND\",\"color\":\"Blue\",\"batchRef\":\"\",\"qty\":2,\"pack\":5,\"dealerRate\":236}],\"priority\":\"High\",\"committedDate\":\"2027-02-01\",\"remarks\":\"TEST_UI retained metadata\",\"draft\":true}"
+    },
+    {
+      "url": "http://127.0.0.1:32969/api/distributor-order",
+      "method": "PATCH",
+      "body": "{\"key\":\"order:fad50934-9a03-4e84-8d86-c9e673e47b01\",\"expectedVersion\":1,\"requestId\":\"428103ec-3e62-4102-8e63-cd08fe2ef2c3\",\"distributorId\":\"TEST_A\",\"lines\":[{\"code\":\"TEST_SKU\",\"color\":\"Blue\",\"batchRef\":\"TEST_LOT_1\",\"qty\":3,\"pack\":10,\"dealerRate\":118},{\"code\":\"TEST_SKU\",\"color\":\"Blue\",\"batchRef\":\"TEST_LOT_2\",\"qty\":1,\"pack\":10,\"dealerRate\":118},{\"code\":\"TEST_SKU\",\"color\":\"Red\",\"batchRef\":\"\",\"qty\":2,\"pack\":10,\"dealerRate\":118},{\"code\":\"TEST_SECOND\",\"color\":\"Blue\",\"batchRef\":\"\",\"qty\":2,\"pack\":5,\"dealerRate\":236}],\"priority\":\"High\",\"committedDate\":\"2027-02-01\",\"remarks\":\"TEST_UI retained metadata\",\"expectedQuote\":\"[\\\"PRIMARY_DISCOUNTS_V2\\\",0,\\\"TEST_A\\\",[[\\\"TEST_SECOND\\\",\\\"Blue\\\",\\\"\\\",10,5,\\\"TEST Buyer TEST_A\\\",\\\"TEST Jaipur, Rajasthan\\\",\\\"Jaipur, Rajasthan\\\",\\\"\\\",236,5,180000,32400,212400,[[\\\"56f44d78-9fa1-401e-9a2e-01d9de90ddd2\\\",1]]],[\\\"TEST_SKU\\\",\\\"Blue\\\",\\\"TEST_LOT_1\\\",30,10,\\\"TEST Buyer TEST_A\\\",\\\"TEST Jaipur, Rajasthan\\\",\\\"Jaipur, Rajasthan\\\",\\\"\\\",118,10,251424,45256,296680,[[\\\"56f44d78-9fa1-401e-9a2e-01d9de90ddd2\\\",1],[\\\"bc3f1047-4c2f-4a29-8d3b-ceaf41d9434e\\\",1],[\\\"8c010d1f-7e06-41ef-91a6-c0a3e5467914\\\",1]]],[\\\"TEST_SKU\\\",\\\"Blue\\\",\\\"TEST_LOT_2\\\",10,10,\\\"TEST Buyer TEST_A\\\",\\\"TEST Jaipur, Rajasthan\\\",\\\"Jaipur, Rajasthan\\\",\\\"\\\",118,10,83808,15085,98893,[[\\\"56f44d78-9fa1-401e-9a2e-01d9de90ddd2\\\",1],[\\\"bc3f1047-4c2f-4a29-8d3b-ceaf41d9434e\\\",1],[\\\"8c010d1f-7e06-41ef-91a6-c0a3e5467914\\\",1]]],[\\\"TEST_SKU\\\",\\\"Red\\\",\\\"\\\",20,10,\\\"TEST Buyer TEST_A\\\",\\\"TEST Jaipur, Rajasthan\\\",\\\"Jaipur, Rajasthan\\\",\\\"\\\",118,10,164264,29567,193831,[[\\\"56f44d78-9fa1-401e-9a2e-01d9de90ddd2\\\",1],[\\\"bc3f1047-4c2f-4a29-8d3b-ceaf41d9434e\\\",1],[\\\"a0ad5067-4374-41bd-be0b-cc65cc29aa12\\\",1],[\\\"8c010d1f-7e06-41ef-91a6-c0a3e5467914\\\",1]]]]]\"}"
+    },
+    {
+      "url": "http://127.0.0.1:32969/api/primary-sales",
+      "method": "POST",
+      "body": "{\"action\":\"submitOrder\",\"key\":\"order:fad50934-9a03-4e84-8d86-c9e673e47b01\",\"revision\":112,\"expectedVersion\":2}"
+    },
+    {
+      "url": "http://127.0.0.1:32969/api/distributor-order",
+      "method": "POST",
+      "body": "{\"distributorId\":\"TEST_A\",\"requestId\":\"4fd23282-c1f3-4e4a-9b1e-711edc04cc7d\",\"pricingVersion\":\"PRIMARY_DISCOUNTS_V2\",\"expectedQuote\":\"[\\\"PRIMARY_DISCOUNTS_V2\\\",0,\\\"TEST_A\\\",[[\\\"TEST_SKU\\\",\\\"Blue\\\",\\\"\\\",20,10,\\\"TEST Buyer TEST_A\\\",\\\"TEST Jaipur, Rajasthan\\\",\\\"Jaipur, Rajasthan\\\",\\\"\\\",119,10,176080,31694,207774,[[\\\"56f44d78-9fa1-401e-9a2e-01d9de90ddd2\\\",1],[\\\"bc3f1047-4c2f-4a29-8d3b-ceaf41d9434e\\\",1]]]]]\",\"lines\":[{\"code\":\"TEST_SKU\",\"color\":\"Blue\",\"batchRef\":\"\",\"qty\":2,\"pack\":10,\"dealerRate\":119}],\"priority\":\"Normal\",\"committedDate\":\"\",\"remarks\":\"\",\"draft\":false}"
+    },
+    {
+      "url": "http://127.0.0.1:32969/api/distributor-order",
+      "method": "POST",
+      "body": "{\"distributorId\":\"TEST_A\",\"requestId\":\"4fd23282-c1f3-4e4a-9b1e-711edc04cc7d\",\"pricingVersion\":\"PRIMARY_DISCOUNTS_V2\",\"expectedQuote\":\"[\\\"PRIMARY_DISCOUNTS_V2\\\",0,\\\"TEST_A\\\",[[\\\"TEST_SKU\\\",\\\"Blue\\\",\\\"\\\",20,10,\\\"TEST Buyer TEST_A\\\",\\\"TEST Jaipur, Rajasthan\\\",\\\"Jaipur, Rajasthan\\\",\\\"\\\",120,10,177559,31961,209520,[[\\\"56f44d78-9fa1-401e-9a2e-01d9de90ddd2\\\",1],[\\\"bc3f1047-4c2f-4a29-8d3b-ceaf41d9434e\\\",1]]]]]\",\"lines\":[{\"code\":\"TEST_SKU\",\"color\":\"Blue\",\"batchRef\":\"\",\"qty\":2,\"pack\":10,\"dealerRate\":120}],\"priority\":\"Normal\",\"committedDate\":\"\",\"remarks\":\"\",\"draft\":false}"
+    },
+    {
+      "url": "http://127.0.0.1:32969/api/distributor-order",
+      "method": "POST",
+      "body": "{\"distributorId\":\"TEST_A\",\"requestId\":\"4fd23282-c1f3-4e4a-9b1e-711edc04cc7d\",\"pricingVersion\":\"PRIMARY_DISCOUNTS_V2\",\"expectedQuote\":\"[\\\"PRIMARY_DISCOUNTS_V2\\\",0,\\\"TEST_A\\\",[[\\\"TEST_SKU\\\",\\\"Blue\\\",\\\"\\\",20,10,\\\"TEST Buyer TEST_A\\\",\\\"TEST Jaipur, Rajasthan\\\",\\\"Jaipur, Rajasthan\\\",\\\"\\\",121,10,179039,32227,211266,[[\\\"56f44d78-9fa1-401e-9a2e-01d9de90ddd2\\\",1],[\\\"bc3f1047-4c2f-4a29-8d3b-ceaf41d9434e\\\",1]]]]]\",\"lines\":[{\"code\":\"TEST_SKU\",\"color\":\"Blue\",\"batchRef\":\"\",\"qty\":2,\"pack\":10,\"dealerRate\":121}],\"priority\":\"Normal\",\"committedDate\":\"\",\"remarks\":\"\",\"draft\":false}"
+    },
+    {
+      "url": "http://127.0.0.1:32969/api/distributor-order",
+      "method": "POST",
+      "body": "{\"distributorId\":\"TEST_A\",\"requestId\":\"4fd23282-c1f3-4e4a-9b1e-711edc04cc7d\",\"pricingVersion\":\"PRIMARY_DISCOUNTS_V2\",\"expectedQuote\":\"[\\\"PRIMARY_DISCOUNTS_V2\\\",0,\\\"TEST_A\\\",[[\\\"TEST_SKU\\\",\\\"Blue\\\",\\\"\\\",20,10,\\\"TEST Buyer TEST_A\\\",\\\"TEST Jaipur, Rajasthan\\\",\\\"Jaipur, Rajasthan\\\",\\\"\\\",121,10,179039,32227,211266,[[\\\"56f44d78-9fa1-401e-9a2e-01d9de90ddd2\\\",1],[\\\"bc3f1047-4c2f-4a29-8d3b-ceaf41d9434e\\\",1]]]]]\",\"lines\":[{\"code\":\"TEST_SKU\",\"color\":\"Blue\",\"batchRef\":\"\",\"qty\":2,\"pack\":10,\"dealerRate\":121}],\"priority\":\"Normal\",\"committedDate\":\"\",\"remarks\":\"\",\"draft\":false}"
+    },
+    {
+      "url": "http://127.0.0.1:32969/api/distributor-order",
+      "method": "POST",
+      "body": "{\"distributorId\":\"TEST_A\",\"requestId\":\"cdba3ec8-172d-49d6-9d7c-dfc167e6e44c\",\"pricingVersion\":\"PRIMARY_DISCOUNTS_V2\",\"expectedQuote\":\"[\\\"PRIMARY_DISCOUNTS_V2\\\",0,\\\"TEST_A\\\",[[\\\"TEST_SKU\\\",\\\"Blue\\\",\\\"\\\",20,10,\\\"TEST Buyer TEST_A\\\",\\\"TEST Jaipur, Rajasthan\\\",\\\"Jaipur, Rajasthan\\\",\\\"\\\",121,10,179039,32227,211266,[[\\\"56f44d78-9fa1-401e-9a2e-01d9de90ddd2\\\",1],[\\\"bc3f1047-4c2f-4a29-8d3b-ceaf41d9434e\\\",1]]]]]\",\"lines\":[{\"code\":\"TEST_SKU\",\"color\":\"Blue\",\"batchRef\":\"\",\"qty\":2,\"pack\":10,\"dealerRate\":121}],\"priority\":\"Normal\",\"committedDate\":\"\",\"remarks\":\"\",\"draft\":true}"
+    },
+    {
+      "url": "http://127.0.0.1:32969/api/distributor-order",
+      "method": "PATCH",
+      "body": "{\"key\":\"order:f9b37921-290a-453c-89fe-569ac79bfab8\",\"expectedVersion\":1,\"requestId\":\"cdba3ec8-172d-49d6-9d7c-dfc167e6e44c\",\"distributorId\":\"TEST_A\",\"lines\":[{\"code\":\"TEST_SKU\",\"color\":\"Blue\",\"batchRef\":\"\",\"qty\":3,\"pack\":10,\"dealerRate\":121}],\"priority\":\"Normal\",\"committedDate\":\"\",\"remarks\":\"\",\"expectedQuote\":\"[\\\"PRIMARY_DISCOUNTS_V2\\\",0,\\\"TEST_A\\\",[[\\\"TEST_SKU\\\",\\\"Blue\\\",\\\"\\\",30,10,\\\"TEST Buyer TEST_A\\\",\\\"TEST Jaipur, Rajasthan\\\",\\\"Jaipur, Rajasthan\\\",\\\"\\\",121,10,268558,48341,316899,[[\\\"56f44d78-9fa1-401e-9a2e-01d9de90ddd2\\\",1],[\\\"bc3f1047-4c2f-4a29-8d3b-ceaf41d9434e\\\",1]]]]]\"}"
+    },
+    {
+      "url": "http://127.0.0.1:32969/api/distributor-order",
+      "method": "PATCH",
+      "body": "{\"key\":\"order:f9b37921-290a-453c-89fe-569ac79bfab8\",\"expectedVersion\":1,\"requestId\":\"cdba3ec8-172d-49d6-9d7c-dfc167e6e44c\",\"distributorId\":\"TEST_A\",\"lines\":[{\"code\":\"TEST_SKU\",\"color\":\"Blue\",\"batchRef\":\"\",\"qty\":3,\"pack\":10,\"dealerRate\":122}],\"priority\":\"Normal\",\"committedDate\":\"\",\"remarks\":\"\",\"expectedQuote\":\"[\\\"PRIMARY_DISCOUNTS_V2\\\",0,\\\"TEST_A\\\",[[\\\"TEST_SKU\\\",\\\"Blue\\\",\\\"\\\",30,10,\\\"TEST Buyer TEST_A\\\",\\\"TEST Jaipur, Rajasthan\\\",\\\"Jaipur, Rajasthan\\\",\\\"\\\",122,10,270778,48740,319518,[[\\\"56f44d78-9fa1-401e-9a2e-01d9de90ddd2\\\",1],[\\\"bc3f1047-4c2f-4a29-8d3b-ceaf41d9434e\\\",1]]]]]\"}"
+    }
+  ],
+  "runtime_errors": []
+}

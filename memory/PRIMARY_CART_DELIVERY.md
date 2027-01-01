@@ -1,0 +1,31 @@
+# SP HOMES — live Primary Sales cart delivery
+
+## Scope and behavior
+- Admin selects an active distributor; saved company/address/GST/state, applicable DD, priority, committed date, remarks and Admin source stay at the top. One searchable Item Master SKU at a time opens its actual colour, packing, product photo (where recorded), dealer price and optional saved Packing-lot choices. Whole positive BDL become PCS via the saved pack; empty/zero rows are ignored. Same-colour different-lot rows stay separate and show their full lot IDs in the cart and PDF. A lot is optional; no batch register or stock is invented.
+- Live cart sits above product entry with SKU/colour/batch lines, inline quantity and lot editing, remove-colour/remove-SKU controls, discount calculation drawer, SKU subtotals and a full tax/rounding summary. The quote is recalculated on the server after edits, using the existing current Primary pricing engine and scheme/version rules. QD guidance and eligible DD/SID/SKU-colour/FD come from that quote. FD remains conditional until dispatch; the sticky emphasis, saved SO and PDF payable exclude it.
+- Add to Cart and preview do **not** save, number, dispatch, move stock or send Tally data. Save draft creates a versioned single SO; reopen/revise keeps the same number and request identity. Final submission (or submit of a saved draft) creates/submits one order using the existing approval, reservation, DN, invoice and Tally-compatible workflows. Changed Item Master rates/packing trigger an explicit current-payable confirmation without changing Save draft into Submit final. Unchanged request retries do not create another order.
+
+## Changed application files
+- New: `lib/primary-sales-cart.ts`; `app/api/primary-sales/cart/route.ts`; `app/admin/primary-sales/booking-{account,breakdown,cart,offers,product,summary,variants}.tsx`, `booking-{request,types}.ts`, `booking-cart.module.css`.
+- Updated: `app/admin/primary-sales/{booking-form,order-panel,primary-sales-client}.tsx` and `primary-sales-types.ts`; `app/api/{distributor-order,primary-sales}/route.ts`; `lib/{commercial-documents,commercial-pdf-so4,primary-workflow-actions,primary-workflow-blank-document,primary-workflow-model}.ts`.
+- Tests: `tests/{cart-review-iter52.mts,e2e_cart_iter52.py}`, `backend/tests/test_cart_review_iter52.py`. The existing discount/pricing/dispatch suites were also replayed. No database migration, table replacement, master edit or secondary-sales edit was introduced.
+
+## APIs and persisted data
+| Route | Purpose | Persistence |
+| --- | --- | --- |
+| `POST /api/primary-sales/cart` | Owner-authenticated, same-origin live quote and `mode=pdf` unsaved SO4 preview, current master/batch validation and quote signature | None |
+| `GET /api/distributor-order?distributorId=…` | Existing catalogue and selected distributor; Admin also receives real available Packing references | None |
+| `POST /api/distributor-order` | Existing booking path extended with Admin cart signature, draft/final choice and request-id idempotency | One order group only after successful validation |
+| `PATCH /api/distributor-order` | Admin-only, versioned update to an unsubmitted Admin draft; price/master change returns `STALE_PRICING` | Original ref/key retained, lines and audit updated |
+| `POST /api/primary-sales` (`submitOrder`) | Existing authorized version/revision-checked draft submission | Changes existing workflow status, not physical stock |
+
+`operations_state` keeps orders and workflow JSON, plus additive lot reference/order metadata and quote signature; there are **no new tables or migrations**. The underlying pricing rules, calculation order, eligibility, rounding, historical snapshots, number format, Tally mapping, approved document structure and dispatch deduction rules remain authoritative.
+
+## Test evidence and screenshots
+- Disposable Worker/D1 cart API: **11/11** (`test_reports/cart_api_iter52.json`), including validations, real Packing log/rack capacity, GST-inclusive DP, DD override, SID/SKU/QD/FD, draft price/PDF parity, revisions, final retries and stale-price errors.
+- Actual bundled React Admin screen on disposable Worker/D1: **38/38** (`test_reports/cart_browser_iter52.json`, `cart_browser_final_iter52.log`). Tests include 320/390/768/1920px no page overflow, 44px touch controls, distinct lot refs, preview actual PDF bytes read-only, draft reopen, repricing-confirmed draft remaining Draft, single final order despite rapid confirmation and unchanged stock. Retained workflow/discount/dispatch/PDF regression wrapper: **6/6**; TypeScript, build and focused lint passed. Build has a non-fatal existing large-chunk advisory.
+- [390px live summary](../test_reports/cart_390_summary_iter52.jpeg) · [320px summary](../test_reports/cart_320_summary_iter52.jpeg) · [768px summary](../test_reports/cart_768_summary_iter52.jpeg) · [1920px summary](../test_reports/cart_1920_summary_iter52.jpeg) · [390px multi-lot cart](../test_reports/cart_390_cart_iter52.jpeg) · [repricing confirmation](../test_reports/cart_reprice_confirmation_iter52.jpeg) · [preview PDF](../test_reports/TEST_cart_browser_preview_iter52.pdf).
+- Independent initial review: `test_reports/iteration_52.json` was **pre-fix** (draft key prefix, stale-save intent and touch sizing). Those defects were corrected and the complete disposable UI/API suite reran green. Public preview was only loaded to protected login at 390px, without a business write. The PDF and test data in the evidence are generated **synthetic disposable fixtures**, not production records.
+
+## Preservation and limitations
+Read-only checkpoint comparison: staging D1 `PRAGMA integrity_check = ok`, revision **83**, JSON payload SHA-256 `680bd7ad74d36df4cd557ff0c5665fa31a4a439f6b5913d21e3f1e48fee5c6d8`, **28/28 business tables identical** to `/tmp/sp-homes-so4-checkpoint-20270101/staging-before-so-management.sqlite`. No staging/public authenticated business POSTs or live Tally posting, production deployment, discount activation, historic rewrite, stock movement or account changes were performed by these tests. A physical-phone and real-account workflow remains for user verification; live Tally matching, actual commercial sign-off and production activation remain separately gated.

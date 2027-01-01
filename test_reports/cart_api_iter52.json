@@ -1,0 +1,46 @@
+[
+  {
+    "name": "01 cart Admin/same-origin only, quote read-only",
+    "passed": true
+  },
+  {
+    "name": "02 two actual same-colour Packing batches remain distinct; blank batch allowed",
+    "passed": true
+  },
+  {
+    "name": "03 wrong/forged/oversized batch, duplicate, colour, rate and pack reject atomically",
+    "passed": true
+  },
+  {
+    "name": "04 inactive GST-inclusive DP, multi-SKU sums and draft PDF parity",
+    "passed": true
+  },
+  {
+    "name": "05 active saved DD override SID SKU QD crossing/falling server totals",
+    "passed": true
+  },
+  {
+    "name": "06 conditional state FD separate; never deducted from saved SO",
+    "passed": true
+  },
+  {
+    "name": "07 multi-SKU draft revise keeps ref/request/account and saved metadata",
+    "passed": true
+  },
+  {
+    "name": "08 final retry same request once, altered retry rejected and stock unchanged",
+    "passed": true
+  },
+  {
+    "name": "09 current quote changed master rejects no write; accepted revised total once",
+    "passed": true
+  },
+  {
+    "name": "10 draft stale master PATCH exposes structured repricing code",
+    "passed": true
+  },
+  {
+    "name": "11 saved batch first row rack guard and lot capacity; printed separate lines",
+    "passed": true
+  }
+]
