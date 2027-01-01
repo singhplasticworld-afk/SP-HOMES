@@ -1,0 +1,6 @@
+{
+  "all_non_discount_fields_preserved": true,
+  "existing_products_photos_orders_stock_unchanged": true,
+  "engine_enabled": false,
+  "future_product_created_only_in_disposable_fixture": true
+}

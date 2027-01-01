@@ -1,0 +1,33 @@
+{
+  "revision": 83,
+  "sha256": "680bd7ad74d36df4cd557ff0c5665fa31a4a439f6b5913d21e3f1e48fee5c6d8",
+  "enabled": false,
+  "counts": {
+    "products": 111,
+    "orders": 19,
+    "dispatch": 2,
+    "stock": 7
+  },
+  "sid_rules": 2,
+  "business_array_sha256": {
+    "products": "6e07376a27bab77bd8c8f3f1e76906159632557057f7606038315689a0984b9a",
+    "colors": "fa0feb018d7f8386812157bce8ea7921885df06285cf9e9cfdd584b2e6bb2960",
+    "racks": "0a23490beddb800a85396207f72e01d1ebd7844635b7bc9fa91dac18eff3bbae",
+    "loose": "72ab6633a8b27608b37506763f7425ae2a89d33f5c833c5492ae256a6d3cac50",
+    "stock": "84de0fd1d45ec3b6d82b1f227d4e12c64fe488e1691af93d75dbf1ef0aeeda4f",
+    "orders": "093ddbf54e49d2199cb78d44514d6592fad3b11982065d87c8f83f9c87f9e031",
+    "logs": "22e3f50888f599a3c916d2f19d46700aa5c9e52a205f30b8d44404b56b504cdf",
+    "dispatch": "93acaa9e2defdc342c4ccd8ca95dffeb335a951d1cf1e51003a3dd4aba62303e",
+    "materials": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "stockTakes": "fe320d34803dd6eaed1eabdcc06c670dab199bd45e1c577cbbce404c6ad670f7",
+    "attendanceEmployees": "60cdbd7355404b8e59aeae8c98f65977400cecfebcf345f9b53daadc86ba1390",
+    "attendanceRecords": "b6b39ef5874d13e6a4a25b009c65b6ad7858cee019e3f6398e8b14a33c196bb4",
+    "components": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "componentStock": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "productionPlans": "5bb8dc35a8a9ee4f5625d1fd25bd10bc29698213e252d0875dab8dea123fa73f",
+    "dispatchPlans": "ceebc4c39590076cc3d1f7f3e09b66d6234b7d9cc7ef873045ed100c39c9e4fa",
+    "mouldRepairs": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "matches_supplied_prechange": true,
+  "business_arrays_match_previous_read": true
+}

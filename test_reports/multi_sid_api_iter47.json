@@ -1,0 +1,47 @@
+[
+  {
+    "name": "anonymous distributor and forged owner-body denied without writes",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "invalid last row rolls back whole batch rule audit revision and masters",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "duplicate exact and whitespace-normalized SKU rejected atomically",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "other types existing ids and size bounds rejected atomically",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "overlap at final item identifies conflicting code and rolls back",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "stale revision rejects whole batch409",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "two distinct SID rules audit once each and one revision persisted",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "500 current items accepted in one CAS with500 distinct rules and audits",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "simultaneous batches one CAS winner no partial losing rows",
+    "passed": true,
+    "details": ""
+  }
+]

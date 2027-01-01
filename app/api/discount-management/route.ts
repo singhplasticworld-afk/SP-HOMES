@@ -40,6 +40,20 @@ export async function POST(req:Request){
    if(errors.length)return response({error:"Import contains invalid or conflicting rules. Correct the preview before saving.",accepted,rejected:errors.length,updated,skipped,errors},400);
    if(!accepted&&!updated)return response({revision,settings:discountConfig(state),accepted,updated,skipped});
    importResult={accepted,updated,skipped,rejected:0};
+  }else if(action==="saveRuleBatch"){
+   if(!Array.isArray(body.rules)||body.rules.length<2||body.rules.length>500)throw Error("Choose 2–500 existing items for a shared SID scheme.");
+   const seen=new Set<string>();
+   for(const raw of body.rules){
+    if(!raw||typeof raw!=="object"||Array.isArray(raw))throw Error("Invalid SID item selection.");
+    const input=raw as Partial<DiscountRule>;
+    if(input.type!=="SID"||input.id||typeof input.code!=="string")throw Error("Choose existing SID items; existing rules cannot be overwritten in bulk.");
+    let rule:DiscountRule;
+    try{rule=validateRule(input,{...state,discountV2:config},ids,actor)}catch(e){throw Error(`${input.code}: ${e instanceof Error?e.message:"Invalid item rule."}`)}
+    if(seen.has(rule.code))throw Error(`${rule.code}: Select each existing SID item only once.`);
+    seen.add(rule.code);
+    config.rules.push(rule);recordAudit(config,actor,"Bulk create SID",null,rule,reason);
+   }
+   importResult={created:seen.size};
   }else if(action==="saveRule"||action==="duplicateRule"){
    const raw=body.rule as Partial<DiscountRule>,old=action==="duplicateRule"?undefined:config.rules.find(r=>r.id===raw?.id);
    if(raw?.id&&action!=="duplicateRule"&&!old)throw Error("Rule changed or no longer exists. Reload before saving.");

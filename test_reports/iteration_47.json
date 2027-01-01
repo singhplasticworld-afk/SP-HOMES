@@ -1,0 +1,83 @@
+{
+  "summary": "Independent SID multi-selection review: fresh/final TypeScript and production builds pass; focused lint has zero errors and one existing image warning. Real disposable Worker/D1 API8/9 and actual-component browser59/60 pass. Two reproducible findings remain: normalized duplicate SKU acceptance and missing upfront500-item UI limit. Five established pytest regression wrappers pass, including prior browser54/54 and XLSX/report84/84. No application fixes or public/staging business writes.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {
+        "endpoint": "POST /api/discount-management action=saveRuleBatch",
+        "issue": "MEDIUM: duplicate check runs before SKU normalization. Owner submits inactive SID rows for code='TEST_000' and code=' TEST_000 ' with same5% terms and current revision. Expected400 with exact unchanged rules/audit/revision. Actual200, created=2; both saved rules normalize to TEST_000, two audits persist and revision increments once. Exact-string duplicate is correctly denied. Reproduced repeatedly only in disposable D1. route.ts49–50 checks/stores raw input.code while validateRule trims at discount-v2.ts15,30. UI-generated exact codes avoid this path, but direct authenticated API violates duplicate-SKU contract."
+      }
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "New SID picker / saveDraft",
+        "issue": "LOW: with609 existing fixture products, Select all matching items selects609 and Save609 item rules remains enabled. Clicking shows confirmation promising609 rules, then actual API400 'Choose 2–500 existing items for a shared SID scheme.' Expected a visible maximum and disabled Save or bounded selection before confirmation. Error is displayed inside modal and no partial rules/audit/revision commit occurs. Not currently triggered by staging's111 products; reproducible future-catalogue usability defect. multi-sid-picker.tsx14,23 and discount-management.tsx49,61 have no upper-bound guard.",
+        "testID": "sid-select-all-items, rule-save, rule-form-error",
+        "priority": "LOW"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_multi_sid_review.py",
+    "/app/tests/multi-sid-review-iter47.mts",
+    "/app/tests/e2e_multi_sid_iter47.py",
+    "/app/tests/check_sid_staging_iter47.py",
+    "/app/test_reports/pytest/multi_sid_iter47.xml",
+    "/app/test_reports/multi_sid_api_iter47.json",
+    "/app/test_reports/multi_sid_browser_iter47.json",
+    "/app/test_reports/multi_sid_iter47.log",
+    "/app/test_reports/multi_sid_pytest_iter47.log",
+    "/app/test_reports/pytest/discount_regression_iter47.xml",
+    "/app/test_reports/pytest/prior_discount_browser_iter47.xml",
+    "/app/test_reports/pytest/xlsx_regression_iter47.xml",
+    "/app/test_reports/staging_readonly_iter47.json",
+    "/app/test_reports/typecheck_final_iter47.log",
+    "/app/test_reports/build_final_iter47.log",
+    "/app/test_reports/lint_final_iter47.log",
+    "/app/test_reports/multi_sid_1280_iter47.jpeg",
+    "/app/test_reports/multi_sid_390_iter47.jpeg",
+    "/app/test_reports/multi_sid_320_iter47.jpeg",
+    "/app/test_reports/TEST_sid_report_iter47.xlsx",
+    "/app/test_reports/public_sid_login_iter47.jpeg"
+  ],
+  "action_items": [
+    "Normalize each SKU before checking/adding it to the batch seen set, ideally using the validated rule.code, and reject normalized duplicates before commit. Keep the retained failing test; do not alter valid-case pricing or permit overwrites.",
+    "Show the500-item maximum and block oversized selection/save before confirmation while preserving explicit selected items. Do not silently truncate or activate rules.",
+    "Rerun retained API/browser wrapper after both changes. Keep production/staging rules, DD overrides, pricing/rounding, stock, historical orders, Tally and activation untouched.",
+    "Physical iPhone touch/keyboard and public authenticated SSR remain separate manual checks; viewport browser testing is not a physical device certification."
+  ],
+  "critical_code_review_comments": [
+    "saveRuleBatch uses structuredClone of the discount config, validates/appends each row and audits in memory, then one operations_state compare-and-swap UPDATE. Actual simultaneous requests yield200/409 with only the winner's two rules/two audits and one revision increment. Tests confirm successful2 and500 rows, per-rule unique IDs/audits and one revision; invalid final SKU/overlap leaves full payload and revision identical.",
+    "Anonymous/distributor/forged owner-body are denied403. Tested exact duplicates, other rule type, existing rule ID, zero/one/501 row bounds, invalid current SKU, overlapping active final item and stale revision409. Invalid-body failures do not create masters or overwrite existing rules. Normalized duplicate case remains the sole API failure.",
+    "Actual component/shared searchable selector at1280x900,390x844,320x667: multi-category OR filtering, case-insensitive name/code search, category quick-add value reset with active chip retained, select all intersection, selections across filter switches, clear matching preserving other categories, remove chip, zero disabled Save, accurate counts/confirmation and cancel exact settings/audit/revision equality. Category/chip/action targets>=44px; checkbox labels provide large click areas. No horizontal page overflow or browser runtime exceptions. These are Chromium viewport checks, not physical iPhone/native tests.",
+    "Real browser conflict400 identifies TEST_001 and remains visibly inside modal; no partial save. Shared5% inactive rules persist after reload as separate TEST_000/TEST_001 IDs with two audits. Existing SID editor has no multi-picker and saves via original saveRule. One-item new SID also uses original saveRule, including actual searchable product quick-add interaction.",
+    "Admin simulator real quote route receives fixture-only active rules without globally activating engine: selected TEST_000 and TEST_002 SID5%; unselected TEST_003 in selected TEST_BETA category SID0%; TEST_FUTURE inserted into TEST_ALPHA only after scheme creation SID0%. Thus categories do not create implicit present/future eligibility. Existing non-discount state fields, product/photo metadata, historical orders, stock and dispatch are asserted unchanged after browser operations, except the explicitly created disposable future product. No managed photo upload/download performed.",
+    "Actual browser XLSX upload, server preview, confirmation and GET persistence succeed for TEST_XLSX_IMPORT inactive SID on TEST_003; Discount Reports exports a real nonempty workbook independently opened with openpyxl. Prior full XLSX/report suite84/84 and prior unsaved five-type editor/navigation/simulator browser54/54 pass on separate disposable fixtures. Existing discount-v2-api and primary-discounts-api both pass, retaining DD/SID/SKU/QD/FD financial examples, default/override behavior, historical snapshots, order/partial-dispatch/PDF and activation gate coverage.",
+    "Staging inspected several times using SQLite URI mode=ro only: revision83, SHA256680bd7ad74d36df4cd557ff0c5665fa31a4a439f6b5913d21e3f1e48fee5c6d8, enabled=false, products111/orders19/dispatch2/stock7/SID2. Full supplied payload hash matches exactly and repeated business-array hashes match. No obsolete revision70/77 assumptions, public authentication, business POST, reset/seed or live Tally call.",
+    "Public protected preview redirects to /admin and renders readable390px login with no visible errors; no public login attempted. All authenticated feature writes use generated ephemeral credentials/disposable Miniflare D1. No application API/auth/save response is MOCKED. Actual app is Vinext/Cloudflare Worker/D1, not separate Expo/FastAPI.",
+    "Test harness corrections only: normalize the synthetic baseline before comparing business preservation; restore fixture baseline between independent API cases so the real duplicate bug cannot cascade into stale409 false failures; install openpyxl under temporary test-only PYTHONPATH for system Python; add a test-only TypeScript indexed-key annotation. Final build/TypeScript pass. Initial harness failures are not additional product defects. Focused lint warning is pre-existing direct product-photo img usage."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_multi_sid_review.py",
+    "/app/tests/multi-sid-review-iter47.mts",
+    "/app/tests/e2e_multi_sid_iter47.py",
+    "/app/tests/check_sid_staging_iter47.py",
+    "/app/auth_testing.md",
+    "/app/test_reports/iteration_47.json",
+    "New iteration47 test artifacts and regenerated inherited iteration43/44 test-only regression artifacts; no app/lib/config/env/business source changes."
+  ],
+  "success_rate": {
+    "backend": "New8/9 API groups (88.9%); established5/5 pytest regression wrappers pass. New combined wrapper intentionally fails for retained product findings.",
+    "frontend": "New59/60 (98.3%); established54/54 and XLSX/report84/84; combined197/198 (99.5%). Anonymous public protected preview load passes."
+  },
+  "seed_data_creation": "502 TEST products, one TEST historical order, one distributor, generated Admin/distributor sessions and fixture rules only in disposable in-memory D1; later TEST_FUTURE added after scheme creation only inside that fixture. All disposed at teardown; no public/staging business data/accounts/photos changed. Real ephemeral fixture SQL setup is NOT an API mock. Test-only openpyxl dependencies reside in /tmp/TEST_sid47_python, not application dependencies.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Read auth_testing.md iteration47 and memory/test_credentials.md. Build then execute PYTHONPATH=/tmp/TEST_sid47_python /root/.venv/bin/python -m pytest backend/tests/test_multi_sid_review.py -v -s -p no:cacheprovider -n0 --junitxml=test_reports/pytest/multi_sid_iter47.xml. Keep suite red until actual code fixes; browser selectors currently work. Fixture URL/cookie generated internally; never set them to public/staging. Tests use real Worker routes and actual DiscountManagement/SearchableSelect components. Existing wrappers can be run separately; do not run historical fixed-revision preservation assertions against current staging. Public preview must remain read-only. A final report-only addition writes a preservation artifact on the next retained replay; current preservation claims derive from already-executed final assertions before wrapper failure, not an unexecuted artifact.",
+  "rca_of_issue": "API route checks seen.has(input.code) and adds untrimmed input.code before validateRule; validateRule's text() trims to canonical SKU, so two distinct raw inputs become the same saved target when inactive overlap checking is intentionally disabled. Correct place for uniqueness is validated/canonical rule.code. UI issue is separate: selectAll unions every visible code without upper bound; Save disabled predicate only handles busy/zero, and saveDraft confirms every count>1. Backend correctly enforces500 but UI only learns the limit after a guaranteed-failing submit. No pricing, authorization or rollback bypass observed."
+}

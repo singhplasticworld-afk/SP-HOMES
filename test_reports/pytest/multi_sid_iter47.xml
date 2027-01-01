@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="8.717" timestamp="2027-01-01T04:48:00.414477+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_multi_sid_review" name="test_multi_sid_batch_and_picker" time="8.680"><failure message="AssertionError: Approved master imports completed {&quot;rack&quot;:{&quot;id&quot;:&quot;2026-12-24-3f6d05a5101cefc2&quot;,&quot;assignments&quot;:251,&quot;items&quot;:48,&quot;rackCodes&quot;:130,&quot;addedRacks&quot;:130,&quot;addedColours&quot;:2,&quot;addedProductColours&quot;:120,&quot;changedMappings&quot;:251,&quot;unchangedMappings&quot;:0},&quot;weight&quot;:{&quot;id&quot;:&quot;2026-12-24-55b5973ab1cde8b6&quot;,&quot;items&quot;:107,&quot;changedWeights&quot;:107,&quot;unchangedWeights&quot;:0,&quot;unit&quot;:&quot;g/PCS&quot;},&quot;colour&quot;:{&quot;id&quot;:&quot;2026-12-24-f4888a27643d0af1&quot;,&quot;items&quot;:107,&quot;options&quot;:597,&quot;mixedAllowed&quot;:89,&quot;mixedDisabled&quot;:18,&quot;newGlobalColours&quot;:4,&quot;changedItem...&#10;[+112 more lines; full report in element text]">def test_multi_sid_batch_and_picker():
+        bundle=ROOT/'tests/.multi-sid-review47.mjs'
+        try:
+            subprocess.run([str(ROOT/'node_modules/.bin/esbuild'),'tests/multi-sid-review-iter47.mts','--bundle','--platform=node','--format=esm','--packages=external',f'--outfile={bundle}'],cwd=ROOT,capture_output=True,text=True,check=True)
+            result=subprocess.run(['node',str(bundle)],cwd=ROOT,capture_output=True,text=True,timeout=260)
+            (ROOT/'test_reports/multi_sid_iter47.log').write_text(result.stdout+result.stderr)
+            print(result.stdout)
+&gt;           assert result.returncode==0,result.stdout+result.stderr
+E           AssertionError: Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}
+E             PASS anonymous distributor and forged owner-body denied without writes
+E             PASS invalid last row rolls back whole batch rule audit revision and masters
+E             FAIL duplicate exact and whitespace-normalized SKU rejected atomically: AssertionError [ERR_ASSERTION]: duplicate " TEST_000 " should reject, created=2
+E             
+E             200 !== 400
+E             
+E             PASS other types existing ids and size bounds rejected atomically
+E             PASS overlap at final item identifies conflicting code and rolls back
+E             PASS stale revision rejects whole batch409
+E             PASS two distinct SID rules audit once each and one revision persisted
+E             PASS 500 current items accepted in one CAS with500 distinct rules and audits
+E             PASS simultaneous batches one CAS winner no partial losing rows
+E             PASS 1280: zero selection save disabled
+E             PASS 1280: searchable category quick-add keeps active chip after value reset
+E             PASS 1280: categories OR includes four items
+E             PASS 1280: name search intersects categories
+E             PASS 1280: select all matching selects only filtered items
+E             PASS 1280: code search and selection survives filter switch
+E             PASS 1280: clear matching preserves other categories
+E             PASS 1280: remove selected chip
+E             PASS 1280: entire current Item Master selection possible
+E             PASS 1280: save count accurate
+E             PASS 1280: no horizontal overflow
+E             PASS 1280: category/action/chip touch targets &gt;=44px
+E             FAIL over500 selection should be blocked or bounded before save confirmation 
+E             PASS over500 selection fails clearly and atomically (no partial rules)
+E             PASS 1280: cancel leaves exact settings audit revision unchanged
+E             PASS 390: zero selection save disabled
+E             PASS 390: searchable category quick-add keeps active chip after value reset
+E             PASS 390: categories OR includes four items
+E             PASS 390: name search intersects categories
+E             PASS 390: select all matching selects only filtered items
+E             PASS 390: code search and selection survives filter switch
+E             PASS 390: clear matching preserves other categories
+E             PASS 390: remove selected chip
+E             PASS 390: entire current Item Master selection possible
+E             PASS 390: save count accurate
+E             PASS 390: no horizontal overflow
+E             PASS 390: category/action/chip touch targets &gt;=44px
+E             PASS 390: cancel leaves exact settings audit revision unchanged
+E             PASS 320: zero selection save disabled
+E             PASS 320: searchable category quick-add keeps active chip after value reset
+E             PASS 320: categories OR includes four items
+E             PASS 320: name search intersects categories
+E             PASS 320: select all matching selects only filtered items
+E             PASS 320: code search and selection survives filter switch
+E             PASS 320: clear matching preserves other categories
+E             PASS 320: remove selected chip
+E             PASS 320: entire current Item Master selection possible
+E             PASS 320: save count accurate
+E             PASS 320: no horizontal overflow
+E             PASS 320: category/action/chip touch targets &gt;=44px
+E             PASS 320: cancel leaves exact settings audit revision unchanged
+E             PASS conflicting final item fails whole batch with code
+E             PASS failure visible inside retained modal
+E             PASS failed browser batch leaves rules audit revision unchanged
+E             PASS shared inactive5% batch save confirms accurate count
+E             PASS batch confirmation accurately describes explicit items
+E             PASS reload persists distinct SKU rules with shared terms and two audits
+E             PASS existing SID editor remains single-item
+E             PASS existing SID edits through original saveRule
+E             PASS searchable product quick-add inside modal selects explicit item
+E             PASS one selected SID uses original saveRule and persists
+E             PASS isolated selected active SID rules created without activation
+E             PASS future SKU added only after scheme creation in disposable fixture
+E             PASS simulator TEST_000 receives only explicit SID 5%
+E             PASS simulator TEST_002 receives only explicit SID 5%
+E             PASS simulator TEST_003 receives only explicit SID 0%
+E             PASS simulator TEST_FUTURE receives only explicit SID 0%
+E             PASS real prior XLSX upload validation confirmation persists one SKU rule
+E             PASS discount report exports readable nonempty native XLSX
+E             PASS no browser runtime exceptions
+E             No error messages found on the page
+E             Traceback (most recent call last):
+E               File "/app/tests/e2e_multi_sid_iter47.py", line 127, in &lt;module&gt;
+E                 if __name__=='__main__':asyncio.run(main())
+E                                         ^^^^^^^^^^^^^^^^^^^
+E               File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run
+E                 return runner.run(main)
+E                        ^^^^^^^^^^^^^^^^
+E               File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run
+E                 return self._loop.run_until_complete(task)
+E                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               File "/usr/local/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+E                 return future.result()
+E                        ^^^^^^^^^^^^^^^
+E               File "/app/tests/e2e_multi_sid_iter47.py", line 125, in main
+E                 assert all(c['passed'] for c in checks)
+E                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E             AssertionError
+E             node:internal/modules/run_main:107
+E                 triggerUncaughtException(
+E                 ^
+E             
+E             AssertionError [ERR_ASSERTION]: Browser failures
+E             
+E             1 !== 0
+E             
+E                 at file:///app/tests/.multi-sid-review47.mjs:583:10
+E                 at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E               generatedMessage: false,
+E               code: 'ERR_ASSERTION',
+E               actual: 1,
+E               expected: 0,
+E               operator: 'strictEqual',
+E               diff: 'simple'
+E             }
+E             
+E             Node.js v24.19.0
+E             
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['node', '/app/tests/.multi-sid-review47.mjs'], returncode=1, stdout='Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}\nPASS anonymous distributor and forged owner-body denied without writes\nPASS invalid last row rolls back whole batch rule audit revision and masters\nFAIL duplicate exact and whitespace-normalized SKU rejected atomically: AssertionError [ERR_ASSERTION]: duplicate " TEST_000 " should reject, created=2\n\n200 !== 400\n\nPASS other types existing ids and si..._iter47.py", line 127, in &lt;module&gt;\n    if __name__==\'__main__\':asyncio.run(main())\n                            ^^^^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File "/app/tests/e2e_multi_sid_iter47.py", line 125, in main\n    assert all(c[\'passed\'] for c in checks)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\nnode:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Browser failures\n\n1 !== 0\n\n    at file:///app/tests/.multi-sid-review47.mjs:583:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: false,\n  code: \'ERR_ASSERTION\',\n  actual: 1,\n  expected: 0,\n  operator: \'strictEqual\',\n  diff: \'simple\'\n}\n\nNode.js v24.19.0\n').returncode
+
+backend/tests/test_multi_sid_review.py:14: AssertionError</failure></testcase></testsuite></testsuites>
