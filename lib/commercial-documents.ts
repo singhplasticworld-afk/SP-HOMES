@@ -82,8 +82,9 @@ export function warehouseDocument(state:State,plan:DispatchPlan):WarehouseDocume
  return {kind:"warehouse",reference:String(rows[0].deliveryNote||plan.ref),date:String(rows[0].date),orderRef:String(plan.orderRef),party:String(plan.party),vehicle:String(plan.vehicle||""),deliveryNote:String(rows[0].deliveryNote||""),lines};
 }
 
+export const savedOrderPayable=(grossPaise:number)=>Math.round(bounded(grossPaise)/100)*100;
 export function commercialTotals(lines:CommercialLine[]){
  const sum=(key:keyof CommercialLine)=>bounded(lines.reduce((n,l)=>n+Number(l[key]||0),0));
- const basic=sum("basicPaise"),tax=sum("taxPaise"),unrounded=bounded(basic+tax),rounded=Math.round(unrounded/100)*100;
+ const basic=sum("basicPaise"),tax=sum("taxPaise"),unrounded=bounded(basic+tax),rounded=savedOrderPayable(unrounded);
  return {pcs:sum("pcs"),bundles:lines.reduce((n,l)=>n+l.pcs/l.pack,0),original:sum("originalBasicPaise"),side1:sum("side1Paise"),side2:sum("side2Paise"),deadStock:sum("deadStockPaise"),beforeQd:sum("beforeQdPaise"),qd:sum("qdPaise"),freight:sum("freightPaise"),cash:sum("cashPaise"),basic,tax,unrounded,roundOff:rounded-unrounded,rounded};
 }

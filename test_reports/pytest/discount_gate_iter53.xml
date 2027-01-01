@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="7.001" timestamp="2027-01-01T09:41:28.184868+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_discount_gate_iter53" name="test_saved_c310_discount_gate" time="6.969"><failure message="AssertionError: PASS 01 actual C310 simulator: DD15 fallback, no SID/SKU/QD, exact 25056 gross and 21297.60 what-if&#10;  PASS 02 cart blocked with explanation and PDF denied; read-only&#10;  PASS 03 Admin and distributor POST blocked, unchanged full payload/revision/order serial/stock&#10;  PASS 04 distributor quote contains blocker rather than silently permitting zero&#10;  PASS 05 disposable-only activation; simulator/cart/saved snapshot/SO4 agree&#10;[+128 more lines; full report in element text]">backend/tests/test_discount_gate_iter53.py:16: in test_saved_c310_discount_gate
+    assert run.returncode==0,run.stdout+run.stderr
+E   AssertionError: PASS 01 actual C310 simulator: DD15 fallback, no SID/SKU/QD, exact 25056 gross and 21297.60 what-if
+E     PASS 02 cart blocked with explanation and PDF denied; read-only
+E     PASS 03 Admin and distributor POST blocked, unchanged full payload/revision/order serial/stock
+E     PASS 04 distributor quote contains blocker rather than silently permitting zero
+E     PASS 05 disposable-only activation; simulator/cart/saved snapshot/SO4 agree
+E     PASS 06 existing Admin draft PATCH and submitDraft guarded after activation off
+E     SO6 original saved prices and PDF text preserved; no historical file rewritten
+E     PASS 07 historical SO6 snapshot and generated PDF text unchanged through all disposable tests
+E     PASS 08 zero qualifying rules gate off permits genuine undiscounted order
+E     FAIL 09 owner simulator without distributor retains non-DD product lines AssertionError [ERR_ASSERTION]: Simulator silently returns no lines when account is not selected
+E     
+E     0 !== 3
+E     
+E     DISTRIBUTOR_DRAFT_GATE {"status":200,"revisionBefore":92,"revisionAfter":93}
+E     FAIL 10 distributor draft cannot submit zero after qualifying rules appear while gate off AssertionError [ERR_ASSERTION]: Distributor draft bypasses activation gate
+E     
+E     200 !== 400
+E     
+E     NEW_AMENDMENT_GATE {"status":200,"revisionBefore":96,"revisionAfter":97,"pricingVersion":"PRIMARY_UNDISCOUNTED_V1","grossPaise":835200}
+E     FAIL 11 genuinely new amendment colour cannot receive zero despite qualifying DD with gate off AssertionError [ERR_ASSERTION]: New-colour amendment bypasses activation gate and saves zero-discount pricing
+E     
+E     200 !== 400
+E     
+E     PASS 12 synthetic active DD override 0% multi-item SID colour SKU QD FD GST saved-PDF parity
+E     PASS 12 synthetic active DD override 10% multi-item SID colour SKU QD FD GST saved-PDF parity
+E     PASS UI actual DD15 default and prior DD20 visible 
+E     PASS UI actual three-colour simulation DD15 and clearly what-if Calculation breakdown
+E     
+E     Simulation only: Primary discounts are not activated for new Sales Orders. These figures cannot be booked or issued in a Sales Order PDF until the existing activation requirements are met.
+E     
+E     C310 · Firoza Green · 288 PCS
+E     Original basic ₹7,077.97 · DD 15% −₹1,061.70 · SID 0% −₹0.00 · SKU 0% −₹0.00 · QD 0% −₹0.00
+E     After QD ₹6,016.27 · GST ₹1,082.93 · Total ₹7,099.20
+E     C310 · Orange · 288 PCS
+E     Original basic ₹7,077.97 · DD 15% −₹1,061.70 · SID 0% −₹0.00 · SKU 0% −₹0.00 · QD 0% −₹0.00
+E     After QD ₹6,016.27 · GST ₹1,082.93 · Total ₹7,099.20
+E     C310 · Blue · 288 PCS
+E     Original basic ₹7,077.97 · DD 15% −₹1,061.70 · SID 0% −₹0.00 · SKU 0% −₹0.00 · QD 0% −₹0.00
+E     After QD ₹6,016.27 · GST ₹1,082.93 · Total ₹7,099.20
+E     What-if total incl. GST: ₹21,297.60
+E     PASS UI simulator activation warning visible 
+E     PASS UI simulator 320px no horizontal overflow {'width': 320, 'scroll': 320}
+E     PASS UI simulator 390px no horizontal overflow {'width': 390, 'scroll': 390}
+E     PASS UI simulator 1920px no horizontal overflow {'width': 1920, 'scroll': 1920}
+E     FAIL UI simulator must reject missing distributor or retain genuine line amounts Calculation breakdown
+E     
+E     Simulation only: Primary discounts are not activated for new Sales Orders. These figures cannot be booked or issued in a Sales Order PDF until the existing activation requirements are met.
+E     
+E     What-if total incl. GST: ₹0.00
+E     PASS UI Admin actual three colours, 3 BDL 864 PCS 
+E     PASS UI Admin gross DP 25056 matches exact saved Item Master 
+E     PASS UI Admin does not represent blocked total as approved payable 
+E     PASS UI Admin draft/preview/final disabled under activation blocker 
+E     PASS UI admin_blocked 320px no horizontal overflow {'width': 320, 'scroll': 320}
+E     PASS UI admin_blocked 390px no horizontal overflow {'width': 390, 'scroll': 390}
+E     PASS UI admin_blocked 1920px no horizontal overflow {'width': 1920, 'scroll': 1920}
+E     PASS UI Admin quote failure disables all save and PDF actions 
+E     PASS UI Admin quote failure clears accepted payable rather than zero 
+E     PASS UI distributor three colours 864 PCS 
+E     PASS UI distributor submit disabled with saved-DD activation blocker 
+E     PASS UI distributor sees explicit reason, not unexplained zero 
+E     PASS UI distributor_blocked 320px no horizontal overflow {'width': 320, 'scroll': 320}
+E     PASS UI distributor_blocked 390px no horizontal overflow {'width': 390, 'scroll': 390}
+E     PASS UI distributor_blocked 1920px no horizontal overflow {'width': 1920, 'scroll': 1920}
+E     PASS UI distributor quote failure disables submit 
+E     PASS UI distributor quote failure offers retry 
+E     PASS UI retry restores genuine activation blocker, not permission to save 
+E     No error messages found on the page
+E     PASS UI no React runtime errors 
+E     GATE API 10/14
+E     [distributor-order] submission failed {
+E       name: 'OrderInputError',
+E       message: 'Saved Primary DD rules qualify, but Primary discount activation is off. This Sales Order cannot be saved with zero discounts. Activate only through the existing verified backup and Tally approval process.',
+E       stack: 'OrderInputError: Saved Primary DD rules qualify, but Primary discount activation is off. This Sales Order cannot be saved with zero discounts. Activate only through the existing verified backup and Tally approval process.\n' +
+E         '    at I (file:///app/dist/server/_next/static/route-CPNW9EHB.js:1:1373)\n' +
+E         '    at Object.z [as handlerFn] (file:///app/dist/server/_next/static/route-CPNW9EHB.js:1:6983)\n' +
+E         '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-CaJZCkFj.js:1:18345)\n' +
+E         '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-CaJZCkFj.js:1:18631)\n' +
+E         '    at async Do.route (file:///app/dist/server/index.js:2:26401)\n' +
+E         '    at async t (file:///app/dist/server/index.js:2:26610)\n' +
+E         '    at async Mh (file:///app/dist/server/index.js:14:220790)'
+E     }
+E     [distributor-order] submission failed {
+E       name: 'OrderInputError',
+E       message: 'Saved Primary DD rules qualify, but Primary discount activation is off. This Sales Order cannot be saved with zero discounts. Activate only through the existing verified backup and Tally approval process.',
+E       stack: 'OrderInputError: Saved Primary DD rules qualify, but Primary discount activation is off. This Sales Order cannot be saved with zero discounts. Activate only through the existing verified backup and Tally approval process.\n' +
+E         '    at I (file:///app/dist/server/_next/static/route-CPNW9EHB.js:1:1373)\n' +
+E         '    at Object.z [as handlerFn] (file:///app/dist/server/_next/static/route-CPNW9EHB.js:1:6983)\n' +
+E         '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-CaJZCkFj.js:1:18345)\n' +
+E         '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-CaJZCkFj.js:1:18631)\n' +
+E         '    at async Do.route (file:///app/dist/server/index.js:2:26401)\n' +
+E         '    at async t (file:///app/dist/server/index.js:2:26610)\n' +
+E         '    at async Mh (file:///app/dist/server/index.js:14:220790)'
+E     }
+E     Traceback (most recent call last):
+E       File "/app/tests/e2e_discount_gate_iter53.py", line 144, in &lt;module&gt;
+E         if __name__=='__main__':asyncio.run(main())
+E                                 ^^^^^^^^^^^^^^^^^^^
+E       File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run
+E         return runner.run(main)
+E                ^^^^^^^^^^^^^^^^
+E       File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run
+E         return self._loop.run_until_complete(task)
+E                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       File "/usr/local/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+E         return future.result()
+E                ^^^^^^^^^^^^^^^
+E       File "/app/tests/e2e_discount_gate_iter53.py", line 142, in main
+E         assert results and all(r['passed'] for r in results),'Browser findings retained'
+E                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E     AssertionError: Browser findings retained
+E     node:internal/modules/run_main:107
+E         triggerUncaughtException(
+E         ^
+E     
+E     AssertionError [ERR_ASSERTION]: Findings retained
+E     
+E     4 !== 0
+E     
+E         at &lt;anonymous&gt; (/app/tests/discount-gate-iter53.mts:73:182)
+E         at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E       generatedMessage: false,
+E       code: 'ERR_ASSERTION',
+E       actual: 4,
+E       expected: 0,
+E       operator: 'strictEqual',
+E       diff: 'simple'
+E     }
+E     
+E     Node.js v24.19.0
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['/app/node_modules/.bin/tsx', 'tests/discount-gate-iter53.mts'], returncode=1, stdout='PASS 01 ...ASSERTION\',\n  actual: 4,\n  expected: 0,\n  operator: \'strictEqual\',\n  diff: \'simple\'\n}\n\nNode.js v24.19.0\n').returncode</failure></testcase></testsuite></testsuites>

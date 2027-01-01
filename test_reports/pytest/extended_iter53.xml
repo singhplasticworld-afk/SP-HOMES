@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="4" time="4.236" timestamp="2027-01-01T09:38:57.848446+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_multi_sid_review" name="test_multi_sid_batch_and_picker" time="2.141"><failure message="AssertionError: Approved master imports completed {&quot;rack&quot;:{&quot;id&quot;:&quot;2026-12-24-3f6d05a5101cefc2&quot;,&quot;assignments&quot;:251,&quot;items&quot;:48,&quot;rackCodes&quot;:130,&quot;addedRacks&quot;:130,&quot;addedColours&quot;:2,&quot;addedProductColours&quot;:120,&quot;changedMappings&quot;:251,&quot;unchangedMappings&quot;:0},&quot;weight&quot;:{&quot;id&quot;:&quot;2026-12-24-55b5973ab1cde8b6&quot;,&quot;items&quot;:107,&quot;changedWeights&quot;:107,&quot;unchangedWeights&quot;:0,&quot;unit&quot;:&quot;g/PCS&quot;},&quot;colour&quot;:{&quot;id&quot;:&quot;2026-12-24-f4888a27643d0af1&quot;,&quot;items&quot;:107,&quot;options&quot;:597,&quot;mixedAllowed&quot;:89,&quot;mixedDisabled&quot;:18,&quot;newGlobalColours&quot;:4,&quot;changedItem...&#10;[+35 more lines; full report in element text]">backend/tests/test_multi_sid_review.py:14: in test_multi_sid_batch_and_picker
+    assert result.returncode==0,result.stdout+result.stderr
+E   AssertionError: Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}
+E     PASS anonymous distributor and forged owner-body denied without writes
+E     PASS invalid last row rolls back whole batch rule audit revision and masters
+E     PASS duplicate exact and whitespace-normalized SKU rejected atomically
+E     PASS other types existing ids and size bounds rejected atomically
+E     PASS overlap at final item identifies conflicting code and rolls back
+E     PASS stale revision rejects whole batch409
+E     PASS two distinct SID rules audit once each and one revision persisted
+E     PASS 500 current items accepted in one CAS with500 distinct rules and audits
+E     PASS simultaneous batches one CAS winner no partial losing rows
+E     Traceback (most recent call last):
+E       File "/app/tests/e2e_multi_sid_iter47.py", line 8, in &lt;module&gt;
+E         from openpyxl import Workbook,load_workbook
+E     ModuleNotFoundError: No module named 'openpyxl'
+E     node:internal/modules/run_main:107
+E         triggerUncaughtException(
+E         ^
+E     
+E     AssertionError [ERR_ASSERTION]: Browser failures
+E     
+E     1 !== 0
+E     
+E         at file:///app/tests/.multi-sid-review47.mjs:584:10
+E         at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E       generatedMessage: false,
+E       code: 'ERR_ASSERTION',
+E       actual: 1,
+E       expected: 0,
+E       operator: 'strictEqual',
+E       diff: 'simple'
+E     }
+E     
+E     Node.js v24.19.0
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['node', '/app/tests/.multi-sid-review47.mjs'], returncode=1, stdout='Approved master imports co...ASSERTION\',\n  actual: 1,\n  expected: 0,\n  operator: \'strictEqual\',\n  diff: \'simple\'\n}\n\nNode.js v24.19.0\n').returncode</failure></testcase><testcase classname="backend.tests.test_discount_independent_iter45" name="test_discount_independent_regressions" time="1.736"><failure message="AssertionError: Approved master imports completed {&quot;rack&quot;:{&quot;id&quot;:&quot;2026-12-24-3f6d05a5101cefc2&quot;,&quot;assignments&quot;:251,&quot;items&quot;:48,&quot;rackCodes&quot;:130,&quot;addedRacks&quot;:130,&quot;addedColours&quot;:2,&quot;addedProductColours&quot;:120,&quot;changedMappings&quot;:251,&quot;unchangedMappings&quot;:0},&quot;weight&quot;:{&quot;id&quot;:&quot;2026-12-24-55b5973ab1cde8b6&quot;,&quot;items&quot;:107,&quot;changedWeights&quot;:107,&quot;unchangedWeights&quot;:0,&quot;unit&quot;:&quot;g/PCS&quot;},&quot;colour&quot;:{&quot;id&quot;:&quot;2026-12-24-f4888a27643d0af1&quot;,&quot;items&quot;:107,&quot;options&quot;:597,&quot;mixedAllowed&quot;:89,&quot;mixedDisabled&quot;:18,&quot;newGlobalColours&quot;:4,&quot;changedItem...&#10;[+53 more lines; full report in element text]">backend/tests/test_discount_independent_iter45.py:15: in test_discount_independent_regressions
+    assert result.returncode==0,result.stdout+result.stderr
+E   AssertionError: Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}
+E     PASS anonymous settings denied403
+E     PASS distributor settings denied403
+E     PASS stale revision rejected409 without writes
+E     PASS activation blocked absent approval
+E     PASS another existing distributor quote denied
+E     PASS anonymous quote denied403
+E     PASS zero quantity rejected400
+E     PASS fractional BDL rejected400
+E     PASS invalid color rejected400
+E     PASS impossible simulation date rejected400
+E     PASS disabled engine does not quote unactivated DD to distributor
+E     PASS future dispatch simulator uses selected date for FD
+E     PASS all read-only and rejected calls preserve revision/payload
+E     PASS FD eligibility invalid range rejected
+E     PASS FD eligibility validity saves and reads in disposable D1
+E     PASS simulator FD eligibility date 2026-12-01
+E     PASS simulator FD eligibility date 2026-12-02
+E     PASS simulator FD eligibility date 2026-12-03
+E     PASS simulator FD eligibility date 2026-12-04
+E     PASS simulator explicit FD opt out and registered state fallback
+E     PASS report API uses actual transaction date while retaining confirmation timestamp
+E     PASS manual FD simulator explicit choice true
+E     PASS manual FD simulator explicit choice false
+E     PASS manual FD simulator explicit choice undefined
+E     PASS active catalogue own per-colour prices and scheme/date privacy
+E     PASS active catalogue cross-distributor denied and admin selection allowed
+E     PASS all management mutation actions reject distributor before parsing
+E     Traceback (most recent call last):
+E       File "/app/tests/e2e_discount_independent_iter45.py", line 7, in &lt;module&gt;
+E         from openpyxl import load_workbook
+E     ModuleNotFoundError: No module named 'openpyxl'
+E     node:internal/modules/run_main:107
+E         triggerUncaughtException(
+E         ^
+E     
+E     AssertionError [ERR_ASSERTION]: Independent isolated UI failures; see report
+E     
+E     1 !== 0
+E     
+E         at file:///app/tests/.review45-independent.mjs:557:10
+E         at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E       generatedMessage: false,
+E       code: 'ERR_ASSERTION',
+E       actual: 1,
+E       expected: 0,
+E       operator: 'strictEqual',
+E       diff: 'simple'
+E     }
+E     
+E     Node.js v24.19.0
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['node', '/app/tests/.review45-independent.mjs'], returncode=1, stdout='Approved master imports ...ASSERTION\',\n  actual: 1,\n  expected: 0,\n  operator: \'strictEqual\',\n  diff: \'simple\'\n}\n\nNode.js v24.19.0\n').returncode</failure></testcase><testcase classname="backend.tests.test_discount_independent_iter45" name="test_v2_pdf_supported_image_formats" time="0.238" /><testcase classname="backend.tests.test_so4_integration_edges" name="test_managed_integration_edges" time="0.076" /></testsuite></testsuites>

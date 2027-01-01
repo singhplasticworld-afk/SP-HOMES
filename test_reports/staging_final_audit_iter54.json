@@ -1,0 +1,47 @@
+{
+  "revision": 84,
+  "sha256": "0e145f456baffee88a0ee0103c74c5e5984c5a5e57724ae087389b7da33726c5",
+  "enabled": false,
+  "total_tables": 29,
+  "unchanged_tables": 28,
+  "changed_tables": [
+    "_cf_METADATA"
+  ],
+  "infrastructure_metadata": [
+    {
+      "key": 2,
+      "value": "5911"
+    }
+  ],
+  "table_hashes": {
+    "operations_state": "53a9e896dd99f729f378388a9af4dcac181c1ab95132f1409df19f721e6e3bdd",
+    "distributor_limits": "e14d821a8437307135a3a85f8a6f7291a046a0f677a1a4f3523f70e61d6ef81d",
+    "distributor_sessions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "distributors": "1be5cb4359efb4eee1fa18e847f9ddcf41b8b0975279c0ce8feae24aed680571",
+    "staff_accounts": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "staff_sessions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "sfa_records": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "sfa_revisions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "sfa_salesmen": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "sfa_sessions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "admin_accounts": "19a77be01e03e63adbe605ccc743cb4a7226dfea021da3fabb25804f0a25fe08",
+    "admin_sessions": "006af7bb5936feff48272d61e64a29768b6ccf6a0bdb983dd9d783020782d610",
+    "company_sales_records": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "company_sales_revision": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "company_sales_sessions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "company_salesmen": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "company_sales_phase1": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "company_sales_phase2": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "bizom_history": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "bizom_mapping": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "tally_debtor_links": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "tally_debtor_master": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "tally_invoice_connector": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "tally_invoice_snapshots": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "_cf_METADATA": "fbda47fc03075487e64400b60eff3c6db7a54750fdb33ba34b47c32621c30f7b",
+    "order_status_links": "6d8686c97504cc0d6f17f39e6eedc4b0cf5ea7a1ab3d7dcf9429564ca486e3c7",
+    "product_photos": "4e0314e611a1e4e4e9fab20e653fb22aa516c2d88824aa8d1b67630747d58ee7",
+    "plc_photo_records": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "plc_photo_shares": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  }
+}

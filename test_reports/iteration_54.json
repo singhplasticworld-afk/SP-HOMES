@@ -1,0 +1,73 @@
+{
+  "summary": "Manual-order regression PASS: fresh build, TypeScript and scoped application ESLint; 18/18 isolated Worker/D1 API groups and 19/19 actual-component Chromium390px checks (19/19 runner results including browser audit). Focused pytest1/1 passes. All six retained cart/workflow/discount/PDF/dispatch wrappers pass. Strict FINAL 29-table preservation is NOT fully passing:28/29 hashes unchanged; only workerd internal _cf_METADATA bookmark changed after anonymous public GET. Combined replay6 passed/1 failed at this preservation precheck; no application defect reproduced.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [{"endpoint": "Read-only staging preservation audit", "issue": "Strict29-table comparison fails solely for internal _cf_METADATA key2, now5911. Revision84, exact payload SHA, disabled V2 and all28 application/auth tables still match. Initial focused before/after audit passed29/29. Do not reset metadata or overwrite protected baseline."}]
+  },
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": [], "react_native_issues": []},
+  "test_report_links": [
+    "/app/backend/tests/test_manual_order_iter54.py",
+    "/app/tests/manual-order-iter54.mts",
+    "/app/tests/e2e_manual_order_iter54.py",
+    "/app/tests/audit_staging_iter54.py",
+    "/app/test_reports/pytest/manual_order_iter54.xml",
+    "/app/test_reports/pytest/regression_iter54.xml",
+    "/app/test_reports/manual_order_iter54.log",
+    "/app/test_reports/regression_iter54.log",
+    "/app/test_reports/manual_order_api_iter54.json",
+    "/app/test_reports/manual_order_browser_iter54.json",
+    "/app/test_reports/staging_readonly_iter54.json",
+    "/app/test_reports/staging_final_audit_iter54.json",
+    "/app/test_reports/manual_order_ready_390_iter54.jpeg",
+    "/app/test_reports/manual_order_confirmation_390_iter54.jpeg",
+    "/app/test_reports/manual_order_simulator_missing_distributor_iter54.jpeg",
+    "/app/test_reports/manual_order_simulator_rounding_390_iter54.jpeg",
+    "/app/test_reports/manual_order_linked_admin_blocked_iter54.jpeg",
+    "/app/test_reports/manual_order_linked_managed_blocked_iter54.jpeg",
+    "/app/test_reports/public_readonly_iter54.jpeg",
+    "/app/test_reports/TEST_manual_legacy_iter54.pdf",
+    "/app/test_reports/c310_financial_comparison_iter53.json",
+    "/app/test_reports/TEST_WHAT_IF_ONLY_C310_iter53.pdf",
+    "/app/test_reports/build_iter54.log",
+    "/app/test_reports/typecheck_iter54.log",
+    "/app/test_reports/lint_app_iter54.log",
+    "/app/test_reports/cart-review-iter52-iter52.log",
+    "/app/test_reports/so4-independent-iter50-iter52.log",
+    "/app/test_reports/so4-focused-iter51-iter52.log",
+    "/app/test_reports/discount-v2-api-iter52.log",
+    "/app/test_reports/commercial-pdf-api-iter52.log",
+    "/app/test_reports/dispatch-planning-api-iter52.log"
+  ],
+  "action_items": [
+    "No source fix needed for the tested manual-order exception.",
+    "Acknowledge strict final29-table mismatch caused only by workerd local bookmark metadata. Keep the failing preservation precheck intact until the owner explicitly approves treating runtime metadata separately; never reset or edit staging to manufacture equality.",
+    "Leave global V2 disabled. Authorized activation/verified backup/Tally approval and any live discounted final SO/PDF remain outside this regression."
+  ],
+  "critical_code_review_comments": [
+    "quote/route.ts15 requires selected active distributor unless owner explicitly supplies manual-order. Lines20-23 permit baseline manual quote only while engine inactive and compute payable with savedOrderPayable; active manual quote returns actionable400, no totals/write.",
+    "use-primary-quote.ts8-11 includes manualOrder in its request identity and sends mode only when true. sales-order/page.ts56 sets it only for owner+MANUAL_PARTY. Real browser verifies mode absent for linked xyz and linked gate still blocks; passing manual-order alongside selected ID cannot bypass the saved DD gate.",
+    "GET manual catalogue returns no distributor details/DD; active-account selection returns xyz/DD15. Actual manual form receives basic2123391,tax382209,gross2505600,payable2505600 paise with no fake discount snapshot. Three synchronous submit clicks produce one real POST, one SO ref, three rows and three corresponding audit logs; retry and GET requestId return the same receipt. Stock, discounts, workflow and all prior orders/logs remain unchanged in disposable D1.",
+    "Legacy manual status remains Requires reconciliation, submitter admin:sphomes_admin, pricing PRIMARY_UNDISCOUNTED_V1, no linked distributor. PDF from the actual commercial route contains25,056.00 and no distributor discount. No assertion requires manual orders to become managed linked SO4 orders.",
+    "Linked xyz/C310 inactive DD15 rejects Admin/distributor writes, existing draft PATCH/submit and new-colour amendment; preview-PDF returns409 DISCOUNT_NOT_ACTIVE; real managed Admin UI disables draft/final/PDF. Historical SO6 prices and PDF text unchanged.",
+    "Simulator actual DOM has separate sim-result(raw) and sim-saved-payable(rounded) sections. Screenshot verifies raw21,297.60, payable21,298.00, round-off0.40 and inactive what-if label. Retained synthetic DD override0/10,SID,SKU,QD,FD fixtures reconcile quote/cart/saved grouped-commercial/PDF totals.",
+    "All API responses real, no MOCKED APIs. Synthetic test rules/Tally-like evidence only in disposable D1; no live Tally/storage or approved live discounted order. Anonymous public protected preview loads Admin Login without public auth/business POST.",
+    "Initial test-only false failures corrected: quote response listener had captured a pending partial-entry quote; it now matches three-line requests. Rounded payable is in separate sim-saved-payable, not sim-result. Legacy save legitimately appends corresponding Sales order audit logs; fixture now validates those exact new orderIds while proving all prior logs unchanged. No application source changed."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_manual_order_iter54.py",
+    "/app/tests/manual-order-iter54.mts",
+    "/app/tests/e2e_manual_order_iter54.py",
+    "/app/tests/audit_staging_iter54.py",
+    "/app/auth_testing.md",
+    "/app/test_reports/iteration_54.json",
+    "Generated/refreshed evidence artifacts listed under test_report_links; retained fixture also regenerates its iteration53 what-if PDF/comparison and retained iteration52 logs/PDFs."
+  ],
+  "success_rate": {"backend": "Focused API18/18=100%, focused pytest1/1 PASS; retained wrappers6/6 PASS. Combined rerun6/7=85.7% due strict metadata preservation precheck. Final table hashes28/29=96.6%, application/auth tables28/28=100%.", "frontend": "19/19=100% isolated390px browser; public anonymous protected-page load PASS"},
+  "seed_data_creation": "No public/staging business records, sessions, credentials, rules or activation writes by tests. Generated disposable admin/distributor identities and TEST_manual_API_iter54/TEST_manual_UI_iter54 orders only in ephemeral D1 destroyed in finally. Public anonymous GET caused only runtime bookmark metadata advancement. No persistent reusable account created or changed.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Read auth_testing.md iteration54 first. No application source edits by reviewer. Focused passing evidence predates anonymous public GET; do not claim final29/29 unchanged. Current unchanged strict snapshot precheck now fails on _cf_METADATA only. Preserve baseline and report mismatch rather than bypass. Authentication/passwords generated only in disposable D1; public preview not authenticated. Native/physical-device and public authenticated SSR unverified.",
+  "rca_of_issue": "Preservation caveat RCA: _cf_METADATA current row(key2,value5911) is workerd's local-development D1 Sessions bookmark counter, not business data. Miniflare node_modules/miniflare/dist/src/workers/d1/database.worker.js queryExecute calls state.storage.getCurrentBookmark for D1 query responses, including reads. workerd increments persisted key2 when producing local bookmarks; https://github.com/cloudflare/workerd/commit/ed0763b601a78b5c9f1fa718cbc63337b38e62e1 and src/workerd/util/sqlite-metadata.h document this. The mismatch first appeared after anonymous protected public preview GET; no public auth/business POST was issued. Do not restore/reset runtime metadata. Exact business revision84/SHA0e145f456baffee88a0ee0103c74c5e5984c5a5e57724ae087389b7da33726c5 and28 application/auth table hashes remain unchanged. Strict final29-table requirement therefore not met even though all requested application flows pass.",
+  "acceptance_results": {"1_simulator_missing_distributor": "PASS400 actionable/no lines/no totals/read-only", "2_manual_inactive_nonzero_shared_rounding": "PASS200 basic/tax/gross/payable", "3_manual_get_selection_form_submit_once": "PASS actual form/Worker/D1, one POST for triple click, idempotent API retry, GET and PDF persistence", "4_manual_active_v2_reject": "PASS400 mapped-distributor error, unchanged disposable state", "5_linked_gate_rounding_financial_pdf": "PASS linked safeguards/raw21297.60/rounded21298.00/PDF parity; no live discounted SO or activation", "6_final_revision_sha_29_tables": "PARTIAL: revision84/SHA/V2off exact;28/29 final hashes exact, internal bookmark metadata differs"},
+  "flaky_tests": []
+}

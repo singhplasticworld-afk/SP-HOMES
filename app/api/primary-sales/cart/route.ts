@@ -16,6 +16,7 @@ export async function POST(req:Request){
   if(!account)return response({error:"Choose a current active distributor."},400);
   const {state,revision}=await getState(),inputs=validateCart(state,raw.lines),shipToState=typeof raw.shipToState==="string"?raw.shipToState:"";
   const quote=quoteCart(state,account,inputs,shipToState);
+  if(raw.mode==="pdf"&&quote.pricingGate.blocked)return response({error:quote.pricingGate.reason,code:"DISCOUNT_NOT_ACTIVE"},409);
   if(raw.expectedQuote&&raw.expectedQuote!==quote.signature)return response({error:"Cart pricing changed before the PDF was prepared. Review the current totals first.",code:"STALE_PRICING"},409);
   if(raw.mode==="pdf"){
    const doc=salesOrderDocument({...state,orders:quote.entries},orderKey(quote.entries[0]));

@@ -1,0 +1,61 @@
+{
+  "summary": "PASS: all three iteration53 application defects resolved. Focused replay passes 13/13 API groups plus browser wrapper (14/14 runner results), 26/26 browser checks; all 12 executed pytest cases pass across focused, retained, grouped and extended suites. Only test assertions and screenshot positioning changed; no application code changed by reviewer.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": [], "react_native_issues": []},
+  "test_report_links": [
+    "/app/backend/tests/test_discount_gate_iter53.py",
+    "/app/tests/discount-gate-iter53.mts",
+    "/app/tests/e2e_discount_gate_iter53.py",
+    "/app/test_reports/pytest/discount_gate_iter53_final.xml",
+    "/app/test_reports/discount_gate_iter53.log",
+    "/app/test_reports/discount_gate_api_iter53.json",
+    "/app/test_reports/discount_gate_browser_iter53.json",
+    "/app/test_reports/staging_readonly_iter53.json",
+    "/app/test_reports/c310_financial_comparison_iter53.json",
+    "/app/test_reports/TEST_WHAT_IF_ONLY_C310_iter53.pdf",
+    "/app/test_reports/discount_gate_actual_rules_iter53.jpeg",
+    "/app/test_reports/discount_gate_simulator_1920_iter53.jpeg",
+    "/app/test_reports/discount_gate_simulator_missing_distributor_iter53.jpeg",
+    "/app/test_reports/discount_gate_admin_blocked_390_iter53.jpeg",
+    "/app/test_reports/discount_gate_distributor_blocked_390_iter53.jpeg",
+    "/app/test_reports/discount_gate_admin_quote_failure_iter53.jpeg",
+    "/app/test_reports/discount_gate_distributor_quote_failure_iter53.jpeg",
+    "/app/test_reports/pytest/regression_iter53_final.xml",
+    "/app/test_reports/pytest/grouped_iter53_final.xml",
+    "/app/test_reports/grouped_api_iter48.json",
+    "/app/test_reports/grouped_browser_iter48.json",
+    "/app/test_reports/pytest/discount_extended_iter53_final.xml",
+    "/app/test_reports/typecheck_iter53_final.log",
+    "/app/test_reports/test_lint_iter53_final.log"
+  ],
+  "action_items": [
+    "Do not enable staging/live discounts through test tooling. Activation requires a verified backup and the existing Tally approval process.",
+    "Treat tests/e2e_multi_sid_iter47.py as obsolete for NEW SID creation; use the current grouped suite for supported UI coverage. Do not alter production UI to restore rule-save.",
+    "Optional test maintenance: focused .mts fixture has 27 existing explicit-any lint errors and one unused quoteV2 warning; these are outside the requested assertion-only edit. Application lint/build were not rerun in this review."
+  ],
+  "critical_code_review_comments": [
+    "lib/primary-workflow-actions.ts:55 now evaluates primaryDiscountGate for both Admin and Distributor submitOrder. Distributor-source draft rejects HTTP400 with the activation reason; disposable revision92 remains92 and full payload unchanged.",
+    "lib/primary-workflow-actions.ts:92 now guards genuinely new amendment terms before preserveOrderVersion or any persistent save. C310/Pink rejects HTTP400; disposable revision95 remains95 and full payload unchanged.",
+    "app/api/discount-management/quote/route.ts:14 intentionally rejects owner simulation without an active selected distributor. Updated #09 validates HTTP400, actionable error, absent lines/totals and unchanged state. Browser verifies real HTTP400, visible discount-error and absent sim-result. Screenshot was centered on the actual validation message and visually inspected.",
+    "Legacy mismatch RCA: tests/e2e_multi_sid_iter47.py:47-48 clicks discount-add-rule and expects rule-save. Current discount-management.tsx:91 routes new SID/SKU/QD through openScheme; grouped-scheme-form.tsx exposes scheme-editor, scheme-preview-button and scheme-save, with explicit parent/children semantics. The old script also assumes flat-rule batches and a 500-rule UI limit, so a selector substitution would incorrectly weaken or misrepresent coverage. Documented obsolete, left unchanged and not rerun. Its previous failure is not a current application defect.",
+    "Current supported replacement executed successfully: GROUPED_BROWSER=1 pytest backend/tests/test_grouped_schemes_review.py: 20/20 API and 89/89 browser checks, including selection/filter/pagination, preview/save gating, persisted parent and children, edits, conflicts and XLSX roundtrip. This does not claim the obsolete legacy browser passed.",
+    "Retained backend/tests/test_cart_review_iter52.py:6/6 wrappers pass: cart11/11, workflow27/27, focused workflow15/15, discount-v2-api, commercial-pdf-api and dispatch-planning-api. Extended independent discount/image/XLSX/report suites4/4 pytest pass. All use disposable D1; Tally-like evidence is SYNTHETIC, not live accounting.",
+    "TypeScript --noEmit passes. Additional test-only ESLint run fails27 existing explicit-any errors plus1 unused import warning in tests/discount-gate-iter53.mts; no new lint violation was introduced by the assertion replacement. No claim of a clean full lint run.",
+    "No API responses MOCKED. Focused fault checks abort network transport only. Actual saved C310/xyz state copied read-only into ephemeral D1 with generated disposable credentials. Separate SYNTHETIC pricing fixtures remain isolated. No public/staging business writes, rule changes, activation, live Tally calls or persistent account changes.",
+    "Final read-only preservation: revision84, SHA256 0e145f456baffee88a0ee0103c74c5e5984c5a5e57724ae087389b7da33726c5, all29 application table hashes match the pre-review evidence. SO6 original saved snapshot and generated PDF extracted text remain unchanged.",
+    "LIMITATION: global discountV2.enabled=false. Live discounted SO/PDF remains BLOCKED. The labeled disposable what-if PDF is NOT a real order or approved financial document. Activation requires verified backup and existing Tally approval. This review is not complete live financial integration, production accounting signoff, public authenticated SSR verification or native-device certification."
+  ],
+  "updated_files": [
+    "/app/tests/discount-gate-iter53.mts",
+    "/app/tests/e2e_discount_gate_iter53.py",
+    "/app/test_reports/iteration_53_final.json",
+    "Regenerated focused/retained/grouped/extended JSON, logs, JUnit, screenshots and disposable PDF/XLSX evidence listed above"
+  ],
+  "success_rate": {"backend": "100% executed pytest:12/12; focused API13/13", "frontend": "100% focused26/26 and current grouped89/89; extended browser checks also pass"},
+  "seed_data_creation": "None in public/staging. Generated disposable accounts and TEST orders/synthetic schemes exist only in ephemeral D1 destroyed at teardown. Private source export is mode0600 and excludes account password fields. No reusable credentials required or modified.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run python3 -m pytest backend/tests/test_discount_gate_iter53.py -q -s with preview_endpoint configured only as internal mf.dispatchFetch origin. It must never issue business POSTs to public/staging. Use PYTHONPATH=/tmp/TEST_iter53_python GROUPED_BROWSER=1 for current grouped suite. Read iteration_53.json as historical pre-fix evidence; iteration_53_final.json is the passing follow-up. Legacy multi-SID browser remains documented obsolete, not green. Preserve disabled activation and revision84 exact SHA. Screenshot list is in discount_gate_browser_iter53.json.",
+  "financial_comparison": {"account": "xyz", "product": "C310 Champion Mug 1000ml", "pack": 288, "dealer_rate_inr": 29, "colours": ["Firoza Green", "Orange", "Blue"], "bdl_each": 1, "pcs_total": 864, "gross_inr": 25056, "qualifying_dd_percent": 15, "what_if_unrounded_inr": 21297.60, "round_off_inr": 0.40, "disposable_what_if_pdf_inr": 21298, "live_order_created": false, "live_activation": false},
+  "flaky_tests": []
+}

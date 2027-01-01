@@ -1,0 +1,91 @@
+{
+  "summary": "Independent review: actual staging revision84/exact supplied SHA verified read-only; C310/xyz main safety path passes, but 3 defects remain. New focused API checks10/13 pass; actual UI25/26 pass. Retained cart11/11 and six requested regression wrappers pass; grouped/API/browser, independent pricing/PDF and rounding/freight checks also pass. No application functionality changed, no public business POST, no staging activation or order creation.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint":"POST /api/primary-sales action=submitOrder","issue":"HIGH: Distributor-source draft bypasses pricingGate. Separate disposable lifecycle fixture: create genuinely undiscounted distributor draft, restore qualifying saved DD rules with V2 still off, submit using distributor session. Returns200, revision92→93, status Submitted instead of blocking. lib/primary-workflow-actions.ts:55 checks gate only inside o.source===Admin. Existing confirmed snapshots must remain unchanged; validate draft eligibility before transition rather than repricing history.","priority":"HIGH"},
+      {"endpoint":"POST /api/primary-sales action=addAmendmentLine","issue":"HIGH: Genuinely new SKU/colour terms bypass pricingGate. Separate disposable lifecycle fixture: create undiscounted Submitted order, restore actual DD15 rules while engine stays off, add new C310/Pink 1BDL with reviewedNewTerms=true. Returns200, revision96→97, new line PRIMARY_UNDISCOUNTED_V1 gross835200paise and no DD despite qualifying rule. lib/primary-workflow-actions.ts:89-95 calls priceNewPrimaryOrder but never primaryDiscountGate for new terms.","priority":"HIGH"}
+    ],
+    "minor": [
+      {"endpoint":"POST /api/discount-management/quote","issue":"MEDIUM: Owner sends three valid C310 lines without distributorId: returns200 lines=[] and totals0 rather than validating selection or calculating genuine line amounts. lib/discount-v2-pricing.ts:19 makes quoted=[] when distributorId empty; app/api/discount-management/quote/route.ts:21,25 returns it unconditionally. Reproduced in actual simulator UI: clearing distributor displays What-if total incl. GST ₹0.00."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow":"Discount Simulator with distributor selection cleared","issue":"Valid existing three-colour C310 quantities disappear from result and show ₹0.00 without a validation error. Same server defect as quote endpoint; selected xyz simulation remains correct.","affected_testIDs":["sim-distributor","sim-calculate","sim-result"]}
+    ],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_discount_gate_iter53.py",
+    "/app/tests/read_staging_iter53.py",
+    "/app/tests/discount-gate-iter53.mts",
+    "/app/tests/e2e_discount_gate_iter53.py",
+    "/app/test_reports/pytest/discount_gate_iter53.xml",
+    "/app/test_reports/discount_gate_iter53.log",
+    "/app/test_reports/discount_gate_api_iter53.json",
+    "/app/test_reports/discount_gate_browser_iter53.json",
+    "/app/test_reports/staging_readonly_iter53.json",
+    "/app/test_reports/c310_financial_comparison_iter53.json",
+    "/app/test_reports/TEST_WHAT_IF_ONLY_C310_iter53.pdf",
+    "/app/test_reports/discount_gate_actual_rules_iter53.jpeg",
+    "/app/test_reports/discount_gate_simulator_1920_iter53.jpeg",
+    "/app/test_reports/discount_gate_admin_blocked_390_iter53.jpeg",
+    "/app/test_reports/discount_gate_distributor_blocked_390_iter53.jpeg",
+    "/app/test_reports/discount_gate_simulator_missing_distributor_iter53.jpeg",
+    "/app/test_reports/discount_gate_admin_quote_failure_iter53.jpeg",
+    "/app/test_reports/discount_gate_distributor_quote_failure_iter53.jpeg",
+    "/app/test_reports/pytest/regression_iter53.xml",
+    "/app/test_reports/pytest/extended_retest_iter53.xml",
+    "/app/test_reports/pytest/grouped_iter53.xml",
+    "/app/test_reports/rounding_edges_iter53.log",
+    "/app/test_reports/freight_edges_iter53.log",
+    "/app/test_reports/typecheck_iter53.log"
+  ],
+  "action_items": [
+    "Extend activation safety validation to distributor-source submitOrder and genuinely new amendment terms, without rewriting existing confirmed lines/PDF snapshots.",
+    "Reject missing simulator distributor with an actionable error, or preserve genuine non-discount line totals; never return a successful empty zero quote for nonempty valid inputs.",
+    "Retest the retained failing tests in backend/tests/test_discount_gate_iter53.py; do not weaken them or activate staging to obtain a pass.",
+    "Legacy tests/e2e_multi_sid_iter47.py expects rule-save after New SID, but current UI opens grouped-scheme-form. Update the obsolete test flow separately; current grouped suite20 API checks plus actual browser passes.",
+    "Live discounted final SO/PDF remains unavailable because actual discountV2.enabled=false. Owner must complete existing verified backup/Tally approval activation process; no reviewer bypass or production accounting signoff was attempted."
+  ],
+  "critical_code_review_comments": [
+    "Root cause of existing zero bookings: live pricingVersion resolves PRIMARY_UNDISCOUNTED_V1 while discountV2.enabled=false; simulator uses quoteV2 directly. Saved active rules are not financial activation. New selected-account POST/PATCH/cart PDF and Admin draft submit checks now block this discrepancy, except the two missing workflow branches reported above.",
+    "Actual C310 is Champion Mug 1000ml, Item Master dealerRate29 GST-inclusive, pack288. Saved default DD15 active; account DD20 override inactive; no C310 SID/SKU/QD rules. FD7 Gujarat active but xyz city vad gives no verified state, so no FD was inferred.",
+    "Admin quote error propagation clears accepted payable and disables draft/PDF/final. Distributor quote network failure displays explicit error/retry and disables Submit. Both retry and activation-blocker restoration were exercised with actual Worker APIs; fault checks abort network transport only.",
+    "At320/390/1920 the tested Admin blocker, distributor blocker and simulator have no page horizontal overflow. This is web Chromium verification, not a physical native-device certification.",
+    "Read-only preservation before/after: revision84, SHA256 0e145f456baffee88a0ee0103c74c5e5984c5a5e57724ae087389b7da33726c5, all29 SQLite tables identical. SO6 remains original undiscounted snapshot; source-copy SO6 PDF extracted text identical before/after; no historical PDF file rewritten.",
+    "No API responses MOCKED. Actual saved-rule copy and generated disposable credentials used for C310; separate SYNTHETIC fixtures used for active override0/10, multi-item SID, colour SKU, QD crossing/falling, conditional FD7, GST/rounding and saved-SO4 parity. Tally retained suites use SYNTHETIC evidence, not live accounting."
+  ],
+  "updated_files": [
+    "/app/tests/read_staging_iter53.py",
+    "/app/tests/discount-gate-browser-iter53.tsx",
+    "/app/tests/discount-gate-iter53.mts",
+    "/app/tests/e2e_discount_gate_iter53.py",
+    "/app/backend/tests/test_discount_gate_iter53.py",
+    "/app/test_reports/iteration_53.json",
+    "/app/auth_testing.md"
+  ],
+  "success_rate": {"backend":"76.9% new focused API groups (10/13); retained cart11/11 and six wrapper suites6/6", "frontend":"96.2% new browser assertions (25/26); only no-distributor simulator result fails"},
+  "seed_data_creation":"None in staging/public. Private read-only export contains state/account noncredential fields only and supports ephemeral Miniflare D1 copies; generated accounts/passwords and all test-created orders are destroyed on disposal. Test-only openpyxl installed under /tmp/TEST_iter53_python; no application dependency/config changes.",
+  "retest_needed":true,
+  "should_main_agent_self_test":false,
+  "context_for_next_testing_agent":"Read memory/test_credentials.md and auth_testing.md first. Run pytest backend/tests/test_discount_gate_iter53.py -q -s --junitxml=test_reports/pytest/discount_gate_iter53.xml with preview_endpoint configured; it uses that origin only for internal mf.dispatchFetch, NEVER a public business POST. Rebuild Worker after application fixes. Retained suite: backend/tests/test_cart_review_iter52.py. Current grouped suite: PYTHONPATH=/tmp/TEST_iter53_python GROUPED_BROWSER=1 pytest backend/tests/test_grouped_schemes_review.py. Initial extended suites lacked system-Python openpyxl; after test-only installation independent tests passed. Legacy multi-SID browser still fails because obsolete rule-save selector; its9 API checks all passed. New focused test remains intentionally red for3 confirmed defects, not selector issues. No public authentication was required; protected public preview loads Login.",
+  "financial_comparison": {
+    "actual_account":"xyz",
+    "colours":["Firoza Green","Orange","Blue"],
+    "bdl_each":1,
+    "pcs_total":864,
+    "gross_inr":25056.00,
+    "what_if_original_basic_inr":21233.91,
+    "what_if_dd_inr":3185.10,
+    "what_if_taxable_inr":18048.81,
+    "what_if_gst_inr":3248.79,
+    "what_if_unrounded_total_inr":21297.60,
+    "round_off_inr":0.40,
+    "disposable_saved_pdf_total_inr":21298.00,
+    "live_status":"BLOCKED, NOT A LIVE DISCOUNTED ORDER. Simulator unrounded total matches cart/saved snapshot before0.40 round-off; disposable-only SO4 PDF shows21298.00 and explicit WHAT-IF labels on every page."
+  },
+  "flaky_tests":[]
+}

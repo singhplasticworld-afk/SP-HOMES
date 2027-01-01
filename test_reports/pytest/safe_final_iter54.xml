@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="7" time="21.954" timestamp="2027-01-01T09:56:52.633078+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_manual_order_iter54" name="test_manual_order_and_primary_gate" time="0.035"><failure message="AssertionError: Traceback (most recent call last):&#10;    File &quot;/app/tests/read_staging_iter53.py&quot;, line 29, in &lt;module&gt;&#10;      assert previous['table_hashes'] == tables, 'Persistent D1 changed during tests'&#10;             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  AssertionError: Persistent D1 changed during tests&#10;  &#10;assert 1 == 0&#10;[+1 more line; full report in element text]">def test_manual_order_and_primary_gate():
+        before = subprocess.run(['/usr/local/bin/python3', 'tests/read_staging_iter53.py'], cwd=ROOT, capture_output=True, text=True, timeout=30)
+&gt;       assert before.returncode == 0, before.stdout + before.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "/app/tests/read_staging_iter53.py", line 29, in &lt;module&gt;
+E             assert previous['table_hashes'] == tables, 'Persistent D1 changed during tests'
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         AssertionError: Persistent D1 changed during tests
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/local/bin/python3', 'tests/read_staging_iter53.py'], returncode=1, stdout='', stderr='Tra...d during tests\'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Persistent D1 changed during tests\n').returncode
+
+backend/tests/test_manual_order_iter54.py:11: AssertionError</failure></testcase><testcase classname="backend.tests.test_cart_review_iter52" name="test_disposable_cart_and_legacy[cart-review-iter52]" time="2.818" /><testcase classname="backend.tests.test_cart_review_iter52" name="test_disposable_cart_and_legacy[so4-independent-iter50]" time="4.364" /><testcase classname="backend.tests.test_cart_review_iter52" name="test_disposable_cart_and_legacy[so4-focused-iter51]" time="3.698" /><testcase classname="backend.tests.test_cart_review_iter52" name="test_disposable_cart_and_legacy[discount-v2-api]" time="2.113" /><testcase classname="backend.tests.test_cart_review_iter52" name="test_disposable_cart_and_legacy[commercial-pdf-api]" time="2.271" /><testcase classname="backend.tests.test_cart_review_iter52" name="test_disposable_cart_and_legacy[dispatch-planning-api]" time="6.617" /></testsuite></testsuites>

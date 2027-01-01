@@ -13,6 +13,12 @@ export type V2Snapshot={version:typeof DISCOUNT_ENGINE_VERSION;at:string;priceSo
 export type PublicV2Snapshot=Pick<V2Snapshot,"originalBasicPaise"|"dd"|"ddPaise"|"sid"|"sidPaise"|"sku"|"skuPaise"|"qd"|"qdPaise"|"qualifyingBdl"|"beforeQdPaise"|"afterQdPaise">;
 export const publicV2=(d:V2Snapshot):PublicV2Snapshot=>({originalBasicPaise:d.originalBasicPaise,dd:d.dd,ddPaise:d.ddPaise,sid:d.sid,sidPaise:d.sidPaise,sku:d.sku,skuPaise:d.skuPaise,qd:d.qd,qdPaise:d.qdPaise,qualifyingBdl:d.qualifyingBdl,beforeQdPaise:d.beforeQdPaise,afterQdPaise:d.afterQdPaise});
 export type QuoteInput={code:string;color:string;pcs:number;pack:number;rate:number};
+// Owner simulations and transactions share quoteV2; a disabled engine must never
+// turn an otherwise eligible saved rule into an unexplained zero-priced order.
+export function primaryDiscountGate(state:State,inputs:QuoteInput[],distributorId:string,date:string){
+ const active=engineActive(state),quoted=inputs.length&&distributorId?quoteV2(state,inputs,distributorId,date):[],types=[...new Set(quoted.flatMap(q=>[q.discountV2.dd>0?"DD":null,q.discountV2.sid>0?"SID":null,q.discountV2.sku>0?"SKU":null,q.discountV2.qd>0?"QD":null].filter((x):x is string=>!!x)))],blocked=!active&&types.length>0;
+ return {active,blocked,types,reason:blocked?`Saved Primary ${types.join(" / ")} rules qualify, but Primary discount activation is off. This Sales Order cannot be saved with zero discounts. Activate only through the existing verified backup and Tally approval process.`:active?"Current Primary discounts are applied by the saved server rules.":"No active order-level Primary discount qualifies for these lines; zero discounts are genuine under the current rules.",quoted};
+}
 export function quoteV2(state:State,inputs:QuoteInput[],distributorId:string,date:string){
  const config=discountConfig(state),rules=distributorId?config.rules:[],qty=new Map<string,number>();
  for(const l of inputs){if(!Number.isSafeInteger(l.pcs)||l.pcs<=0||!Number.isSafeInteger(l.pack)||l.pack<=0||l.pcs%l.pack)throw Error("Enter whole BDL quantities.");qty.set(l.code,(qty.get(l.code)||0)+l.pcs/l.pack);}

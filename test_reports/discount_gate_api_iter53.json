@@ -1,0 +1,58 @@
+[
+  {
+    "name": "01 actual C310 simulator: DD15 fallback, no SID/SKU/QD, exact 25056 gross and 21297.60 what-if",
+    "passed": true
+  },
+  {
+    "name": "02 cart blocked with explanation and PDF denied; read-only",
+    "passed": true
+  },
+  {
+    "name": "03 Admin and distributor POST blocked, unchanged full payload/revision/order serial/stock",
+    "passed": true
+  },
+  {
+    "name": "04 distributor quote contains blocker rather than silently permitting zero",
+    "passed": true
+  },
+  {
+    "name": "05 disposable-only activation; simulator/cart/saved snapshot/SO4 agree",
+    "passed": true
+  },
+  {
+    "name": "06 existing Admin draft PATCH and submitDraft guarded after activation off",
+    "passed": true
+  },
+  {
+    "name": "07 historical SO6 snapshot and generated PDF text unchanged through all disposable tests",
+    "passed": true
+  },
+  {
+    "name": "08 zero qualifying rules gate off permits genuine undiscounted order",
+    "passed": true
+  },
+  {
+    "name": "09 owner simulator without distributor rejects with actionable HTTP400 and no financial result",
+    "passed": true
+  },
+  {
+    "name": "10 distributor draft cannot submit zero after qualifying rules appear while gate off",
+    "passed": true
+  },
+  {
+    "name": "11 genuinely new amendment colour cannot receive zero despite qualifying DD with gate off",
+    "passed": true
+  },
+  {
+    "name": "12 synthetic active DD override 0% multi-item SID colour SKU QD FD GST saved-PDF parity",
+    "passed": true
+  },
+  {
+    "name": "12 synthetic active DD override 10% multi-item SID colour SKU QD FD GST saved-PDF parity",
+    "passed": true
+  },
+  {
+    "name": "12 actual UI browser",
+    "passed": true
+  }
+]

@@ -1,0 +1,167 @@
+{
+  "results": [
+    {
+      "name": "manual selection exposes editable legacy party/contact/city fields",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "manual form receives real nonzero baseline quote and rounded payable",
+      "passed": true,
+      "details": {
+        "active": false,
+        "mode": "manual-order",
+        "date": "2027-01-01",
+        "pricingGate": {
+          "active": false,
+          "blocked": false,
+          "types": [],
+          "reason": "Manual customer has no linked Distributor Master account; Primary rules do not apply."
+        },
+        "lines": [
+          {
+            "code": "C310",
+            "color": "Blue",
+            "pcs": 288,
+            "pack": 288,
+            "rate": 29,
+            "basicRate": 24.576271186440678,
+            "gstRate": 18,
+            "basicPaise": 707797,
+            "taxPaise": 127403,
+            "grossPaise": 835200
+          },
+          {
+            "code": "C310",
+            "color": "Orange",
+            "pcs": 288,
+            "pack": 288,
+            "rate": 29,
+            "basicRate": 24.576271186440678,
+            "gstRate": 18,
+            "basicPaise": 707797,
+            "taxPaise": 127403,
+            "grossPaise": 835200
+          },
+          {
+            "code": "C310",
+            "color": "Firoza Green",
+            "pcs": 288,
+            "pack": 288,
+            "rate": 29,
+            "basicRate": 24.576271186440678,
+            "gstRate": 18,
+            "basicPaise": 707797,
+            "taxPaise": 127403,
+            "grossPaise": 835200
+          }
+        ],
+        "totals": {
+          "basicPaise": 2123391,
+          "taxPaise": 382209,
+          "grossPaise": 2505600,
+          "payablePaise": 2505600
+        }
+      }
+    },
+    {
+      "name": "manual-only quote mode and no linked distributor ID sent",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "manual cart retains three lines and 864 PCS",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "manual no erroneous simulator or activation blocker",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "manual submit returns verified legacy receipt",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "three immediate submit clicks produce exactly one business POST",
+      "passed": true,
+      "details": 1
+    },
+    {
+      "name": "legacy submit payload preserves manual semantics without fake discount rule",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "manual receipt keeps legacy reconciliation status and undiscounted totals",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "manual persisted receipt retrievable by same request ID",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Simulator missing distributor is HTTP400 with visible error and no empty result",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Simulator shows shared rounded payable 21298 and raw 21297.60 with DD15",
+      "passed": true,
+      "details": {
+        "breakdown": "Calculation breakdown\n\nSimulation only: Primary discounts are not activated for new Sales Orders. These figures cannot be booked or issued in a Sales Order PDF until the existing activation requirements are met.\n\nC310 \u00b7 Firoza Green \u00b7 288 PCS\nOriginal basic \u20b97,077.97 \u00b7 DD 15% \u2212\u20b91,061.70 \u00b7 SID 0% \u2212\u20b90.00 \u00b7 SKU 0% \u2212\u20b90.00 \u00b7 QD 0% \u2212\u20b90.00\nAfter QD \u20b96,016.27 \u00b7 GST \u20b91,082.93 \u00b7 Total \u20b97,099.20\nC310 \u00b7 Orange \u00b7 288 PCS\nOriginal basic \u20b97,077.97 \u00b7 DD 15% \u2212\u20b91,061.70 \u00b7 SID 0% \u2212\u20b90.00 \u00b7 SKU 0% \u2212\u20b90.00 \u00b7 QD 0% \u2212\u20b90.00\nAfter QD \u20b96,016.27 \u00b7 GST \u20b91,082.93 \u00b7 Total \u20b97,099.20\nC310 \u00b7 Blue \u00b7 288 PCS\nOriginal basic \u20b97,077.97 \u00b7 DD 15% \u2212\u20b91,061.70 \u00b7 SID 0% \u2212\u20b90.00 \u00b7 SKU 0% \u2212\u20b90.00 \u00b7 QD 0% \u2212\u20b90.00\nAfter QD \u20b96,016.27 \u00b7 GST \u20b91,082.93 \u00b7 Total \u20b97,099.20\nWhat-if total incl. GST: \u20b921,297.60",
+        "payable": "What-if saved SO payable \u00b7 not bookable until activation\n\u20b921,298.00\n\nBefore Sales Order round-off: \u20b921,297.60 \u00b7 Round-off: \u20b90.40. Uses the same saved-order rounding as the cart and PDF."
+      }
+    },
+    {
+      "name": "what-if simulator retains activation warning",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "linked xyz in legacy Admin form remains activation-blocked",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "linked selection never sends manual-order mode",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "linked managed Admin draft/final/PDF stay disabled",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "managed cart does not claim an approved discounted payable",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "entire browser run made only one disposable manual business POST",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "no React runtime errors",
+      "passed": true,
+      "details": []
+    }
+  ],
+  "screenshots": [
+    "/app/test_reports/manual_order_ready_390_iter54.jpeg",
+    "/app/test_reports/manual_order_confirmation_390_iter54.jpeg",
+    "/app/test_reports/manual_order_simulator_missing_distributor_iter54.jpeg",
+    "/app/test_reports/manual_order_simulator_rounding_390_iter54.jpeg",
+    "/app/test_reports/manual_order_linked_admin_blocked_iter54.jpeg",
+    "/app/test_reports/manual_order_linked_managed_blocked_iter54.jpeg"
+  ],
+  "runtime_errors": [],
+  "business_posts": 1,
+  "mocked_apis": false
+}

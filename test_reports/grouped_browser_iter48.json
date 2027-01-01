@@ -393,7 +393,7 @@
     {
       "name": "active scheme duplicate can be saved as inactive draft with overlap warning",
       "passed": true,
-      "details": "{\"eligible\": [\"TEST_000\", \"TEST_002\"], \"ineligible\": [], \"conflicts\": [{\"code\": \"TEST_000\", \"name\": \"TEST_BROWSER_GROUP\", \"percent\": 5, \"start\": \"2026-01-01\", \"end\": \"No expiry\", \"ruleId\": \"c876eac3-7c2e-4bba-ade0-eabe68d48cbd\"}, {\"code\": \"TEST_002\", \"name\": \"TEST_BROWSER_GROUP\", \"percent\": 5, \"start\": \"2026-01-01\", \"end\": \"No expiry\", \"ruleId\": \"3b209796-aaa8-4f69-bd49-e6441e930a5a\"}], \"categoryKeys\": [], \"color\": \"\", \"selected\": 2, \"capacity\": {\"bytes\": 90106, \"limit\": 750000, \"ok\": true, \"reason\": \"\"}}"
+      "details": "{\"eligible\": [\"TEST_000\", \"TEST_002\"], \"ineligible\": [], \"conflicts\": [{\"code\": \"TEST_000\", \"name\": \"TEST_BROWSER_GROUP\", \"percent\": 5, \"start\": \"2026-01-01\", \"end\": \"No expiry\", \"ruleId\": \"5a7f1210-ce09-4a7e-9060-50ac0a6a8013\"}, {\"code\": \"TEST_002\", \"name\": \"TEST_BROWSER_GROUP\", \"percent\": 5, \"start\": \"2026-01-01\", \"end\": \"No expiry\", \"ruleId\": \"701a66cc-d4d9-4813-b431-8e0f90ef931f\"}], \"categoryKeys\": [], \"color\": \"\", \"selected\": 2, \"capacity\": {\"bytes\": 90106, \"limit\": 750000, \"ok\": true, \"reason\": \"\"}}"
     },
     {
       "name": "colour first eligible-only excludes wrong colour",

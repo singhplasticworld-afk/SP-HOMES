@@ -1,0 +1,178 @@
+{
+  "results": [
+    {
+      "name": "actual DD15 default and prior DD20 visible",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "actual three-colour simulation DD15 and clearly what-if",
+      "passed": true,
+      "details": "Calculation breakdown\n\nSimulation only: Primary discounts are not activated for new Sales Orders. These figures cannot be booked or issued in a Sales Order PDF until the existing activation requirements are met.\n\nC310 \u00b7 Firoza Green \u00b7 288 PCS\nOriginal basic \u20b97,077.97 \u00b7 DD 15% \u2212\u20b91,061.70 \u00b7 SID 0% \u2212\u20b90.00 \u00b7 SKU 0% \u2212\u20b90.00 \u00b7 QD 0% \u2212\u20b90.00\nAfter QD \u20b96,016.27 \u00b7 GST \u20b91,082.93 \u00b7 Total \u20b97,099.20\nC310 \u00b7 Orange \u00b7 288 PCS\nOriginal basic \u20b97,077.97 \u00b7 DD 15% \u2212\u20b91,061.70 \u00b7 SID 0% \u2212\u20b90.00 \u00b7 SKU 0% \u2212\u20b90.00 \u00b7 QD 0% \u2212\u20b90.00\nAfter QD \u20b96,016.27 \u00b7 GST \u20b91,082.93 \u00b7 Total \u20b97,099.20\nC310 \u00b7 Blue \u00b7 288 PCS\nOriginal basic \u20b97,077.97 \u00b7 DD 15% \u2212\u20b91,061.70 \u00b7 SID 0% \u2212\u20b90.00 \u00b7 SKU 0% \u2212\u20b90.00 \u00b7 QD 0% \u2212\u20b90.00\nAfter QD \u20b96,016.27 \u00b7 GST \u20b91,082.93 \u00b7 Total \u20b97,099.20\nWhat-if total incl. GST: \u20b921,297.60"
+    },
+    {
+      "name": "simulator activation warning visible",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "simulator 320px no horizontal overflow",
+      "passed": true,
+      "details": {
+        "width": 320,
+        "scroll": 320
+      }
+    },
+    {
+      "name": "simulator 390px no horizontal overflow",
+      "passed": true,
+      "details": {
+        "width": 390,
+        "scroll": 390
+      }
+    },
+    {
+      "name": "simulator 1920px no horizontal overflow",
+      "passed": true,
+      "details": {
+        "width": 1920,
+        "scroll": 1920
+      }
+    },
+    {
+      "name": "simulator rejects missing distributor with real HTTP400, actionable discount-error and no sim-result",
+      "passed": true,
+      "details": "Select an active distributor before calculating Primary Sales discounts."
+    },
+    {
+      "name": "Admin actual three colours, 3 BDL 864 PCS",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Admin gross DP 25056 matches exact saved Item Master",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Admin does not represent blocked total as approved payable",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Admin draft/preview/final disabled under activation blocker",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "admin_blocked 320px no horizontal overflow",
+      "passed": true,
+      "details": {
+        "width": 320,
+        "scroll": 320
+      }
+    },
+    {
+      "name": "admin_blocked 390px no horizontal overflow",
+      "passed": true,
+      "details": {
+        "width": 390,
+        "scroll": 390
+      }
+    },
+    {
+      "name": "admin_blocked 1920px no horizontal overflow",
+      "passed": true,
+      "details": {
+        "width": 1920,
+        "scroll": 1920
+      }
+    },
+    {
+      "name": "Admin quote failure disables all save and PDF actions",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Admin quote failure clears accepted payable rather than zero",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "distributor three colours 864 PCS",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "distributor submit disabled with saved-DD activation blocker",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "distributor sees explicit reason, not unexplained zero",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "distributor_blocked 320px no horizontal overflow",
+      "passed": true,
+      "details": {
+        "width": 320,
+        "scroll": 320
+      }
+    },
+    {
+      "name": "distributor_blocked 390px no horizontal overflow",
+      "passed": true,
+      "details": {
+        "width": 390,
+        "scroll": 390
+      }
+    },
+    {
+      "name": "distributor_blocked 1920px no horizontal overflow",
+      "passed": true,
+      "details": {
+        "width": 1920,
+        "scroll": 1920
+      }
+    },
+    {
+      "name": "distributor quote failure disables submit",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "distributor quote failure offers retry",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "retry restores genuine activation blocker, not permission to save",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "no React runtime errors",
+      "passed": true,
+      "details": []
+    }
+  ],
+  "screenshots": [
+    "/app/test_reports/discount_gate_actual_rules_iter53.jpeg",
+    "/app/test_reports/discount_gate_simulator_320_iter53.jpeg",
+    "/app/test_reports/discount_gate_simulator_390_iter53.jpeg",
+    "/app/test_reports/discount_gate_simulator_1920_iter53.jpeg",
+    "/app/test_reports/discount_gate_simulator_missing_distributor_iter53.jpeg",
+    "/app/test_reports/discount_gate_admin_blocked_320_iter53.jpeg",
+    "/app/test_reports/discount_gate_admin_blocked_390_iter53.jpeg",
+    "/app/test_reports/discount_gate_admin_blocked_1920_iter53.jpeg",
+    "/app/test_reports/discount_gate_admin_quote_failure_iter53.jpeg",
+    "/app/test_reports/discount_gate_distributor_blocked_320_iter53.jpeg",
+    "/app/test_reports/discount_gate_distributor_blocked_390_iter53.jpeg",
+    "/app/test_reports/discount_gate_distributor_blocked_1920_iter53.jpeg",
+    "/app/test_reports/discount_gate_distributor_quote_failure_iter53.jpeg"
+  ],
+  "runtime_errors": [],
+  "fault_injection": "Network aborts only; no fabricated API responses"
+}
