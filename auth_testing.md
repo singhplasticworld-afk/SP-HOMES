@@ -1,5 +1,23 @@
 # SP HOMES preview authentication regression
 
+## Legacy booking path regression — iteration57
+
+Read `memory/test_credentials.md` first. This regression uses generated Admin/distributor passwords only inside disposable Miniflare D1. Actual auth routes are `/api/admin-auth` and `/api/mobile/auth`; all business APIs are real, not MOCKED. Do not activate or restore staging. The revision86 backup is stale; this run captures revision87 read-only and verifies the SAME baseline.
+
+Run `yarn -s build`, then `/root/.venv/bin/python -m pytest backend/tests/test_legacy_booking_iter57.py -v -s -p no:cacheprovider -n0`. The fixture exports actual saved C310/rules read-only, exercises both `/api/state` actions, mobile distributor delegation, manual V1 compatibility and SO6/SO7 saved PDF-text preservation. Two actual Operations browser previews run at390x844 with activation changed ONLY in the disposable copy. Retained activation/cart/gate/SO4/grouped wrappers pass12/12 with browser environment switches documented below; migrated SO4 browser still passes33/33.
+
+Separate Secondary regression confirms6/6 Secondary browser checks and company/SFA/API tests pass. Its inherited full-page wrapper remains RED solely because `tests/e2e_fullpage_orders_iter14.py219` clicks Sales, which now navigates to `/admin/primary-sales`, then waits for legacy `add-order-button`. Do not treat this selector/navigation mismatch as an application or Secondary failure. New focused Operations preview uses the existing Overview quick-entry button. Exact evidence and limitations: `test_reports/iteration_57.json`.
+
+## Pre-activation regression — iteration55
+
+Read `memory/test_credentials.md` first; no public credentials or authentication are used in this run. All auth and business writes use generated credentials in disposable Miniflare D1. No APIs are mocked and no live Tally is contacted. Never activate staging from a regression test.
+
+The current precheck uses `tests/read_staging_iter53.py --baseline <new-private-path> --export <private-fixture-path>` before each test, then `--baseline <SAME-path> --verify --output <evidence-path>` in finally. It opens staging SQLite read-only, exclusively creates the baseline and never updates it. `_cf_METADATA` is recorded separately; all 28 business/auth tables, exact payload/revision, products/rules/orders/stock, Tally tables and application source hashes must remain identical. Fixture export paths are per-run, supplied as `DISCOUNT_GATE_SOURCE`; historical iteration53/54 baseline artifacts are not overwritten.
+
+Build with `yarn -s build`. Run `/root/.venv/bin/python -m pytest backend/tests/test_activation_draft_iter55.py backend/tests/test_activation_static_iter55.py backend/tests/test_manual_order_iter54.py backend/tests/test_discount_gate_iter53.py backend/tests/test_cart_review_iter52.py backend/tests/test_grouped_schemes_review.py -v -s -p no:cacheprovider -n0 --junitxml=test_reports/pytest/regression_iter55.xml`. Enable current cart/focused/grouped browsers with `CART_BROWSER=1 SO4_FOCUSED_BROWSER=1 GROUPED_BROWSER=1 GROUPED_EXTRA_REVIEW=1`; optional `PYTHONPATH=/tmp/TEST_iter53_python:/tmp/TEST_sid47_python` supplies existing test-only Excel dependencies.
+
+Important retained coverage gap: `SO4_BROWSER=1` invokes obsolete iteration50 browser selectors (`admin-book-order`, `booking-product`), retired by the live cart UI (`admin-live-booking`, `booking-sku-search`). Its timeout is not an application-loading defect. The runner now propagates this child failure instead of silently passing. Leave it red until the legacy browser flow is migrated; do not change app UI to recreate retired controls. Current cart and focused SO4 actual-component browsers pass. Exact results and safety evidence: `test_reports/iteration_55.json`.
+
 ## Manual-order exception independent regression — iteration54
 
 Read `memory/test_credentials.md` first. Build with `yarn -s build`, then run `/root/.venv/bin/python -m pytest backend/tests/test_manual_order_iter54.py -v -s -p no:cacheprovider -n0 --junitxml=test_reports/pytest/manual_order_iter54.xml`. Generated Admin/distributor credentials authenticate only in disposable Miniflare D1 through `/api/admin-auth` and `/api/distributor-auth`; no public sign-in or business POST. Actual legacy `/sales-order` manual form, quote and triple-click submission use real Worker APIs, no response mocks. Final focused replay: 18/18 API groups,19/19 browser checks,1/1 wrapper PASS. Six retained cart/workflow/discount/PDF/dispatch wrappers also pass.

@@ -65,7 +65,7 @@ export default defineConfig(async ({ command }) => {
           // Never serialize managed credentials into the production build or
           // expose them via Vite's client-side `define` / VITE_* variables.
           ...(command === "serve" ? {vars: Object.fromEntries(
-            ["EMERGENT_STORAGE_KEY", "INTEGRATION_PROXY_URL"]
+            ["EMERGENT_STORAGE_KEY", "INTEGRATION_PROXY_URL", "SP_DISCOUNT_ACTIVATION_APPROVED", "SP_DISCOUNT_TALLY_COMPATIBLE"]
               .filter(key => Boolean(process.env[key]))
               .map(key => [key, process.env[key]!])
           )} : {}),

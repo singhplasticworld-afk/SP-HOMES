@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="4" time="40.774" timestamp="2027-01-01T10:37:18.036573+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_unified_workflow_regression" name="test_unified_workflow[tests/fullpage-orders-browser.mts]" time="36.234"><failure message="AssertionError: Approved master imports completed {&quot;rack&quot;:{&quot;id&quot;:&quot;2026-12-24-3f6d05a5101cefc2&quot;,&quot;assignments&quot;:251,&quot;items&quot;:48,&quot;rackCodes&quot;:130,&quot;addedRacks&quot;:130,&quot;addedColours&quot;:2,&quot;addedProductColours&quot;:120,&quot;changedMappings&quot;:251,&quot;unchangedMappings&quot;:0},&quot;weight&quot;:{&quot;id&quot;:&quot;2026-12-24-55b5973ab1cde8b6&quot;,&quot;items&quot;:107,&quot;changedWeights&quot;:107,&quot;unchangedWeights&quot;:0,&quot;unit&quot;:&quot;g/PCS&quot;},&quot;colour&quot;:{&quot;id&quot;:&quot;2026-12-24-f4888a27643d0af1&quot;,&quot;items&quot;:107,&quot;options&quot;:597,&quot;mixedAllowed&quot;:89,&quot;mixedDisabled&quot;:18,&quot;newGlobalColours&quot;:4,&quot;changedItem...&#10;[+49 more lines; full report in element text]">source = 'tests/fullpage-orders-browser.mts'
+
+    @pytest.mark.parametrize('source', [
+        'tests/unified-workflow.test.ts',
+        'tests/stock-report-api.mts',
+        'tests/unified-workflow-browser.mts',
+        'tests/fullpage-orders-browser.mts',
+        'tests/distributor-order-editor.test.tsx',
+        'tests/company-order-editor.test.tsx',
+        'tests/colour-orders.test.ts',
+        'tests/company-phase1.test.ts',
+        'tests/company-phase2.test.ts',
+        'tests/company-sales.test.ts',
+        'tests/sfa.test.ts',
+        'tests/sales-order-number.test.ts',
+        'tests/company-sales-api.mts',
+        'tests/sales-order-number-api.mts',
+    ])
+    def test_unified_workflow(source):
+        output = ROOT / 'tests' / ('.generated-' + Path(source).stem + '.mjs')
+        try:
+            build = subprocess.run([str(ROOT/'node_modules/.bin/esbuild'), source, '--bundle', '--platform=node', '--format=esm', '--packages=external', '--jsx=automatic', '--loader:.css=empty', f'--outfile={output}'], cwd=ROOT, capture_output=True, text=True)
+            assert build.returncode == 0, build.stdout+build.stderr
+            run = subprocess.run(['node',str(output)],cwd=ROOT,env=os.environ.copy(),capture_output=True,text=True,timeout=260)
+            print(run.stdout)
+&gt;           assert run.returncode == 0, run.stdout+run.stderr
+E           AssertionError: Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}
+E             PASS distributor actual login fills firm
+E             PASS distributor full-page save receipt follows inactive undiscounted gate
+E             PASS distributor saved three lines actual state and BDL prices
+E             PASS distributor history persists reload with exact total
+E             PASS distributor logout revokes session
+E             PASS distributor logout clears unfinished cart
+E             PASS company full page cap rejects above ten
+E             PASS company full page combined discount cap blocks save
+E             PASS company actual queued save server confirms
+E             PASS company actual records retain PCS discounts and prices
+E             PASS company real repeat preserves PCS resets item/order discount
+E             PASS company repeated two SKU order saved at current undiscounted prices
+E             PASS company both saved orders persist independently
+E             PASS company actual checkout ends visit order booked
+E             PASS company actual logout revokes session
+E             PASS secondary full-page two SKU booking saves agreed rates
+E             PASS secondary save persists actual route record
+E             PASS secondary checkout clears committed and staged draft on new visit
+E             PASS secondary logout revokes session
+E             PASS secondary logout clears draft despite retained open visit
+E             PASS secondary no accidental draft orders and checkout outcome stored
+E             FAIL admin: Locator.evaluate: Timeout 30000ms exceeded.
+E             Call log:
+E               - waiting for get_by_test_id("add-order-button")
+E             
+E             PASS full-page browser no uncaught errors
+E             No error messages found on the page
+E             node:internal/modules/run_main:107
+E                 triggerUncaughtException(
+E                 ^
+E             
+E             AssertionError [ERR_ASSERTION]: actual full-page browser checks failed
+E             
+E             1 !== 0
+E             
+E                 at file:///app/tests/.generated-fullpage-orders-browser.mjs:258:10
+E                 at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E               generatedMessage: false,
+E               code: 'ERR_ASSERTION',
+E               actual: 1,
+E               expected: 0,
+E               operator: 'strictEqual',
+E               diff: 'simple'
+E             }
+E             
+E             Node.js v24.19.0
+E             
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['node', '/app/tests/.generated-fullpage-orders-browser.mjs'], returncode=1, stdout='Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}\nPASS distributor actual login fills firm\nPASS distributor full-page save receipt follows inactive undiscounted gate\nPASS distributor saved three lines actual state and BDL prices\nPASS distributor history persists reload with exact total\nPASS distributor logout revokes session\nPASS distributor logout clears unfinished cart\nPASS compan...s\nPASS company both saved orders persist independently\nPASS company actual checkout ends visit order booked\nPASS company actual logout revokes session\nPASS secondary full-page two SKU booking saves agreed rates\nPASS secondary save persists actual route record\nPASS secondary checkout clears committed and staged draft on new visit\nPASS secondary logout revokes session\nPASS secondary logout clears draft despite retained open visit\nPASS secondary no accidental draft orders and checkout outcome stored\nFAIL admin: Locator.evaluate: Timeout 30000ms exceeded.\nCall log:\n  - waiting for get_by_test_id("add-order-button")\n\nPASS full-page browser no uncaught errors\nNo error messages found on the page\n', stderr="node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: actual full-page browser checks failed\n\n1 !== 0\n\n    at file:///app/tests/.generated-fullpage-orders-browser.mjs:258:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 1,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.19.0\n").returncode
+
+backend/tests/test_unified_workflow_regression.py:32: AssertionError</failure></testcase><testcase classname="backend.tests.test_unified_workflow_regression" name="test_unified_workflow[tests/company-sales.test.ts]" time="0.062" /><testcase classname="backend.tests.test_unified_workflow_regression" name="test_unified_workflow[tests/sfa.test.ts]" time="0.059" /><testcase classname="backend.tests.test_unified_workflow_regression" name="test_unified_workflow[tests/company-sales-api.mts]" time="4.378" /></testsuite></testsuites>

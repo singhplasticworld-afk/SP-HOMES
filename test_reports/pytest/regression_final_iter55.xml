@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="12" time="92.553" timestamp="2027-01-01T10:25:55.701319+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_activation_draft_iter55" name="test_activation_draft_worker" time="2.676" /><testcase classname="backend.tests.test_activation_static_iter55" name="test_approval_flags_server_only_and_activation_requirements" time="0.008" /><testcase classname="backend.tests.test_activation_static_iter55" name="test_baseline_verifier_only_ignores_runtime_metadata" time="0.017" /><testcase classname="backend.tests.test_manual_order_iter54" name="test_manual_order_and_primary_gate" time="8.089" /><testcase classname="backend.tests.test_discount_gate_iter53" name="test_saved_c310_discount_gate" time="7.101" /><testcase classname="backend.tests.test_cart_review_iter52" name="test_disposable_cart_and_legacy[cart-review-iter52]" time="9.472" /><testcase classname="backend.tests.test_cart_review_iter52" name="test_disposable_cart_and_legacy[so4-independent-iter50]" time="35.925"><failure message="AssertionError: PASS 01 anonymous/staff/foreign permissions, reports/PDF direct URLs&#10;  PASS 02 distributor sees only own reservation progress, not inventory or credit&#10;  PASS 03 existing booking draft, submitted, creator/company, request retry stable&#10;  PASS 04 new Admin booking-form exact payload succeeds with current price version&#10;  PASS 05 approval does not reserve; selected/release/reallocate; legacy path guards&#10;[+66 more lines; full report in element text]">backend/tests/test_cart_review_iter52.py:14: in test_disposable_cart_and_legacy
+    assert run.returncode == 0, run.stdout + run.stderr
+E   AssertionError: PASS 01 anonymous/staff/foreign permissions, reports/PDF direct URLs
+E     PASS 02 distributor sees only own reservation progress, not inventory or credit
+E     PASS 03 existing booking draft, submitted, creator/company, request retry stable
+E     PASS 04 new Admin booking-form exact payload succeeds with current price version
+E     PASS 05 approval does not reserve; selected/release/reallocate; legacy path guards
+E     PASS 06 220 order 150 reserved 120 DN; verified invoice stock once; repeat/stale rejected
+E     PASS 07 final145/150 releases5; first partial non-final retains hold
+E     PASS 08 missing DN/batch documented evidence allowed; conflicting source cannot override
+E     PASS 09 conflicting ledger must not be overridden by saved order party
+E     PASS 10 missing source/mapping and bad amount reject; revision concurrent commits once
+E     PASS 11 same distributor two SO one DN; different distributor/company/address blocked; split DNs
+E     PASS 12 blocked/damaged stock and approved legacy plans not allocatable
+E     PASS 13 production explicit quantity duplicate/edit; packing proposal Admin confirms no auto reserve
+E     PASS 14 minimum physical not free; policy gap130 minimum vs batch200 no defaults
+E     PASS 15 credit pure limit/overdue boundary, stale review, settings stored and per-DN override
+E     PASS 16 all18 reports readonly filter sort pagination CSV PDF and legacy reconciliation
+E     PASS 17 final short DN report pendingInvoice must exclude released5
+E     PASS 18 SO missing commercial terms prints blanks and Admin review warning
+E     PASS 19 native and A4 financial fixture PDFs dimensions/selectable/multipage
+E     PASS 20 PDF grouping incompatible saved commercial terms must remain separate
+E     PASS 21 real linked ledger source clears exact credit boundary without payment or stock posting
+E     PASS 22 blocked credit needs distinct paid override; changed source invalidates earlier exception
+E     PASS 23 Admin amendments archive each original SO and never rewrite its saved commercial terms
+E     PASS 24 genuinely new SKU / colour requires explicit Admin current-term review and keeps old SO snapshot
+E     PASS 25 one SO completes via reviewed production plan, actual packing, Admin allocation, DN and verified invoice
+E     PASS 26 active-V2 saved DD and automatic FD apply exactly once on managed DN, not at SO or legacy dispatch
+E     PASS 27 missing saved DN terms issue visibly blank and invoice stock posting stays blocked
+E     FAIL UI browser execution Locator.wait_for: Timeout 30000ms exceeded.
+E     Call log:
+E       - waiting for get_by_test_id("admin-book-order") to be visible
+E     
+E     Browser exit 1
+E     Traceback (most recent call last):
+E       File "/app/tests/e2e_so4_iter50.py", line 174, in &lt;module&gt;
+E         if __name__=='__main__':asyncio.run(main())
+E                                 ^^^^^^^^^^^^^^^^^^^
+E       File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run
+E         return runner.run(main)
+E                ^^^^^^^^^^^^^^^^
+E       File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run
+E         return self._loop.run_until_complete(task)
+E                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       File "/usr/local/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+E         return future.result()
+E                ^^^^^^^^^^^^^^^
+E       File "/app/tests/e2e_so4_iter50.py", line 172, in main
+E         assert all(r['passed'] for r in results),'Actual UI findings retained'
+E                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E     AssertionError: Actual UI findings retained
+E     node:internal/modules/run_main:107
+E         triggerUncaughtException(
+E         ^
+E     
+E     AssertionError [ERR_ASSERTION]: SO4 browser findings must fail the wrapper, not silently pass
+E     
+E     1 !== 0
+E     
+E         at &lt;anonymous&gt; (/app/tests/so4-independent-iter50.mts:179:322)
+E         at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E       generatedMessage: false,
+E       code: 'ERR_ASSERTION',
+E       actual: 1,
+E       expected: 0,
+E       operator: 'strictEqual',
+E       diff: 'simple'
+E     }
+E     
+E     Node.js v24.19.0
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['/app/node_modules/.bin/tsx', 'tests/so4-independent-iter50.mts'], returncode=1, stdout='PASS 01 anonymous/staff/foreign permissions, reports/PDF direct URLs\nPASS 02 distributor sees only own reservation progress, not inventory or credit\nPASS 03 existing booking draft, submitted, creator/company, request retry stable\nPASS 04 new Admin booking-form exact payload succeeds with current price version\nPASS 05 approval does not reserve; selected/release/reallocate; legacy path guards\nPASS 06 220 order 150 reserved 120 DN; verified invoice stock once; repeat/stale rejected\nPASS 07 final145/150 releases5; first partial non-final retains hold\nPASS 08 missing DN/batch documented evidence allowed; conflicting source cannot override\nPASS 09 conflicting ledger must not be overridden by saved order party\nPASS 10 missing source/mapping and bad amount reject; revision concurrent commits once\nPASS 11 same distributor two SO one DN; different distributor/company/address blocked; split DNs\nPASS 12 blocked/damaged stock and approved legacy plans not allocatable\nPASS 13 production explicit quantity duplicate/edit; packing proposal Admin confirms no auto reserve\nPAS...  ^^^^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File "/app/tests/e2e_so4_iter50.py", line 172, in main\n    assert all(r[\'passed\'] for r in results),\'Actual UI findings retained\'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Actual UI findings retained\nnode:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: SO4 browser findings must fail the wrapper, not silently pass\n\n1 !== 0\n\n    at &lt;anonymous&gt; (/app/tests/so4-independent-iter50.mts:179:322)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: false,\n  code: \'ERR_ASSERTION\',\n  actual: 1,\n  expected: 0,\n  operator: \'strictEqual\',\n  diff: \'simple\'\n}\n\nNode.js v24.19.0\n').returncode</failure></testcase><testcase classname="backend.tests.test_cart_review_iter52" name="test_disposable_cart_and_legacy[so4-focused-iter51]" time="6.805" /><testcase classname="backend.tests.test_cart_review_iter52" name="test_disposable_cart_and_legacy[discount-v2-api]" time="2.092" /><testcase classname="backend.tests.test_cart_review_iter52" name="test_disposable_cart_and_legacy[commercial-pdf-api]" time="2.362" /><testcase classname="backend.tests.test_cart_review_iter52" name="test_disposable_cart_and_legacy[dispatch-planning-api]" time="6.835" /><testcase classname="backend.tests.test_grouped_schemes_review" name="test_grouped_schemes_api_and_browser" time="11.113" /></testsuite></testsuites>

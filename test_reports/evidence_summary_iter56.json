@@ -1,0 +1,404 @@
+{
+  "staging": {
+    "before_revision": 86,
+    "after_revision": 87,
+    "before_sha256": "cb02114d3f9446542edfc96cb333981d2c6da7ac7ae878f0ccdd972341bc1129",
+    "after_sha256": "cb52648ece97b6632e5cc4d28b5b26ea73893d0bc18971a3c004cc02b8a3dab5",
+    "enabled": false,
+    "source_unchanged": true,
+    "so6_unchanged": true,
+    "changed_business_fields": [
+      "orders"
+    ],
+    "changed_tables": [
+      "operations_state",
+      "order_status_links"
+    ],
+    "runtime_metadata_changed": true
+  },
+  "wrapper_preservation": {
+    "activation": {
+      "before_revision": 86,
+      "after_revision": 87,
+      "changed_fields": [
+        "revision",
+        "sha256",
+        "business_hashes",
+        "table_hashes"
+      ],
+      "changed_tables": [
+        "operations_state"
+      ]
+    },
+    "manual": {
+      "before_revision": 87,
+      "after_revision": 87,
+      "changed_fields": [
+        "table_hashes"
+      ],
+      "changed_tables": [
+        "order_status_links"
+      ]
+    },
+    "gate": {
+      "before_revision": 87,
+      "after_revision": 87,
+      "changed_fields": [],
+      "changed_tables": []
+    }
+  },
+  "checks": {
+    "activation_draft_iter55": {
+      "passed": 9,
+      "total": 9
+    },
+    "manual_order_api_iter54": {
+      "passed": 19,
+      "total": 19
+    },
+    "manual_order_browser_iter54": {
+      "passed": 19,
+      "total": 19
+    },
+    "discount_gate_api_iter53": {
+      "passed": 14,
+      "total": 14
+    },
+    "discount_gate_browser_iter53": {
+      "passed": 26,
+      "total": 26
+    },
+    "cart_api_iter52": {
+      "passed": 11,
+      "total": 11
+    },
+    "cart_browser_iter52": {
+      "passed": 38,
+      "total": 38
+    },
+    "so4_api_iter50": {
+      "passed": 27,
+      "total": 27
+    },
+    "so4_browser_iter50": {
+      "passed": 33,
+      "total": 33
+    },
+    "so4_focused_iter51": {
+      "passed": 15,
+      "total": 15
+    },
+    "so4_focused_browser_iter51": {
+      "passed": 15,
+      "total": 15
+    },
+    "grouped_api_iter48": {
+      "passed": 20,
+      "total": 20
+    },
+    "grouped_extra_api_iter49": {
+      "passed": 9,
+      "total": 9
+    },
+    "grouped_browser_iter48": {
+      "passed": 89,
+      "total": 89
+    }
+  },
+  "backup": {
+    "revision": 86,
+    "integrity": "ok"
+  },
+  "state_changed_keys": [
+    "orders",
+    "logs",
+    "primaryWorkflow",
+    "lastSalesOrderSerial"
+  ],
+  "order_changes": [
+    {
+      "ref": "SO7",
+      "new": true,
+      "changed_fields": [
+        "packedAt",
+        "basicPaise",
+        "basicRate",
+        "pricingVersion",
+        "orderId",
+        "party",
+        "workflowVersion",
+        "city",
+        "createdBy",
+        "gstRate",
+        "taxPaise",
+        "remarks",
+        "remaining",
+        "source",
+        "grossPaise",
+        "ref",
+        "submitter",
+        "id",
+        "gstin",
+        "rate",
+        "address",
+        "color",
+        "distributorId",
+        "code",
+        "pcs",
+        "contact",
+        "date",
+        "workflowStatus"
+      ]
+    },
+    {
+      "ref": "SO7",
+      "new": true,
+      "changed_fields": [
+        "packedAt",
+        "basicPaise",
+        "basicRate",
+        "pricingVersion",
+        "orderId",
+        "party",
+        "workflowVersion",
+        "city",
+        "createdBy",
+        "gstRate",
+        "taxPaise",
+        "remarks",
+        "remaining",
+        "source",
+        "grossPaise",
+        "ref",
+        "submitter",
+        "id",
+        "gstin",
+        "rate",
+        "address",
+        "color",
+        "distributorId",
+        "code",
+        "pcs",
+        "contact",
+        "date",
+        "workflowStatus"
+      ]
+    },
+    {
+      "ref": "SO7",
+      "new": true,
+      "changed_fields": [
+        "packedAt",
+        "basicPaise",
+        "basicRate",
+        "pricingVersion",
+        "orderId",
+        "party",
+        "workflowVersion",
+        "city",
+        "createdBy",
+        "gstRate",
+        "taxPaise",
+        "remarks",
+        "remaining",
+        "source",
+        "grossPaise",
+        "ref",
+        "submitter",
+        "id",
+        "gstin",
+        "rate",
+        "address",
+        "color",
+        "distributorId",
+        "code",
+        "pcs",
+        "contact",
+        "date",
+        "workflowStatus"
+      ]
+    },
+    {
+      "ref": "SO7",
+      "new": true,
+      "changed_fields": [
+        "packedAt",
+        "basicPaise",
+        "basicRate",
+        "pricingVersion",
+        "orderId",
+        "party",
+        "workflowVersion",
+        "city",
+        "createdBy",
+        "gstRate",
+        "taxPaise",
+        "remarks",
+        "remaining",
+        "source",
+        "grossPaise",
+        "ref",
+        "submitter",
+        "id",
+        "gstin",
+        "rate",
+        "address",
+        "color",
+        "distributorId",
+        "code",
+        "pcs",
+        "contact",
+        "date",
+        "workflowStatus"
+      ]
+    },
+    {
+      "ref": "SO7",
+      "new": true,
+      "changed_fields": [
+        "packedAt",
+        "basicPaise",
+        "basicRate",
+        "pricingVersion",
+        "orderId",
+        "party",
+        "workflowVersion",
+        "city",
+        "createdBy",
+        "gstRate",
+        "taxPaise",
+        "remarks",
+        "remaining",
+        "source",
+        "grossPaise",
+        "ref",
+        "submitter",
+        "id",
+        "gstin",
+        "rate",
+        "address",
+        "color",
+        "distributorId",
+        "code",
+        "pcs",
+        "contact",
+        "date",
+        "workflowStatus"
+      ]
+    },
+    {
+      "ref": "SO7",
+      "new": true,
+      "changed_fields": [
+        "packedAt",
+        "basicPaise",
+        "basicRate",
+        "pricingVersion",
+        "orderId",
+        "party",
+        "workflowVersion",
+        "city",
+        "createdBy",
+        "gstRate",
+        "taxPaise",
+        "remarks",
+        "remaining",
+        "source",
+        "grossPaise",
+        "ref",
+        "submitter",
+        "id",
+        "gstin",
+        "rate",
+        "address",
+        "color",
+        "distributorId",
+        "code",
+        "pcs",
+        "contact",
+        "date",
+        "workflowStatus"
+      ]
+    },
+    {
+      "ref": "SO7",
+      "new": true,
+      "changed_fields": [
+        "packedAt",
+        "basicPaise",
+        "basicRate",
+        "pricingVersion",
+        "orderId",
+        "party",
+        "workflowVersion",
+        "city",
+        "createdBy",
+        "gstRate",
+        "taxPaise",
+        "remarks",
+        "remaining",
+        "source",
+        "grossPaise",
+        "ref",
+        "submitter",
+        "id",
+        "gstin",
+        "rate",
+        "address",
+        "color",
+        "distributorId",
+        "code",
+        "pcs",
+        "contact",
+        "date",
+        "workflowStatus"
+      ]
+    },
+    {
+      "ref": "SO7",
+      "new": true,
+      "changed_fields": [
+        "packedAt",
+        "basicPaise",
+        "basicRate",
+        "pricingVersion",
+        "orderId",
+        "party",
+        "workflowVersion",
+        "city",
+        "createdBy",
+        "gstRate",
+        "taxPaise",
+        "remarks",
+        "remaining",
+        "source",
+        "grossPaise",
+        "ref",
+        "submitter",
+        "id",
+        "gstin",
+        "rate",
+        "address",
+        "color",
+        "distributorId",
+        "code",
+        "pcs",
+        "contact",
+        "date",
+        "workflowStatus"
+      ]
+    }
+  ],
+  "pytest": {
+    "tests": "12",
+    "failures": "2",
+    "errors": "0",
+    "skipped": "0",
+    "time": "66.069"
+  },
+  "original_check_calls_preserved": true,
+  "preview_log_evidence": [
+    "INFO:     10.11.0.70:38404 - \"POST /api/state HTTP/1.1\" 200 OK",
+    "INFO:     10.11.0.66:43676 - \"POST /api/order-status-link HTTP/1.1\" 200 OK"
+  ]
+}

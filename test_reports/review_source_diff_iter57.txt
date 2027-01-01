@@ -1,0 +1,88 @@
+diff --git a/app/api/state/route.ts b/app/api/state/route.ts
+index 806d68b..533a1b6 100644
+--- a/app/api/state/route.ts
++++ b/app/api/state/route.ts
+@@ -1,5 +1,7 @@
+ import {apply,type Entry} from "../../../lib/operations";
+ import {priceNewPrimaryOrder} from "../../../lib/new-primary-pricing";
++import {primaryDiscountGate} from "../../../lib/discount-v2-pricing";
++import {engineActive,indiaDate} from "../../../lib/discount-v2";
+ import {response,getState,saveState,isOwner} from "../../../lib/state-server";
+ import {getStaff} from "../../../lib/staff-auth";
+ import {allowedStaffAction,departmentState} from "../../../lib/staff-permissions";
+@@ -27,11 +29,12 @@ export async function POST(req:Request){
+  const orderAction=action.type==="order"||action.type==="orderBatch";
+  const selected=orderAction&&action.distributorId?await activeAccount(String(action.distributorId)):null;
+  if(orderAction&&action.distributorId&&!selected)return response({error:"Distributor is no longer active. Select an active distributor."},400);
++ if(orderAction&&!selected&&engineActive(state))return response({error:"Choose a mapped distributor before booking an order with active Primary discounts."},400);
+  const previousOrders=orderAction?new Set(state.orders.map(x=>x.id)):null;
+  // Always allocate on the server, including requests from older app versions.
+  const normalized={...submitted,...(orderAction?{ref:undefined}:{}),...(selected?{party:selected.firm,contact:selected.contact,city:selected.city,address:selected.address,gstin:selected.gstin}:{})};
+  const next=apply(state,normalized);
+- if(orderAction&&previousOrders){const created=next.orders.filter(o=>!previousOrders.has(o.id));if(selected)for(const o of created)o.submitter="distributor:"+selected.id;priceNewPrimaryOrder(next,created,action,selected?.id||"");if(selected)registerOrder(next,created,{distributorId:selected.id,company:await linkedCompany(selected.id),source:"Admin",creator:a.owner?"Admin":a.staff.username,priority:typeof action.priority==="string"?action.priority.slice(0,40):"Normal",committedDate:typeof action.committedDate==="string"?action.committedDate.slice(0,10):""});}
++ if(orderAction&&previousOrders){const created=next.orders.filter(o=>!previousOrders.has(o.id));if(selected)for(const o of created)o.submitter="distributor:"+selected.id;priceNewPrimaryOrder(next,created,action,selected?.id||"");if(selected){const gate=primaryDiscountGate(next,created.map(l=>({code:l.code,color:l.color,pcs:l.pcs,pack:l.packedAt,rate:l.rate})),selected.id,indiaDate());if(gate.blocked)return response({error:gate.reason,code:"DISCOUNT_NOT_ACTIVE"},409);registerOrder(next,created,{distributorId:selected.id,company:await linkedCompany(selected.id),source:"Admin",creator:a.owner?"Admin":a.staff.username,priority:typeof action.priority==="string"?action.priority.slice(0,40):"Normal",committedDate:typeof action.committedDate==="string"?action.committedDate.slice(0,10):""});}}
+  if(action.type==="packing")packingProposal(next,next.logs[0]?.id||"");
+  if(!a.owner)for(const l of next.logs)if(!previousIds.has(l.id)){l.enteredBy=a.staff.username;l.department=a.staff.role;}
+  if(!await saveState(next,revision))return response({error:"Data changed on another device. Refresh and retry."},409);
+diff --git a/app/operations-client.tsx b/app/operations-client.tsx
+index b502286..e7822c3 100644
+--- a/app/operations-client.tsx
++++ b/app/operations-client.tsx
+@@ -14,7 +14,7 @@ import GlobalSearch from "./global-search";
+ import {PrimaryDiscountSummary} from "./historical-discount-summary";
+ import {AdminMasterShortcuts,ProductMasterFields} from "./product-admin";
+ import ColourMaster from "./colour-master";
+-import {NEW_PRIMARY_PRICE_VERSION,quoteNewPrimaryOrder,type NewPrimaryQuoteLine} from "../lib/new-primary-pricing";
++import {NEW_PRIMARY_PRICE_VERSION,type NewPrimaryQuoteLine} from "../lib/new-primary-pricing";
+ import {pricingVersion,DISCOUNT_ENGINE_VERSION} from "../lib/discount-v2";
+ import {usePrimaryQuote} from "./use-primary-quote";
+ import {FinishedColourReport,DispatchColourReport,DispatchColourEntry} from "./colour-reports";
+@@ -109,10 +109,10 @@ function App({department,staffName,staffLogout,adminPasswordSession}:{department
+  const orderProducts=products.map(p=>({...p,...productPhoto({code:p.code,photoId:p.photoId})})) as DraftProduct[];
+  const productPhotos=Object.fromEntries(orderProducts.filter(p=>p.photo).map(p=>[p.code,{photo:p.photo!,photoNote:p.photoNote||"Product photo"}]));
+  const draft=orderDraft(form?.type==="orderBatch"?form.groups:[],orderProducts);
+- const adminServerQuote=usePrimaryQuote(s?pricingVersion(s):NEW_PRIMARY_PRICE_VERSION,form?.distributorId||"",form?.type==="orderBatch"&&!draft.error?draft.lines.map(l=>({code:l.code,color:l.color,pcs:Number(l.qty)*(prod(l.code)?.pack||0)})):[]);
++ const adminServerQuote=usePrimaryQuote(s?pricingVersion(s):NEW_PRIMARY_PRICE_VERSION,form?.distributorId||"",form?.type==="orderBatch"&&!draft.error?draft.lines.map(l=>({code:l.code,color:l.color,pcs:Number(l.qty)*(prod(l.code)?.pack||0)})):[],!department&&form?.distributorSelection===MANUAL_PARTY);
+  const draftTotals=form?.type==="orderBatch"?draft.lines.reduce((t,l)=>({bdl:t.bdl+Number(l.qty),pcs:t.pcs+Number(l.qty)*(prod(l.code)?.pack||0)}),{bdl:0,pcs:0}):null;
+- let adminQuote:NewPrimaryQuoteLine[]=[],adminPricingError="";
+- if(form?.type==="orderBatch"){if(s&&pricingVersion(s)===DISCOUNT_ENGINE_VERSION){adminQuote=adminServerQuote.quote as NewPrimaryQuoteLine[];adminPricingError=adminServerQuote.error}else try{adminQuote=quoteNewPrimaryOrder(draft.lines.flatMap(l=>{const p=prod(l.code);return p&&p.dealerRate>0?[{code:l.code,color:l.color,pcs:Number(l.qty)*p.pack,rate:p.dealerRate,pack:p.pack}]:[]}))}catch(e){adminPricingError=e instanceof Error?e.message:String(e)}}
++ const adminQuote:NewPrimaryQuoteLine[]=form?.type==="orderBatch"?adminServerQuote.quote as NewPrimaryQuoteLine[]:[];
++ const adminPricingError=form?.type==="orderBatch"?(adminServerQuote.error||adminServerQuote.gate?.blocked?adminServerQuote.gate?.reason||adminServerQuote.error:""):"";
+ 
+  const count=products.reduce((t,p)=>t+p.colors.length,0);
+  const match=(x:Entry)=>[x.code,prod(x.code)?.name,x.name,x.color,x.rack,x.category,x.party,x.ref,x.team,x.type,x.machine].join(" ").toLowerCase().includes(query.toLowerCase());
+diff --git a/lib/primary-workflow-actions.ts b/lib/primary-workflow-actions.ts
+index 22be327..2dbae8e 100644
+--- a/lib/primary-workflow-actions.ts
++++ b/lib/primary-workflow-actions.ts
+@@ -1,7 +1,7 @@
+ import {apply,type State,type Entry} from "./operations";
+ import {orderKey} from "./order-groups";
+ import {freightQuote,primaryDiscountGate} from "./discount-v2-pricing";
+-import {DISCOUNT_ENGINE_VERSION} from "./discount-v2";
++import {DISCOUNT_ENGINE_VERSION,pricingVersion} from "./discount-v2";
+ import {managedNoteDocument} from "./primary-workflow-documents";
+ import {commercialTotals} from "./commercial-documents";
+ import {evaluateCredit} from "./primary-workflow-credit";
+@@ -52,7 +52,7 @@ const settingsIdentity=(settings:ManagedWorkflow["credit"][string]|undefined)=>s
+ export function primaryAction(s:State,a:Action,who:Actor){
+  const w=workflow(s),action=inputText(a.action,60,"action",true);
+  if(action==="submitOrder"||action==="requestAmendment"||action==="requestCancellation"){
+-  const o=order(s,a,who);if(action==="submitOrder"){required(o.status==="Draft","Only a saved draft can be submitted.");const rows=orderRows(s,o.key);if(o.source==="Admin")required(!!o.cartQuoteSignature&&o.cartQuoteSignature===cartSignature(s,rows,o.distributorId),"Pricing or Item Master changed. Reopen this Admin draft, review current totals and save it before final submission.");const gate=primaryDiscountGate(s,rows.map(l=>({code:l.code,color:l.color,pcs:l.pcs,pack:l.packedAt,rate:l.rate})),o.distributorId,today());required(!gate.blocked,gate.reason);mutateOrder(s,o,"Submitted",who);return {order:o};}
++  const o=order(s,a,who);if(action==="submitOrder"){required(o.status==="Draft","Only a saved draft can be submitted.");const rows=orderRows(s,o.key);required(rows.length>0&&rows.every(l=>l.pricingVersion===pricingVersion(s)),"Primary discount activation or pricing changed after this draft was saved. Reopen and reprice it before final submission.");if(o.source==="Admin")required(!!o.cartQuoteSignature&&o.cartQuoteSignature===cartSignature(s,rows,o.distributorId),"Pricing or Item Master changed. Reopen this Admin draft, review current totals and save it before final submission.");const gate=primaryDiscountGate(s,rows.map(l=>({code:l.code,color:l.color,pcs:l.pcs,pack:l.packedAt,rate:l.rate})),o.distributorId,today());required(!gate.blocked,gate.reason);mutateOrder(s,o,"Submitted",who);return {order:o};}
+   required(["Submitted","Approved"].includes(o.status),"This order is closed for requests.");const reason=inputText(a.reason,500,"request reason",true);event(w,actorName(who),who.role,action==="requestAmendment"?"Amendment requested":"Cancellation requested",[o.key],undefined,reason);return {order:o};
+  }
+  admin(who);
+diff --git a/vite.config.ts b/vite.config.ts
+index 4bd7db9..e277d47 100644
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -65,7 +65,7 @@ export default defineConfig(async ({ command }) => {
+           // Never serialize managed credentials into the production build or
+           // expose them via Vite's client-side `define` / VITE_* variables.
+           ...(command === "serve" ? {vars: Object.fromEntries(
+-            ["EMERGENT_STORAGE_KEY", "INTEGRATION_PROXY_URL"]
++            ["EMERGENT_STORAGE_KEY", "INTEGRATION_PROXY_URL", "SP_DISCOUNT_ACTIVATION_APPROVED", "SP_DISCOUNT_TALLY_COMPATIBLE"]
+               .filter(key => Boolean(process.env[key]))
+               .map(key => [key, process.env[key]!])
+           )} : {}),

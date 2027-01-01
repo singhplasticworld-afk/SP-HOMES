@@ -1,0 +1,75 @@
+{
+  "counts": {
+    "activation_draft_iter55.json": {
+      "passed": 9,
+      "total": 9
+    },
+    "manual_order_api_iter54.json": {
+      "passed": 19,
+      "total": 19
+    },
+    "manual_order_browser_iter54.json": {
+      "passed": 19,
+      "total": 19
+    },
+    "discount_gate_api_iter53.json": {
+      "passed": 14,
+      "total": 14
+    },
+    "discount_gate_browser_iter53.json": {
+      "passed": 26,
+      "total": 26
+    },
+    "cart_api_iter52.json": {
+      "passed": 11,
+      "total": 11
+    },
+    "cart_browser_iter52.json": {
+      "passed": 38,
+      "total": 38
+    },
+    "so4_api_iter50.json": {
+      "passed": 27,
+      "total": 27
+    },
+    "so4_browser_iter50.json": {
+      "passed": 0,
+      "total": 1
+    },
+    "so4_focused_iter51.json": {
+      "passed": 15,
+      "total": 15
+    },
+    "so4_focused_browser_iter51.json": {
+      "passed": 15,
+      "total": 15
+    },
+    "grouped_api_iter48.json": {
+      "passed": 20,
+      "total": 20
+    },
+    "grouped_extra_api_iter49.json": {
+      "passed": 9,
+      "total": 9
+    },
+    "grouped_browser_iter48.json": {
+      "passed": 89,
+      "total": 89
+    }
+  },
+  "staging": {
+    "revision": 86,
+    "payload_sha256": "cb02114d3f9446542edfc96cb333981d2c6da7ac7ae878f0ccdd972341bc1129",
+    "enabled": false,
+    "business_auth_tables": 28,
+    "business_auth_unchanged": true,
+    "source_code_unchanged": true,
+    "runtime_metadata_changed": true
+  },
+  "backup": {
+    "integrity": "ok",
+    "revision": 86,
+    "payload_matches_current_baseline": true,
+    "sqlite_file_sha256": "9ea5f1d018c055914371627e50f70ab47ae121d7edb3c26ec90c42404dc0bcb0"
+  }
+}

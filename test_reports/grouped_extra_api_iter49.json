@@ -8,32 +8,32 @@
           "percent": "5"
         },
         "status": 400,
-        "before": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2",
-        "after": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2"
+        "before": "0310d637e19f7b8e8f259c8151caabb3c9facfb6494049229e34d5b49f28f3e9",
+        "after": "0310d637e19f7b8e8f259c8151caabb3c9facfb6494049229e34d5b49f28f3e9"
       },
       {
         "patch": {
           "percent": null
         },
         "status": 400,
-        "before": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2",
-        "after": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2"
+        "before": "0310d637e19f7b8e8f259c8151caabb3c9facfb6494049229e34d5b49f28f3e9",
+        "after": "0310d637e19f7b8e8f259c8151caabb3c9facfb6494049229e34d5b49f28f3e9"
       },
       {
         "patch": {
           "percent": {}
         },
         "status": 400,
-        "before": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2",
-        "after": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2"
+        "before": "0310d637e19f7b8e8f259c8151caabb3c9facfb6494049229e34d5b49f28f3e9",
+        "after": "0310d637e19f7b8e8f259c8151caabb3c9facfb6494049229e34d5b49f28f3e9"
       },
       {
         "patch": {
           "status": true
         },
         "status": 400,
-        "before": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2",
-        "after": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2"
+        "before": "0310d637e19f7b8e8f259c8151caabb3c9facfb6494049229e34d5b49f28f3e9",
+        "after": "0310d637e19f7b8e8f259c8151caabb3c9facfb6494049229e34d5b49f28f3e9"
       },
       {
         "patch": {
@@ -42,16 +42,16 @@
           ]
         },
         "status": 400,
-        "before": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2",
-        "after": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2"
+        "before": "0310d637e19f7b8e8f259c8151caabb3c9facfb6494049229e34d5b49f28f3e9",
+        "after": "0310d637e19f7b8e8f259c8151caabb3c9facfb6494049229e34d5b49f28f3e9"
       },
       {
         "patch": {
           "name": true
         },
         "status": 400,
-        "before": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2",
-        "after": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2"
+        "before": "0310d637e19f7b8e8f259c8151caabb3c9facfb6494049229e34d5b49f28f3e9",
+        "after": "0310d637e19f7b8e8f259c8151caabb3c9facfb6494049229e34d5b49f28f3e9"
       },
       {
         "patch": {
@@ -59,8 +59,8 @@
           "type": "QD"
         },
         "status": 400,
-        "before": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2",
-        "after": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2"
+        "before": "0310d637e19f7b8e8f259c8151caabb3c9facfb6494049229e34d5b49f28f3e9",
+        "after": "0310d637e19f7b8e8f259c8151caabb3c9facfb6494049229e34d5b49f28f3e9"
       },
       {
         "patch": {
@@ -68,8 +68,8 @@
           "type": "QD"
         },
         "status": 400,
-        "before": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2",
-        "after": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2"
+        "before": "0310d637e19f7b8e8f259c8151caabb3c9facfb6494049229e34d5b49f28f3e9",
+        "after": "0310d637e19f7b8e8f259c8151caabb3c9facfb6494049229e34d5b49f28f3e9"
       },
       {
         "patch": {
@@ -78,16 +78,16 @@
           "threshold": 2
         },
         "status": 400,
-        "before": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2",
-        "after": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2"
+        "before": "0310d637e19f7b8e8f259c8151caabb3c9facfb6494049229e34d5b49f28f3e9",
+        "after": "0310d637e19f7b8e8f259c8151caabb3c9facfb6494049229e34d5b49f28f3e9"
       },
       {
         "patch": {
           "noExpiry": "true"
         },
         "status": 400,
-        "before": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2",
-        "after": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2"
+        "before": "0310d637e19f7b8e8f259c8151caabb3c9facfb6494049229e34d5b49f28f3e9",
+        "after": "0310d637e19f7b8e8f259c8151caabb3c9facfb6494049229e34d5b49f28f3e9"
       },
       {
         "patch": {
@@ -96,24 +96,24 @@
           ]
         },
         "status": 400,
-        "before": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2",
-        "after": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2"
+        "before": "0310d637e19f7b8e8f259c8151caabb3c9facfb6494049229e34d5b49f28f3e9",
+        "after": "0310d637e19f7b8e8f259c8151caabb3c9facfb6494049229e34d5b49f28f3e9"
       },
       {
         "patch": {
           "end": []
         },
         "status": 400,
-        "before": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2",
-        "after": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2"
+        "before": "0310d637e19f7b8e8f259c8151caabb3c9facfb6494049229e34d5b49f28f3e9",
+        "after": "0310d637e19f7b8e8f259c8151caabb3c9facfb6494049229e34d5b49f28f3e9"
       },
       {
         "patch": {
           "remarks": {}
         },
         "status": 400,
-        "before": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2",
-        "after": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2"
+        "before": "0310d637e19f7b8e8f259c8151caabb3c9facfb6494049229e34d5b49f28f3e9",
+        "after": "0310d637e19f7b8e8f259c8151caabb3c9facfb6494049229e34d5b49f28f3e9"
       },
       {
         "patch": {
@@ -123,8 +123,8 @@
           "type": "SKU"
         },
         "status": 400,
-        "before": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2",
-        "after": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2"
+        "before": "0310d637e19f7b8e8f259c8151caabb3c9facfb6494049229e34d5b49f28f3e9",
+        "after": "0310d637e19f7b8e8f259c8151caabb3c9facfb6494049229e34d5b49f28f3e9"
       }
     ]
   },
@@ -137,20 +137,20 @@
           1
         ],
         "status": 400,
-        "before": "bc814b5a15c431e5a6a6e2d6ec07b8f8c258a6c07fd7a43d7f6fb0dcffc12b4b",
-        "after": "bc814b5a15c431e5a6a6e2d6ec07b8f8c258a6c07fd7a43d7f6fb0dcffc12b4b"
+        "before": "b70abb6839ffeda367e50c0407b28cf805c03489327562287bbd6e702604b12f",
+        "after": "b70abb6839ffeda367e50c0407b28cf805c03489327562287bbd6e702604b12f"
       },
       {
         "version": true,
         "status": 400,
-        "before": "d1641a7c6027fc9c1e5ba5a2c6f80ee20c82a421fb4af8439c7c7392e7f9934b",
-        "after": "d1641a7c6027fc9c1e5ba5a2c6f80ee20c82a421fb4af8439c7c7392e7f9934b"
+        "before": "0de4e6700b2a9e3a6d0acf135e9c9d9b65010fc8700964180bbc2caa39eb7605",
+        "after": "0de4e6700b2a9e3a6d0acf135e9c9d9b65010fc8700964180bbc2caa39eb7605"
       },
       {
         "version": "1",
         "status": 400,
-        "before": "caa10e740bc5163d86c33ca82a351ec0ddf7b04b26fa920c9d1c447b93a6a151",
-        "after": "caa10e740bc5163d86c33ca82a351ec0ddf7b04b26fa920c9d1c447b93a6a151"
+        "before": "a62eef0223e897b9b65cebf4eda151750118e98d169a51bfa4ef5190d47b110f",
+        "after": "a62eef0223e897b9b65cebf4eda151750118e98d169a51bfa4ef5190d47b110f"
       }
     ]
   },
@@ -164,19 +164,19 @@
         ],
         "rejected": 1,
         "status": 400,
-        "hash": "856d1034136f3631433212333f359f38cb0bc37c6998252644047816d88c4704"
+        "hash": "58c53babcfc2d4378df72f8145fae697da5c524c6b75c0ae150193a925429233"
       },
       {
         "version": true,
         "rejected": 1,
         "status": 400,
-        "hash": "856d1034136f3631433212333f359f38cb0bc37c6998252644047816d88c4704"
+        "hash": "58c53babcfc2d4378df72f8145fae697da5c524c6b75c0ae150193a925429233"
       },
       {
         "version": "1",
         "rejected": 1,
         "status": 400,
-        "hash": "856d1034136f3631433212333f359f38cb0bc37c6998252644047816d88c4704"
+        "hash": "58c53babcfc2d4378df72f8145fae697da5c524c6b75c0ae150193a925429233"
       }
     ]
   },
@@ -186,29 +186,29 @@
     "details": [
       {
         "status": 400,
-        "hash": "2640c0f26b296ddfe0abc819147703e1cc55aebd6cdad7e924127caf7986362e"
+        "hash": "012a1cf334ef2e499c10301a67c5e0875ca30f4817904bf484eaccc9712dbbfb"
       },
       {
         "version": [
           1
         ],
         "status": 400,
-        "hash": "2640c0f26b296ddfe0abc819147703e1cc55aebd6cdad7e924127caf7986362e"
+        "hash": "012a1cf334ef2e499c10301a67c5e0875ca30f4817904bf484eaccc9712dbbfb"
       },
       {
         "version": true,
         "status": 400,
-        "hash": "2640c0f26b296ddfe0abc819147703e1cc55aebd6cdad7e924127caf7986362e"
+        "hash": "012a1cf334ef2e499c10301a67c5e0875ca30f4817904bf484eaccc9712dbbfb"
       },
       {
         "version": "1",
         "status": 400,
-        "hash": "2640c0f26b296ddfe0abc819147703e1cc55aebd6cdad7e924127caf7986362e"
+        "hash": "012a1cf334ef2e499c10301a67c5e0875ca30f4817904bf484eaccc9712dbbfb"
       },
       {
         "version": null,
         "status": 400,
-        "hash": "2640c0f26b296ddfe0abc819147703e1cc55aebd6cdad7e924127caf7986362e"
+        "hash": "012a1cf334ef2e499c10301a67c5e0875ca30f4817904bf484eaccc9712dbbfb"
       }
     ]
   },
@@ -219,14 +219,14 @@
       {
         "status": 400,
         "error": "Nothing imported. Row 3: This scheme request identifier was already saved. Review the existing scheme before retrying.",
-        "before": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2",
-        "after": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2"
+        "before": "0310d637e19f7b8e8f259c8151caabb3c9facfb6494049229e34d5b49f28f3e9",
+        "after": "0310d637e19f7b8e8f259c8151caabb3c9facfb6494049229e34d5b49f28f3e9"
       },
       {
         "status": 400,
         "error": "Nothing imported. Row 3: An Item Master SKU is unavailable. Review selected items.",
-        "before": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2",
-        "after": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2"
+        "before": "0310d637e19f7b8e8f259c8151caabb3c9facfb6494049229e34d5b49f28f3e9",
+        "after": "0310d637e19f7b8e8f259c8151caabb3c9facfb6494049229e34d5b49f28f3e9"
       }
     ]
   },
@@ -241,7 +241,7 @@
           "percent": 5,
           "start": "2026-01-01",
           "end": "2026-12-31",
-          "ruleId": "555d78a0-be9d-4f94-8f07-18087c8aa7b0"
+          "ruleId": "8d8c49b1-372e-4fdc-8e17-d366ed37d175"
         },
         {
           "code": "TEST_023",
@@ -249,12 +249,12 @@
           "percent": 5,
           "start": "2026-01-01",
           "end": "2026-12-31",
-          "ruleId": "5d66570f-5ce3-405e-b320-15f86168e74a"
+          "ruleId": "8ed155fb-bad1-4d81-8e47-8b54fd988947"
         }
       ],
       "status": 400,
-      "before": "36ecea2495f9221f6efec8b16c75adb8774210c2793a86332f13fc8cb8018d46",
-      "after": "36ecea2495f9221f6efec8b16c75adb8774210c2793a86332f13fc8cb8018d46"
+      "before": "8718617f6d3ad5275a0771efdd09b7c48ba03f2e4a1333128de2e92d95a470cc",
+      "after": "8718617f6d3ad5275a0771efdd09b7c48ba03f2e4a1333128de2e92d95a470cc"
     }
   },
   {

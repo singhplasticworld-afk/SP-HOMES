@@ -1,5 +1,7 @@
 import {apply,type Entry} from "../../../lib/operations";
 import {priceNewPrimaryOrder} from "../../../lib/new-primary-pricing";
+import {primaryDiscountGate} from "../../../lib/discount-v2-pricing";
+import {engineActive,indiaDate} from "../../../lib/discount-v2";
 import {response,getState,saveState,isOwner} from "../../../lib/state-server";
 import {getStaff} from "../../../lib/staff-auth";
 import {allowedStaffAction,departmentState} from "../../../lib/staff-permissions";
@@ -27,11 +29,12 @@ export async function POST(req:Request){
  const orderAction=action.type==="order"||action.type==="orderBatch";
  const selected=orderAction&&action.distributorId?await activeAccount(String(action.distributorId)):null;
  if(orderAction&&action.distributorId&&!selected)return response({error:"Distributor is no longer active. Select an active distributor."},400);
+ if(orderAction&&!selected&&engineActive(state))return response({error:"Choose a mapped distributor before booking an order with active Primary discounts."},400);
  const previousOrders=orderAction?new Set(state.orders.map(x=>x.id)):null;
  // Always allocate on the server, including requests from older app versions.
  const normalized={...submitted,...(orderAction?{ref:undefined}:{}),...(selected?{party:selected.firm,contact:selected.contact,city:selected.city,address:selected.address,gstin:selected.gstin}:{})};
  const next=apply(state,normalized);
- if(orderAction&&previousOrders){const created=next.orders.filter(o=>!previousOrders.has(o.id));if(selected)for(const o of created)o.submitter="distributor:"+selected.id;priceNewPrimaryOrder(next,created,action,selected?.id||"");if(selected)registerOrder(next,created,{distributorId:selected.id,company:await linkedCompany(selected.id),source:"Admin",creator:a.owner?"Admin":a.staff.username,priority:typeof action.priority==="string"?action.priority.slice(0,40):"Normal",committedDate:typeof action.committedDate==="string"?action.committedDate.slice(0,10):""});}
+ if(orderAction&&previousOrders){const created=next.orders.filter(o=>!previousOrders.has(o.id));if(selected)for(const o of created)o.submitter="distributor:"+selected.id;priceNewPrimaryOrder(next,created,action,selected?.id||"");if(selected){const gate=primaryDiscountGate(next,created.map(l=>({code:l.code,color:l.color,pcs:l.pcs,pack:l.packedAt,rate:l.rate})),selected.id,indiaDate());if(gate.blocked)return response({error:gate.reason,code:"DISCOUNT_NOT_ACTIVE"},409);registerOrder(next,created,{distributorId:selected.id,company:await linkedCompany(selected.id),source:"Admin",creator:a.owner?"Admin":a.staff.username,priority:typeof action.priority==="string"?action.priority.slice(0,40):"Normal",committedDate:typeof action.committedDate==="string"?action.committedDate.slice(0,10):""});}}
  if(action.type==="packing")packingProposal(next,next.logs[0]?.id||"");
  if(!a.owner)for(const l of next.logs)if(!previousIds.has(l.id)){l.enteredBy=a.staff.username;l.department=a.staff.role;}
  if(!await saveState(next,revision))return response({error:"Data changed on another device. Refresh and retry."},409);

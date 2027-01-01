@@ -14,7 +14,7 @@ import GlobalSearch from "./global-search";
 import {PrimaryDiscountSummary} from "./historical-discount-summary";
 import {AdminMasterShortcuts,ProductMasterFields} from "./product-admin";
 import ColourMaster from "./colour-master";
-import {NEW_PRIMARY_PRICE_VERSION,quoteNewPrimaryOrder,type NewPrimaryQuoteLine} from "../lib/new-primary-pricing";
+import {NEW_PRIMARY_PRICE_VERSION,type NewPrimaryQuoteLine} from "../lib/new-primary-pricing";
 import {pricingVersion,DISCOUNT_ENGINE_VERSION} from "../lib/discount-v2";
 import {usePrimaryQuote} from "./use-primary-quote";
 import {FinishedColourReport,DispatchColourReport,DispatchColourEntry} from "./colour-reports";
@@ -109,10 +109,10 @@ function App({department,staffName,staffLogout,adminPasswordSession}:{department
  const orderProducts=products.map(p=>({...p,...productPhoto({code:p.code,photoId:p.photoId})})) as DraftProduct[];
  const productPhotos=Object.fromEntries(orderProducts.filter(p=>p.photo).map(p=>[p.code,{photo:p.photo!,photoNote:p.photoNote||"Product photo"}]));
  const draft=orderDraft(form?.type==="orderBatch"?form.groups:[],orderProducts);
- const adminServerQuote=usePrimaryQuote(s?pricingVersion(s):NEW_PRIMARY_PRICE_VERSION,form?.distributorId||"",form?.type==="orderBatch"&&!draft.error?draft.lines.map(l=>({code:l.code,color:l.color,pcs:Number(l.qty)*(prod(l.code)?.pack||0)})):[]);
+ const adminServerQuote=usePrimaryQuote(s?pricingVersion(s):NEW_PRIMARY_PRICE_VERSION,form?.distributorId||"",form?.type==="orderBatch"&&!draft.error?draft.lines.map(l=>({code:l.code,color:l.color,pcs:Number(l.qty)*(prod(l.code)?.pack||0)})):[],!department&&form?.distributorSelection===MANUAL_PARTY);
  const draftTotals=form?.type==="orderBatch"?draft.lines.reduce((t,l)=>({bdl:t.bdl+Number(l.qty),pcs:t.pcs+Number(l.qty)*(prod(l.code)?.pack||0)}),{bdl:0,pcs:0}):null;
- let adminQuote:NewPrimaryQuoteLine[]=[],adminPricingError="";
- if(form?.type==="orderBatch"){if(s&&pricingVersion(s)===DISCOUNT_ENGINE_VERSION){adminQuote=adminServerQuote.quote as NewPrimaryQuoteLine[];adminPricingError=adminServerQuote.error}else try{adminQuote=quoteNewPrimaryOrder(draft.lines.flatMap(l=>{const p=prod(l.code);return p&&p.dealerRate>0?[{code:l.code,color:l.color,pcs:Number(l.qty)*p.pack,rate:p.dealerRate,pack:p.pack}]:[]}))}catch(e){adminPricingError=e instanceof Error?e.message:String(e)}}
+ const adminQuote:NewPrimaryQuoteLine[]=form?.type==="orderBatch"?adminServerQuote.quote as NewPrimaryQuoteLine[]:[];
+ const adminPricingError=form?.type==="orderBatch"?(adminServerQuote.error||adminServerQuote.gate?.blocked?adminServerQuote.gate?.reason||adminServerQuote.error:""):"";
 
  const count=products.reduce((t,p)=>t+p.colors.length,0);
  const match=(x:Entry)=>[x.code,prod(x.code)?.name,x.name,x.color,x.rack,x.category,x.party,x.ref,x.team,x.type,x.machine].join(" ").toLowerCase().includes(query.toLowerCase());

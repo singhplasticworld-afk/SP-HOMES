@@ -1,0 +1,38 @@
+[
+  {
+    "name": "00 generated historical submitted V1 SO recorded before activation",
+    "passed": true
+  },
+  {
+    "name": "01 preactivation zero-discount Distributor and Admin drafts persist V1",
+    "passed": true
+  },
+  {
+    "name": "02 isolated activation endpoint validates archive, default DD and activationAt",
+    "passed": true
+  },
+  {
+    "name": "03 Distributor old V1 draft blocked after V2 activation without write",
+    "passed": true
+  },
+  {
+    "name": "03 Admin old V1 draft blocked after V2 activation without write",
+    "passed": true
+  },
+  {
+    "name": "04 new Distributor V2 draft submits once and retry never duplicates",
+    "passed": true
+  },
+  {
+    "name": "04 new Admin V2 draft submits once and retry never duplicates",
+    "passed": true
+  },
+  {
+    "name": "05 historical SO6 rows/PDF, all prior orders, stock, products and Tally links unchanged",
+    "passed": true
+  },
+  {
+    "name": "06 historical submitted V1 SO keeps exact rows, status, saved prices and PDF text after activation",
+    "passed": true
+  }
+]

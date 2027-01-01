@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="14.898" timestamp="2027-01-01T10:22:49.438361+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_manual_order_iter54" name="test_manual_order_and_primary_gate" time="7.636"><failure message="AssertionError: PASS 54-01 owner manual catalogue/account selection preserves legacy no-account semantics&#10;  PASS 54-02 explicit manual-order quote nonzero baseline/shared payable; no saved DD applied&#10;  PASS 54-03 manual legacy submit/retry saves exactly once; receipt lookup and PDF reconcile&#10;  PASS 54-04 explicit manual-order with active V2 rejects clearly without write&#10;  PASS 54-05 explicit manual-order cannot bypass a selected linked distributor gate&#10;[+86 more lines; full report in element text]">def test_manual_order_and_primary_gate():
+        with tempfile.TemporaryDirectory(prefix='TEST_manual54_') as folder:
+            baseline, export = Path(folder)/'before.json', Path(folder)/'source.json'
+            read = ['/usr/local/bin/python3', 'tests/read_staging_iter53.py', '--baseline', str(baseline)]
+            before = subprocess.run([*read, '--export', str(export)], cwd=ROOT, capture_output=True, text=True, timeout=30)
+            assert before.returncode == 0, before.stdout + before.stderr
+            try:
+                run = subprocess.run([str(ROOT/'node_modules/.bin/tsx'), 'tests/manual-order-iter54.mts'], cwd=ROOT,
+                    env={**os.environ, 'DISCOUNT_GATE_BROWSER':'1', 'DISCOUNT_GATE_SOURCE':str(export)}, capture_output=True, text=True, timeout=240)
+                (ROOT/'test_reports/manual_order_iter54.log').write_text(run.stdout + run.stderr)
+                print(run.stdout)
+&gt;               assert run.returncode == 0, run.stdout + run.stderr
+E               AssertionError: PASS 54-01 owner manual catalogue/account selection preserves legacy no-account semantics
+E                 PASS 54-02 explicit manual-order quote nonzero baseline/shared payable; no saved DD applied
+E                 PASS 54-03 manual legacy submit/retry saves exactly once; receipt lookup and PDF reconcile
+E                 PASS 54-04 explicit manual-order with active V2 rejects clearly without write
+E                 PASS 54-05 explicit manual-order cannot bypass a selected linked distributor gate
+E                 PASS 01 actual C310 simulator: DD15 fallback, no SID/SKU/QD, exact 25056 gross and 21297.60 what-if
+E                 PASS 02 cart blocked with explanation and PDF denied; read-only
+E                 PASS 03 Admin and distributor POST blocked, unchanged full payload/revision/order serial/stock
+E                 PASS 04 distributor quote contains blocker rather than silently permitting zero
+E                 PASS 05 disposable-only activation; simulator/cart/saved snapshot/SO4 agree
+E                 FAIL 06 existing Admin draft PATCH and submitDraft guarded after activation off AssertionError [ERR_ASSERTION]: The input did not match the regular expression /activation is off|Pricing or Item Master changed/. Input:
+E                 
+E                 'Primary discount activation or pricing changed after this draft was saved. Reopen and reprice it before final submission.'
+E                 
+E                 SO6 original saved prices and PDF text preserved; no historical file rewritten
+E                 PASS 07 historical SO6 snapshot and generated PDF text unchanged through all disposable tests
+E                 PASS 08 zero qualifying rules gate off permits genuine undiscounted order
+E                 PASS 09 owner simulator without distributor rejects with actionable HTTP400 and no financial result
+E                 DISTRIBUTOR_DRAFT_GATE {"status":400,"revisionBefore":98,"revisionAfter":98,"error":"Saved Primary DD rules qualify, but Primary discount activation is off. This Sales Order cannot be saved with zero discounts. Activate only through the existing verified backup and Tally approval process."}
+E                 PASS 10 distributor draft cannot submit zero after qualifying rules appear while gate off
+E                 NEW_AMENDMENT_GATE {"status":400,"revisionBefore":101,"revisionAfter":101,"error":"Saved Primary DD rules qualify, but Primary discount activation is off. This Sales Order cannot be saved with zero discounts. Activate only through the existing verified backup and Tally approval process."}
+E                 PASS 11 genuinely new amendment colour cannot receive zero despite qualifying DD with gate off
+E                 PASS 12 synthetic active DD override 0% multi-item SID colour SKU QD FD GST saved-PDF parity
+E                 PASS 12 synthetic active DD override 10% multi-item SID colour SKU QD FD GST saved-PDF parity
+E                 PASS UI manual selection exposes editable legacy party/contact/city fields
+E                 PASS UI manual form receives real nonzero baseline quote and rounded payable
+E                 PASS UI manual-only quote mode and no linked distributor ID sent
+E                 PASS UI manual cart retains three lines and 864 PCS
+E                 PASS UI manual no erroneous simulator or activation blocker
+E                 PASS UI manual submit returns verified legacy receipt
+E                 PASS UI three immediate submit clicks produce exactly one business POST
+E                 PASS UI legacy submit payload preserves manual semantics without fake discount rule
+E                 PASS UI manual receipt keeps legacy reconciliation status and undiscounted totals
+E                 PASS UI manual persisted receipt retrievable by same request ID
+E                 PASS UI Simulator missing distributor is HTTP400 with visible error and no empty result
+E                 PASS UI Simulator shows shared rounded payable 21298 and raw 21297.60 with DD15
+E                 PASS UI what-if simulator retains activation warning
+E                 PASS UI linked xyz in legacy Admin form remains activation-blocked
+E                 PASS UI linked selection never sends manual-order mode
+E                 PASS UI linked managed Admin draft/final/PDF stay disabled
+E                 PASS UI managed cart does not claim an approved discounted payable
+E                 PASS UI entire browser run made only one disposable manual business POST
+E                 No error messages found on the page
+E                 PASS UI no React runtime errors
+E                 GATE API 18/19
+E                 [distributor-order] submission failed {
+E                   name: 'OrderInputError',
+E                   message: 'Saved Primary DD rules qualify, but Primary discount activation is off. This Sales Order cannot be saved with zero discounts. Activate only through the existing verified backup and Tally approval process.',
+E                   stack: 'OrderInputError: Saved Primary DD rules qualify, but Primary discount activation is off. This Sales Order cannot be saved with zero discounts. Activate only through the existing verified backup and Tally approval process.\n' +
+E                     '    at I (file:///app/dist/server/_next/static/route-Ei1cwA1U.js:1:1373)\n' +
+E                     '    at Object.z [as handlerFn] (file:///app/dist/server/_next/static/route-Ei1cwA1U.js:1:6983)\n' +
+E                     '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-Cn0eSIDt.js:1:18345)\n' +
+E                     '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-Cn0eSIDt.js:1:18631)\n' +
+E                     '    at async Do.route (file:///app/dist/server/index.js:2:26401)\n' +
+E                     '    at async t (file:///app/dist/server/index.js:2:26610)\n' +
+E                     '    at async Mh (file:///app/dist/server/index.js:14:220790)'
+E                 }
+E                 [distributor-order] submission failed {
+E                   name: 'OrderInputError',
+E                   message: 'Saved Primary DD rules qualify, but Primary discount activation is off. This Sales Order cannot be saved with zero discounts. Activate only through the existing verified backup and Tally approval process.',
+E                   stack: 'OrderInputError: Saved Primary DD rules qualify, but Primary discount activation is off. This Sales Order cannot be saved with zero discounts. Activate only through the existing verified backup and Tally approval process.\n' +
+E                     '    at I (file:///app/dist/server/_next/static/route-Ei1cwA1U.js:1:1373)\n' +
+E                     '    at Object.z [as handlerFn] (file:///app/dist/server/_next/static/route-Ei1cwA1U.js:1:6983)\n' +
+E                     '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-Cn0eSIDt.js:1:18345)\n' +
+E                     '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-Cn0eSIDt.js:1:18631)\n' +
+E                     '    at async Do.route (file:///app/dist/server/index.js:2:26401)\n' +
+E                     '    at async t (file:///app/dist/server/index.js:2:26610)\n' +
+E                     '    at async Mh (file:///app/dist/server/index.js:14:220790)'
+E                 }
+E                 node:internal/modules/run_main:107
+E                     triggerUncaughtException(
+E                     ^
+E                 
+E                 AssertionError [ERR_ASSERTION]: Findings retained
+E                 
+E                 1 !== 0
+E                 
+E                     at &lt;anonymous&gt; (/app/tests/manual-order-iter54.mts:79:181)
+E                     at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E                   generatedMessage: false,
+E                   code: 'ERR_ASSERTION',
+E                   actual: 1,
+E                   expected: 0,
+E                   operator: 'strictEqual',
+E                   diff: 'simple'
+E                 }
+E                 
+E                 Node.js v24.19.0
+E                 
+E               assert 1 == 0
+E                +  where 1 = CompletedProcess(args=['/app/node_modules/.bin/tsx', 'tests/manual-order-iter54.mts'], returncode=1, stdout='PASS 54-01 owner manual catalogue/account selection preserves legacy no-account semantics\nPASS 54-02 explicit manual-order quote nonzero baseline/shared payable; no saved DD applied\nPASS 54-03 manual legacy submit/retry saves exactly once; receipt lookup and PDF reconcile\nPASS 54-04 explicit manual-order with active V2 rejects clearly without write\nPASS 54-05 explicit manual-order cannot bypass a selected linked distributor gate\nPASS 01 actual C310 simulator: DD15 fallback, no SID/SKU/QD, exact 25056 gross and 21297.60 what-if\nPASS 02 cart blocked with explanation and PDF denied; read-only\nPASS 03 Admin and distributor POST blocked, unchanged full payload/revision/order serial/stock\nPASS 04 distributor quote contains blocker rather than silently permitting zero\nPASS 05 disposable-only activation; simulator/cart/saved snapshot/SO4 agree\nFAIL 06 existing Admin draft PATCH and submitDraft guarded after activation off AssertionError [ERR_ASSERTION]: The input did not match the regular expression /activation is off|Pricing or Item Master changed/. Input:\n\n\'Primary ... be saved with zero discounts. Activate only through the existing verified backup and Tally approval process.\\n' +\n    '    at I (file:///app/dist/server/_next/static/route-Ei1cwA1U.js:1:1373)\\n' +\n    '    at Object.z [as handlerFn] (file:///app/dist/server/_next/static/route-Ei1cwA1U.js:1:6983)\\n' +\n    '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-Cn0eSIDt.js:1:18345)\\n' +\n    '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-Cn0eSIDt.js:1:18631)\\n' +\n    '    at async Do.route (file:///app/dist/server/index.js:2:26401)\\n' +\n    '    at async t (file:///app/dist/server/index.js:2:26610)\\n' +\n    '    at async Mh (file:///app/dist/server/index.js:14:220790)'\n}\nnode:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Findings retained\n\n1 !== 0\n\n    at &lt;anonymous&gt; (/app/tests/manual-order-iter54.mts:79:181)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 1,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.19.0\n").returncode
+
+backend/tests/test_manual_order_iter54.py:21: AssertionError</failure></testcase><testcase classname="backend.tests.test_discount_gate_iter53" name="test_saved_c310_discount_gate" time="7.215"><failure message="AssertionError: PASS 01 actual C310 simulator: DD15 fallback, no SID/SKU/QD, exact 25056 gross and 21297.60 what-if&#10;  PASS 02 cart blocked with explanation and PDF denied; read-only&#10;  PASS 03 Admin and distributor POST blocked, unchanged full payload/revision/order serial/stock&#10;  PASS 04 distributor quote contains blocker rather than silently permitting zero&#10;  PASS 05 disposable-only activation; simulator/cart/saved snapshot/SO4 agree&#10;[+101 more lines; full report in element text]">def test_saved_c310_discount_gate():
+        with tempfile.TemporaryDirectory(prefix='TEST_gate53_') as folder:
+            baseline, export = Path(folder)/'before.json', Path(folder)/'source.json'
+            read = ['/usr/local/bin/python3', 'tests/read_staging_iter53.py', '--baseline', str(baseline)]
+            before = subprocess.run([*read, '--export', str(export)], cwd=ROOT, capture_output=True, text=True, timeout=30)
+            assert before.returncode == 0, before.stdout + before.stderr
+            try:
+                run = subprocess.run([str(ROOT/'node_modules/.bin/tsx'), 'tests/discount-gate-iter53.mts'], cwd=ROOT,
+                    env={**os.environ, 'DISCOUNT_GATE_BROWSER':'1', 'DISCOUNT_GATE_SOURCE':str(export)}, capture_output=True, text=True, timeout=240)
+                (ROOT/'test_reports/discount_gate_iter53.log').write_text(run.stdout + run.stderr)
+                print(run.stdout)
+&gt;               assert run.returncode == 0, run.stdout + run.stderr
+E               AssertionError: PASS 01 actual C310 simulator: DD15 fallback, no SID/SKU/QD, exact 25056 gross and 21297.60 what-if
+E                 PASS 02 cart blocked with explanation and PDF denied; read-only
+E                 PASS 03 Admin and distributor POST blocked, unchanged full payload/revision/order serial/stock
+E                 PASS 04 distributor quote contains blocker rather than silently permitting zero
+E                 PASS 05 disposable-only activation; simulator/cart/saved snapshot/SO4 agree
+E                 FAIL 06 existing Admin draft PATCH and submitDraft guarded after activation off AssertionError [ERR_ASSERTION]: The input did not match the regular expression /activation is off|Pricing or Item Master changed/. Input:
+E                 
+E                 'Primary discount activation or pricing changed after this draft was saved. Reopen and reprice it before final submission.'
+E                 
+E                 SO6 original saved prices and PDF text preserved; no historical file rewritten
+E                 PASS 07 historical SO6 snapshot and generated PDF text unchanged through all disposable tests
+E                 PASS 08 zero qualifying rules gate off permits genuine undiscounted order
+E                 PASS 09 owner simulator without distributor rejects with actionable HTTP400 and no financial result
+E                 DISTRIBUTOR_DRAFT_GATE {"status":400,"revisionBefore":94,"revisionAfter":94,"error":"Saved Primary DD rules qualify, but Primary discount activation is off. This Sales Order cannot be saved with zero discounts. Activate only through the existing verified backup and Tally approval process."}
+E                 PASS 10 distributor draft cannot submit zero after qualifying rules appear while gate off
+E                 NEW_AMENDMENT_GATE {"status":400,"revisionBefore":97,"revisionAfter":97,"error":"Saved Primary DD rules qualify, but Primary discount activation is off. This Sales Order cannot be saved with zero discounts. Activate only through the existing verified backup and Tally approval process."}
+E                 PASS 11 genuinely new amendment colour cannot receive zero despite qualifying DD with gate off
+E                 PASS 12 synthetic active DD override 0% multi-item SID colour SKU QD FD GST saved-PDF parity
+E                 PASS 12 synthetic active DD override 10% multi-item SID colour SKU QD FD GST saved-PDF parity
+E                 PASS UI actual DD15 default and prior DD20 visible 
+E                 PASS UI actual three-colour simulation DD15 and clearly what-if Calculation breakdown
+E                 
+E                 Simulation only: Primary discounts are not activated for new Sales Orders. These figures cannot be booked or issued in a Sales Order PDF until the existing activation requirements are met.
+E                 
+E                 C310 · Firoza Green · 288 PCS
+E                 Original basic ₹7,077.97 · DD 15% −₹1,061.70 · SID 0% −₹0.00 · SKU 0% −₹0.00 · QD 0% −₹0.00
+E                 After QD ₹6,016.27 · GST ₹1,082.93 · Total ₹7,099.20
+E                 C310 · Orange · 288 PCS
+E                 Original basic ₹7,077.97 · DD 15% −₹1,061.70 · SID 0% −₹0.00 · SKU 0% −₹0.00 · QD 0% −₹0.00
+E                 After QD ₹6,016.27 · GST ₹1,082.93 · Total ₹7,099.20
+E                 C310 · Blue · 288 PCS
+E                 Original basic ₹7,077.97 · DD 15% −₹1,061.70 · SID 0% −₹0.00 · SKU 0% −₹0.00 · QD 0% −₹0.00
+E                 After QD ₹6,016.27 · GST ₹1,082.93 · Total ₹7,099.20
+E                 What-if total incl. GST: ₹21,297.60
+E                 PASS UI simulator activation warning visible 
+E                 PASS UI simulator 320px no horizontal overflow {'width': 320, 'scroll': 320}
+E                 PASS UI simulator 390px no horizontal overflow {'width': 390, 'scroll': 390}
+E                 PASS UI simulator 1920px no horizontal overflow {'width': 1920, 'scroll': 1920}
+E                 PASS UI simulator rejects missing distributor with real HTTP400, actionable discount-error and no sim-result Select an active distributor before calculating Primary Sales discounts.
+E                 PASS UI Admin actual three colours, 3 BDL 864 PCS 
+E                 PASS UI Admin gross DP 25056 matches exact saved Item Master 
+E                 PASS UI Admin does not represent blocked total as approved payable 
+E                 PASS UI Admin draft/preview/final disabled under activation blocker 
+E                 PASS UI admin_blocked 320px no horizontal overflow {'width': 320, 'scroll': 320}
+E                 PASS UI admin_blocked 390px no horizontal overflow {'width': 390, 'scroll': 390}
+E                 PASS UI admin_blocked 1920px no horizontal overflow {'width': 1920, 'scroll': 1920}
+E                 PASS UI Admin quote failure disables all save and PDF actions 
+E                 PASS UI Admin quote failure clears accepted payable rather than zero 
+E                 PASS UI distributor three colours 864 PCS 
+E                 PASS UI distributor submit disabled with saved-DD activation blocker 
+E                 PASS UI distributor sees explicit reason, not unexplained zero 
+E                 PASS UI distributor_blocked 320px no horizontal overflow {'width': 320, 'scroll': 320}
+E                 PASS UI distributor_blocked 390px no horizontal overflow {'width': 390, 'scroll': 390}
+E                 PASS UI distributor_blocked 1920px no horizontal overflow {'width': 1920, 'scroll': 1920}
+E                 PASS UI distributor quote failure disables submit 
+E                 PASS UI distributor quote failure offers retry 
+E                 PASS UI retry restores genuine activation blocker, not permission to save 
+E                 No error messages found on the page
+E                 PASS UI no React runtime errors 
+E                 GATE API 13/14
+E                 [distributor-order] submission failed {
+E                   name: 'OrderInputError',
+E                   message: 'Saved Primary DD rules qualify, but Primary discount activation is off. This Sales Order cannot be saved with zero discounts. Activate only through the existing verified backup and Tally approval process.',
+E                   stack: 'OrderInputError: Saved Primary DD rules qualify, but Primary discount activation is off. This Sales Order cannot be saved with zero discounts. Activate only through the existing verified backup and Tally approval process.\n' +
+E                     '    at I (file:///app/dist/server/_next/static/route-Ei1cwA1U.js:1:1373)\n' +
+E                     '    at Object.z [as handlerFn] (file:///app/dist/server/_next/static/route-Ei1cwA1U.js:1:6983)\n' +
+E                     '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-Cn0eSIDt.js:1:18345)\n' +
+E                     '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-Cn0eSIDt.js:1:18631)\n' +
+E                     '    at async Do.route (file:///app/dist/server/index.js:2:26401)\n' +
+E                     '    at async t (file:///app/dist/server/index.js:2:26610)\n' +
+E                     '    at async Mh (file:///app/dist/server/index.js:14:220790)'
+E                 }
+E                 [distributor-order] submission failed {
+E                   name: 'OrderInputError',
+E                   message: 'Saved Primary DD rules qualify, but Primary discount activation is off. This Sales Order cannot be saved with zero discounts. Activate only through the existing verified backup and Tally approval process.',
+E                   stack: 'OrderInputError: Saved Primary DD rules qualify, but Primary discount activation is off. This Sales Order cannot be saved with zero discounts. Activate only through the existing verified backup and Tally approval process.\n' +
+E                     '    at I (file:///app/dist/server/_next/static/route-Ei1cwA1U.js:1:1373)\n' +
+E                     '    at Object.z [as handlerFn] (file:///app/dist/server/_next/static/route-Ei1cwA1U.js:1:6983)\n' +
+E                     '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-Cn0eSIDt.js:1:18345)\n' +
+E                     '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-Cn0eSIDt.js:1:18631)\n' +
+E                     '    at async Do.route (file:///app/dist/server/index.js:2:26401)\n' +
+E                     '    at async t (file:///app/dist/server/index.js:2:26610)\n' +
+E                     '    at async Mh (file:///app/dist/server/index.js:14:220790)'
+E                 }
+E                 node:internal/modules/run_main:107
+E                     triggerUncaughtException(
+E                     ^
+E                 
+E                 AssertionError [ERR_ASSERTION]: Findings retained
+E                 
+E                 1 !== 0
+E                 
+E                     at &lt;anonymous&gt; (/app/tests/discount-gate-iter53.mts:73:182)
+E                     at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E                   generatedMessage: false,
+E                   code: 'ERR_ASSERTION',
+E                   actual: 1,
+E                   expected: 0,
+E                   operator: 'strictEqual',
+E                   diff: 'simple'
+E                 }
+E                 
+E                 Node.js v24.19.0
+E                 
+E               assert 1 == 0
+E                +  where 1 = CompletedProcess(args=['/app/node_modules/.bin/tsx', 'tests/discount-gate-iter53.mts'], returncode=1, stdout='PASS 01 actual C310 simulator: DD15 fallback, no SID/SKU/QD, exact 25056 gross and 21297.60 what-if\nPASS 02 cart blocked with explanation and PDF denied; read-only\nPASS 03 Admin and distributor POST blocked, unchanged full payload/revision/order serial/stock\nPASS 04 distributor quote contains blocker rather than silently permitting zero\nPASS 05 disposable-only activation; simulator/cart/saved snapshot/SO4 agree\nFAIL 06 existing Admin draft PATCH and submitDraft guarded after activation off AssertionError [ERR_ASSERTION]: The input did not match the regular expression /activation is off|Pricing or Item Master changed/. Input:\n\n\'Primary discount activation or pricing changed after this draft was saved. Reopen and reprice it before final submission.\'\n\nSO6 original saved prices and PDF text preserved; no historical file rewritten\nPASS 07 historical SO6 snapshot and generated PDF text unchanged through all disposable tests\nPASS 08 zero qualifying rules gate off permits genuine undiscounted order\nPASS 09 owner simulator without distributor rejects with actionable ...be saved with zero discounts. Activate only through the existing verified backup and Tally approval process.\\n' +\n    '    at I (file:///app/dist/server/_next/static/route-Ei1cwA1U.js:1:1373)\\n' +\n    '    at Object.z [as handlerFn] (file:///app/dist/server/_next/static/route-Ei1cwA1U.js:1:6983)\\n' +\n    '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-Cn0eSIDt.js:1:18345)\\n' +\n    '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-Cn0eSIDt.js:1:18631)\\n' +\n    '    at async Do.route (file:///app/dist/server/index.js:2:26401)\\n' +\n    '    at async t (file:///app/dist/server/index.js:2:26610)\\n' +\n    '    at async Mh (file:///app/dist/server/index.js:14:220790)'\n}\nnode:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Findings retained\n\n1 !== 0\n\n    at &lt;anonymous&gt; (/app/tests/discount-gate-iter53.mts:73:182)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 1,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.19.0\n").returncode
+
+backend/tests/test_discount_gate_iter53.py:21: AssertionError</failure></testcase></testsuite></testsuites>

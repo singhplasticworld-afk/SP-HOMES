@@ -1,0 +1,134 @@
+{
+  "staging": {
+    "before_revision": 87,
+    "after_revision": 87,
+    "payload_sha256": "cb52648ece97b6632e5cc4d28b5b26ea73893d0bc18971a3c004cc02b8a3dab5",
+    "enabled": false,
+    "tables_unchanged": true,
+    "table_count": 28,
+    "source_unchanged": true,
+    "runtime_metadata_changed": false
+  },
+  "checks": {
+    "legacy_booking_api_iter57": {
+      "passed": 11,
+      "total": 11,
+      "execution_failures": []
+    },
+    "activation_draft_iter55": {
+      "passed": 9,
+      "total": 9,
+      "execution_failures": []
+    },
+    "manual_order_api_iter54": {
+      "passed": 19,
+      "total": 19,
+      "execution_failures": []
+    },
+    "manual_order_browser_iter54": {
+      "passed": 19,
+      "total": 19,
+      "execution_failures": []
+    },
+    "discount_gate_api_iter53": {
+      "passed": 14,
+      "total": 14,
+      "execution_failures": []
+    },
+    "discount_gate_browser_iter53": {
+      "passed": 26,
+      "total": 26,
+      "execution_failures": []
+    },
+    "cart_api_iter52": {
+      "passed": 11,
+      "total": 11,
+      "execution_failures": []
+    },
+    "cart_browser_iter52": {
+      "passed": 38,
+      "total": 38,
+      "execution_failures": []
+    },
+    "so4_api_iter50": {
+      "passed": 27,
+      "total": 27,
+      "execution_failures": []
+    },
+    "so4_browser_iter50": {
+      "passed": 33,
+      "total": 33,
+      "execution_failures": []
+    },
+    "so4_focused_iter51": {
+      "passed": 15,
+      "total": 15,
+      "execution_failures": []
+    },
+    "so4_focused_browser_iter51": {
+      "passed": 15,
+      "total": 15,
+      "execution_failures": []
+    },
+    "grouped_api_iter48": {
+      "passed": 20,
+      "total": 20,
+      "execution_failures": []
+    },
+    "grouped_extra_api_iter49": {
+      "passed": 9,
+      "total": 9,
+      "execution_failures": []
+    },
+    "grouped_browser_iter48": {
+      "passed": 89,
+      "total": 89,
+      "execution_failures": []
+    },
+    "legacy_browser_false_iter57": {
+      "passed": 6,
+      "total": 6,
+      "execution_failures": []
+    },
+    "legacy_browser_true_iter57": {
+      "passed": 7,
+      "total": 7,
+      "execution_failures": []
+    },
+    "fullpage_orders_iter14": {
+      "passed": 22,
+      "total": 22,
+      "execution_failures": [
+        "admin: Locator.evaluate: Timeout 30000ms exceeded.\nCall log:\n  - waiting for get_by_test_id(\"add-order-button\")\n"
+      ]
+    }
+  },
+  "pytest": {
+    "legacy_booking_iter57_retest": {
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    "regression_iter57": {
+      "tests": "12",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    "secondary_iter57": {
+      "tests": "4",
+      "failures": "1",
+      "errors": "0",
+      "skipped": "0"
+    }
+  },
+  "historical_statuses": {
+    "SO6": [
+      "Draft"
+    ],
+    "SO7": [
+      "Submitted"
+    ]
+  }
+}

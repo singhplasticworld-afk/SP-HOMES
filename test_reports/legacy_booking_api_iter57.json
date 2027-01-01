@@ -1,0 +1,46 @@
+[
+  {
+    "name": "inactive orderBatch rejects409 DISCOUNT_NOT_ACTIVE with exact payload/revision unchanged",
+    "passed": true
+  },
+  {
+    "name": "inactive order rejects409 DISCOUNT_NOT_ACTIVE with exact payload/revision unchanged",
+    "passed": true
+  },
+  {
+    "name": "active orderBatch creates one V2 order with simulator/cart/PDF snapshot parity",
+    "passed": true
+  },
+  {
+    "name": "active order creates one V2 order with simulator/cart/PDF snapshot parity",
+    "passed": true
+  },
+  {
+    "name": "active orderBatch stale V1 and unmapped manual both reject atomically",
+    "passed": true
+  },
+  {
+    "name": "active order stale V1 and unmapped manual both reject atomically",
+    "passed": true
+  },
+  {
+    "name": "inactive manual owner V1 remains compatible for both legacy actions",
+    "passed": true
+  },
+  {
+    "name": "mobile distributor delegates inactive guard, active V2 and stale rejection",
+    "passed": true
+  },
+  {
+    "name": "historical SO6/SO7 exact saved rows, workflow and PDF text remain frozen after active bookings",
+    "passed": true
+  },
+  {
+    "name": "actual legacy Operations browser inactive",
+    "passed": true
+  },
+  {
+    "name": "actual legacy Operations browser active",
+    "passed": true
+  }
+]

@@ -1,0 +1,112 @@
+{
+  "staging": {
+    "revision": 87,
+    "enabled": false,
+    "sha256": "cb52648ece97b6632e5cc4d28b5b26ea73893d0bc18971a3c004cc02b8a3dab5",
+    "order_lines": 34,
+    "all_business_auth_tables_unchanged": true,
+    "table_count": 28,
+    "application_source_unchanged": true,
+    "runtime_metadata_unchanged": true,
+    "approval_flags_absent": true,
+    "backup_revision": 87,
+    "backup_integrity": "ok"
+  },
+  "original_fullpage_check_calls_unchanged": true,
+  "checks": {
+    "fullpage_orders_iter14": {
+      "passed": 26,
+      "total": 26
+    },
+    "legacy_booking_api_iter57": {
+      "passed": 11,
+      "total": 11
+    },
+    "legacy_browser_false_iter57": {
+      "passed": 6,
+      "total": 6
+    },
+    "legacy_browser_true_iter57": {
+      "passed": 7,
+      "total": 7
+    },
+    "activation_draft_iter55": {
+      "passed": 9,
+      "total": 9
+    },
+    "manual_order_api_iter54": {
+      "passed": 19,
+      "total": 19
+    },
+    "manual_order_browser_iter54": {
+      "passed": 19,
+      "total": 19
+    },
+    "discount_gate_api_iter53": {
+      "passed": 14,
+      "total": 14
+    },
+    "discount_gate_browser_iter53": {
+      "passed": 26,
+      "total": 26
+    },
+    "cart_api_iter52": {
+      "passed": 11,
+      "total": 11
+    },
+    "cart_browser_iter52": {
+      "passed": 38,
+      "total": 38
+    },
+    "so4_api_iter50": {
+      "passed": 27,
+      "total": 27
+    },
+    "so4_browser_iter50": {
+      "passed": 33,
+      "total": 33
+    },
+    "so4_focused_iter51": {
+      "passed": 15,
+      "total": 15
+    },
+    "so4_focused_browser_iter51": {
+      "passed": 15,
+      "total": 15
+    },
+    "grouped_api_iter48": {
+      "passed": 20,
+      "total": 20
+    },
+    "grouped_extra_api_iter49": {
+      "passed": 9,
+      "total": 9
+    },
+    "grouped_browser_iter48": {
+      "passed": 89,
+      "total": 89
+    }
+  },
+  "pytest": {
+    "fullpage_iter58": {
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    "regression_iter58": {
+      "tests": "16",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    }
+  },
+  "historical_statuses": {
+    "SO6": [
+      "Draft"
+    ],
+    "SO7": [
+      "Submitted"
+    ]
+  }
+}

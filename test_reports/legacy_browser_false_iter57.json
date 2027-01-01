@@ -1,0 +1,108 @@
+{
+  "results": [
+    {
+      "name": "Operations loads at390px",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "preview uses actual server quote",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "server quote activation gate matches disposable state",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "legacy Save disabled while eligible saved DD activation is off",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "inactive legacy blocker is actionable",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "no React runtime errors",
+      "passed": true,
+      "details": []
+    }
+  ],
+  "quotes": [
+    {
+      "active": false,
+      "mode": "order",
+      "date": "2027-01-01",
+      "pricingGate": {
+        "active": false,
+        "blocked": true,
+        "types": [
+          "DD"
+        ],
+        "reason": "Saved Primary DD rules qualify, but Primary discount activation is off. This Sales Order cannot be saved with zero discounts. Activate only through the existing verified backup and Tally approval process."
+      },
+      "distributor": "xyz",
+      "registeredState": "",
+      "lines": [
+        {
+          "code": "C310",
+          "color": "Blue",
+          "pcs": 288,
+          "pack": 288,
+          "rate": 29,
+          "basicRate": 20.889830508474304,
+          "gstRate": 18,
+          "basicPaise": 601627,
+          "taxPaise": 108293,
+          "grossPaise": 709920,
+          "discountV2": {
+            "version": "PRIMARY_DISCOUNTS_V2",
+            "at": "2027-01-01T10:44:23.657Z",
+            "priceSource": "Item Master dealerRate (GST inclusive)",
+            "originalRate": 29,
+            "originalBasicPaise": 707797,
+            "pack": 288,
+            "code": "C310",
+            "color": "Blue",
+            "productId": "C310",
+            "defaultDD": 15,
+            "overrideDD": null,
+            "dd": 15,
+            "ddPaise": 106170,
+            "sid": 0,
+            "sidPaise": 0,
+            "sku": 0,
+            "skuPaise": 0,
+            "qd": 0,
+            "qdPaise": 0,
+            "qualifyingBdl": 1,
+            "qdRuleId": "",
+            "beforeQdPaise": 601627,
+            "afterQdPaise": 601627,
+            "rules": [
+              {
+                "type": "DD",
+                "id": "35734732-d2be-40fc-99f9-a5613a526349",
+                "name": "DISTRIBUTOR DISCOUNT",
+                "version": 1
+              }
+            ],
+            "taxPaise": 108293,
+            "roundOffPaise": -20
+          },
+          "nextSlab": null
+        }
+      ],
+      "freight": null,
+      "totals": {
+        "basicPaise": 601627,
+        "taxPaise": 108293,
+        "grossPaise": 709920,
+        "payablePaise": 709900
+      }
+    }
+  ]
+}

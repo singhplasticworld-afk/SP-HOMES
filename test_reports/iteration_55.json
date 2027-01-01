@@ -1,0 +1,84 @@
+{
+  "summary": "Pre-activation safety PASS; full browser regression PARTIAL. Fresh build/TypeScript PASS. New real isolated Worker/D1 activation lifecycle 9/9 PASS, static binding/baseline checks 2/2 PASS. Final combined pytest 11 passed/1 failed: only obsolete iteration50 SO4 browser waits for retired admin-book-order. Its runner previously swallowed child failure; test-only propagation now correctly fails. Manual, gate, cart, focused SO4 and grouped browsers pass. Staging remains revision86, exact payload SHA cb02114d3f9446542edfc96cb333981d2c6da7ac7ae878f0ccdd972341bc1129, V2 disabled, all28 application/auth tables and application source hashes unchanged.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/test_reports/pytest/regression_final_iter55.xml",
+    "/app/test_reports/regression_final_iter55.log",
+    "/app/test_reports/pytest/activation_final_iter55.xml",
+    "/app/test_reports/activation_final_iter55.log",
+    "/app/test_reports/activation_draft_iter55.json",
+    "/app/test_reports/evidence_summary_iter55.json",
+    "/app/test_reports/staging_final_iter55.json",
+    "/app/test_reports/staging_baseline_activation_iter55.json",
+    "/app/test_reports/staging_after_activation_iter55.json",
+    "/app/test_reports/staging_baseline_manual_iter55.json",
+    "/app/test_reports/staging_after_manual_iter55.json",
+    "/app/test_reports/staging_baseline_gate_iter55.json",
+    "/app/test_reports/staging_after_gate_iter55.json",
+    "/app/test_reports/so4_browser_iter50.json",
+    "/app/test_reports/so4_browser_failure_iter50.jpeg",
+    "/app/test_reports/manual_order_api_iter54.json",
+    "/app/test_reports/manual_order_browser_iter54.json",
+    "/app/test_reports/discount_gate_api_iter53.json",
+    "/app/test_reports/discount_gate_browser_iter53.json",
+    "/app/test_reports/cart_api_iter52.json",
+    "/app/test_reports/cart_browser_iter52.json",
+    "/app/test_reports/so4_api_iter50.json",
+    "/app/test_reports/so4_focused_iter51.json",
+    "/app/test_reports/so4_focused_browser_iter51.json",
+    "/app/test_reports/grouped_api_iter48.json",
+    "/app/test_reports/grouped_extra_api_iter49.json",
+    "/app/test_reports/grouped_browser_iter48.json",
+    "/app/test_reports/build_iter55.log",
+    "/app/test_reports/typecheck_iter55.log"
+  ],
+  "action_items": [
+    "Migrate tests/e2e_so4_iter50.py booking interactions to the current live cart controls, then rerun SO4_BROWSER=1. It times out before its first assertion on retired admin-book-order; do not recreate retired controls in application code or claim this browser suite passes.",
+    "No product/API blocker reproduced for the requested activation guard. This reviewer did NOT activate staging, submit public business/auth requests, write real records or contact Tally. Any authorized real activation remains the main agent's separate task.",
+    "Use the per-run capture/verify CLI and DISCOUNT_GATE_SOURCE export path in future fixtures. Never restore _cf_METADATA or normalize changed business/source evidence."
+  ],
+  "critical_code_review_comments": [
+    "lib/primary-workflow-actions.ts55 requires nonempty draft rows and every saved pricingVersion to match current pricingVersion before either role can submit. Actual Worker test saves genuine zero-rule V1 drafts, activates V2 only in disposable D1 via the real activation endpoint, and proves Distributor/Admin rejects400 with exact unchanged payload/revision and Draft status. New V2 drafts for both roles submit, retry with the same requestId returns the same ref, repeat submit rejects without a second order, and GET confirms Submitted.",
+    "Generated historical SUBMITTED V1 SO retains exact lines, managed status/version, saved commercial amounts and actual route PDF text after activation. Actual copied SO6 is currently a Draft, not a submitted SO; its distinct historical rows and generated PDF text are also preserved. All existing source orders, stock, products and Tally links are unchanged.",
+    "vite.config.ts67-71 passes the two SP_DISCOUNT flags only to serve-time Cloudflare Worker vars via process.env. No hardcoded application approval values, client define/envPrefix or VITE_ exposure found. Fresh dist/client JS/JSON/HTML scan contains neither flag name. Existing storage/proxy bindings also remain in the server-only allowlist; this is not a claim that the two discount flags are the only server bindings.",
+    "Activation route117-124 still requires both exact-string true flags, archived policy, active default DD and parseable activationAt. Static checks PASS; disposable runtime tests independently reject missing archive, missing DD and invalid time without writes, then accept valid isolated activation. Retained default-no-approval activation gate also passes. No live Tally compatibility certification is asserted.",
+    "Dynamic snapshot opens SQLite mode=ro and uses a consistent read transaction. Exclusive per-test baseline/export creation prevents replacing in-flight baselines; finally verifies the SAME baseline. Exact revision/payload, products/discountV2/orders/stock/archive, SO6, all28 business/auth tables including Tally and source hashes remain protected. Only _cf_METADATA is separately recorded/excluded; its hash changed during the overall run, with no application/auth table drift. No metadata write-back occurred.",
+    "Initial retained manual/gate failures were test-only outdated error regexes after the strengthened guard: API returned correct400/no write with Primary discount activation or pricing changed...Reopen and reprice. Updated assertions now require that guard message; both suites and their real browsers pass.",
+    "Retained SO4 runner formerly printed Browser exit1 yet returned success because it never asserted the child exit code. Added test-only assertion; final JUnit now accurately records its obsolete selector failure. This is a coverage/test-maintenance issue, not evidence of application navigation failure.",
+    "All APIs tested are actual built Worker routes with disposable D1; no MOCKED APIs. Tally-like fixtures are SYNTHETIC and local only. Existing browser failure-path tests abort quote transport rather than fabricate successful financial responses. No public preview/auth/native-device test was performed in this run; the requester had separately verified the protected390px preview."
+  ],
+  "updated_files": [
+    "/app/tests/read_staging_iter53.py",
+    "/app/backend/tests/test_manual_order_iter54.py",
+    "/app/backend/tests/test_discount_gate_iter53.py",
+    "/app/tests/manual-order-iter54.mts",
+    "/app/tests/discount-gate-iter53.mts",
+    "/app/tests/activation-draft-iter55.mts",
+    "/app/backend/tests/test_activation_draft_iter55.py",
+    "/app/backend/tests/test_activation_static_iter55.py",
+    "/app/tests/so4-independent-iter50.mts",
+    "/app/tests/audit_results_iter55.py",
+    "/app/auth_testing.md",
+    "/app/test_reports/iteration_55.json",
+    "Generated/refreshed logs, JSON, JUnit, screenshots and disposable PDF artifacts from the executed retained suites. No application source, protected configuration or persistent database edits by reviewer. Existing main-agent changes to primary-workflow-actions.ts and vite.config.ts were left untouched."
+  ],
+  "success_rate": {
+    "backend": "All executed application API groups PASS: activation9/9; manual18/18; gate13/13; cart11/11; SO4 API27/27; focused15/15; grouped20/20 plus extras9/9. V2 financial/PDF/dispatch suites PASS. Static/baseline2/2 PASS. Combined wrappers11/12 (91.7%) because obsolete SO4 browser now propagates its failure.",
+    "frontend": "Manual19/19, gate26/26, cart38/38, focused SO4 15/15 and grouped89/89 PASS. Legacy SO4 browser0/1 recorded checks, timeout before actual flow; not an application feature failure. Total recorded browser assertions187/188 (99.5%), legacy flow coverage incomplete."
+  },
+  "seed_data_creation": "Generated passwords/sessions and TEST_ orders/rules exist only in disposable Miniflare D1, destroyed in finally. Actual staging state and non-secret active-account/Tally rows are read-only exports to private per-run files removed at teardown. No persistent records/accounts, staging activation, live posting or public POSTs.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Current source/business baseline86 is captured dynamically before each protected fixture, not pinned. Final overall source/table comparison uses /tmp/TEST_iter55_run_baseline.json captured before tests. Internal _cf_METADATA drift is permitted and disclosed separately; application/auth tables must never drift. Final combined regression XML is regression_final_iter55.xml (11pass/1fail), not earlier false-green regression_iter55.xml. The original SO4 browser uses retired booking controls; new cart/focused browsers pass. No functionality fix needed was established. Backup immutable read-only integrity_check=ok, revision86 and payload SHA match current baseline. Supplied cb021... is the operations payload SHA; whole SQLite file SHA is9ea5f1d018c055914371627e50f70ab47ae121d7edb3c26ec90c42404dc0bcb0. This distinction is recorded, not normalized or changed.",
+  "rca_of_issue": "Three test-harness causes: (1) precheck assumed revision84 and old payload SHA and reused old29-table baseline; replaced with exclusive per-run snapshots/read-only verify against same baseline, separating only runtime _cf_METADATA. (2) old draft-submit regex rejected the intentional new pricing-version guard message despite correct400/no write; now asserts the current guard message. (3) iteration50 browser targets admin-book-order and old booking-product/color/bdl controls removed by current live cart; runner ignored its child exit code. Exit propagation is fixed and verified; migrating old browser interactions remains outstanding. No business/source drift or product/API failure reproduced.",
+  "flaky_tests": []
+}

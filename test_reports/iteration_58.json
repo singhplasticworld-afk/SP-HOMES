@@ -1,0 +1,60 @@
+{
+  "summary": "Test-only inherited Admin navigation repair verified: full-page wrapper1/1 and all26 original browser checks PASS, including actual Admin three-line saving and reload. Retained regression16/16 PASS: discounted Primary, activation guards, SO4, cart, grouped, legacy booking, company and Secondary. No application source/configuration/dependency changed. Exact read-only staging baseline/final revision87, V2off and payload SHA match; all28 business/auth tables unchanged.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": [], "react_native_issues": []},
+  "test_report_links": [
+    "/app/tests/e2e_fullpage_orders_iter14.py",
+    "/app/backend/tests/test_fullpage_orders_iter14.py",
+    "/app/tests/audit_results_iter58.py",
+    "/app/test_reports/pytest/fullpage_iter58.xml",
+    "/app/test_reports/pytest/regression_iter58.xml",
+    "/app/test_reports/fullpage_iter58.log",
+    "/app/test_reports/regression_iter58.log",
+    "/app/test_reports/fullpage_orders_iter14.json",
+    "/app/test_reports/fullpage_saved_orders_iter14.jpg",
+    "/app/test_reports/staging_baseline_iter58.json",
+    "/app/test_reports/staging_after_fullpage_iter58.json",
+    "/app/test_reports/staging_final_iter58.json",
+    "/app/test_reports/evidence_summary_iter58.json",
+    "/app/test_reports/audit_iter58.log",
+    "/app/test_reports/fullpage_before_iter58.log",
+    "/app/test_reports/fullpage_quote_wait_before_iter58.log",
+    "/app/test_reports/fullpage_sidebar_before_iter58.log",
+    "/app/test_reports/pytest/fullpage_before_iter58.xml",
+    "/app/test_reports/pytest/fullpage_quote_wait_before_iter58.xml",
+    "/app/test_reports/pytest/fullpage_sidebar_before_iter58.xml",
+    "/app/test_reports/legacy_financial_orderBatch_iter57.json",
+    "/app/test_reports/legacy_financial_order_iter57.json",
+    "/app/test_reports/so4_api_iter50.json",
+    "/app/test_reports/so4_browser_iter50.json"
+  ],
+  "action_items": [
+    "Inherited full-page Admin harness blocker is closed; retain the new Overview quick-entry and explicit sidebar Orders navigation plus loading/animation waits.",
+    "Keep real staging disabled: user skipped the secure server approval card. This test result does not authorize activation, flag changes, production business writes or Tally posting.",
+    "Prior iteration56 concurrent-write attribution remains unestablished; this quiet revision87 run does not erase that finding. Never restore stale revision86."
+  ],
+  "critical_code_review_comments": [
+    "All original full-page check() calls are AST-identical to HEAD. No original assertions were removed or weakened. Actual components/Worker/D1 saves and full-page reload remain exercised; no API mocks or save callbacks substituted.",
+    "Overview quick-entry-panel New Sales Order opens the current Admin composer. After reload, Menu -> nav-group-sales -> nav-orders intentionally reaches actual legacy Orders rather than /admin/primary-sales. Wait for entry-save-button enabled and the mobile sidebar200ms transform before forced taps.",
+    "The requested backend/tests/test_fullpage_orders_iter14.py did not exist: added a thin test-only wrapper reusing the existing unified regression runner, not duplicated fixture logic.",
+    "Final wrappers17/17 pass: retained12, focused legacy1, company/SFA3 and full-page1. Retained browser220/220, legacy13/13, full-page26/26; combined259/259 recorded browser assertions. Full-page Secondary6/6 remains intact.",
+    "API groups: manual19/19, gate14/14, cart11/11, SO4 27/27, focused15/15, grouped20/20+extra9/9, activation9/9, legacy11/11 including2 actual browsers. V2/commercial-PDF/dispatch wrappers pass. Saved/draft financial PDFs and grouping/layout/reprint checks remain executed; full-page Python itself never had a PDF assertion to remove.",
+    "Legacy tests preserve actual historical SO6 Draft and SO7 Submitted rows, workflow snapshots and real PDF text after disposable active bookings. They are not Approved; no approval-status certification implied.",
+    "Read-only baseline captured once with exclusive file creation, never replaced. Final revision87,34 order lines,V2false,SHA cb52648ece97b6632e5cc4d28b5b26ea73893d0bc18971a3c004cc02b8a3dab5; all28 business/auth/Tally table hashes, source hashes, runtime metadata and business hashes match. Private revision87 backup opened read-only/immutable, integrityok and exact payload match; never restored. Approval flags absent from reviewer environment and .dev.vars; server-only/static activation-boundary checks pass.",
+    "No unresolved application bug reproduced within requested scope. Existing application lint findings from iteration57 were not repaired or re-certified; no new build was required because application source/build configuration remained unchanged. Public authenticated SSR, physical devices, production/live Tally and real activation are outside this isolated regression certification."
+  ],
+  "updated_files": [
+    "/app/tests/e2e_fullpage_orders_iter14.py",
+    "/app/backend/tests/test_fullpage_orders_iter14.py",
+    "/app/tests/audit_results_iter58.py",
+    "/app/test_reports/iteration_58.json",
+    "Generated iteration58 logs/JUnit/read-only snapshots/evidence; inherited runners refresh their existing iter14/48/49/50/51/52/53/54/55/57 JSON/PDF/screenshot/log artifact names. Application source, configuration, dependencies and memory files untouched by reviewer."
+  ],
+  "success_rate": {"backend": "100% final executed wrappers:17/17; initial inherited/navigation timing harness failures retained separately", "frontend": "100% final recorded browser assertions:259/259, including26/26 full-page and Secondary6/6"},
+  "seed_data_creation": "Generated TEST_ credentials/orders and explicit synthetic financial fixtures only in disposable in-memory Miniflare D1, destroyed at teardown. Read-only current staging data exported privately by inherited wrappers and removed on teardown. No public/staging business POST, persistent seed/reset/migration/activation/restore or production/Tally writes. NO MOCKED APIs; no fake records added to real staging/production.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Reuse backend/tests/test_fullpage_orders_iter14.py. Retained command uses SO4_BROWSER=1 CART_BROWSER=1 SO4_FOCUSED_BROWSER=1 GROUPED_BROWSER=1 GROUPED_EXTRA_REVIEW=1 PYTHONPATH=/tmp/TEST_iter53_python:/tmp/TEST_sid47_python and activation_draft_iter55, activation_static_iter55, manual_order_iter54, discount_gate_iter53, cart_review_iter52, grouped_schemes_review, legacy_booking_iter57 plus unified workflow company-sales.test.ts/sfa.test.ts/company-sales-api.mts. Capture a NEW exclusive read-only baseline for a future run, but never overwrite iteration58 baseline mid-run. No live activation authorized; no server flags bypassed.",
+  "rca_of_issue": "Reproduced inherited failure after22 checks: dept-tab-sales deliberately calls window.location.assign('/admin/primary-sales'), and the generic fixture then mounts Operations on Overview, where add-order-button is absent. Updated test to actual Overview New Sales Order and explicit Orders after reload. First corrected run exposed the inherited forced Save click racing authoritative quote loading; added enabled-state wait. Next run saved correctly but forced sidebar tap raced its200ms transform; added250ms animation wait. Final replay passes all26 original checks. These were test timing/navigation defects, not API failures; no application behavior changed to force green.",
+  "flaky_tests": []
+}

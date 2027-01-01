@@ -82,7 +82,8 @@
     "details": {
       "status": 200,
       "body": {
-        "requestId": "abf1ed92-0678-4410-b73d-7d4b40cb31f4",
+        "requestId": "818df8c2-e349-42e7-8aa2-9debde761e2e",
+        "key": "order:9beaa52c-7fc7-4943-9577-2a37bb5f524f",
         "ref": "SO5",
         "date": "2027-01-01",
         "party": "TEST Buyer TEST_A",
@@ -94,6 +95,7 @@
           {
             "code": "TEST_SKU",
             "color": "Blue",
+            "batchRef": "",
             "bdl": 10,
             "pcs": 10,
             "pack": 1,
@@ -104,7 +106,9 @@
             "taxPaise": 18000,
             "grossPaise": 118000
           }
-        ]
+        ],
+        "version": 1,
+        "signature": "[\"PRIMARY_UNDISCOUNTED_V1\",0,\"TEST_A\",[[\"TEST_SKU\",\"Blue\",\"\",10,1,\"TEST Buyer TEST_A\",\"\",\"TEST City\",\"\",118,1,100000,18000,118000,[]]]]"
       }
     }
   },
@@ -113,7 +117,7 @@
     "passed": true,
     "details": {
       "headings": [
-        "SKU / colour",
+        "SKU / colour / batch",
         "Ordered",
         "Verified invoiced",
         "Pending",

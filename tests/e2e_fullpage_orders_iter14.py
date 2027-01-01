@@ -216,10 +216,12 @@ async def main():
             await context.add_cookies([{'name':cookie[0],'value':cookie[1],'url':base}])
             await page.goto(base+'/operations-test')
             await page.get_by_test_id('quick-entry-panel').wait_for()
-            await page.get_by_test_id('dept-tab-sales').click(force=True)
-            await click_id('add-order-button')
+            # Sales now opens Primary Sales Management; use the real Overview quick entry.
+            await page.get_by_test_id('quick-entry-panel').get_by_role('button').filter(has_text='New Sales Order').click(force=True)
             await page.get_by_role('combobox', name='Active Distributor', exact=True).select_option('TEST_DIST', force=True)
             await add_pair('admin-order')
+            # Current Admin waits for its authoritative quote before enabling submission.
+            await expect(page.get_by_test_id('entry-save-button')).to_be_enabled()
             async with page.expect_response(lambda r: '/api/state' in r.url and r.request.method == 'POST') as saved:
                 await page.get_by_role('dialog').get_by_role('button', name='Save Complete Order', exact=True).click(force=True)
             response = await saved.value
@@ -229,7 +231,12 @@ async def main():
             check('admin saved full-page three lines undiscounted and party', len(saved_rows) == 3 and sum(r['grossPaise'] for r in saved_rows) == 500000 and all(r['party']=='TEST Distributor' and r['submitter']=='distributor:TEST_DIST' for r in saved_rows))
             await page.reload()
             await page.get_by_test_id('quick-entry-panel').wait_for()
-            await page.get_by_test_id('dept-tab-sales').click(force=True)
+            # Navigate explicitly to legacy Orders, not the Sales department landing page.
+            await page.get_by_role('button', name='Menu', exact=True).click(force=True)
+            await page.wait_for_timeout(250)  # Mobile sidebar transform transition is 200ms.
+            await click_id('nav-group-sales')
+            await click_id('nav-orders')
+            await expect(page.get_by_test_id('add-order-button')).to_be_visible()
             check('admin saved order visible after full page reload', result['orderRef'] in await page.locator('.content').inner_text())
             after = await state()
             check('all actual saved page flows preserve stock loose dispatch', all(before[k] == after[k] for k in ['stock','loose','dispatch','products']))

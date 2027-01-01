@@ -1,0 +1,73 @@
+{
+  "summary": "Browser TEST maintenance complete: only tests/e2e_so4_iter50.py migrated to the current Admin live cart. Direct SO4 replay and combined replay each pass all27 API and33 browser assertions, preserving the full original SO4 flow. All220 recorded combined browser assertions pass. Combined pytest is10 passed/2 failed: both failures are exact staging-preservation checks, not application API/browser failures. Staging changed during the run from86 to87, adding SO7 and changing order_status_links; no baseline replacement, restore or safety bypass performed.",
+  "backend_issues": {
+    "critical": [
+      {
+        "endpoint": "Persistent preview /api/state and /api/order-status-link; read-only preservation verifier",
+        "issue": "HIGH safety verification failure: operations_state changed86→87 during activation wrapper; order_status_links changed during manual wrapper. Preview logs independently contain successful POSTs to both routes. New SO7 has8 lines; logs, orders, lastSalesOrderSerial and primaryWorkflow differ from the revision86 backup. Request actor/source attribution is not established. Reviewer invoked only disposable in-memory Miniflare fixtures and read-only staging audit; no public requests or persistent writes. Do not claim unchanged staging or delete/restore SO7.",
+        "priority": "HIGH"
+      }
+    ],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/tests/e2e_so4_iter50.py",
+    "/app/test_reports/so4_replay_iter56.log",
+    "/app/test_reports/regression_iter56.log",
+    "/app/test_reports/pytest/regression_iter56.xml",
+    "/app/test_reports/so4_api_iter50.json",
+    "/app/test_reports/so4_browser_iter50.json",
+    "/app/test_reports/so4_booking_success_iter50.jpeg",
+    "/app/test_reports/so4_order_columns_iter50.jpeg",
+    "/app/test_reports/so4_reports_mobile_iter50.jpeg",
+    "/app/test_reports/so4_distributor_mobile_iter50.jpeg",
+    "/app/test_reports/TEST_SO4_report_iter50.xlsx",
+    "/app/test_reports/staging_baseline_iter56.json",
+    "/app/test_reports/staging_final_iter56.json",
+    "/app/test_reports/evidence_summary_iter56.json",
+    "/app/test_reports/audit_iter56.py",
+    "/app/test_reports/staging_baseline_activation_iter55.json",
+    "/app/test_reports/staging_after_activation_iter55.json",
+    "/app/test_reports/staging_baseline_manual_iter55.json",
+    "/app/test_reports/staging_after_manual_iter55.json",
+    "/app/test_reports/staging_baseline_gate_iter55.json",
+    "/app/test_reports/staging_after_gate_iter55.json"
+  ],
+  "action_items": [
+    "Accept the selector migration: all33 original browser checks execute successfully twice; no remaining retired selector interrupts the SO4 remainder.",
+    "Reconcile concurrent preview SO7/order-status-link writes with the owner/main agent. Keep the original revision86 baseline and failed preservation evidence; no normalization, restore, deletion or retroactive green claim.",
+    "After authorized activity is understood and a quiet test window is available, rerun combined wrappers using a separately captured fresh baseline and verify that SAME baseline. Preserve this failed run.",
+    "No staging activation or Tally posting performed. Approval flags and Tally sign-off remain the main agent's separate process. Do not activate from these regression tests."
+  ],
+  "critical_code_review_comments": [
+    "booking-product.tsx exposes booking-sku-search, not booking-product-search mentioned in the request. Migrated to actual admin-live-booking, booking-distributor, booking-sku-search, sku-option-TEST_SKU, the exact existing Blue row entry-quantity control, booking-add-to-cart and booking-save-draft.",
+    "Catalogue wait matches exact route/method/account; quote settlement uses retrying summary/loading/enabled assertions. Save wait matches exact POST route, avoiding quote POST interception. Current Save draft remains on Overview; verify DRAFT SO5, then navigate Orders to retain the original SO5 list check.",
+    "Every original check() call is AST-identical. Preserved9-tab390px overflow checks, pending/reserved/physical column alignment, release10→140, explicit planning30/edit/retry control, second DN20 submit/approve/credit denial/payment override/issue, physical300 hold, native PDF, all18 reports/filter/details/XLSX, notifications, touch targets, isolated distributor amendment/privacy and runtime-error checks.",
+    "Existing TypeScript runner and generated Worker/D1/account fixtures were not modified. Child exit propagation remains enforced and returned0 on both executed replays. No application source/configuration/dependency changes by reviewer; protected source hashes compare identical.",
+    "Combined actual fixture groups pass: activation9/9, manual19/19, gate14/14, cart11/11, SO4 27/27, focused15/15, grouped20/20 plus extras9/9; financial/V2/commercial-PDF/dispatch wrappers also pass. The two failed wrapper finally checks must not be hidden by these functional successes.",
+    "Final observed staging87/V2=false, C310 rate29/pack288, products, rules, archive, stock, SO6 and Tally table hashes unchanged. Operations_state and order_status_links differ;26/28 application/auth table hashes remain identical. Runtime _cf_METADATA also differs and is separately disclosed. Revision86 backup opened read-only/immutable with integrity_check=ok; it was not restored.",
+    "No MOCKED APIs. Tally-like invoice/credit data and generated identities are SYNTHETIC and confined to disposable fixtures. Browser fault tests abort quote transport, not fabricate successful results. No public authenticated/native-device/live-Tally certification."
+  ],
+  "updated_files": [
+    "/app/tests/e2e_so4_iter50.py (only test code changed)",
+    "/app/test_reports/audit_iter56.py (read-only evidence audit)",
+    "/app/test_reports/iteration_56.json",
+    "Generated/refreshed fixture JSON/log/JUnit/PDF/XLSX/screenshots and staging read-only evidence; inherited artifact names retain iter50/52/53/54/55 suffixes."
+  ],
+  "success_rate": {
+    "backend": "Combined wrappers10/12 (83.3%); all executed application API/financial checks pass. Both failures are genuine staging-preservation findings, plus overall baseline verification fails.",
+    "frontend": "100%: SO4 33/33 on both direct and combined runs. Combined manual19/19, gate26/26, cart38/38, SO4 33/33, focused15/15, grouped89/89 =220/220."
+  },
+  "seed_data_creation": "No persistent seed/reset/migration or account creation by reviewer. Existing runners generate disposable TEST fixtures and credentials, apply schema only to in-memory D1 and destroy it in finally. Private read-only account/Tally fixture exports are deleted by wrapper teardown. New persistent SO7 observed during run was not created or deleted by this reviewer; origin needs reconciliation.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Do not reuse obsolete pinned revision checkpoints or replace the in-flight baseline. This run's immutable initial evidence is staging_baseline_iter56.json, copied from /tmp/TEST_iter56_run_baseline.json; final87 evidence intentionally fails against86. No retry with a replaced baseline was attempted. All33 original SO4 assertions pass; the maintenance task itself is resolved. Retained wrappers overwrite iter55 snapshot artifacts; this report links the CURRENT run's versions. Combined command enables SO4_BROWSER,CART_BROWSER,SO4_FOCUSED_BROWSER,GROUPED_BROWSER,GROUPED_EXTRA_REVIEW and uses PYTHONPATH=/tmp/TEST_iter53_python:/tmp/TEST_sid47_python. No fresh build was required for test-only selector edits; tested the existing built Worker with current actual bundled React components.",
+  "rca_of_issue": "Resolved harness issue: retired Admin booking controls and obsolete post-draft navigation prevented all SO4 remainder coverage. Current cart selectors/state waits solve it without dropping assertions. Separate unresolved preservation finding: consistent read-only snapshots show operations_state changed86→87 during activation wrapper and order_status_links changed during manual wrapper. Read-only comparison to the verified86 backup identifies8 new SO7 lines and workflow/log/order-serial changes. Supervisor preview/proxy logs show successful real POST /api/state and POST /api/order-status-link, whereas this review's runners dispatch into independent in-memory Miniflare D1 and browsers bind loopback fixtures. External/concurrent preview activity is indicated, but its actor is not established. Keep evidence and coordinate a quiet rerun; do not alter business data or loosen verifier.",
+  "flaky_tests": []
+}

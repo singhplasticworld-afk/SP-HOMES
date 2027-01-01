@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 from zipfile import ZipFile
 from xml.etree import ElementTree
-from playwright.async_api import async_playwright
+from playwright.async_api import async_playwright, expect
 
 ROOT = Path('/app')
 BASE = os.environ['SO4_FIXTURE_URL'].rstrip('/')
@@ -42,7 +42,7 @@ async def main():
             await click('primary-tab-'+tab.lower())
         try:
             await page.goto(BASE+'/admin/primary-sales',wait_until='networkidle')
-            await page.get_by_test_id('admin-book-order').wait_for()
+            await page.get_by_test_id('admin-live-booking').wait_for()
             check(await page.get_by_test_id('primary-sales-workspace').is_visible(),'actual Admin workspace loads')
             for tab in ['Overview','Orders','Reservations','Planning','Dispatch','Invoices','Reports','Credit','Notifications']:
                 await section(tab)
@@ -50,14 +50,30 @@ async def main():
                 dimensions=await page.evaluate('({width:innerWidth,scroll:document.documentElement.scrollWidth})')
                 check(dimensions['scroll']<=dimensions['width'],'390px no page horizontal overflow '+tab,dimensions)
             await section('Overview')
-            await page.get_by_test_id('booking-distributor').select_option('TEST_A',force=True)
-            await page.get_by_test_id('booking-product').select_option('TEST_SKU',force=True)
-            await page.get_by_test_id('booking-color').select_option('Blue',force=True)
-            await page.get_by_test_id('booking-bdl').fill('10')
-            async with page.expect_response(lambda r:'/api/distributor-order' in r.url and r.request.method=='POST') as pending:
+            async with page.expect_response(lambda r:urlparse(r.url).path=='/api/distributor-order' and r.request.method=='GET' and 'distributorId=TEST_A' in r.url) as catalogue_pending:
+                await page.get_by_test_id('booking-distributor').select_option('TEST_A',force=True)
+            catalogue=await catalogue_pending.value
+            assert catalogue.status==200,await catalogue.text()
+            await page.get_by_test_id('booking-sku-search').fill('TEST_SKU')
+            await click('sku-option-TEST_SKU')
+            await page.get_by_test_id('booking-variant-entry').wait_for()
+            # Saved colour labels are strong elements, not the retired colour selector.
+            blue=page.locator('[data-testid^="entry-row-"]').filter(has=page.get_by_text('Blue',exact=True))
+            await expect(blue).to_have_count(1)
+            await blue.locator('[data-testid^="entry-quantity-"]').fill('10')
+            await click('booking-add-to-cart')
+            await expect(page.get_by_test_id('summary-lines')).to_have_text('1')
+            await expect(page.get_by_test_id('summary-bdl')).to_have_text('10')
+            await expect(page.get_by_test_id('summary-pcs')).to_have_text('10')
+            await expect(page.get_by_test_id('summary-payable')).not_to_have_text('—')
+            await expect(page.get_by_test_id('booking-pricing-loading')).to_have_count(0)
+            await expect(page.get_by_test_id('booking-save-draft')).to_be_enabled()
+            async with page.expect_response(lambda r:urlparse(r.url).path=='/api/distributor-order' and r.request.method=='POST') as pending:
                 await click('booking-save-draft')
             response=await pending.value
             check(response.status==200,'new Admin booking actual Save draft works',{'status':response.status,'body':await response.json()})
+            await expect(page.get_by_test_id('draft-order-ref')).to_have_text('DRAFT SO5')
+            await section('Orders')
             await page.get_by_test_id('order-open-SO5').wait_for()
             await page.screenshot(path=str(ROOT/'test_reports/so4_booking_success_iter50.jpeg'),quality=40,full_page=False)
             await section('Orders')

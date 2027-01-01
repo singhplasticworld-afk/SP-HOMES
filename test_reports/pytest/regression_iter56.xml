@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="12" time="66.069" timestamp="2027-01-01T10:29:15.051820+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_activation_draft_iter55" name="test_activation_draft_worker" time="2.895"><failure message="AssertionError: Traceback (most recent call last):&#10;    File &quot;/app/tests/read_staging_iter53.py&quot;, line 63, in &lt;module&gt;&#10;      verify(previous, evidence)&#10;    File &quot;/app/tests/read_staging_iter53.py&quot;, line 47, in verify&#10;      assert not changed, 'Persistent D1/source changed during tests: '+', '.join(changed)&#10;             ^^^^^^^^^^^&#10;  AssertionError: Persistent D1/source changed during tests: revision, sha256, business_hashes, table_hashes&#10;  &#10;assert 1 == 0&#10;[+1 more line; full report in element text]">def test_activation_draft_worker():
+        with tempfile.TemporaryDirectory(prefix='TEST_activation55_') as folder:
+            baseline, export = Path(folder)/'before.json', Path(folder)/'source.json'
+            read = ['/usr/local/bin/python3', 'tests/read_staging_iter53.py', '--baseline', str(baseline)]
+            before = subprocess.run([*read, '--export', str(export)], cwd=ROOT, capture_output=True, text=True, timeout=30)
+            assert before.returncode == 0, before.stdout + before.stderr
+            try:
+                result = subprocess.run([str(ROOT/'node_modules/.bin/tsx'), 'tests/activation-draft-iter55.mts'], cwd=ROOT,
+                    capture_output=True, text=True, timeout=240, env={**os.environ, 'DISCOUNT_GATE_SOURCE':str(export)})
+                (ROOT/'test_reports/activation_draft_iter55.log').write_text(result.stdout + result.stderr)
+                print(result.stdout)
+                assert result.returncode == 0, result.stdout + result.stderr
+            finally:
+                (ROOT/'test_reports/staging_baseline_activation_iter55.json').write_bytes(baseline.read_bytes())
+                after = subprocess.run([*read, '--verify', '--output', str(ROOT/'test_reports/staging_after_activation_iter55.json')], cwd=ROOT, capture_output=True, text=True, timeout=30)
+&gt;               assert after.returncode == 0, after.stdout + after.stderr
+E               AssertionError: Traceback (most recent call last):
+E                   File "/app/tests/read_staging_iter53.py", line 63, in &lt;module&gt;
+E                     verify(previous, evidence)
+E                   File "/app/tests/read_staging_iter53.py", line 47, in verify
+E                     assert not changed, 'Persistent D1/source changed during tests: '+', '.join(changed)
+E                            ^^^^^^^^^^^
+E                 AssertionError: Persistent D1/source changed during tests: revision, sha256, business_hashes, table_hashes
+E                 
+E               assert 1 == 0
+E                +  where 1 = CompletedProcess(args=['/usr/local/bin/python3', 'tests/read_staging_iter53.py', '--baseline', '/tmp/TEST_activation55_bmqtaqk2/before.json', '--verify', '--output', '/app/test_reports/staging_after_activation_iter55.json'], returncode=1, stdout='', stderr='Traceback (most recent call last):\n  File "/app/tests/read_staging_iter53.py", line 63, in &lt;module&gt;\n    verify(previous, evidence)\n  File "/app/tests/read_staging_iter53.py", line 47, in verify\n    assert not changed, \'Persistent D1/source changed during tests: \'+\', \'.join(changed)\n           ^^^^^^^^^^^\nAssertionError: Persistent D1/source changed during tests: revision, sha256, business_hashes, table_hashes\n').returncode
+
+backend/tests/test_activation_draft_iter55.py:25: AssertionError</failure></testcase><testcase classname="backend.tests.test_activation_static_iter55" name="test_approval_flags_server_only_and_activation_requirements" time="0.008" /><testcase classname="backend.tests.test_activation_static_iter55" name="test_baseline_verifier_only_ignores_runtime_metadata" time="0.017" /><testcase classname="backend.tests.test_manual_order_iter54" name="test_manual_order_and_primary_gate" time="7.660"><failure message="AssertionError: Traceback (most recent call last):&#10;    File &quot;/app/tests/read_staging_iter53.py&quot;, line 63, in &lt;module&gt;&#10;      verify(previous, evidence)&#10;    File &quot;/app/tests/read_staging_iter53.py&quot;, line 47, in verify&#10;      assert not changed, 'Persistent D1/source changed during tests: '+', '.join(changed)&#10;             ^^^^^^^^^^^&#10;  AssertionError: Persistent D1/source changed during tests: table_hashes&#10;  &#10;assert 1 == 0&#10;[+1 more line; full report in element text]">def test_manual_order_and_primary_gate():
+        with tempfile.TemporaryDirectory(prefix='TEST_manual54_') as folder:
+            baseline, export = Path(folder)/'before.json', Path(folder)/'source.json'
+            read = ['/usr/local/bin/python3', 'tests/read_staging_iter53.py', '--baseline', str(baseline)]
+            before = subprocess.run([*read, '--export', str(export)], cwd=ROOT, capture_output=True, text=True, timeout=30)
+            assert before.returncode == 0, before.stdout + before.stderr
+            try:
+                run = subprocess.run([str(ROOT/'node_modules/.bin/tsx'), 'tests/manual-order-iter54.mts'], cwd=ROOT,
+                    env={**os.environ, 'DISCOUNT_GATE_BROWSER':'1', 'DISCOUNT_GATE_SOURCE':str(export)}, capture_output=True, text=True, timeout=240)
+                (ROOT/'test_reports/manual_order_iter54.log').write_text(run.stdout + run.stderr)
+                print(run.stdout)
+                assert run.returncode == 0, run.stdout + run.stderr
+            finally:
+                (ROOT/'test_reports/staging_baseline_manual_iter55.json').write_bytes(baseline.read_bytes())
+                after = subprocess.run([*read, '--verify', '--output', str(ROOT/'test_reports/staging_after_manual_iter55.json')], cwd=ROOT, capture_output=True, text=True, timeout=30)
+&gt;               assert after.returncode == 0, after.stdout + after.stderr
+E               AssertionError: Traceback (most recent call last):
+E                   File "/app/tests/read_staging_iter53.py", line 63, in &lt;module&gt;
+E                     verify(previous, evidence)
+E                   File "/app/tests/read_staging_iter53.py", line 47, in verify
+E                     assert not changed, 'Persistent D1/source changed during tests: '+', '.join(changed)
+E                            ^^^^^^^^^^^
+E                 AssertionError: Persistent D1/source changed during tests: table_hashes
+E                 
+E               assert 1 == 0
+E                +  where 1 = CompletedProcess(args=['/usr/local/bin/python3', 'tests/read_staging_iter53.py', '--baseline', '/tmp/TEST_manual54_wydldila/before.json', '--verify', '--output', '/app/test_reports/staging_after_manual_iter55.json'], returncode=1, stdout='', stderr='Traceback (most recent call last):\n  File "/app/tests/read_staging_iter53.py", line 63, in &lt;module&gt;\n    verify(previous, evidence)\n  File "/app/tests/read_staging_iter53.py", line 47, in verify\n    assert not changed, \'Persistent D1/source changed during tests: \'+\', \'.join(changed)\n           ^^^^^^^^^^^\nAssertionError: Persistent D1/source changed during tests: table_hashes\n').returncode
+
+backend/tests/test_manual_order_iter54.py:25: AssertionError</failure></testcase><testcase classname="backend.tests.test_discount_gate_iter53" name="test_saved_c310_discount_gate" time="7.131" /><testcase classname="backend.tests.test_cart_review_iter52" name="test_disposable_cart_and_legacy[cart-review-iter52]" time="9.311" /><testcase classname="backend.tests.test_cart_review_iter52" name="test_disposable_cart_and_legacy[so4-independent-iter50]" time="9.200" /><testcase classname="backend.tests.test_cart_review_iter52" name="test_disposable_cart_and_legacy[so4-focused-iter51]" time="6.751" /><testcase classname="backend.tests.test_cart_review_iter52" name="test_disposable_cart_and_legacy[discount-v2-api]" time="2.097" /><testcase classname="backend.tests.test_cart_review_iter52" name="test_disposable_cart_and_legacy[commercial-pdf-api]" time="2.390" /><testcase classname="backend.tests.test_cart_review_iter52" name="test_disposable_cart_and_legacy[dispatch-planning-api]" time="6.874" /><testcase classname="backend.tests.test_grouped_schemes_review" name="test_grouped_schemes_api_and_browser" time="11.675" /></testsuite></testsuites>

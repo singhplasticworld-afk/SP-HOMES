@@ -1,7 +1,7 @@
 import {apply,type State,type Entry} from "./operations";
 import {orderKey} from "./order-groups";
 import {freightQuote,primaryDiscountGate} from "./discount-v2-pricing";
-import {DISCOUNT_ENGINE_VERSION} from "./discount-v2";
+import {DISCOUNT_ENGINE_VERSION,pricingVersion} from "./discount-v2";
 import {managedNoteDocument} from "./primary-workflow-documents";
 import {commercialTotals} from "./commercial-documents";
 import {evaluateCredit} from "./primary-workflow-credit";
@@ -52,7 +52,7 @@ const settingsIdentity=(settings:ManagedWorkflow["credit"][string]|undefined)=>s
 export function primaryAction(s:State,a:Action,who:Actor){
  const w=workflow(s),action=inputText(a.action,60,"action",true);
  if(action==="submitOrder"||action==="requestAmendment"||action==="requestCancellation"){
-  const o=order(s,a,who);if(action==="submitOrder"){required(o.status==="Draft","Only a saved draft can be submitted.");const rows=orderRows(s,o.key);if(o.source==="Admin")required(!!o.cartQuoteSignature&&o.cartQuoteSignature===cartSignature(s,rows,o.distributorId),"Pricing or Item Master changed. Reopen this Admin draft, review current totals and save it before final submission.");const gate=primaryDiscountGate(s,rows.map(l=>({code:l.code,color:l.color,pcs:l.pcs,pack:l.packedAt,rate:l.rate})),o.distributorId,today());required(!gate.blocked,gate.reason);mutateOrder(s,o,"Submitted",who);return {order:o};}
+  const o=order(s,a,who);if(action==="submitOrder"){required(o.status==="Draft","Only a saved draft can be submitted.");const rows=orderRows(s,o.key);required(rows.length>0&&rows.every(l=>l.pricingVersion===pricingVersion(s)),"Primary discount activation or pricing changed after this draft was saved. Reopen and reprice it before final submission.");if(o.source==="Admin")required(!!o.cartQuoteSignature&&o.cartQuoteSignature===cartSignature(s,rows,o.distributorId),"Pricing or Item Master changed. Reopen this Admin draft, review current totals and save it before final submission.");const gate=primaryDiscountGate(s,rows.map(l=>({code:l.code,color:l.color,pcs:l.pcs,pack:l.packedAt,rate:l.rate})),o.distributorId,today());required(!gate.blocked,gate.reason);mutateOrder(s,o,"Submitted",who);return {order:o};}
   required(["Submitted","Approved"].includes(o.status),"This order is closed for requests.");const reason=inputText(a.reason,500,"request reason",true);event(w,actorName(who),who.role,action==="requestAmendment"?"Amendment requested":"Cancellation requested",[o.key],undefined,reason);return {order:o};
  }
  admin(who);

@@ -1,0 +1,51 @@
+{
+  "simulator": {
+    "basicPaise": 601627,
+    "taxPaise": 108293,
+    "grossPaise": 709920,
+    "payablePaise": 709900
+  },
+  "cart": {
+    "skuCount": 1,
+    "lineCount": 1,
+    "bdl": 1,
+    "pcs": 288,
+    "originalGrossPaise": 835200,
+    "originalBasicPaise": 707797,
+    "ddPaise": 106170,
+    "sidPaise": 0,
+    "skuPaise": 0,
+    "qdPaise": 0,
+    "fdEstimatePaise": 0,
+    "totalSavingsPaise": 106170,
+    "taxablePaise": 601627,
+    "gstPaise": 108293,
+    "gstBreakdown": [
+      {
+        "rate": 18,
+        "taxablePaise": 601627,
+        "gstPaise": 108293
+      }
+    ],
+    "roundOffPaise": -20,
+    "payablePaise": 709900,
+    "conditionalDispatchEstimatePaise": 709900
+  },
+  "saved": {
+    "pcs": 288,
+    "bundles": 1,
+    "original": 707797,
+    "side1": 106170,
+    "side2": 0,
+    "deadStock": 0,
+    "beforeQd": 601627,
+    "qd": 0,
+    "freight": 0,
+    "cash": 0,
+    "basic": 601627,
+    "tax": 108293,
+    "unrounded": 709920,
+    "roundOff": -20,
+    "rounded": 709900
+  }
+}

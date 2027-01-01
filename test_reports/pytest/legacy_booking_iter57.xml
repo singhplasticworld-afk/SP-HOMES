@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="65.828" timestamp="2027-01-01T10:34:20.253538+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_legacy_booking_iter57" name="test_legacy_booking_guards_and_browser" time="65.789"><failure message="AssertionError: PASS inactive orderBatch rejects409 DISCOUNT_NOT_ACTIVE with exact payload/revision unchanged&#10;  PASS inactive order rejects409 DISCOUNT_NOT_ACTIVE with exact payload/revision unchanged&#10;  PASS active orderBatch creates one V2 order with simulator/cart/PDF snapshot parity&#10;  PASS active order creates one V2 order with simulator/cart/PDF snapshot parity&#10;  PASS active orderBatch stale V1 and unmapped manual both reject atomically&#10;[+91 more lines; full report in element text]">def test_legacy_booking_guards_and_browser():
+        with tempfile.TemporaryDirectory(prefix='TEST_legacy57_') as folder:
+            baseline, export = Path(folder)/'baseline.json', Path(folder)/'source.json'
+            reader = ['/usr/local/bin/python3','tests/read_staging_iter53.py','--baseline',str(baseline)]
+            before = subprocess.run([*reader,'--export',str(export)],cwd=ROOT,capture_output=True,text=True,timeout=30)
+            assert before.returncode == 0, before.stdout+before.stderr
+            (ROOT/'test_reports/staging_baseline_legacy_iter57.json').write_bytes(baseline.read_bytes())
+            try:
+                run = subprocess.run([str(ROOT/'node_modules/.bin/tsx'),'tests/legacy-booking-iter57.mts'],cwd=ROOT,env={**os.environ,'DISCOUNT_GATE_SOURCE':str(export)},capture_output=True,text=True,timeout=240)
+                (ROOT/'test_reports/legacy_booking_iter57.log').write_text(run.stdout+run.stderr)
+                print(run.stdout)
+&gt;               assert run.returncode == 0, run.stdout+run.stderr
+E               AssertionError: PASS inactive orderBatch rejects409 DISCOUNT_NOT_ACTIVE with exact payload/revision unchanged
+E                 PASS inactive order rejects409 DISCOUNT_NOT_ACTIVE with exact payload/revision unchanged
+E                 PASS active orderBatch creates one V2 order with simulator/cart/PDF snapshot parity
+E                 PASS active order creates one V2 order with simulator/cart/PDF snapshot parity
+E                 PASS active orderBatch stale V1 and unmapped manual both reject atomically
+E                 PASS active order stale V1 and unmapped manual both reject atomically
+E                 PASS inactive manual owner V1 remains compatible for both legacy actions
+E                 FAIL mobile distributor delegates inactive guard, active V2 and stale rejection AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E                 + actual - expected
+E                 
+E                 + 'INVALID_ORDER'
+E                 - 'DISCOUNT_NOT_ACTIVE'
+E                 
+E                 PASS historical SO6/SO7 exact saved rows, workflow and PDF text remain frozen after active bookings
+E                 PASS Operations loads at390px 
+E                 FAIL legacy Operations browser execution Locator.evaluate: Timeout 30000ms exceeded.
+E                 Call log:
+E                   - waiting for get_by_test_id("sub-tab-orders")
+E                 
+E                 FAIL actual legacy Operations browser inactive AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E                 
+E                 1 !== 0
+E                 
+E                 PASS Operations loads at390px 
+E                 FAIL legacy Operations browser execution Locator.evaluate: Timeout 30000ms exceeded.
+E                 Call log:
+E                   - waiting for get_by_test_id("sub-tab-orders")
+E                 
+E                 FAIL actual legacy Operations browser active AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E                 
+E                 1 !== 0
+E                 
+E                 [distributor-order] submission failed {
+E                   name: 'OrderInputError',
+E                   message: 'Invalid order request.',
+E                   stack: 'OrderInputError: Invalid order request.\n' +
+E                     '    at I (file:///app/dist/server/_next/static/route-Ei1cwA1U.js:1:1373)\n' +
+E                     '    at z (file:///app/dist/server/_next/static/route-Ei1cwA1U.js:1:4814)\n' +
+E                     '    at async j (file:///app/dist/server/_next/static/mobile-api-Dsjvm-pF.js:1:3264)\n' +
+E                     '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-BvmvBeiI.js:1:18345)\n' +
+E                     '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-BvmvBeiI.js:1:18631)\n' +
+E                     '    at async Do.route (file:///app/dist/server/index.js:2:26401)\n' +
+E                     '    at async t (file:///app/dist/server/index.js:2:26610)\n' +
+E                     '    at async Mh (file:///app/dist/server/index.js:14:220790)'
+E                 }
+E                 Traceback (most recent call last):
+E                   File "/app/tests/e2e_legacy_booking_iter57.py", line 74, in &lt;module&gt;
+E                     asyncio.run(main())
+E                   File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run
+E                     return runner.run(main)
+E                            ^^^^^^^^^^^^^^^^
+E                   File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run
+E                     return self._loop.run_until_complete(task)
+E                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   File "/usr/local/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+E                     return future.result()
+E                            ^^^^^^^^^^^^^^^
+E                   File "/app/tests/e2e_legacy_booking_iter57.py", line 71, in main
+E                     assert results and all(r['passed'] for r in results)
+E                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                 AssertionError
+E                 Traceback (most recent call last):
+E                   File "/app/tests/e2e_legacy_booking_iter57.py", line 74, in &lt;module&gt;
+E                     asyncio.run(main())
+E                   File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run
+E                     return runner.run(main)
+E                            ^^^^^^^^^^^^^^^^
+E                   File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run
+E                     return self._loop.run_until_complete(task)
+E                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   File "/usr/local/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+E                     return future.result()
+E                            ^^^^^^^^^^^^^^^
+E                   File "/app/tests/e2e_legacy_booking_iter57.py", line 71, in main
+E                     assert results and all(r['passed'] for r in results)
+E                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                 AssertionError
+E                 node:internal/modules/run_main:107
+E                     triggerUncaughtException(
+E                     ^
+E                 
+E                 AssertionError [ERR_ASSERTION]: Retain all real findings
+E                     at &lt;anonymous&gt; (/app/tests/legacy-booking-iter57.mts:65:104)
+E                     at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E                   generatedMessage: false,
+E                   code: 'ERR_ASSERTION',
+E                   actual: false,
+E                   expected: true,
+E                   operator: '==',
+E                   diff: 'simple'
+E                 }
+E                 
+E                 Node.js v24.19.0
+E                 
+E               assert 1 == 0
+E                +  where 1 = CompletedProcess(args=['/app/node_modules/.bin/tsx', 'tests/legacy-booking-iter57.mts'], returncode=1, stdout='PASS inactive orderBatch rejects409 DISCOUNT_NOT_ACTIVE with exact payload/revision unchanged\nPASS inactive order rejects409 DISCOUNT_NOT_ACTIVE with exact payload/revision unchanged\nPASS active orderBatch creates one V2 order with simulator/cart/PDF snapshot parity\nPASS active order creates one V2 order with simulator/cart/PDF snapshot parity\nPASS active orderBatch stale V1 and unmapped manual both reject atomically\nPASS active order stale V1 and unmapped manual both reject atomically\nPASS inactive manual owner V1 remains compatible for both legacy actions\nFAIL mobile distributor delegates inactive guard, active V2 and stale rejection AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ \'INVALID_ORDER\'\n- \'DISCOUNT_NOT_ACTIVE\'\n\nPASS historical SO6/SO7 exact saved rows, workflow and PDF text remain frozen after active bookings\nPASS Operations loads at390px \nFAIL legacy Operations browser execution Locator.evaluate: Timeout 30000ms exceeded.\nCall log:\n  - waiting for get_by_test_id("sub-tab-orders")\n\nFAIL actua...ast):\n  File "/app/tests/e2e_legacy_booking_iter57.py", line 74, in &lt;module&gt;\n    asyncio.run(main())\n  File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File "/app/tests/e2e_legacy_booking_iter57.py", line 71, in main\n    assert results and all(r[\'passed\'] for r in results)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\nnode:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Retain all real findings\n    at &lt;anonymous&gt; (/app/tests/legacy-booking-iter57.mts:65:104)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: false,\n  code: \'ERR_ASSERTION\',\n  actual: false,\n  expected: true,\n  operator: \'==\',\n  diff: \'simple\'\n}\n\nNode.js v24.19.0\n').returncode
+
+backend/tests/test_legacy_booking_iter57.py:20: AssertionError</failure></testcase></testsuite></testsuites>
