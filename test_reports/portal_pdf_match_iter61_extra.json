@@ -1,0 +1,34 @@
+{
+  "quote": {
+    "skuCount": 1,
+    "lineCount": 2,
+    "bdl": 5,
+    "pcs": 50,
+    "originalGrossPaise": 590000,
+    "originalBasicPaise": 500000,
+    "ddPaise": 50000,
+    "sidPaise": 13500,
+    "skuPaise": 3492,
+    "qdPaise": 17320,
+    "fdEstimatePaise": 29098,
+    "totalSavingsPaise": 84312,
+    "taxablePaise": 415688,
+    "gstPaise": 74823,
+    "gstBreakdown": [
+      {
+        "rate": 18,
+        "taxablePaise": 415688,
+        "gstPaise": 74823
+      }
+    ],
+    "roundOffPaise": -11,
+    "payablePaise": 490500,
+    "conditionalDispatchEstimatePaise": 456200
+  },
+  "orderTotals": {
+    "basicPaise": 415688,
+    "taxPaise": 74823,
+    "grossPaise": 490511
+  },
+  "pdfText": "                                                ®                                                                                                                                                                SO5\n      SP HOMES\n      (DECORATE HOMES WITH DURABILITY)                                                                SALES ORDER                                                                                                         01 Jan 2027\n      MFG BY : SACHIN PLASTIC\n\n\nBUYER / BILL TO & SHIP TO                                                                                                                                                        SALES ORDER NO.                ORDER DATE\n\nTEST Buyer TEST_A                                                                                                                                                                SO5                            01 Jan 2027\nTEST Jaipur, Rajasthan\n\nSr.      Description of goods                                                Part no.        HSN            Alt.          Qty.       Basic rate           DD          SID    SKU       Discount    Net rate        QD           Amount (INR)\nNo.      Batch / colour                                                      SKU                            BDL           PCS        INR/PSC              %           %      %         Amount      / PCS           %            after QD\n\n\n                          TEST Basket\n 1                                                                           TEST_SKU                       3             30         100.00               10%         3%               381.00      87.30           4%           2,514.24\n          PHOTO           10 PCS / BDL\n          NOT ON FILE       Blue x 3\n\n\n\n                          TEST Basket\n 2                                                                           TEST_SKU                       2             20         100.00               10%         3%     2%        288.92      85.55           4%           1,642.64\n          PHOTO           10 PCS / BDL\n          NOT ON FILE       Red x 2\n\n\n\n             SUBTOTAL                                                                                       5             50                                                           669.92                                   4,156.88\n\nDD = Distributor discount / SID = Special item discount / SKU % = Colour-specific discount / QD = Quantity discount\nProduct photograph unavailable; no image was substituted. Each colour label identifies the ordered shade. Rates are rounded for display. Final amounts exclude GST.\n\n\n Gross basic value                                                                                 5,000.00                                       Total discounts including QD                                          843.12\n\n Less distributor discount (10%)                                                                   -500.00                                        Taxable value                                                         4,156.88\n\n Less special item discount (3%)                                                                   -135.00                                        GST @ 18%                                                             748.23\n\n Less SKU colour discount (Red only, 2%)                                                           -34.92                                         Round off                                                             -0.11\n\n Quantity discount (4%) (already applied)                                                          -173.20\n                                                                                                                                                  GRAND TOTAL / INR                                               4,905.00\n\nAMOUNT IN WORDS\n\nINR Four Thousand Nine Hundred Five Only\n\n                   Prepared by                                                                         Buyer confirmation                                                                                     For Sachin Plastic\n\n\n\n\nCOMMERCIAL COPY / NOT A TAX INVOICE                                                                                sphomes.sachin@gmail.com | www.sphomes.in                                                                         Page 1 of 1\n\f"
+}

@@ -1,0 +1,106 @@
+{
+  "summary": "Retested all iteration59 findings using updated CAS/separate-table disposable Worker/D1 fixtures. All original13 API groups and11 browser groups now PASS. Expanded API17/18 and browser11/14: four additional real defects remain (one legacy-payload privacy leak and three account/session races). Six retained legacy regression wrappers, fresh build, initial/final TypeScript and public anonymous gate/link PASS. Shared staging remains revision106/V2off with exact original payload and28 application/auth table hashes; no application code or shared business data changed.",
+  "backend_issues": {
+    "critical": [
+      {
+        "endpoint": "GET /api/state; GET /api/mobile/state",
+        "issue": "UPGRADE/ROLLBACK PRIVACY GAP: if operations_state still contains distributorPortal JSON produced by the previous implementation, removing the TypeScript State member does not redact it at runtime. Disposable fixture with TEST_A resale123.45/exclusive/target25 returns that private object to Admin, Packing and Production through both web and mobile (all six200). Clean new-table saves do NOT leak. Source: lib/operations.ts45-46 mutates/returns the original parsed object; lib/state-server.ts36 passes it through; app/api/state/route.ts16 returns full Admin state; lib/staff-permissions.ts29 spreads unknown properties. This is conditional on legacy persisted JSON, not a claim that shared staging currently contains private prices.",
+        "priority": "HIGH"
+      }
+    ],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {
+        "flow": "Overlapping focus checks across account switch",
+        "issue": "HIGH PRIVACY: hold delivery of genuine account-A focus GET, switch cookie toB and complete newer focus GET (B displayed), then release oldA response. Portal reverts to TEST_A and My Selling Prices displays A's private1/exclusive/target0 while actual authenticated GET returns TEST_B with prices{}. app/distributor/page.tsx23 only checks effect lifetime (alive), not request generation/session epoch; sequence increment occurs after stale data is accepted. Reproduced twice, no API response mocks.",
+        "affected_testIDs": ["portal-account-name", "portal-saved-prices"]
+      },
+      {
+        "flow": "Another-tab logout while focus check is in flight",
+        "issue": "HIGH PRIVACY: hold genuine authenticatedA focus GET, logout through actual auth endpoint200, trigger another focus and observe sign-in gate plus authenticated portal GET401, then release earlier200. Signed-out page reopens A workspace and private saved1 price. app/distributor/page.tsx23 success path has no session-generation guard after await; failed check clears state but does not invalidate older focus success. Server session revocation itself works. Reproduced twice.",
+        "affected_testIDs": ["portal-login-link", "portal-account-name", "portal-saved-prices"]
+      },
+      {
+        "flow": "Delayed preference save response across account switch",
+        "issue": "MEDIUM: hold delivery of actual savedA favourite POST response, switch/focus to B(version0), release A response, then save B favourite. B POST sends expectedVersion9 (A's version) and gets409 while B database remains0. app/distributor/page.tsx29 unconditionally updates prefsVersionRef after await; only setData is owner-guarded. Stale A success notice is also displayed in B. Reproduced three times; no cross-account database write occurred.",
+        "affected_testIDs": ["favourite-TEST_SECOND", "favourite-TEST_SKU", "portal-notice", "portal-error"]
+      }
+    ],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/tests/distributor-portal-review-iter60.mts",
+    "/app/tests/e2e_distributor_portal_iter60.py",
+    "/app/tests/distributor-portal-browser-iter59.tsx",
+    "/app/backend/tests/test_distributor_portal_iter60.py",
+    "/app/test_reports/portal_api_iter60.json",
+    "/app/test_reports/portal_browser_iter60.json",
+    "/app/test_reports/portal_legacy_preferences_iter60.json",
+    "/app/test_reports/portal_save_race_iter60.json",
+    "/app/test_reports/portal_focus_race_iter60.json",
+    "/app/test_reports/portal_logout_race_iter60.json",
+    "/app/test_reports/portal_layout_metrics_iter60.json",
+    "/app/test_reports/portal_pdf_match_iter60.json",
+    "/app/test_reports/TEST_disposable_portal_SO_iter60.pdf",
+    "/app/test_reports/portal_review_iter60.log",
+    "/app/test_reports/portal_final_pytest_iter60.log",
+    "/app/test_reports/portal_regression_iter60.log",
+    "/app/test_reports/pytest/portal_final_iter60.xml",
+    "/app/test_reports/pytest/portal_regression_iter60.xml",
+    "/app/test_reports/build_iter60.log",
+    "/app/test_reports/typecheck_final_iter60.log",
+    "/tmp/TEST_portal60_baseline.json",
+    "/app/test_reports/staging_final_iter60.json",
+    "/app/test_reports/browser_iter60/portal_public_390_iter60.jpeg",
+    "/app/test_reports/portal_dashboard_390_iter60.jpeg",
+    "/app/test_reports/portal_product_390_iter60.jpeg",
+    "/app/test_reports/portal_compare_390_iter60.jpeg",
+    "/app/test_reports/portal_checkout_warning_iter60.jpeg",
+    "/app/test_reports/portal_order_390_iter60.jpeg",
+    "/app/test_reports/portal_layout_1366_iter60.jpeg",
+    "/app/test_reports/portal_layout_390_iter60.jpeg",
+    "/app/test_reports/portal_layout_320_iter60.jpeg",
+    "/app/test_reports/portal_failure_09c_iter60.jpeg",
+    "/app/test_reports/portal_failure_09d_iter60.jpeg",
+    "/app/test_reports/portal_failure_09e_iter60.jpeg"
+  ],
+  "action_items": [
+    "Redact legacy distributorPortal at runtime before every general state projection (including stale409/mobile); define a safe explicit legacy-data migration policy without applying shared migrations/reset scripts during tests. Do not rely on deleting a TypeScript field.",
+    "Guard load/focus/visibility responses with one account/session epoch and request ordering. Invalidate older work on account switch, failed/revoked verification and logout so older authenticated data cannot repopulate UI.",
+    "After each awaited preference save, verify the original owner/session epoch before updating version refs, data or notices. Separate/invalidate queued work across accounts. Keep existing server CAS/account scope unchanged.",
+    "Rerun the retained red iteration60 wrapper and six passing legacy wrappers after application fixes; do not weaken privacy assertions or change staging revision/V2 state."
+  ],
+  "critical_code_review_comments": [
+    "All previous reported fixes pass on clean storage: missing-table GET returns blankversion0 and does not create a table; own POST creates isolated account-scoped JSON with version outside payload; exact operations_state unchanged after private saves; Admin/Packing/Production web/mobile and stale409 projections omit new preferences. Own-account CAS permits exactly one of two concurrent edits and rejects stale409 without overwriting.",
+    "Portal hidden verified:false SKU denied400 by cart quote, candidate quote, favourite/price/cart preference writes and direct final submit; catalogue excludes it. Invalid0/empty/null resale each400. Existing inactive/unmapped/admin/staff/anonymous and origin denials, forged scope protection, account DD10/20 and own-order/PDF boundaries pass.",
+    "Actual browser retains search/category/favourite filtering, multi-colour BDL/focus, separate candidate, Keep/Apply comparison, margin-not-markup and target validation, inclusive/exclusive resale persistence, cart reload/edit/remove/reprice, unadded candidate guard, negative-margin final warning with enabled submit, triple-tap single SO, PDF download and reorder. All11 original browser groups pass (well over36 explicit retained UI assertions); new race groups are0/3. No selector failures or runtime page errors.",
+    "Loss resale1 is preserved and never overrides commercial amounts: 5BDL/50PCS, DD50000/SID13500/SKU3492/QD17320paise, taxable415688 + GST74823 - roundoff11 = payable490500paise. Real saved SO and extracted downloaded PDF match4156.88/748.23/4905.00; stock/dispatch/reservations/postings unchanged and no Tally call. Public screenshots use no uploaded private PDF URL; generated document is explicitly disposable test output.",
+    "Measured1366/390/320 document widths equal viewport widths; no overflowing testID elements and no rendered portal button/input/select under44px on the product editor. Darker eyebrow gold visible on light surfaces. Public anonymous portal gate/login-link and existing sales-order route work without public auth or business POST. Disposable Worker SSR GET /sales-order,/my-primary-orders,/distributor and original /api/distributor-order catalogue/history pass.",
+    "Six retained wrappers PASS: cart11/11, SO4 independent27/27, focused15/15, V2 API, commercial-PDF API and dispatch API. Legacy browser switches were not enabled. Fresh build and initial/final tsc pass. No application/config/dependency files changed by reviewer.",
+    "Nonempty portal-specific DN/invoice UI, invoice-PDF availability, notification-read actions, authenticated public SSR/login, physical/native devices and live Tally remain unverified. Existing service explicitly says invoice PDF unavailable; broader retained document/permission APIs pass but do not certify those portal UI flows. Positive-but-below-target final warning was code-reviewed, not separately executed; negative-margin warn-and-allow was executed. No new object-storage integration was introduced or tested.",
+    "Read-only baseline/final revision106 SHA0286f759fc528b16fecc969bfe9d6c845bf250e4165318c6357fd1e234c708fb, V2false, all28 business/auth table and application source hashes exact. Runtime metadata recorded separately. No shared table creation, preference POST, account mutation, deployment, production order or restore. Legacy-payload reproduction only injects old valid-format JSON into disposable D1."
+  ],
+  "updated_files": [
+    "/app/tests/distributor-portal-review-iter60.mts",
+    "/app/tests/e2e_distributor_portal_iter60.py",
+    "/app/backend/tests/test_distributor_portal_iter60.py",
+    "/app/auth_testing.md",
+    "/app/test_reports/iteration_60.json",
+    "Generated iteration60 logs/JUnit/screenshots/evidence/PDF; inherited regression runners refresh their own legacy artifacts. No application files edited."
+  ],
+  "success_rate": {
+    "backend": "94.4% focused API17/18; original13/13; retained legacy wrappers6/6; combined portal wrapper intentionally FAILS",
+    "frontend": "78.6% browser groups11/14; original11/11; public anonymous gate/link checks2/2"
+  },
+  "seed_data_creation": "Generated TEST_A/B/unmapped/inactive accounts, staff and synthetic products/pricing/orders/preferences only in disposable in-memory Miniflare D1, destroyed at teardown. Actual auth routes generated sessions without reusable credentials. NO MOCKED APIs: fixture-only transport controls delay genuine unchanged Worker responses. Existing schema SQL applied only to ephemeral databases; no shared migrations, seed/reset, production writes, deployment, stock or Tally operations.",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Read auth_testing.md iteration60 and memory/test_credentials.md. Build root then PORTAL_BROWSER=1 pytest backend/tests/test_distributor_portal_iter60.py -n0; environment preview_endpoint is dispatchFetch origin only, browser child enforces generated loopback. Retained legacy pytest backend/tests/test_cart_review_iter52.py. Keep new race and legacy privacy assertions red until fixed. Expected current API17/18 and browser11/14. First two intermediate runs retained before final evidence; initial generic09 screenshot was overwritten, final09c/09d/09e screenshots are separate. Never restore a historical staging snapshot or run migration against shared D1.",
+  "rca_of_issue": "Legacy leak: JSON.parse -> normalize mutates original object without dropping unknown distributorPortal -> Admin full-state response or staff spread -> mobile forwards same projection. Focus/logout leak: effect-wide alive remains true across overlapping verifications; completion order dictates identity and older success can undo newer B/401 response. Save race: owner is checked before request and setData is checked after, but prefsVersionRef and caller success notice update after await without owner/epoch guard; next account sends wrong CAS version. Three race tests delay only real response delivery, preserving server behavior and session checks.",
+  "flaky_tests": [],
+  "test_credentials": "Required credential file read before auth; no public sign-in. Generated disposable credentials/sessions never printed or written to reports; existing Admin/test accounts unchanged."
+}

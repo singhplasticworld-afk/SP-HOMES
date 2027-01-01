@@ -1,0 +1,82 @@
+[
+  {
+    "name": "00 missing preference table GET is blank and does not create table or mutate state",
+    "passed": true
+  },
+  {
+    "name": "01 anonymous admin staff inactive unmapped cannot read/write/quote/submit",
+    "passed": true
+  },
+  {
+    "name": "02 cross-origin mutations denied and forged scope stays session-owned",
+    "passed": true
+  },
+  {
+    "name": "03 catalogue privacy mixed colour and read-only quotes",
+    "passed": true
+  },
+  {
+    "name": "04 favourite private inclusive exclusive selling prices persist and isolate",
+    "passed": true
+  },
+  {
+    "name": "05 cart persisted with request identity and invalid duplicate BDL rejected atomically",
+    "passed": true
+  },
+  {
+    "name": "06 committed candidate whole-context QD and separate account DD",
+    "passed": true
+  },
+  {
+    "name": "07 comparisons read-only outlay and discount deltas use entire context",
+    "passed": true
+  },
+  {
+    "name": "08 stale quote rejects and saved cart retained",
+    "passed": true
+  },
+  {
+    "name": "09 final submits real SO once retry-safe with stock and Tally unchanged",
+    "passed": true
+  },
+  {
+    "name": "10 disabled activation rejects discounted final SO without any write",
+    "passed": true
+  },
+  {
+    "name": "11 hidden unverified SKU cannot be quoted persisted or submitted",
+    "passed": true
+  },
+  {
+    "name": "12 invalid zero and blank private resale rejected",
+    "passed": true
+  },
+  {
+    "name": "13 distributor-only resale cart favourites never appear in staff Admin mobile or getState JSON",
+    "passed": true
+  },
+  {
+    "name": "15 preference CAS rejects stale save and parallel edits cannot silently overwrite",
+    "passed": true
+  },
+  {
+    "name": "16 private loss resale cannot alter quote SO GST roundoff or downloaded PDF",
+    "passed": true
+  },
+  {
+    "name": "17 historical persisted operations_state preferences cannot leak after upgrade",
+    "passed": true
+  },
+  {
+    "name": "18 original booking history and own tracking routes remain reachable",
+    "passed": true
+  },
+  {
+    "name": "19 own historical fallback is private read-only and first save preserves legacy fields",
+    "passed": true
+  },
+  {
+    "name": "20 legacy JSON redacted from web mobile stale409 and successful state writes",
+    "passed": true
+  }
+]

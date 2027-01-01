@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="38.476" timestamp="2027-01-01T17:04:04.556560+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_distributor_portal_iter60" name="test_distributor_portal_real_worker" time="38.439"><failure message="AssertionError: PASS 00 missing preference table GET is blank and does not create table or mutate state&#10;  PASS 01 anonymous admin staff inactive unmapped cannot read/write/quote/submit&#10;  PASS 02 cross-origin mutations denied and forged scope stays session-owned&#10;  PASS 03 catalogue privacy mixed colour and read-only quotes&#10;  PASS 04 favourite private inclusive exclusive selling prices persist and isolate&#10;  PASS 05 cart persisted with request identity and invalid duplicate BDL rejected atomically&#10;[+86 more lines; full report in element text]">def test_distributor_portal_real_worker():
+        run = subprocess.run([str(ROOT/'node_modules/.bin/tsx'), 'tests/distributor-portal-review-iter60.mts'], cwd=ROOT, env=os.environ.copy(), capture_output=True, text=True, timeout=240)
+        (ROOT/'test_reports/portal_review_iter60.log').write_text(run.stdout + run.stderr)
+        print(run.stdout)
+&gt;       assert run.returncode == 0, run.stdout + run.stderr
+E       AssertionError: PASS 00 missing preference table GET is blank and does not create table or mutate state
+E         PASS 01 anonymous admin staff inactive unmapped cannot read/write/quote/submit
+E         PASS 02 cross-origin mutations denied and forged scope stays session-owned
+E         PASS 03 catalogue privacy mixed colour and read-only quotes
+E         PASS 04 favourite private inclusive exclusive selling prices persist and isolate
+E         PASS 05 cart persisted with request identity and invalid duplicate BDL rejected atomically
+E         PASS 06 committed candidate whole-context QD and separate account DD
+E         PASS 07 comparisons read-only outlay and discount deltas use entire context
+E         PASS 08 stale quote rejects and saved cart retained
+E         PASS 09 final submits real SO once retry-safe with stock and Tally unchanged
+E         PASS 10 disabled activation rejects discounted final SO without any write
+E         PASS 11 hidden unverified SKU cannot be quoted persisted or submitted
+E         PRIVATE_PRICE_VALIDATION [{"amount":0,"status":400},{"amount":"","status":400},{"amount":null,"status":400}]
+E         PASS 12 invalid zero and blank private resale rejected
+E         PASS 13 distributor-only resale cart favourites never appear in staff Admin mobile or getState JSON
+E         PASS 15 preference CAS rejects stale save and parallel edits cannot silently overwrite
+E         PASS 01 approved account dashboard loads
+E         PASS 02 search category favourites and product packing
+E         PASS 03 multi-colour focus preserves BDL and unadded candidate separate
+E         PASS 04 quantity comparison Keep and explicit Apply
+E         PASS 05 profit is margin not markup invalid targets save loss price Add all reload
+E         PASS 06 private price reload and checkout unadded selection guard
+E         PASS 07 negative gross margin warns at checkout but permits order
+E         PASS 08 triple tap creates one pending SO document link and current-term reorder
+E         PASS 09 desktop1366 mobile390 and320 no overflow or React errors
+E         PASS 09b cart inline edit and remove persist and reprice
+E         FAIL 09c delayed real A save then B focus must not corrupt B preference version: AssertionError("B save after delayed A response: 409 {'error': 'Your private settings changed on another device. Reload before saving.'}")
+E         PASS 10 account switch clears private cache and logout revokes session
+E         No error messages found on the page
+E         PORTAL API 15/16
+E         [distributor-order] submission failed {
+E           name: 'OrderInputError',
+E           message: 'Pricing changed while this cart was open. Review the revised totals and confirm again.',
+E           stack: 'OrderInputError: Pricing changed while this cart was open. Review the revised totals and confirm again.\n' +
+E             '    at L (file:///app/dist/server/_next/static/route-DzmQHwj_.js:1:1380)\n' +
+E             '    at B (file:///app/dist/server/_next/static/route-DzmQHwj_.js:1:7186)\n' +
+E             '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-DU91JKJk.js:1:18345)\n' +
+E             '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-DU91JKJk.js:1:18631)\n' +
+E             '    at async Do.route (file:///app/dist/server/index.js:2:26401)\n' +
+E             '    at async t (file:///app/dist/server/index.js:2:26610)\n' +
+E             '    at async Ih (file:///app/dist/server/index.js:14:225992)'
+E         }
+E         [distributor-order] submission failed {
+E           name: 'OrderInputError',
+E           message: 'Saved Primary DD / SID rules qualify, but Primary discount activation is off. This Sales Order cannot be saved with zero discounts. Activate only through the existing verified backup and Tally approval process.',
+E           stack: 'OrderInputError: Saved Primary DD / SID rules qualify, but Primary discount activation is off. This Sales Order cannot be saved with zero discounts. Activate only through the existing verified backup and Tally approval process.\n' +
+E             '    at L (file:///app/dist/server/_next/static/route-DzmQHwj_.js:1:1380)\n' +
+E             '    at B (file:///app/dist/server/_next/static/route-DzmQHwj_.js:1:6990)\n' +
+E             '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-DU91JKJk.js:1:18345)\n' +
+E             '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-DU91JKJk.js:1:18631)\n' +
+E             '    at async Do.route (file:///app/dist/server/index.js:2:26401)\n' +
+E             '    at async t (file:///app/dist/server/index.js:2:26610)\n' +
+E             '    at async Ih (file:///app/dist/server/index.js:14:225992)'
+E         }
+E         Traceback (most recent call last):
+E           File "/app/tests/e2e_distributor_portal_iter60.py", line 285, in &lt;module&gt;
+E             asyncio.run(main())
+E           File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run
+E             return runner.run(main)
+E                    ^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run
+E             return self._loop.run_until_complete(task)
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/usr/local/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+E             return future.result()
+E                    ^^^^^^^^^^^^^^^
+E           File "/app/tests/e2e_distributor_portal_iter60.py", line 282, in main
+E             assert all(r['passed'] for r in results), 'Browser findings retained'
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E         AssertionError: Browser findings retained
+E         node:internal/modules/run_main:107
+E             triggerUncaughtException(
+E             ^
+E         
+E         AssertionError [ERR_ASSERTION]: Independent findings retained
+E         
+E         1 !== 0
+E         
+E             at &lt;anonymous&gt; (/app/tests/distributor-portal-review-iter60.mts:60:177)
+E             at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E           generatedMessage: false,
+E           code: 'ERR_ASSERTION',
+E           actual: 1,
+E           expected: 0,
+E           operator: 'strictEqual',
+E           diff: 'simple'
+E         }
+E         
+E         Node.js v24.19.0
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/app/node_modules/.bin/tsx', 'tests/distributor-portal-review-iter60.mts'], returncode=1, stdout='PASS 00 missing preference table GET is blank and does not create table or mutate state\nPASS 01 anonymous admin staff inactive unmapped cannot read/write/quote/submit\nPASS 02 cross-origin mutations denied and forged scope stays session-owned\nPASS 03 catalogue privacy mixed colour and read-only quotes\nPASS 04 favourite private inclusive exclusive selling prices persist and isolate\nPASS 05 cart persisted with request identity and invalid duplicate BDL rejected atomically\nPASS 06 committed candidate whole-context QD and separate account DD\nPASS 07 comparisons read-only outlay and discount deltas use entire context\nPASS 08 stale quote rejects and saved cart retained\nPASS 09 final submits real SO once retry-safe with stock and Tally unchanged\nPASS 10 disabled activation rejects discounted final SO without any write\nPASS 11 hidden unverified SKU cannot be quoted persisted or submitted\nPRIVATE_PRICE_VALIDATION [{"amount":0,"status":400},{"amount":"","status":400},{"amount":null,"status":400}]\nPASS 12 invalid zero and blank private resale rejected\nPASS 1...module&gt;\n    asyncio.run(main())\n  File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File "/app/tests/e2e_distributor_portal_iter60.py", line 282, in main\n    assert all(r[\'passed\'] for r in results), \'Browser findings retained\'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Browser findings retained\nnode:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Independent findings retained\n\n1 !== 0\n\n    at &lt;anonymous&gt; (/app/tests/distributor-portal-review-iter60.mts:60:177)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: false,\n  code: \'ERR_ASSERTION\',\n  actual: 1,\n  expected: 0,\n  operator: \'strictEqual\',\n  diff: \'simple\'\n}\n\nNode.js v24.19.0\n').returncode
+
+backend/tests/test_distributor_portal_iter60.py:12: AssertionError</failure></testcase></testsuite></testsuites>

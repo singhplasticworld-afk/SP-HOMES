@@ -1,0 +1,48 @@
+[
+  {
+    "name": "01 approved account dashboard loads",
+    "passed": true
+  },
+  {
+    "name": "02 search category favourites and product packing",
+    "passed": true
+  },
+  {
+    "name": "03 multi-colour focus preserves BDL and unadded candidate separate",
+    "passed": true
+  },
+  {
+    "name": "04 quantity comparison Keep and explicit Apply",
+    "passed": true
+  },
+  {
+    "name": "05 profit is margin not markup invalid targets save loss price Add all reload",
+    "passed": true
+  },
+  {
+    "name": "06 private price reload and checkout unadded selection guard",
+    "passed": true
+  },
+  {
+    "name": "07 negative gross margin warns at checkout but permits order",
+    "passed": false,
+    "details": "AssertionError('Checkout has no loss warning for saved resale 1 versus cost >80')"
+  },
+  {
+    "name": "08 triple tap creates one pending SO document link and current-term reorder",
+    "passed": true
+  },
+  {
+    "name": "09 desktop1366 mobile390 and320 no overflow or React errors",
+    "passed": false,
+    "details": "AssertionError(\"[{'width': 1366, 'dimensions': {'w': 1366, 'scroll': 1366}, 'overflow': [], 'small_controls': [{'id': 'portal-global-search', 'w': 307.34375, 'h': 19}, {'id': 'profit-resale-input', 'w': 506, 'h': 43}, {'id': 'profit-tax-basis', 'w': 506, 'h': 43}, {'id': 'profit-target-margin', 'w': 506, 'h': 43}]}, {'width': 390, 'dimensions': {'w': 390, 'scroll': 390}, 'overflow': [], 'small_controls': [{'id': 'portal-global-search', 'w': 144.46875, 'h': 19}, {'id': 'profit-resale-input', 'w': 164, 'h': 43}, {'id': 'profit-tax-basis', 'w': 164, 'h': 43}, {'id': 'profit-target-margin', 'w': 164, 'h': 43}]}, {'width': 320, 'dimensions': {'w': 320, 'scroll': 366}, 'overflow': [{'id': 'product-add-to-cart', 'w': 342.53125, 'right': 365.53125}], 'small_controls': [{'id': 'portal-global-search', 'w': 90.53125, 'h': 19}, {'id': 'profit-resale-input', 'w': 132, 'h': 43}, {'id': 'profit-tax-basis', 'w': 132, 'h': 43}, {'id': 'profit-target-margin', 'w': 132, 'h': 43}]}]\")"
+  },
+  {
+    "name": "09b cart inline edit and remove persist and reprice",
+    "passed": true
+  },
+  {
+    "name": "10 account switch clears private cache and logout revokes session",
+    "passed": true
+  }
+]

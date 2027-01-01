@@ -1,0 +1,29 @@
+[
+  {
+    "width": 1366,
+    "dimensions": {
+      "w": 1366,
+      "scroll": 1366
+    },
+    "overflow": [],
+    "small_controls": []
+  },
+  {
+    "width": 390,
+    "dimensions": {
+      "w": 390,
+      "scroll": 390
+    },
+    "overflow": [],
+    "small_controls": []
+  },
+  {
+    "width": 320,
+    "dimensions": {
+      "w": 320,
+      "scroll": 320
+    },
+    "overflow": [],
+    "small_controls": []
+  }
+]

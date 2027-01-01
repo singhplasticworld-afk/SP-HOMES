@@ -7,7 +7,9 @@ import {applyWeightImport} from "./weight-import";
 import {weightImportId} from "./weight-import-data";
 import {applyColourImport,recordColourReview} from "./colour-import";
 import {colourImportId} from "./colour-import-data";
-export const response=(data:unknown,status=200)=>Response.json(data,{status,headers:{"Cache-Control":"no-store"}});
+// Never emit legacy distributor-private preferences through general state APIs.
+// They are now kept in a separate account-scoped table; old JSON is retained for rollback.
+export const response=(data:unknown,status=200)=>new Response(JSON.stringify(data,(key,value)=>key==="distributorPortal"?undefined:value)??"null",{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"}});
 export const isOwner=async(req:Request)=>chatOwner(req.headers)||await adminSessionActive(req.headers);
 export const isSignedIn=(req:Request)=>!!req.headers.get("oai-authenticated-user-id")&&!!req.headers.get("oai-authenticated-user-email");
 async function readWithMasterImports(){

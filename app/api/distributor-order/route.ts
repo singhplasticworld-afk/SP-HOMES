@@ -9,7 +9,7 @@ import {pricingVersion,DISCOUNT_ENGINE_VERSION} from "../../../lib/discount-v2";
 import {publicV2,primaryDiscountGate} from "../../../lib/discount-v2-pricing";
 import {linkedCompany} from "../../../lib/primary-workflow-server";
 import {registerOrder,existingWorkflow,orderRows,event,now} from "../../../lib/primary-workflow-model";
-import {validPackingLots,validateCart,cartSignature,quoteCart,CartStalePricingError} from "../../../lib/primary-sales-cart";
+import {validPackingLots,validateCart,cartSignature,opaqueCartSignature,quoteCart,CartStalePricingError} from "../../../lib/primary-sales-cart";
 import {orderKey} from "../../../lib/order-groups";
 import {GST_RATE} from "../../../lib/pricing";
 import {discountConfig,ruleActive,registeredState} from "../../../lib/discount-v2";
@@ -89,7 +89,7 @@ export async function POST(req:Request){
   }
   try{priceNewPrimaryOrder(state,created,a,selected?.id||"")}catch(e){if(e instanceof Error&&/^(Order pricing changed|Old discount fields|Product, colour, rate|Product master changed|New discount engine is not active|Order amount exceeds supported limits)/.test(e.message))invalid(e.message,/changed|not active/.test(e.message)?"STALE_PRICING":"INVALID_ORDER");throw e}
   if(selected){const gate=primaryDiscountGate(state,created.map(l=>({code:l.code,color:l.color,pcs:l.pcs,pack:l.packedAt,rate:l.rate})),selected.id,date);if(gate.blocked)invalid(gate.reason,"DISCOUNT_NOT_ACTIVE")}
-  if(selected){if(a.draft!==undefined&&typeof a.draft!=="boolean")invalid("Choose Save draft or Submit order.");if(!account&&a.expectedQuote&&a.expectedQuote!==cartSignature(state,created,selected.id))invalid("Pricing changed while this cart was open. Review the revised totals and confirm again.","STALE_PRICING");const managed=registerOrder(state,created,{distributorId:selected.id,company:await linkedCompany(selected.id),source:account?"Distributor":"Admin",creator:account?submitter:(req.headers.get("oai-authenticated-user-id")||"admin:sphomes_admin"),status:a.draft?"Draft":"Submitted",priority:typeof a.priority==="string"?a.priority.slice(0,40):"Normal",committedDate:typeof a.committedDate==="string"?a.committedDate.slice(0,10):""});if(!account&&a.expectedQuote)managed.cartQuoteSignature=cartSignature(state,created,selected.id);}
+  if(selected){if(a.draft!==undefined&&typeof a.draft!=="boolean")invalid("Choose Save draft or Submit order.");const signature=cartSignature(state,created,selected.id);if(a.expectedQuote&&a.expectedQuote!==(account?await opaqueCartSignature(signature):signature))invalid("Pricing changed while this cart was open. Review the revised totals and confirm again.","STALE_PRICING");const managed=registerOrder(state,created,{distributorId:selected.id,company:await linkedCompany(selected.id),source:account?"Distributor":"Admin",creator:account?submitter:(req.headers.get("oai-authenticated-user-id")||"admin:sphomes_admin"),status:a.draft?"Draft":"Submitted",priority:typeof a.priority==="string"?a.priority.slice(0,40):"Normal",committedDate:typeof a.committedDate==="string"?a.committedDate.slice(0,10):""});if(!account&&a.expectedQuote)managed.cartQuoteSignature=signature;}
   if(!await saveState(state,revision))return response({error:"Order data changed. Please submit again."},409);
   return response({...receipt(created),version:selected?existingWorkflow(state).orders[orderKey(created[0])]?.version:undefined,signature:selected?existingWorkflow(state).orders[orderKey(created[0])]?.cartQuoteSignature:undefined});
  }catch(e){

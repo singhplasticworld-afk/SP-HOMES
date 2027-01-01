@@ -1,0 +1,51 @@
+{
+  "results": [
+    {
+      "check": "anonymous portal gate and login link",
+      "passed": true
+    },
+    {
+      "check": "/api/distributor-auth",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "check": "/api/distributor-portal",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "check": "/api/state",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "check": "/api/mobile/state",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "check": "existing login navigation; no application writes/runtime errors",
+      "passed": true
+    }
+  ],
+  "blockedWrites": [
+    {
+      "method": "POST",
+      "path": "/cdn-cgi/rum"
+    },
+    {
+      "method": "POST",
+      "path": "/cdn-cgi/challenge-platform/h/g/jsd/oneshot/17ee31ac63b7/0.2581805311010298:1798819821:27AJF0DU_Wkwvt5P1Js50Z6XEWkKgX0P9PuyEarxnYU/a7332e4c791b398b"
+    },
+    {
+      "method": "POST",
+      "path": "/cdn-cgi/rum"
+    },
+    {
+      "method": "POST",
+      "path": "/cdn-cgi/challenge-platform/h/g/jsd/oneshot/17ee31ac63b7/0.2581805311010298:1798819821:27AJF0DU_Wkwvt5P1Js50Z6XEWkKgX0P9PuyEarxnYU/a7332e511eb1398b"
+    }
+  ],
+  "runtimeErrors": []
+}

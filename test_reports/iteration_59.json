@@ -1,0 +1,86 @@
+{
+  "summary": "Independent distributor portal review: fresh build and two TypeScript checks PASS; portal API10/13 groups and actual-component browser9/11 groups PASS. Portal wrapper intentionally FAILS for real findings. Six retained cart/SO4/V2/commercial-PDF/dispatch regression wrappers PASS. CRITICAL distributor-only preferences leak through /api/state. All business writes confined to disposable Miniflare D1. Shared baseline/final revision106, V2off and exact payload/table hashes unchanged.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "GET /api/state", "issue": "CRITICAL privacy regression: after TEST_A saves resale123.45/exclusive/target25, favourites and cart, both generated Packing and Admin sessions receive state.distributorPortal.TEST_A with those private fields (HTTP200). Other distributors cannot read them via portal routes, but departmentState spreads new state properties without deleting distributorPortal; Admin GET returns the entire state. Production uses the same spread path (code review, not separately executed).", "priority": "CRITICAL"},
+      {"endpoint": "POST /api/distributor-portal/quote; POST /api/distributor-portal; POST /api/distributor-portal/submit", "issue": "TEST_HIDDEN verified:false is correctly excluded from catalogue, yet quote, saved cart and final SO submission ALL return200 for that SKU. The server row/cart validators check existence/colour but not the catalogue's orderability predicate. Reproduced in disposable active-V2 fixture.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "POST /api/distributor-portal action=sellingPrice", "issue": "amount0, empty string and null each return200 and persist zero, while UI requires positive resale. Number(body.amount) coerces blank/null to0 and validator rejects only amount<0. Validate raw numeric input and amount>0 consistently."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Final Sales Order review", "issue": "Saved Blue resale1/ex-GST versus current cost83.808 shows a warning only while the product calculator is mounted. Navigate away/discard another candidate and Review & Submit: final modal has no loss/negative-margin warning and accepts submission. User explicitly selected warn-then-allow. Warn for all affected saved cart prices at final review without overwriting resale or SO amount.", "testID": "portal-final-review", "priority": "HIGH"},
+      {"component": "320px product editor", "issue": "Add-all gold button has342.53px width/right365.53 on320px viewport, making document.scrollWidth366. Desktop1366 and mobile390 do not overflow. .goldButton white-space:nowrap and intrinsic label width cause this.", "testID": "product-add-to-cart", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Portal forms", "issues": ["Measured private-profit inputs/select are43px high, below requested44px minimum. Global search input itself is19px high inside a43px label; effective label target is still below44px.", "Gold .eyebrow text uses #f8d886 on white/pale backgrounds outside the navy hero and is visibly low contrast in product/cart screenshots; use a darker gold for light surfaces."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/tests/distributor-portal-review-iter59.mts",
+    "/app/tests/distributor-portal-browser-iter59.tsx",
+    "/app/tests/e2e_distributor_portal_iter59.py",
+    "/app/backend/tests/test_distributor_portal_iter59.py",
+    "/app/test_reports/portal_api_iter59.json",
+    "/app/test_reports/portal_browser_iter59.json",
+    "/app/test_reports/portal_layout_metrics_iter59.json",
+    "/app/test_reports/portal_review_iter59.log",
+    "/app/test_reports/pytest/portal_final_iter59.xml",
+    "/app/test_reports/pytest/portal_regression_iter59.xml",
+    "/app/test_reports/portal_regression_iter59.log",
+    "/app/test_reports/build_iter59.log",
+    "/app/test_reports/typecheck_final_iter59.log",
+    "/tmp/TEST_portal59_baseline.json",
+    "/app/test_reports/staging_final_iter59.json",
+    "/app/test_reports/portal_public_390_iter59.jpeg",
+    "/app/test_reports/portal_dashboard_390_iter59.jpeg",
+    "/app/test_reports/portal_product_390_iter59.jpeg",
+    "/app/test_reports/portal_compare_390_iter59.jpeg",
+    "/app/test_reports/portal_failure_07_iter59.jpeg",
+    "/app/test_reports/portal_order_390_iter59.jpeg",
+    "/app/test_reports/portal_layout_1366_iter59.jpeg",
+    "/app/test_reports/portal_layout_390_iter59.jpeg",
+    "/app/test_reports/portal_layout_320_iter59.jpeg"
+  ],
+  "action_items": [
+    "Release blocker: redact distributorPortal from every non-own response, including Admin/staff state, stale409 responses and mobile department forwarding. Preserve server persistence but expose private resale data only to the owning distributor. Add a Production-session regression as well.",
+    "Centralize catalogue orderability and apply it to preference/cart/quote/submit validation; hidden verified:false products must not remain bookable through forged payloads.",
+    "Reject zero/blank/null resale amounts consistently at the server.",
+    "Show saved-loss warnings in final cart checkout, then still allow an explicit submission at the unchanged SO amount.",
+    "Wrap/constrain Add-all CTA at320px; increase43px controls to44px and improve light-background gold text contrast.",
+    "Rerun the intentionally failing portal fixture after fixes, then retain all six passing legacy regression wrappers. Do not activate or restore shared D1."
+  ],
+  "critical_code_review_comments": [
+    "Application source was not changed by reviewer. New private preferences are an additive operations_state property; lib/staff-permissions.ts29 excludes older confidential properties but not distributorPortal, while app/api/state/route.ts16 returns full state to Admin. This bypasses the otherwise correct portal-specific account isolation.",
+    "lib/distributor-portal.ts26 excludes verified:false from catalogue; portalRows18-19/cartInputs21 and existing distributor-order validators do not. Hidden SKU final booking was verified rather than inferred.",
+    "app/distributor/page.tsx35/51 validates/requotes checkout but never evaluates saved resale margins. PortalProfit alone computes saved loss from its currently focused candidate; leaving product view removes the only warning.",
+    "Several secondary interactive elements lack test IDs: notice/error dismiss, dashboard All products, order Track/request change and cart quote Retry. Main covered controls do have IDs; tests used them.",
+    "Anonymous/admin/staff/inactive/unmapped portal GET, preference POST, quote and submit all deny correctly; hostile-origin mutations403; forged distributorId is ignored for session-owned portal scope. Two generated active distributors receive distinct DD10/20 and isolated favourites/prices/orders/notifications. Quote responses omit stock/racks/ledger/rule identifiers, and signatures are opaque64-character values.",
+    "Whole-context multi-colour DD/SID/SKU/QD/FD pricing, separate unadded candidate, QD threshold change, read-only comparison outlay/savings deltas, stale-signature rejection/cart retention, duplicate-safe final SO retry and foreign SO PDF denial pass. API checks verify saved order totals plus GST/roundoff and unchanged stock/dispatch/no reservations/no postings. No live Tally call is made.",
+    "Browser passes actual search/category/favourite filters, multi-colour focus preservation, comparison Keep/Apply, margin-not-markup arithmetic, invalid negative/100 targets, valid0 target, private inclusive/exclusive price persistence, Add-all/reload, unadded candidate guard, triple-tap single submission, own SO download, current-term reorder, cart inline edit/removal, account switch cache clearing and logout. Product/checkout loss warning and320px overflow remain failing.",
+    "Fresh build and initial/final tsc pass. Six retained wrappers pass: cart-review11/11 API groups, SO4 independent27/27, focused15/15, discount-v2 API, commercial-PDF API and dispatch-planning API. Legacy browser environment flags were not enabled in this regression run; do not claim those browsers were replayed.",
+    "The first browser run had harness-only cascade failures: quantity Apply legitimately focused Red, but profit assertion assumed Blue; corrected by explicitly focusing Blue. Mobile forced navigation also needed animation/scroll settling and logout needed opening the menu. Final dedicated failing assertions were not weakened. Original logs/JUnit retained separately.",
+    "Portal-specific nonempty DN/invoice rendering/download and notification-read actions, physical devices, authenticated public SSR/login form, in-flight cross-account save races and network-failure UI recovery were not independently exercised. Existing legacy PDF/permission suites cover broader document workflows; no portal invoice-PDF availability certification is implied. Invoice component truthfully states existing service has no invoice PDF (code review). No new object-storage integration was introduced or tested."
+  ],
+  "updated_files": [
+    "/app/tests/distributor-portal-review-iter59.mts",
+    "/app/tests/distributor-portal-browser-iter59.tsx",
+    "/app/tests/e2e_distributor_portal_iter59.py",
+    "/app/backend/tests/test_distributor_portal_iter59.py",
+    "/app/auth_testing.md",
+    "/app/test_reports/iteration_59.json",
+    "Generated iteration59 logs/JUnit/screenshots/snapshots; inherited six regression runners refresh their own legacy artifact names. No application/config/dependency files edited by reviewer."
+  ],
+  "success_rate": {"backend": "76.9% focused API groups10/13; six retained regression wrappers6/6; portal combined wrapper intentionally red", "frontend": "81.8% isolated browser groups9/11; public anonymous gate/login-link checks2/2"},
+  "seed_data_creation": "Only generated TEST_ accounts and synthetic products/pricing/orders in disposable in-memory Miniflare D1; destroyed at teardown. Existing schema SQL applied only to ephemeral test databases. No persistent seed/reset/migration/account changes, public/staging business POST, production deployment, real activation or Tally write. NO MOCKED APIs; browser renders real portal components against built Worker routes.",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Read auth_testing.md iteration59 and memory/test_credentials.md. Use PORTAL_BROWSER=1 pytest backend/tests/test_distributor_portal_iter59.py with root generated build and preview_endpoint from env. All POSTs dispatch to disposable D1; child browser URL is generated loopback only. Retained regression: pytest backend/tests/test_cart_review_iter52.py. Shared start/end revision106 SHA0286f759fc528b16fecc969bfe9d6c845bf250e4165318c6357fd1e234c708fb, V2false; all28 business/auth table hashes/source hashes exact. Runtime metadata is tracked separately. No concurrent payload change observed; never restore historical revisions.",
+  "rca_of_issue": "Private-data leak reproduces by saving TEST_A private resale through portal then GET /api/state using Packing or Admin: full distributorPortal.TEST_A returned. Hidden-product issue reproduces with a verified:false master hidden from GET catalogue, then quote/cart-save/final-submit payloads referencing its valid code/colour:200/200/200. Invalid resale Number coercion produces200 for0,empty,null. Checkout warning reproduces after saving resale1/exclusive, adding Blue3+Red2, leaving calculator and opening final review: SO payable4905 retained but no loss warning.320px document width366 comes specifically from product-add-to-cart intrinsic342.53px width and nowrap styling.",
+  "flaky_tests": [],
+  "test_credentials": "Required credential file read before auth. Existing Admin unchanged; generated disposable passwords/sessions used privately and never printed. Public review was anonymous only."
+}

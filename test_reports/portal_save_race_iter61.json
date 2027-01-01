@@ -1,0 +1,17 @@
+{
+  "postedExpectedVersion": 0,
+  "serverCurrentVersion": 1,
+  "serverAccount": "TEST_B",
+  "status": 200,
+  "response": {
+    "preferences": {
+      "favourites": [
+        "TEST_SKU"
+      ],
+      "prices": {},
+      "cart": [],
+      "requestId": "",
+      "version": 1
+    }
+  }
+}

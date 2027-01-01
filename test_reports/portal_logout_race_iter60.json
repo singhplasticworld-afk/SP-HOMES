@@ -1,0 +1,6 @@
+{
+  "logoutStatus": 200,
+  "subsequentGETStatus": 401,
+  "renderedAccount": "TEST Buyer TEST_A",
+  "renderedPrivatePrices": "TEST_SKU \u00b7 TEST Basket \u00b7 Blue\n\u20b91.00 / PCS \u00b7 GST-exclusive \u00b7 target margin 0%\nView current cost & profit"
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "name": "01 approved account dashboard loads",
+    "passed": true
+  },
+  {
+    "name": "02 search category favourites and product packing",
+    "passed": true
+  },
+  {
+    "name": "03 multi-colour focus preserves BDL and unadded candidate separate",
+    "passed": true
+  },
+  {
+    "name": "04 quantity comparison Keep and explicit Apply",
+    "passed": true
+  },
+  {
+    "name": "05 profit is margin not markup invalid targets save loss price Add all reload",
+    "passed": true
+  },
+  {
+    "name": "06 private price reload and checkout unadded selection guard",
+    "passed": true
+  },
+  {
+    "name": "07 negative gross margin warns at checkout but permits order",
+    "passed": true
+  },
+  {
+    "name": "08 triple tap creates one pending SO document link and current-term reorder",
+    "passed": true
+  },
+  {
+    "name": "09 desktop1366 mobile390 and320 no overflow or React errors",
+    "passed": true
+  },
+  {
+    "name": "09b cart inline edit and remove persist and reprice",
+    "passed": true
+  },
+  {
+    "name": "09c delayed real A save then B focus must not corrupt B preference version",
+    "passed": true
+  },
+  {
+    "name": "09d reversed focus responses must not restore previous account private data",
+    "passed": true
+  },
+  {
+    "name": "09e other tab logout plus late focus must remain signed out",
+    "passed": true
+  },
+  {
+    "name": "10 account switch clears private cache and logout revokes session",
+    "passed": true
+  }
+]

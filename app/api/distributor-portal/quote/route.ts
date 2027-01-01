@@ -1,0 +1,13 @@
+import {distributor,activeAccount,sameOrigin} from "../../../../lib/distributor-auth";
+import {linkedCompany} from "../../../../lib/primary-workflow-server";
+import {getState,response} from "../../../../lib/state-server";
+import {portalRows,portalQuote} from "../../../../lib/distributor-portal";
+
+export async function POST(req:Request){if(!sameOrigin(req))return response({error:"Invalid request origin."},403);const session=await distributor(req);if(!session)return response({error:"Sign in to see your own prices."},401);const account=await activeAccount(session.id);if(!account||!await linkedCompany(session.id))return response({error:"A mapped, active distributor account is required."},403);
+ try{const raw=await req.json() as Record<string,unknown>;if(!raw||typeof raw!=="object"||Array.isArray(raw))throw Error("Select valid cart lines.");const {state}=await getState(),committed=portalRows(state,raw.cart||[]),candidate=portalRows(state,raw.candidate||[]),merge=(base:typeof committed,addition:typeof candidate)=>portalRows(state,[...base.filter(x=>!addition.some(y=>x.code===y.code&&x.color===y.color)),...addition]);
+  const replaceCode=typeof raw.replaceCode==="string"?raw.replaceCode:"";if(replaceCode&&candidate.some(x=>x.code!==replaceCode))throw Error("Preview the same SKU when replacing its colour rows.");const candidateBase=replaceCode?committed.filter(x=>x.code!==replaceCode):committed;
+  const cart=await portalQuote(state,account,committed),prospective=candidate.length?await portalQuote(state,account,merge(candidateBase,candidate)):null;
+  const altCart=raw.alternativeCart===undefined?candidateBase:portalRows(state,raw.alternativeCart),altCandidate=raw.alternative===undefined?[]:portalRows(state,raw.alternative),alternative=raw.alternativeCart!==undefined||raw.alternative!==undefined?await portalQuote(state,account,merge(altCart,altCandidate)):null;
+  return response({cart,prospective,candidateLines:prospective?.lines.filter(l=>candidate.some(x=>x.code===l.code&&x.color===l.color))||[],alternative,alternativeLines:alternative?.lines.filter(l=>altCandidate.some(x=>x.code===l.code&&x.color===l.color))||[],comparison:{currentPaise:(prospective||cart)?.summary.payablePaise||0,alternativePaise:alternative?.summary.payablePaise??null,additionalOutlayPaise:alternative?alternative.summary.payablePaise-((prospective||cart)?.summary.payablePaise||0):null,additionalDiscountPaise:alternative?alternative.summary.totalSavingsPaise-((prospective||cart)?.summary.totalSavingsPaise||0):null}});
+ }catch(e){return response({error:e instanceof Error?e.message:"Pricing could not be verified. Retry; your selections are safe."},400)}
+}
