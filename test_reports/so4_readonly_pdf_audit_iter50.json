@@ -1,0 +1,50 @@
+{
+  "staging": {
+    "revision": 83,
+    "sha256": "680bd7ad74d36df4cd557ff0c5665fa31a4a439f6b5913d21e3f1e48fee5c6d8",
+    "exact_checkpoint_match": true,
+    "unchanged_business_tables": [
+      "distributors",
+      "staff_accounts",
+      "sfa_records",
+      "sfa_revisions",
+      "sfa_salesmen",
+      "admin_accounts",
+      "company_sales_records",
+      "company_sales_revision",
+      "company_salesmen",
+      "company_sales_phase1",
+      "company_sales_phase2",
+      "bizom_history",
+      "bizom_mapping",
+      "tally_debtor_links",
+      "tally_debtor_master",
+      "tally_invoice_connector",
+      "tally_invoice_snapshots",
+      "order_status_links",
+      "product_photos",
+      "plc_photo_records",
+      "plc_photo_shares"
+    ]
+  },
+  "pdf": {
+    "SO": {
+      "pages": 1,
+      "width": "841.890000",
+      "height": "521.276000",
+      "out_of_page_words": []
+    },
+    "DN": {
+      "pages": 1,
+      "width": "841.890000",
+      "height": "521.276000",
+      "out_of_page_words": []
+    },
+    "105_items": {
+      "pages": 36,
+      "width": "841.890000",
+      "height": "521.276000",
+      "out_of_page_words": []
+    }
+  }
+}

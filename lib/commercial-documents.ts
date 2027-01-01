@@ -4,7 +4,7 @@ import {NEW_PRIMARY_PRICE_VERSION} from "./new-primary-pricing";
 import {DISCOUNT_ENGINE_VERSION} from "./discount-v2";
 
 export type CommercialLine={code:string;name:string;hsn:string;color:string;rack:string;pack:number;pcs:number;basicRatePaise:number;discount1:number;discount2:number;deadStockPercent:number;qdPercent:number;originalBasicPaise:number;side1Paise:number;side2Paise:number;deadStockPaise:number;beforeQdPaise:number;qdPaise:number;freightPaise:number;cashPaise:number;basicPaise:number;taxPaise:number;gstRate:number;v2?:boolean;photoId?:string|null};
-export type CommercialDocument={kind:"order"|"dispatch";reference:string;date:string;orderRef:string;orderDate:string;party:string;address:string;city:string;gstin:string;remarks:string;vehicle:string;deliveryNote:string;lines:CommercialLine[];partial:boolean;clean?:boolean;v2?:boolean;fdPercent?:number};
+export type CommercialDocument={kind:"order"|"dispatch";reference:string;date:string;orderRef:string;orderDate:string;party:string;address:string;city:string;gstin:string;remarks:string;vehicle:string;deliveryNote:string;lines:CommercialLine[];partial:boolean;clean?:boolean;v2?:boolean;fdPercent?:number;so4?:boolean;company?:string;transporter?:string;lr?:string;preparedBy?:string};
 export type WarehouseLine={code:string;name:string;color:string;rack:string;pack:number;pcs:number};
 export type WarehouseDocument={kind:"warehouse";reference:string;date:string;orderRef:string;party:string;vehicle:string;deliveryNote:string;lines:WarehouseLine[]};
 
@@ -18,7 +18,7 @@ export function allocatePaise(paise:number,priorPcs:number,shippedPcs:number,tot
  return proportion(paise,priorPcs+shippedPcs,totalPcs)-proportion(paise,priorPcs,totalPcs);
 }
 
-function pricedLine(state:State,order:Entry,prior=0,shipped=order.pcs,rack="",fdSnapshot?:{freightPaise:number;taxPaise:number}):CommercialLine{
+export function pricedLine(state:State,order:Entry,prior=0,shipped=order.pcs,rack="",fdSnapshot?:{freightPaise:number;taxPaise:number}):CommercialLine{
  const pcs=safe(order.pcs,"order quantity"),pack=safe(order.packedAt,"packing"),basic=safe(order.basicPaise,"basic price"),tax=safe(order.taxPaise,"tax"),gross=safe(order.grossPaise,"total");
  if(!pcs||!pack||!shipped||basic+tax!==gross)throw Error("Saved order quantities or totals need review before printing.");
  const d=order.discount;

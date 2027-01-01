@@ -77,21 +77,19 @@ try{
  const placed=(await api("/api/distributor-order",{pricingVersion:DISCOUNT_ENGINE_VERSION,lines:[{code:p2.code,color:p2.colors[0],qty:"10",dealerRate:p2.dealerRate,pack:p2.pack}],requestId:randomUUID()},distributor)).d;
  assert.equal(placed.lines[0].discountV2.dd,15);assert.equal(placed.lines[0].discountV2.overrideDD,undefined);assert.equal(placed.lines[0].basicPaise,850000);
  const get=async()=>{const d=(await api("/api/state",undefined,admin)).d;return {state:d.state as State,revision:d.revision as number}};
- const send=async(action:Record<string,unknown>)=>{const {revision}=await get();return (await api("/api/state",{...action,revision},admin)).d};
  const created=(await get()).state.orders.find(o=>o.ref===placed.ref)!;assert.ok(created);assert.equal(created.discountV2.version,DISCOUNT_ENGINE_VERSION);assert.equal(created.remaining,100);
  const key=orderKey(created),draft={type:"saveDispatchPlan",orderKey:key,date:today,vehicle:"QA Truck",deliveryNote:"QA-DN",shipToState:"Rajasthan",truckLoad:"all",notes:"QA isolated",lines:[{code:p2.code,color:p2.colors[0],qty:5,unit:"BDL",rack:"QA-RACK"}]};
- await send(draft);const plan=async()=>{const x=await get();return x.state.dispatchPlans!.find(v=>v.orderKey===key)!};let planRow=await plan();
- await send({type:"submitDispatchPlan",planId:planRow.id,expectedVersion:planRow.version});planRow=await plan();await send({type:"approveDispatchPlan",planId:planRow.id,expectedVersion:planRow.version});planRow=await plan();
- const freightPreview=(await api("/api/discount-management/freight?planId="+planRow.id,undefined,admin)).d;assert.equal(freightPreview.freight.eligible,false,"No freight rule means zero FD by default");
- // Update only the isolated test state with a real rule to exercise dispatch re-evaluation.
+ const guarded=await get();const rejected=(await api("/api/state",{...draft,revision:guarded.revision},admin,400)).d;
+ assert.match(String(rejected.error),/invoice-verified dispatch/i,"A managed V2 SO must never use the legacy early-stock-posting path");
+ assert.equal((await get()).revision,guarded.revision,"Denied legacy planning never changes business state");
+ const quoteSource=[{order:created,pcs:50}];assert.equal(freightQuote(guarded.state,quoteSource,"A","Rajasthan","Jaipur",undefined,"QA Admin","all",today).discountPaise,0,"No freight rule means zero FD by default");
+ // Add an FD rule ONLY to the disposable fixture to check authoritative V2 quoting.
  const snapshot=await db.prepare("SELECT revision,payload FROM operations_state WHERE id=1").first<{revision:number;payload:string}>(),dispatchState=JSON.parse(snapshot!.payload) as State;
  const freightRule=validateRule({type:"FD",percent:7,state:"Rajasthan",start:"2020-01-01",noExpiry:true,status:"active"},dispatchState,["A"],"QA Admin");dispatchState.discountV2!.rules.push(freightRule);
  await db.prepare("UPDATE operations_state SET revision=revision+1,payload=? WHERE id=1").bind(JSON.stringify(dispatchState)).run();
- const eligible=(await api("/api/discount-management/freight?planId="+planRow.id,undefined,admin)).d;assert.equal(eligible.freight.eligible,true);assert.equal(eligible.freight.discountPaise,29750,"FD only on 50 dispatched PCS after frozen DD");
- await send({type:"executeDispatchPlan",planId:planRow.id,expectedVersion:planRow.version,date:today});planRow=await plan();assert.equal(planRow.status,"Dispatched");assert.equal(planRow.freightV2?.discountPaise,29750);assert.equal(planRow.freightV2?.taxablePaise,395250);
- const dispatchDoc=(await mf.dispatchFetch(base+"/api/commercial-pdf?kind=dispatch&planId="+planRow.id,{headers:{Cookie:admin}}));assert.equal(dispatchDoc.status,200,"Partial Dispatch Note PDF is generated");const pdfBytes=await dispatchDoc.arrayBuffer();assert.ok(pdfBytes.byteLength>1000);
- const final=(await get()).state;assert.equal(final.orders.find(o=>o.id===created.id)?.remaining,50,"Partial fulfilment only");assert.equal(final.orders.find(o=>o.id===created.id)?.discountV2.qd,0,"QD entitlement remains frozen");assert.equal(final.stock.find(x=>x.id==="QA-stock")?.pcs,50,"Only dispatched stock deducted");assert.deepEqual(oldOrders,fixture.orders);assert.deepEqual(oldStock,fixture.stock);
- console.log("PASS: disposable new-engine order→approved partial dispatch→automatic FD→frozen snapshot→PDF; unchanged baseline stock and legacy orders");
+ const eligible=freightQuote(dispatchState,quoteSource,"A","Rajasthan","Jaipur",undefined,"QA Admin","all",today);assert.equal(eligible.eligible,true);assert.equal(eligible.discountPaise,29750,"FD only on 50 PCS after frozen DD");assert.equal(eligible.taxablePaise,395250);
+ const final=(await get()).state;assert.equal(final.orders.find(o=>o.id===created.id)?.remaining,100,"DN planning, FD quotation and rule updates never fulfil a managed SO");assert.equal(final.orders.find(o=>o.id===created.id)?.discountV2.qd,0,"QD entitlement remains frozen");assert.equal(final.stock.find(x=>x.id==="QA-stock")?.pcs,100,"Only invoice verification may deduct managed stock");assert.deepEqual(oldOrders,fixture.orders);assert.deepEqual(oldStock,fixture.stock);
+ console.log("PASS: managed V2 SO refuses legacy early dispatch; FD quote uses frozen DD on 50 PCS; no premature stock movement");
  const master=(await api("/api/discount-management",undefined,admin)).d,originalRule=master.settings.rules.find((r:DiscountRule)=>r.type==="DD"&&!r.distributorId),beforeSnapshot=JSON.stringify(final.orders.find(o=>o.id===created.id)?.discountV2);
  const updated={...originalRule,percent:17,operation:"update"};const updatePreview=(await api("/api/discount-management",{action:"validateImport",revision:master.revision,rules:[updated]},admin)).d;
  assert.equal(updatePreview.updated,1);assert.equal(updatePreview.accepted,0);assert.equal(updatePreview.rejected,0);

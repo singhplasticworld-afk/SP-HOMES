@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="3.170" timestamp="2027-01-01T07:33:35.974730+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_so4_independent_review" name="test_so4_isolated_workflow" time="3.135"><failure message="AssertionError: PASS 01 anonymous/staff/foreign permissions, reports/PDF direct URLs&#10;  FAIL 02 distributor GET contains no stock, credit or reservation inventory: AssertionError [ERR_ASSERTION]: Distributor must not receive stock reservation quantities&#10;  + actual - expected&#10;  &#10;  + [&#10;  +   {&#10;  +     orderLineId: 'TEST_LINE',&#10;  +     pcs: 150&#10;  +   }&#10;  + ]&#10;  - undefined&#10;  &#10;  PASS 03 existing booking draft, submitted, creator/company, request retry stable&#10;[+67 more lines; full report in element text]">def test_so4_isolated_workflow():
+        bundle = ROOT / 'tests/.so4-independent50.mjs'
+        try:
+            subprocess.run([str(ROOT/'node_modules/.bin/esbuild'), 'tests/so4-independent-iter50.mts', '--bundle', '--platform=node', '--format=esm', '--packages=external', f'--outfile={bundle}'], cwd=ROOT, check=True, capture_output=True, text=True)
+            result = subprocess.run(['node', str(bundle)], cwd=ROOT, capture_output=True, text=True, timeout=250, env=os.environ.copy())
+            (ROOT/'test_reports/so4_review_iter50.log').write_text(result.stdout + result.stderr)
+            print(result.stdout)
+&gt;           assert result.returncode == 0, result.stdout + result.stderr
+E           AssertionError: PASS 01 anonymous/staff/foreign permissions, reports/PDF direct URLs
+E             FAIL 02 distributor GET contains no stock, credit or reservation inventory: AssertionError [ERR_ASSERTION]: Distributor must not receive stock reservation quantities
+E             + actual - expected
+E             
+E             + [
+E             +   {
+E             +     orderLineId: 'TEST_LINE',
+E             +     pcs: 150
+E             +   }
+E             + ]
+E             - undefined
+E             
+E             PASS 03 existing booking draft, submitted, creator/company, request retry stable
+E             FAIL 04 new Admin booking-form exact payload succeeds: AssertionError [ERR_ASSERTION]: {"error":"Order pricing changed. Refresh the order form and confirm the current price.","code":"STALE_PRICING"}
+E             
+E             400 !== 200
+E             
+E             PASS 05 approval does not reserve; selected/release/reallocate; legacy path guards
+E             PASS 06 220 order 150 reserved 120 DN; verified invoice stock once; repeat/stale rejected
+E             PASS 07 final145/150 releases5; first partial non-final retains hold
+E             PASS 08 missing DN/batch documented evidence allowed; conflicting source cannot override
+E             FAIL 09 conflicting ledger must not be overridden by saved order party: AssertionError [ERR_ASSERTION]: Invoice party differs from mapped ledger yet accepted 200
+E             
+E             200 !== 400
+E             
+E             PASS 10 missing source/mapping and bad amount reject; revision concurrent commits once
+E             PASS 11 same distributor two SO one DN; different distributor/company/address blocked; split DNs
+E             PASS 12 blocked/damaged stock and approved legacy plans not allocatable
+E             PASS 13 production explicit quantity duplicate/edit; packing proposal Admin confirms no auto reserve
+E             PASS 14 minimum physical not free; policy gap130 minimum vs batch200 no defaults
+E             PASS 15 credit pure limit/overdue boundary, stale review, settings stored and per-DN override
+E             PASS 16 all18 reports readonly filter sort pagination CSV PDF and legacy reconciliation
+E             FAIL 17 final short DN report pendingInvoice must exclude released5: AssertionError [ERR_ASSERTION]: Final short releases5 but reports 5 pending invoice
+E             
+E             5 !== 0
+E             
+E             FAIL 18 SO missing commercial terms prints blanks and Admin review warning: AssertionError [ERR_ASSERTION]: {"error":"Saved basic price is unavailable; review the source order before preparing a commercial PDF."}
+E             
+E             409 !== 200
+E             
+E             PASS 19 native and A4 financial fixture PDFs dimensions/selectable/multipage
+E             FAIL 20 PDF grouping incompatible saved commercial terms must remain separate: AssertionError [ERR_ASSERTION]: Different saved net commercial amounts merged into one row
+E             
+E             1 !== 2
+E             
+E             API CHECKS 14/20
+E             [distributor-order] submission failed {
+E               name: 'OrderInputError',
+E               message: 'Order pricing changed. Refresh the order form and confirm the current price.',
+E               stack: 'OrderInputError: Order pricing changed. Refresh the order form and confirm the current price.\n' +
+E                 '    at x (file:///app/dist/server/_next/static/route-CDJIJ2Ta.js:1:1186)\n' +
+E                 '    at Object.w [as handlerFn] (file:///app/dist/server/_next/static/route-CDJIJ2Ta.js:1:5605)\n' +
+E                 '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-c5fzc8tI.js:1:18345)\n' +
+E                 '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-c5fzc8tI.js:1:18631)\n' +
+E                 '    at async Do.route (file:///app/dist/server/index.js:2:26401)\n' +
+E                 '    at async t (file:///app/dist/server/index.js:2:26610)\n' +
+E                 '    at async jh (file:///app/dist/server/index.js:14:219483)'
+E             }
+E             node:internal/modules/run_main:107
+E                 triggerUncaughtException(
+E                 ^
+E             
+E             AssertionError [ERR_ASSERTION]: Findings retained, not application fixes
+E             
+E             6 !== 0
+E             
+E                 at file:///app/tests/.so4-independent50.mjs:3986:10
+E                 at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E               generatedMessage: false,
+E               code: 'ERR_ASSERTION',
+E               actual: 6,
+E               expected: 0,
+E               operator: 'strictEqual',
+E               diff: 'simple'
+E             }
+E             
+E             Node.js v24.19.0
+E             
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['node', '/app/tests/.so4-independent50.mjs'], returncode=1, stdout='PASS 01 anonymous/staff/foreign permissions, reports/PDF direct URLs\nFAIL 02 distributor GET contains no stock, credit or reservation inventory: AssertionError [ERR_ASSERTION]: Distributor must not receive stock reservation quantities\n+ actual - expected\n\n+ [\n+   {\n+     orderLineId: \'TEST_LINE\',\n+     pcs: 150\n+   }\n+ ]\n- undefined\n\nPASS 03 existing booking draft, submitted, creator/company, request retry stable\nFAIL 04 new Admin booking-form exact payload succeeds: AssertionError [ERR_ASSERTION]: {"error":"Order pricing changed. Refresh the order form and confirm the current price.","code":"STALE_PRICING"}\n\n400 !== 200\n\nPASS 05 approval does not reserve; selected/release/reallocate; legacy path guards\nPASS 06 220 order 150 reserved 120 DN; verified invoice stock once; repeat/stale rejected\nPASS 07 final145/150 releases5; first partial non-final retains hold\nPASS 08 missing DN/batch documented evidence allowed; conflicting source cannot override\nFAIL 09 conflicting ledger must not be overridden by saved order party: AssertionError [ERR_ASSERTION]: Invoice party diffe...OrderInputError: Order pricing changed. Refresh the order form and confirm the current price.\\n' +\n    '    at x (file:///app/dist/server/_next/static/route-CDJIJ2Ta.js:1:1186)\\n' +\n    '    at Object.w [as handlerFn] (file:///app/dist/server/_next/static/route-CDJIJ2Ta.js:1:5605)\\n' +\n    '    at async Q (file:///app/dist/server/_next/static/app-route-handler-dispatch-c5fzc8tI.js:1:18345)\\n' +\n    '    at async ot (file:///app/dist/server/_next/static/app-route-handler-dispatch-c5fzc8tI.js:1:18631)\\n' +\n    '    at async Do.route (file:///app/dist/server/index.js:2:26401)\\n' +\n    '    at async t (file:///app/dist/server/index.js:2:26610)\\n' +\n    '    at async jh (file:///app/dist/server/index.js:14:219483)'\n}\nnode:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Findings retained, not application fixes\n\n6 !== 0\n\n    at file:///app/tests/.so4-independent50.mjs:3986:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 6,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.19.0\n").returncode
+
+backend/tests/test_so4_independent_review.py:15: AssertionError</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,247 @@
+[
+  {
+    "name": "actual Admin workspace loads",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "390px no page horizontal overflow Overview",
+    "passed": true,
+    "details": {
+      "width": 390,
+      "scroll": 390
+    }
+  },
+  {
+    "name": "390px no page horizontal overflow Orders",
+    "passed": true,
+    "details": {
+      "width": 390,
+      "scroll": 390
+    }
+  },
+  {
+    "name": "390px no page horizontal overflow Reservations",
+    "passed": true,
+    "details": {
+      "width": 390,
+      "scroll": 390
+    }
+  },
+  {
+    "name": "390px no page horizontal overflow Planning",
+    "passed": true,
+    "details": {
+      "width": 390,
+      "scroll": 390
+    }
+  },
+  {
+    "name": "390px no page horizontal overflow Dispatch",
+    "passed": true,
+    "details": {
+      "width": 390,
+      "scroll": 390
+    }
+  },
+  {
+    "name": "390px no page horizontal overflow Invoices",
+    "passed": true,
+    "details": {
+      "width": 390,
+      "scroll": 390
+    }
+  },
+  {
+    "name": "390px no page horizontal overflow Reports",
+    "passed": true,
+    "details": {
+      "width": 390,
+      "scroll": 390
+    }
+  },
+  {
+    "name": "390px no page horizontal overflow Credit",
+    "passed": true,
+    "details": {
+      "width": 390,
+      "scroll": 390
+    }
+  },
+  {
+    "name": "390px no page horizontal overflow Notifications",
+    "passed": true,
+    "details": {
+      "width": 390,
+      "scroll": 390
+    }
+  },
+  {
+    "name": "new Admin booking actual Save draft works",
+    "passed": true,
+    "details": {
+      "status": 200,
+      "body": {
+        "requestId": "abf1ed92-0678-4410-b73d-7d4b40cb31f4",
+        "ref": "SO5",
+        "date": "2027-01-01",
+        "party": "TEST Buyer TEST_A",
+        "city": "TEST City",
+        "address": "",
+        "gstin": "",
+        "status": "Draft",
+        "lines": [
+          {
+            "code": "TEST_SKU",
+            "color": "Blue",
+            "bdl": 10,
+            "pcs": 10,
+            "pack": 1,
+            "rate": 118,
+            "basicRate": 100,
+            "gstRate": 18,
+            "basicPaise": 100000,
+            "taxPaise": 18000,
+            "grossPaise": 118000
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "order table pending/reserved/physical/amount column alignment",
+    "passed": true,
+    "details": {
+      "headings": [
+        "SKU / colour",
+        "Ordered",
+        "Verified invoiced",
+        "Pending",
+        "Reserved",
+        "Physical / free",
+        "Amount"
+      ],
+      "cells": [
+        "TEST_SKUBlue",
+        "220 BDL (220 PCS)",
+        "0 BDL (0 PCS)",
+        "220 BDL (220 PCS)",
+        "150 BDL (150 PCS)",
+        "400 BDL (400 PCS) / 250 BDL (250 PCS)",
+        "\u20b925,960.00"
+      ]
+    }
+  },
+  {
+    "name": "release10 persists without changing physical stock",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "explicit production request saves; retry disabled",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "sent production request has editable UI control",
+    "passed": true,
+    "details": {
+      "edit_buttons": 1
+    }
+  },
+  {
+    "name": "create second DN from remaining reserved PCS",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "DN submit persists",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "DN approve persists",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "unconfigured credit blocks actual Issue button",
+    "passed": true,
+    "details": "Dispatch credit: Requires review. Distributor credit settings are unconfigured; zero is not assumed. Revalidate this DN and its payment evidence before issue."
+  },
+  {
+    "name": "paid, documented single-DN credit exception persists",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "Issue holds stock; physical stays300",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "actual issued DN link returns native PDF",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "all18 report selections load real API responses",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "report SO filter uses actual saved order",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "report row details expands",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "complete filtered Excel contains saved row",
+    "passed": true,
+    "details": {
+      "row_count": 2
+    }
+  },
+  {
+    "name": "notification Mark read persists",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "visible interactive touch targets at least44px",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "distributor tracking own order loads",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "distributor amendment request records real event",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "distributor owns all visible orders; physical/credit omitted",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "distributor390px no page horizontal overflow",
+    "passed": true,
+    "details": {
+      "width": 390,
+      "scroll": 390
+    }
+  },
+  {
+    "name": "no React runtime errors",
+    "passed": true,
+    "details": []
+  }
+]

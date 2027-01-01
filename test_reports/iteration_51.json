@@ -1,0 +1,82 @@
+{
+  "summary": "Fresh build and independent focused review of NEW SO4 credit/amendments on disposable real Worker/Miniflare D1. Retained baseline27/27, integration edges6/6 and actual390px browser33/33 pass. NEW targeted API8/15 and new-form browser13/15 pass; seven reproducible defects remain. Build, TypeScript and three requested legacy regressions pass. Public anonymous protected page redirects to login; no public auth/business POST. Exact28 application tables, revision83 and checkpoint checksum unchanged. No application source fixes.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint":"POST /api/primary-sales action=issueNote (credit statement revalidation)","issue":"HIGH: save a blocked statement, authorize paid exception, then record corrected outstanding/evidence with the SAME receivedAt. Issue returns200 Pending Invoice without a new exception. API03 and actual form reproduce. primary-workflow-actions.ts180 compares only sourceAt/settingsAt/payable/status, not the immutable statement identity or full contents. Normal datetime-local UI makes equal timestamps plausible. Use an immutable statement/version reference and revalidate changed evidence.","priority":"HIGH"},
+      {"endpoint":"POST /api/primary-sales action=issueNote (current company/ledger linkage)","issue":"HIGH: after recording a valid statement for TEST Ledger, change the disposable distributor mapping to TEST Changed Ledger. Issue still returns200 with result=clear using the old ledger's balance. API04 reproduces. linkedLedger is checked on saveCreditSource only; creditReview at issue reads the latest distributor snapshot without checking current mapped company/ledger. Missing/changed linkage must require review, not automatic clearance.","priority":"HIGH"},
+      {"endpoint":"POST /api/primary-sales action=overrideCredit (payment reference reuse)","issue":"HIGH: authorize DN1 using TEST_OLD_UTR, replace DN1 exception with TEST_REPLACEMENT_UTR, then authorize DN2 using TEST_OLD_UTR. API05 returns200. actions.ts195 checks only each note's current creditDecision.payment, while197 overwrites it; old audit evidence is not checked. Keep structured immutable payment usage/history and enforce reuse against it.","priority":"HIGH"},
+      {"endpoint":"POST /api/primary-sales action=verifyInvoice (multi-rack financial allocation)","issue":"HIGH: saved3PCS/basic1043paise/GST188paise split into three1PCS reservations on different racks issues a DN whose saved GST is188. Verification with that exact saved DN GST/payable returns400 demanding GST189. API07 reproduces. invoice.ts43 reuses the same consumed offset for each same-order row;46 recomputes independently rounded GST rather than allocating authoritative saved DN tax. Align cumulative same-order/FD/GST allocation with the issued snapshot; do not change invoice evidence to force a pass.","priority":"HIGH"},
+      {"endpoint":"POST /api/primary-sales action=saveCreditSettings; GET /api/primary-sales/reports?type=credit",
+       "issue":"HIGH validation/availability: periodDays=Number.MAX_SAFE_INTEGER is accepted200 and persisted. With an open bill, credit report returns500 Invalid time value and issue returns400 Invalid time value. API06 diagnostic covers all endpoints. actions.ts137 allows any safe nonnegative integer; credit.ts11 overflows Date then calls toISOString without validating the resulting date. Bound day inputs/sums and fail closed with a useful review result before persistence.","priority":"HIGH"}
+    ],
+    "minor": [
+      {"endpoint":"POST /api/primary-sales action=amendQuantity direction=increase","issue":"MEDIUM: an existing100PCS item can add10 but cannot add101 at original terms:400 Saved financial terms require an Admin review. API01 and actual form reproduce. amendments.ts7 prorate rejects pcs>total and uses dispatch allocation, unintentionally capping a new repeat quantity at original quantity. Support larger reviewed increases safely without rewriting the original snapshot."},
+      {"endpoint":"POST /api/primary-sales action=cancelOrder after decrease amendment","issue":"MEDIUM: uninvoiced/unreserved100PCS SO reduced10 cannot subsequently be cancelled:400 An invoiced order cannot be cancelled. API02 reproduces. actions.ts205 equates remaining===pcs with no invoices, ignoring amendedReductionPcs/shortClosedPcs. Distinguish reviewed reductions from actual verified fulfilment; retain cancellation audit and snapshot."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow":"Original-term quantity amendment","issue":"Actual form enables101PCS increase on original100PCS item, then API rejects it. Smaller reviewed decrease, preserved original amounts, archive link/PDF and explicitly reviewed new colour all work. Root cause is backend increase cap above.","affected_testIDs":["amendment-pcs","amendment-confirm"]},
+      {"flow":"Attested credit statement correction -> existing payment exception -> Issue","issue":"Actual form saves changed outstanding/evidence at unchanged source time, then issues DN200 without fresh authorization. Physical stock correctly remains unchanged, but credit revalidation fails. Root cause is timestamp-only statement binding above.","affected_testIDs":["statement-timestamp","statement-outstanding","statement-save","payment-override-save","dn-issue-<generated-id>"]}
+    ],
+    "design_issues": [
+      {"screen":"SO4 approved-reference side-by-side PDFs","issues":["Inspected supplied latest SO/DN panels. Layout is similar, NOT pixel-identical: synthetic longer descriptions change row height/totals position; missing actual catalogue image displays a labelled placeholder; SO has repeated order-number/date buyer-area fields. Reference regular/Silver per-row discount allocation differs by0.94 although final totals match. DN inlineFD and single summary deduction are present. These known differences still require owner approval; do not rewrite saved terms to match an illustrative PDF."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/tests/so4-focused-iter51.mts",
+    "/app/tests/e2e_so4_focused_iter51.py",
+    "/app/backend/tests/test_so4_focused_iter51.py",
+    "/app/backend/tests/test_so4_preservation_iter51.py",
+    "/app/test_reports/so4_focused_iter51.json",
+    "/app/test_reports/so4_focused_browser_iter51.json",
+    "/app/test_reports/so4_focused_iter51.log",
+    "/app/test_reports/pytest/so4_focused_iter51.xml",
+    "/app/test_reports/pytest/so4_preservation_iter51.xml",
+    "/app/test_reports/so4_preservation_iter51.json",
+    "/app/test_reports/so4_replay_iter51.log",
+    "/app/test_reports/so4_edges_iter51.log",
+    "/app/test_reports/so4_audit_iter51.log",
+    "/app/test_reports/so4_discount_regression_iter51.log",
+    "/app/test_reports/so4_dispatch_regression_iter51.log",
+    "/app/test_reports/so4_commercial_regression_iter51.log",
+    "/app/test_reports/so4_amendment_failure_iter51.jpeg",
+    "/app/test_reports/so4_credit_revalidation_failure_iter51.jpeg",
+    "/app/test_reports/so4_public_readonly_iter51.jpeg"
+  ],
+  "action_items": [
+    "Bind paid exceptions to immutable statement/settings identities and current company/ledger mappings, rechecking at issue and in credit reports.",
+    "Enforce single-DN UTR usage against immutable structured history, not current note decision only.",
+    "Use consistent authoritative/cumulative saved financial allocations across same-order multi-rack invoice rows, including GST and FD.",
+    "Bound credit day inputs and resulting dates; keep invalid settings from persisting or breaking report evaluation.",
+    "Allow original-term quantity additions greater than original PCS, with precision/overflow guards; distinguish reductions from invoices when cancelling.",
+    "Rerun retained focused failing tests and actual new forms on disposable D1 after fixes. Keep public/staging business writes forbidden. Obtain owner PDF approval and real accountant/source reconciliation separately."
+  ],
+  "critical_code_review_comments": [
+    "New statement endpoint resists client-forged linkedLedger and distributor access; Admin-only quantity/new-line/override actions deny distributor attempts. Genuine own-order amendment request succeeds. No authentication failure or foreign-account leak found in executed checks.",
+    "All required payment fields/reason and future date fail atomically. Changed settings, changed payable, stale/absent source block issue. Exact outstanding+thisDN limit and overdue tolerance boundaries clear. Baseline activeV2 DD/automaticFD-once and blank-term DN issue/invoice block pass.",
+    "Concurrent actual invoice verification produces200+409, one posting/dispatch, physical300->270 and pending100->70. Released plan linked to original source line still blocks request edits after amendment. Earlier multi-rack report/policy/packing/final-short defects pass the retained edges.",
+    "Baseline covers full production plan->actual production->packing->Admin allocation->DN hold->invoice->zero pending, archived SO PDFs, reviewed new SKU pricingVersion, report filters/exports and authorization. New browser exercises actual decrease/archive PDF/new colour/credit settings/statement/payment/issue/history, no API response replacement. Only UI assertions actually executed are claimed.",
+    "Tally statements/invoices are SYNTHETIC disposable fixtures, not live Tally. No API responses MOCKED. Current implementation is Admin-attested source entry, not independently fetched financial verification. Live accountant/ledger/GST proof remains deliberately unverified.",
+    "Read-only checkpoint audit: all28 application tables INCLUDING sessions/limits match; only internal _cf_METADATA excluded. Integrity ok, revision83, SHA256680bd7ad74d36df4cd557ff0c5665fa31a4a439f6b5913d21e3f1e48fee5c6d8, products111/orders19/dispatch2/stock7, V2 disabled. Backup SHA manifest passes. No source, environment, production configuration or persistent business data changed by reviewer.",
+    "Fresh yarn build and tsc pass. Existing discount-v2-api, dispatch-planning-api and commercial-pdf-api pass. PDF audit finds zero out-of-page words; current105-item fixture is36pages. Initial audit interpreter lacked PIL; rerun under existing /root/.venv passed without dependency/application changes.",
+    "Coverage limits: no physical devices, authenticated public business flow, live Tally, full invoice-match UI, huge-data performance or every financial rounding/FD combination. Public check is anonymous GET-only. Retained baseline replay regenerated iter50-named evidence; iteration50 report remains pre-fix history."
+  ],
+  "updated_files": [
+    "/app/auth_testing.md",
+    "/app/tests/so4-focused-iter51.mts",
+    "/app/tests/e2e_so4_focused_iter51.py",
+    "/app/backend/tests/test_so4_focused_iter51.py",
+    "/app/backend/tests/test_so4_preservation_iter51.py",
+    "/app/test_reports/iteration_51.json",
+    "Iteration51 test logs/JSON/JUnit/screenshots. Existing fixture runs regenerated their legacy iter50-named JSON/screenshots/test-only PDF/XLSX artifacts. No application source modified."
+  ],
+  "success_rate": {"backend":"NEW focused8/15 (53.3%); retained27/27 + edges6/6; combined41/48 (85.4%). Three requested legacy suites and all-table preservation pass.","frontend":"NEW forms13/15 (86.7%); retained33/33; combined46/48 (95.8%). Anonymous public redirect/login check passes."},
+  "seed_data_creation":"Generated TEST accounts/orders/notes/statements and synthetic invoice fixtures only in disposable in-memory D1; disposed in finally. Fixture baseline replacements are only against this disposable D1. No public/persistent seed/reset, real account changes, external storage or Tally exchange.",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent":"Read memory/test_credentials.md and auth_testing.md privately. Actual stack Vinext/Vite Worker/D1. Build with yarn build. Run SO4_FOCUSED_BROWSER=1 /root/.venv/bin/python -m pytest backend/tests/test_so4_focused_iter51.py -v -s -p no:cacheprovider -n0 --junitxml=test_reports/pytest/so4_focused_iter51.xml. It uses preview_endpoint only as dispatchFetch origin, not network POST; generated loopback browser origin/cookies target disposable D1. Run test_so4_preservation_iter51.py separately. NEW tests intentionally fail; do not weaken assertions. Baseline: SO4_BROWSER=1 node_modules/.bin/tsx tests/so4-independent-iter50.mts. No test_finish tool available; use finish handoff.",
+  "rca_of_issue":"Credit exception identity consists of client source timestamp and decision status instead of immutable evidence identity; current DB linkage is absent from issue-time review. Payment reuse checks mutable latest decisions instead of all historical uses. Invoice allocation repeats source offsets and recomputes row GST inconsistent with issued DN. Date validation accepts unsafe calendar spans. Quantity scaling incorrectly reuses dispatch allocator's shipped<=original constraint. Cancellation treats an amendment reduction as invoice fulfilment. Each issue reproduced via real built API; first credit and increase issues also reproduced in actual forms. Application fixes left to main agent."
+}

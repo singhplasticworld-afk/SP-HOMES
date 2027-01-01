@@ -12,6 +12,7 @@ export function dispatchPlanAction(state:State,a:Entry){
   if(a.planId&&!old)throw Error("Dispatch plan not found.");
   if(old&&(!["Draft","Submitted","Approved","Rejected"].includes(old.status)||a.expectedVersion!==old.version))throw Error("Plan changed or is locked. Reload before editing.");
   const key=old?.orderKey||dispatchText(a.orderKey,1000,"sales order reference"),items=orderItems(state,key);if(!items.length)throw Error("Select a sales order reference.");
+  if(items.some(o=>o.workflowVersion===1))throw Error("This Primary Sales order uses invoice-verified dispatch. Open its managed order workspace instead.");
   if(plans.some(p=>p.id!==old?.id&&p.orderKey===key&&!["Dispatched","Cancelled"].includes(p.status)))throw Error("An active dispatch plan already exists for this order. Open it to edit.");
   const lines=parseDispatchLines(state,a.lines),date=dispatchDate(a.date),notes=dispatchText(a.notes,2000,"Dispatch notes"),vehicle=dispatchText(a.vehicle,100,"Vehicle"),deliveryNote=dispatchText(a.deliveryNote,100,"Delivery reference"),now=new Date().toISOString();
   const shipToState=dispatchText(a.shipToState,80,"Ship To state"),truckLoad=a.truckLoad||"all";if(!["all","full","part"].includes(truckLoad))throw Error("Choose a valid truck load.");
@@ -34,6 +35,7 @@ export function dispatchPlanAction(state:State,a:Entry){
  if(a.type==="cancelDispatchPlan"){old.status="Cancelled";old.version++;audit(old,"Cancelled before dispatch",actor);return;}
  if(a.type!=="executeDispatchPlan")throw Error("Unknown dispatch plan action.");
  if(old.status!=="Approved")throw Error("Admin must approve this exact plan before dispatch.");
+ if(orderItems(state,old.orderKey).some(o=>o.workflowVersion===1))throw Error("Invoice-verified Primary Sales orders cannot use the legacy dispatch path.");
  validateCurrent(state,old);const readiness=dispatchReadiness(state,old);
  if(readiness.changed)throw Error("Sales order fulfilment changed since approval. Edit and resubmit the plan.");
  if(!readiness.ready)throw Error("Insufficient stock: "+readiness.lines.filter(l=>l.short).map(l=>`${l.code} ${l.color}: ${l.short} PCS short`).join(", "));

@@ -1,0 +1,16 @@
+import type {CreditSettings} from "./primary-workflow-model";
+type Bill={balancePaise:number;invoiceDate:string;id:string};
+export type VerifiedCreditSource={outstandingPaise:number;bills:Bill[];receivedAt:number;company:string;ledger:string};
+export function evaluateCredit(source:VerifiedCreditSource|null,settings:CreditSettings|undefined,proposedPayablePaise:number,today:string,maxAgeHours=24){
+ const review=(reason:string)=>({status:"Requires review" as const,reason,outstandingPaise:null,proposedPayablePaise,projectedPaise:null,overduePaise:null,otherCommitmentsExcluded:true});
+ if(!settings)return review("Distributor credit settings are unconfigured; zero is not assumed.");
+ if(!Number.isSafeInteger(settings.periodDays)||!Number.isSafeInteger(settings.graceDays)||settings.periodDays<0||settings.graceDays<0||settings.periodDays+settings.graceDays>36500||!Number.isSafeInteger(settings.limitPaise)||!Number.isSafeInteger(settings.tolerancePaise)||settings.limitPaise<0||settings.tolerancePaise<0)return review("Credit settings have an invalid day span or amount; Admin must correct them.");
+ if(!source)return review("Verified Tally outstanding and bill-level balances are unavailable.");
+ if(!/^\d{4}-\d\d-\d\d$/.test(today)||!Number.isSafeInteger(proposedPayablePaise)||proposedPayablePaise<0||!Number.isSafeInteger(source.outstandingPaise)||source.outstandingPaise<0||!source.company||!source.ledger||!source.receivedAt)return review("Credit source is incomplete or ambiguous.");
+ if(Date.now()-source.receivedAt>maxAgeHours*3600000)return review("The Tally credit source is stale; Admin must review before dispatch.");
+ let overduePaise=0;for(const bill of source.bills){if(!Number.isSafeInteger(bill.balancePaise)||bill.balancePaise<0||!/^\d{4}-\d\d-\d\d$/.test(bill.invoiceDate)||!bill.id)return review("A verified open bill lacks a valid balance, ID or invoice date.");
+  const expiry=new Date(bill.invoiceDate+"T00:00:00Z");if(Number.isNaN(expiry.getTime()))return review("An open bill has an invalid invoice date.");expiry.setUTCDate(expiry.getUTCDate()+settings.periodDays+settings.graceDays);if(!Number.isFinite(expiry.getTime()))return review("The credit day span is outside supported dates; Admin must correct it.");if(today>expiry.toISOString().slice(0,10))overduePaise+=bill.balancePaise;
+ }
+ const projectedPaise=source.outstandingPaise+proposedPayablePaise;if(!Number.isSafeInteger(projectedPaise)||!Number.isSafeInteger(overduePaise))return review("Credit totals exceed supported precision.");
+ return {status:projectedPaise>settings.limitPaise||overduePaise>settings.tolerancePaise?"Blocked" as const:"Clear" as const,reason:projectedPaise>settings.limitPaise?"Projected outstanding plus this DN exceeds the credit limit.":overduePaise>settings.tolerancePaise?"Open overdue bill balances exceed tolerance.":"Within both credit limits.",outstandingPaise:source.outstandingPaise,proposedPayablePaise,projectedPaise,overduePaise,otherCommitmentsExcluded:true,sourceAt:source.receivedAt};
+}

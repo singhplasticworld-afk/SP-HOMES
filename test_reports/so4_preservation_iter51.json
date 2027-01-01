@@ -1,0 +1,42 @@
+{
+  "revision": 83,
+  "sha256": "680bd7ad74d36df4cd557ff0c5665fa31a4a439f6b5913d21e3f1e48fee5c6d8",
+  "integrity": "ok",
+  "unchanged_tables": [
+    "operations_state",
+    "distributor_limits",
+    "distributor_sessions",
+    "distributors",
+    "staff_accounts",
+    "staff_sessions",
+    "sfa_records",
+    "sfa_revisions",
+    "sfa_salesmen",
+    "sfa_sessions",
+    "admin_accounts",
+    "admin_sessions",
+    "company_sales_records",
+    "company_sales_revision",
+    "company_sales_sessions",
+    "company_salesmen",
+    "company_sales_phase1",
+    "company_sales_phase2",
+    "bizom_history",
+    "bizom_mapping",
+    "tally_debtor_links",
+    "tally_debtor_master",
+    "tally_invoice_connector",
+    "tally_invoice_snapshots",
+    "order_status_links",
+    "product_photos",
+    "plc_photo_records",
+    "plc_photo_shares"
+  ],
+  "counts": {
+    "products": 111,
+    "orders": 19,
+    "dispatch": 2,
+    "stock": 7
+  },
+  "v2_enabled": false
+}

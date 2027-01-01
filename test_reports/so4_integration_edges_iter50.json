@@ -1,0 +1,26 @@
+[
+  {
+    "name": "explicit120 production request remains120 in existing linked planning integration",
+    "passed": true
+  },
+  {
+    "name": "new saved minimum policy appears in Below Minimum report",
+    "passed": true
+  },
+  {
+    "name": "confirmed packing allocation appears in Packing Against SO report",
+    "passed": true
+  },
+  {
+    "name": "multi-rack reservation report pending totals do not repeat entire order",
+    "passed": true
+  },
+  {
+    "name": "revised already-part-posted voucher blocked without further stock movement",
+    "passed": true
+  },
+  {
+    "name": "released production linked by original line blocks silent request edits and appears in SO report",
+    "passed": true
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "name": "01 anonymous/staff/foreign permissions, reports/PDF direct URLs",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "02 distributor sees only own reservation progress, not inventory or credit",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "03 existing booking draft, submitted, creator/company, request retry stable",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "04 new Admin booking-form exact payload succeeds with current price version",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "05 approval does not reserve; selected/release/reallocate; legacy path guards",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "06 220 order 150 reserved 120 DN; verified invoice stock once; repeat/stale rejected",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "07 final145/150 releases5; first partial non-final retains hold",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "08 missing DN/batch documented evidence allowed; conflicting source cannot override",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "09 conflicting ledger must not be overridden by saved order party",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "10 missing source/mapping and bad amount reject; revision concurrent commits once",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "11 same distributor two SO one DN; different distributor/company/address blocked; split DNs",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "12 blocked/damaged stock and approved legacy plans not allocatable",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "13 production explicit quantity duplicate/edit; packing proposal Admin confirms no auto reserve",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "14 minimum physical not free; policy gap130 minimum vs batch200 no defaults",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "15 credit pure limit/overdue boundary, stale review, settings stored and per-DN override",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "16 all18 reports readonly filter sort pagination CSV PDF and legacy reconciliation",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "17 final short DN report pendingInvoice must exclude released5",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "18 SO missing commercial terms prints blanks and Admin review warning",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "19 native and A4 financial fixture PDFs dimensions/selectable/multipage",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "20 PDF grouping incompatible saved commercial terms must remain separate",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "21 real linked ledger source clears exact credit boundary without payment or stock posting",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "22 blocked credit needs distinct paid override; changed source invalidates earlier exception",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "23 Admin amendments archive each original SO and never rewrite its saved commercial terms",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "24 genuinely new SKU / colour requires explicit Admin current-term review and keeps old SO snapshot",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "25 one SO completes via reviewed production plan, actual packing, Admin allocation, DN and verified invoice",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "26 active-V2 saved DD and automatic FD apply exactly once on managed DN, not at SO or legacy dispatch",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "27 missing saved DN terms issue visibly blank and invoice stock posting stays blocked",
+    "passed": true,
+    "details": ""
+  }
+]

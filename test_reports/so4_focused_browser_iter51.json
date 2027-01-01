@@ -1,0 +1,80 @@
+[
+  {
+    "name": "reviewed decrease persists and original amounts remain",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "archived original SO link visible",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "archived original SO downloads real PDF",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "increase beyond original quantity supported in actual form",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "rejected amendment retains selected quantity",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "new colour requires explicit Admin review checkbox",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "new reviewed colour persists through actual form",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "credit settings save from actual form",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "attested linked statement saves and is displayed",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "actual one-DN paid exception records all required evidence",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "corrected same-timestamp statement saved",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "changed credit source requires fresh exception in actual UI",
+    "passed": true,
+    "details": {
+      "status": 400,
+      "error": "Dispatch credit: Blocked. Projected outstanding plus this DN exceeds the credit limit. Revalidate this DN and its payment evidence before issue."
+    }
+  },
+  {
+    "name": "DN issue still does not deduct physical stock",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "override history report displays recorded evidence",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "no React runtime errors during new flows",
+    "passed": true,
+    "details": []
+  }
+]

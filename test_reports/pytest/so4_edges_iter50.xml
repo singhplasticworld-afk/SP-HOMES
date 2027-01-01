@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.097" timestamp="2027-01-01T07:38:30.158887+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_so4_integration_edges" name="test_managed_integration_edges" time="0.060"><failure message="AssertionError: FAIL EDGE explicit120 production request remains120 in existing linked planning integration: AssertionError [ERR_ASSERTION]: Explicit120 has100 shortage+20 extra; existing demand subtracts400 finished again and returns 0&#10;  &#10;  0 !== 120&#10;  &#10;  FAIL EDGE new saved minimum policy appears in Below Minimum report: AssertionError [ERR_ASSERTION]: New minimum50/physical20 policy omitted; report still reads old Item Master minimum&#10;[+33 more lines; full report in element text]">def test_managed_integration_edges():
+        bundle=ROOT/'tests/.so4-edges50.mjs'
+        try:
+            subprocess.run([str(ROOT/'node_modules/.bin/esbuild'),'tests/so4-integration-edges-iter50.mts','--bundle','--platform=node','--format=esm','--packages=external',f'--outfile={bundle}'],cwd=ROOT,capture_output=True,text=True,check=True)
+            result=subprocess.run(['node',str(bundle)],cwd=ROOT,capture_output=True,text=True,timeout=60)
+            (ROOT/'test_reports/so4_integration_edges_iter50.log').write_text(result.stdout+result.stderr)
+            print(result.stdout)
+&gt;           assert result.returncode==0,result.stdout+result.stderr
+E           AssertionError: FAIL EDGE explicit120 production request remains120 in existing linked planning integration: AssertionError [ERR_ASSERTION]: Explicit120 has100 shortage+20 extra; existing demand subtracts400 finished again and returns 0
+E             
+E             0 !== 120
+E             
+E             FAIL EDGE new saved minimum policy appears in Below Minimum report: AssertionError [ERR_ASSERTION]: New minimum50/physical20 policy omitted; report still reads old Item Master minimum
+E             FAIL EDGE confirmed packing allocation appears in Packing Against SO report: AssertionError [ERR_ASSERTION]: Confirmed allocation is not linked back to packing log orderLineId
+E             
+E             0 !== 1
+E             
+E             FAIL EDGE multi-rack reservation report pending totals do not repeat entire order: AssertionError [ERR_ASSERTION]: Two reservation rows each repeat500 pending resulting1000
+E             
+E             1000 !== 500
+E             
+E             PASS EDGE revised already-part-posted voucher blocked without further stock movement
+E             node:internal/modules/run_main:107
+E                 triggerUncaughtException(
+E                 ^
+E             
+E             AssertionError [ERR_ASSERTION]: Integration findings retained
+E             
+E             4 !== 0
+E             
+E                 at file:///app/tests/.so4-edges50.mjs:1174:8
+E                 at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+E                 at async node:internal/modules/esm/loader:643:26
+E                 at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+E               generatedMessage: false,
+E               code: 'ERR_ASSERTION',
+E               actual: 4,
+E               expected: 0,
+E               operator: 'strictEqual',
+E               diff: 'simple'
+E             }
+E             
+E             Node.js v24.19.0
+E             
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['node', '/app/tests/.so4-edges50.mjs'], returncode=1, stdout='FAIL EDGE explicit120 production request remains120 in existing linked planning integration: AssertionError [ERR_ASSERTION]: Explicit120 has100 shortage+20 extra; existing demand subtracts400 finished again and returns 0\n\n0 !== 120\n\nFAIL EDGE new saved minimum policy appears in Below Minimum report: AssertionError [ERR_ASSERTION]: New minimum50/physical20 policy omitted; report still reads old Item Master minimum\nFAIL EDGE confirmed packing allocation appears in Packing Against SO report: AssertionError [ERR_ASSERTION]: Confirmed allocation is not linked back to packing log orderLineId\n\n0 !== 1\n\nFAIL EDGE multi-rack reservation report pending totals do not repeat entire order: AssertionError [ERR_ASSERTION]: Two reservation rows each repeat500 pending resulting1000\n\n1000 !== 500\n\nPASS EDGE revised already-part-posted voucher blocked without further stock movement\n', stderr="node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Integration findings retained\n\n4 !== 0\n\n    at file:///app/tests/.so4-edges50.mjs:1174:8\n    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)\n    at async node:internal/modules/esm/loader:643:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 4,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.19.0\n").returncode
+
+backend/tests/test_so4_integration_edges.py:13: AssertionError</failure></testcase></testsuite></testsuites>

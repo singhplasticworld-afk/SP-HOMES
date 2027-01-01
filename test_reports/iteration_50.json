@@ -1,0 +1,176 @@
+{
+  "summary": "Independent new managed Primary Sales review on fresh production Worker build and disposable Miniflare D1 only. Core API/model14/20, extra integration1/5, actual390px React UI29/33, preservation6/8. Stock220/150/120 and145/150 final/non-final flows pass, but ledger validation, new Admin booking, production integration, reports and selected missing-terms PDF choice have unresolved findings. Build/final TypeScript pass. Persistent staging exactly matches supplied revision83 checkpoint and21 business tables; no public requests, live Tally or persistent mutations. No application code fixes.",
+  "backend_issues": {
+    "critical": [
+      {
+        "endpoint": "POST /api/primary-sales action=verifyInvoice",
+        "issue": "HIGH: synchronized invoice party conflicting with verified mapped ledger is accepted200 when it equals saved order party. Actual fixture mapping ledger='TEST mapped ledger TEST_A', voucher party='TEST Buyer TEST_A'. Core09 fails; core06 verifies120PCS really deducted under this same fallback. lib/primary-workflow-invoice.ts17 ORs mapped-ledger equality with order-party equality. Conflicting mapped source must not be overridden by display party.",
+        "priority": "HIGH"
+      },
+      {
+        "endpoint": "Managed production request -> existing productionSuggestions/productionLinks",
+        "issue": "HIGH: approved500PCS order, physical/free400, explicit120PCS request (100 shortage+20 intentional extra) becomes demand120 minus finished400 => short0. Reproduced in new edge test. lib/production-demand.ts10 treats an already explicit requested production quantity as gross demand, then19 subtracts finished stock again. Existing linked-plan gate requires short>0, so saved request is not a working120PCS planning handoff. Sending alone must not be called completed integration.",
+        "priority": "HIGH"
+      },
+      {
+        "endpoint": "GET /api/commercial-pdf?kind=order&key=... and managed DN commercial preparation",
+        "issue": "HIGH requirement gap: user chose visible blank fields plus recorded Admin review warning when saved commercial terms are missing. Removing saved monetary terms from isolated managed SO returns409 'Saved basic price is unavailable', not a printable blank-field PDF. pricedLine() unconditionally requires all amounts; managed DN uses the same helper. No missing-HSN Admin review event/warning is implemented either; blank HSN rendering alone is not the chosen complete behavior.",
+        "priority": "HIGH"
+      }
+    ],
+    "minor": [
+      {
+        "endpoint": "GET /api/primary-sales distributor projection",
+        "issue": "Own reservation quantities remain exposed as reservations:[{orderLineId,pcs}] and in tracking Reserved PCS column, despite requested no-stock-data distributor GET. Physical stock, racks, credit settings/decisions and company ARE omitted; no foreign order/note leak found. Confirm whether own allocated quantity is an approved exception before treating strict no-stock scope as satisfied. Core02 retains the stricter requested expectation."
+      },
+      {
+        "endpoint": "GET /api/primary-sales/reports?type=noteInvoice or orderNote",
+        "issue": "MEDIUM: final DN150/invoice145 correctly releases5 and becomes Matched, but report still shows pendingInvoicePcs5. rowsForReport computes pcs-matchedPcs without excluding final-short/released quantities. Cancelled notes are similarly not excluded in these report branches. Runtime reproduction covers final short."
+      },
+      {
+        "endpoint": "GET /api/primary-sales/reports?type=reserved",
+        "issue": "MEDIUM: one500PCS pending order reserved on two racks produces two rows each pendingPcs500, so advertised report pending total becomes1000. Reproduced pure report helper. Other full-order fields are also copied per reservation; define additive row measures before totaling."
+      },
+      {
+        "endpoint": "GET /api/primary-sales/reports?type=belowMinimum",
+        "issue": "MEDIUM: new policy minimum50/physical20 generates minimumSuggestions correctly, but Below Minimum report omits the SKU-colour. Report reads old Item Master colorMinimumBdl, not primaryWorkflow.productionPolicies. Its details also always say target/auto are unconfigured. Reproduced in edge suite."
+      },
+      {
+        "endpoint": "GET /api/primary-sales/reports?type=packing",
+        "issue": "MEDIUM: actual model packing proposal confirmed20PCS to SO still produces zero Packing Against SO rows. confirmAllocation creates reservations/proposal status but no source linkage recognized by report, which only accepts logs with orderLineId. Reproduced with new TEST packing log and confirmed proposal."
+      },
+      {
+        "endpoint": "so4PDF commercial row grouping",
+        "issue": "MEDIUM defensive renderer gap: two same-SKU rows with equal displayed percentage/original-unit fields but different saved net/discount monetary terms merge into one averaged row. Direct renderer edge test produces one SKU row instead of two. groups() does not compare per-unit net/discount allocations. This is a direct renderer test, NOT a demonstrated ordinary booking-route exploit; preserve compatible rounding while defining compatibility explicitly."
+      }
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "Admin managed BookingForm",
+        "issue": "HIGH: real Save draft returns400 STALE_PRICING with valid distributor/SKU/colour/BDL. Submit uses the same broken payload. BookingForm fetches catalogue but discards pricingVersion, then omits it in POST. priceNewPrimaryOrder requires current version. Reproduced both exact API payload and actual component; selections retained with error.",
+        "testID": "booking-save-draft / booking-submit",
+        "priority": "HIGH"
+      },
+      {
+        "component": "OrderPanel balance table",
+        "issue": "HIGH misleading balances: seven column headings but six cells. Pending displays reserved150 instead of actual220; physical/free shifts under Reserved; currency appears under Physical/free; Amount empty. Missing pending cell in order-panel.tsx13. Actual DOM headings/cells retained in UI JSON.",
+        "testID": "order-line-TEST_LINE",
+        "priority": "HIGH"
+      },
+      {
+        "component": "Sent production requests",
+        "issue": "MEDIUM: UI promises editable proposals but renders only request text; no edit/skip control exists after sending. API editProductionRequest succeeds in model test, yet browser finds zero Edit controls in primary-planning. Cannot complete requested editable planning workflow from this UI.",
+        "testID": "primary-planning",
+        "priority": "MEDIUM"
+      },
+      {
+        "component": "Admin header home link",
+        "issue": "LOW: sampled visible header link is191x14px, below44px touch height. Form/button targets sampled in Notifications otherwise meet44px. Other screens' every-link target is not certified.",
+        "testID": "primary-admin-home",
+        "priority": "LOW"
+      }
+    ],
+    "integration_issues": [
+      {
+        "flow": "Tally financial and credit source",
+        "issue": "SOURCE LIMITATION, NOT VERIFIED LIVE: existing invoice snapshot contains GUID/alterId/party/item/batch/references/quantity/unit but no source tax/payable, and connector exposes no outstanding/open bills. Current matching compares manually keyed Admin financial evidence only against app-calculated terms; it cannot independently verify Tally tax/total. Credit always requires review/override: evaluateCredit is a pure tested function, not a connected source. No connector changes, live Tally requests or Tally posts were made. Do not describe these as complete live financial/credit integrations.",
+        "affected_testIDs": ["invoice-total", "invoice-gst", "invoice-verify", "primary-credit"]
+      },
+      {
+        "flow": "Amendments, commercial snapshots and downstream planning",
+        "issue": "SOURCE REVIEW: amendment/cancellation request actions record events only; no Admin amendment application/versioned issued-SO snapshot workflow exists. DN DOES retain commercial snapshot on issue, but SO document reconstructs from current saved rows/master metadata. Production/packing linkage findings above remain unresolved. These are incomplete controls, not successful full workflows.",
+        "affected_testIDs": ["order-request-amendment", "tracking-request-amendment", "primary-planning"]
+      }
+    ],
+    "design_issues": [
+      {
+        "screen": "SO4 native PDFs vs actual approved reference PNGs",
+        "issues": [
+          "Side-by-side actual source/generated comparison saved. Broad navy/gold style,14 SO headings/9 DN headings, gold Silver row, four-colour regular grouping and requested grand totals are present, but exact visual match is NOT achieved.",
+          "Generated description columns are substantially wider, financial headings/body text smaller, row heights/colour spacing different, summaries and signatures repositioned. SO duplicates number/date in buyer area not present in reference. Generated fixtures lack product photos and omit the image entirely rather than an explicit fallback; the explanatory text still says catalogue photo shows model. Real managed-photo rendering was not tested.",
+          "Reference regular discount6341.88 vs generated6342.82; Silver reference2134.72 vs generated2133.78, net17.16 vs17.15. Synthetic fixture distributes monetary components differently even though total discount8476.60 and totals reconcile. Do not claim reference-identical row finances from matching grand total.",
+          "Generated summaries omit percentage/colour qualifiers in discount labels and GST rate label. DN Amount after QD highlight occurs directly after preceding rows rather than reference's lower alignment. Reference PREVIEW is correctly absent from generated issued-style PDF; TEST references identify isolated fixtures, not production dummy data."
+        ]
+      },
+      {
+        "screen": "390px workspace",
+        "issues": ["Global header CSS makes the large Primary Sales banner sticky (~245px), reducing working height and obscuring controls scrolled to top. Initial forced Excel test hit the overlay; center-scrolling the test helper allowed real download. No application fix was applied. All nine tabs and distributor page have no horizontal page overflow; tables intentionally scroll internally."]
+      }
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/tests/so4-independent-iter50.mts",
+    "/app/tests/so4-browser-fixture-iter50.tsx",
+    "/app/tests/e2e_so4_iter50.py",
+    "/app/tests/so4-integration-edges-iter50.mts",
+    "/app/tests/so4-audit-iter50.py",
+    "/app/backend/tests/test_so4_independent_review.py",
+    "/app/backend/tests/test_so4_integration_edges.py",
+    "/app/backend/tests/test_so4_preservation.py",
+    "/app/test_reports/so4_api_iter50.json",
+    "/app/test_reports/so4_browser_iter50.json",
+    "/app/test_reports/so4_integration_edges_iter50.json",
+    "/app/test_reports/so4_readonly_pdf_audit_iter50.json",
+    "/app/test_reports/so4_review_iter50.log",
+    "/app/test_reports/so4_preservation_iter50.log",
+    "/app/test_reports/pytest/so4_full_iter50.xml",
+    "/app/test_reports/pytest/so4_edges_iter50.xml",
+    "/app/test_reports/pytest/so4_preservation_iter50.xml",
+    "/app/test_reports/so4_pdf_side_by_side_iter50.jpg",
+    "/app/test_reports/so4_booking_failure_iter50.jpeg",
+    "/app/test_reports/so4_order_columns_iter50.jpeg",
+    "/app/test_reports/so4_reports_mobile_iter50.jpeg",
+    "/app/test_reports/so4_distributor_mobile_iter50.jpeg",
+    "/app/test_reports/TEST_SO4_report_iter50.xlsx",
+    "/app/test_reports/so4_typecheck_iter50.log",
+    "/app/test_reports/so4_build_iter50.log"
+  ],
+  "action_items": [
+    "Fix new BookingForm pricingVersion payload and missing Pending table cell first; keep failed tests red until resolved.",
+    "Require verified mapped-ledger agreement; a conflicting invoice party must not fall back to saved buyer display name. Preserve safe no-source/missing-mapping review behavior.",
+    "Wire explicit production request quantity into existing planning without subtracting finished stock twice; expose request edit/skip; connect confirmed packing allocation to report source IDs.",
+    "Correct final-short/cancelled pending-invoice measures, multi-rack additive totals and Below Minimum policy/report source. Add report-specific totals tests rather than only18 response-status checks.",
+    "Implement selected missing-commercial-terms blank PDF plus recorded Admin warning without inventing financial amounts; add missing-HSN review warning. Define safe totals presentation when unknown.",
+    "Resolve live financial/credit source limitations without changing protected Tally connector or posting vouchers. Do not represent manual financial entry or pure credit helper as verified live integration.",
+    "Implement actual amendment controls/versioned SO document history, review distributor own-reservation visibility against no-stock decision, improve PDF row compatibility and reference fidelity.",
+    "Update retained old-regression expectations for intentionally managed NEW orders while preserving legacy documents and financial assertions. No broad legacy-dispatch bypass to make tests pass.",
+    "Retest remaining failures on disposable D1 only. Keep staging revision83/checksum unchanged; physical devices, full invoice UI posting, all filters/pagination on large data and live integration sign-off remain unverified."
+  ],
+  "critical_code_review_comments": [
+    "Core real Worker tests cover anonymous/staff denial, distributor foreign order/note and direct-PDF isolation, owner-only reports, draft/submitted registration through both existing booking APIs, source/creator/company, unchanged SO5/SO6 numbering and retry deduplication. Admin booking-form failure is separate from successful existing valid-version API booking.",
+    "220 ordered/150 reserved/120 issued: pre-invoice physical300,pending220,ready30; verified invoice120 produces physical180,pending100,reservation30,one dispatch. Repeated/stale actions blocked.145 of150 final releases5; non-final retains5 and Mismatch. Conflicting batch/DN/item/orderRef/unit/overquantity fail before state changes. Documented missing batch/DN accepted. Revised already-part-posted GUID/alterId blocked with exact unchanged state. Simultaneous approval CAS yields200+409; simultaneous invoice CAS was not separately exercised.",
+    "Approval reserves nothing; manual selected/reallocate/release works; managed direct dispatch/dispatchBatch/legacy plan paths reject, a legacy direct order still dispatches. Blocked/damaged lots and approved legacy-plan commitments excluded. Two compatible SOs combine; distributor/company/address conflicts reject; split DNs work. Production request duplicate/edit and manual packing proposal confirmation tested, but downstream integration fails as reported.",
+    "Pure policy physical100/reserved80/min50/target150 no trigger, after verified80 invoice physical20/gross130; Minimum Only130 vs Batch Multiples200 passes. Credit pure outstanding300000+DN150000 at450000 limit, overdue10000 clear/10001 blocked, stale/unconfigured review pass. Settings/payment amount/date/UTR/remarks persist on selected DN; no live outstanding source exists.",
+    "Actual React UI verifies all9 tabs, release, explicit planning send/retry disable, second DN creation/submit/approve, blocked credit/explicit override/issue, actual issued native PDF link,18 report selections,SO filter,details,complete filtered Excel download,notification read,distributor tracking/amendment event.33 assertions,29 pass. No React runtime exception. Browser fixture uses actual components/built Worker, not public SSR or routing certification.",
+    "SO/DN native841.89x521.276pt and landscape A4841.89x595.28pt; text selectable. SO afterQD24760.19/grand29217.00; DN FD1485.61/taxable23274.58/GST4189.42/grand27464.00 pass. DN omits internal discount breakdown, has FD under products and once in summary, no FD label when absent.105 unique item document has27 pages/all105 SKU texts/no out-of-page words. Overlapping words, huge grouped-colour row and every continuation layout are not exhaustively certified.",
+    "Preservation6/8: commercial-pdf-api, Tally API/pure, Company pure/API and SFA pass. discount-v2-api passes15 financial examples and CRUD then stops on intended400 managed-order legacy dispatch guard. primary-discounts-api verifies original historical PDF before new booking, then stops expecting obsolete ORDER SUMMARY in managed new SO4 template. These two retained wrappers are NOT green and were not weakened; failures need expectation migration, not removal of managed safety. Full after-archive historical replay was not reached.",
+    "Initial fixture removed mandatory legacy master products, causing auto-import errors; corrected TEST-only setup by applying established imports before adding TEST SKU. Those initial500/503s are harness defects, not final app failures. Browser environment initially lacked openpyxl / venv browser binary; switched to system Playwright and standard-library XLSX XML reading. Initial download timeout resolved with center-scrolled click; final actual export passes. No API responses MOCKED; Tally snapshot contents are SYNTHETIC fixture data.",
+    "No application/environment/protected configuration/connector source modified. No diff in lib/tally-invoices.ts,lib/company-sales.ts,lib/sfa.ts. Final TypeScript and initial fresh build pass. Final read-only SQLite comparison: revision83/SHA680bd7ad74d36df4cd557ff0c5665fa31a4a439f6b5913d21e3f1e48fee5c6d8 and21 business tables exactly checkpoint; checkpoint manifest verifies. No public auth/GET/POST, live Tally, vouchers, external storage, seed/reset or persistent account changes.",
+    "Coverage limits: no physical iPhone/Android,authenticated public SSR,actual Tally financial/outstanding integration,large-data report pagination/complete large Excel,full invoice-match UI,all malformed payment/date cases,successful managed-photo fallback retrieval,or full amendment workflow. Extra downstream edge suite4/5 failed; stopped deeper backend mutation testing and reported as required. Missing mapping review path was source-reviewed but not independently removed/retested in the final API fixture."
+  ],
+  "updated_files": [
+    "/app/tests/so4-independent-iter50.mts",
+    "/app/tests/so4-browser-fixture-iter50.tsx",
+    "/app/tests/e2e_so4_iter50.py",
+    "/app/tests/so4-integration-edges-iter50.mts",
+    "/app/tests/so4-audit-iter50.py",
+    "/app/backend/tests/test_so4_independent_review.py",
+    "/app/backend/tests/test_so4_integration_edges.py",
+    "/app/backend/tests/test_so4_preservation.py",
+    "/app/auth_testing.md",
+    "/app/test_reports/iteration_50.json",
+    "Iteration50 JSON/log/JUnit/screenshots/test PDF/Excel artifacts; inherited preservation runner regenerated its test-only discount_cutover_new_order.pdf. No application source modified."
+  ],
+  "success_rate": {
+    "backend": "Core14/20 (70%); downstream edges1/5 (20%); combined15/25 (60%). Existing preservation6/8 (75%), with2 managed-new-order expectation incompatibilities retained.",
+    "frontend": "29/33 actual390px component assertions (87.9%); no public SSR or native-device certification."
+  },
+  "seed_data_creation": "Generated TEST accounts,orders,reservations,notes,policies,packing logs and SYNTHETIC Tally snapshots only in disposable in-memory Miniflare D1, destroyed in finally. Pure extra tests use newly created in-memory objects. No public/staging/business record was modified or reseeded; no external uploads or real Tally calls/posts.",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Read auth_testing.md iteration50 and memory/test_credentials.md. Build first with yarn build. Run SO4_BROWSER=1 /root/.venv/bin/python -m pytest backend/tests/test_so4_independent_review.py -v -s -p no:cacheprovider -n0 --junitxml=test_reports/pytest/so4_full_iter50.xml. System /usr/local/bin/python3 browser child is compatible with cached Chromium; no openpyxl dependency required. Run backend/tests/test_so4_integration_edges.py and test_so4_preservation.py separately. Keep failures red. Fixtures generate own credentials/loopback URL and dispose D1; never point them at public. readonly checkpoint audit: /root/.venv/bin/python tests/so4-audit-iter50.py. No reusable accounts added. Current final application revision unchanged by reviewer.",
+  "rca_of_issue": "Booking omits mandatory catalogue pricingVersion. OrderPanel omits one td. Invoice ledger guard allows order-party fallback even when mapped ledger conflicts. Production adapter treats explicit request as gross demand and subtracts stock twice. Report projection copies full order measures into every reservation and ignores final-short release and new policy/allocation source IDs. pricedLine requires monetary terms unconditionally, contrary to chosen blank-plus-warning option. SO4 grouping compares original/display fields but not all saved net terms. App fixes belong to main agent; reviewer changed tests/docs only."
+}

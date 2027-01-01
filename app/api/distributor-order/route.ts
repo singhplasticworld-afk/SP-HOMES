@@ -7,9 +7,11 @@ import {primaryTotals} from "../../../lib/primary-discounts";
 import {priceNewPrimaryOrder} from "../../../lib/new-primary-pricing";
 import {pricingVersion,DISCOUNT_ENGINE_VERSION} from "../../../lib/discount-v2";
 import {publicV2} from "../../../lib/discount-v2-pricing";
+import {linkedCompany} from "../../../lib/primary-workflow-server";
+import {registerOrder} from "../../../lib/primary-workflow-model";
 
 const receiptLine=(x:Entry)=>({code:x.code,color:x.color,bdl:x.pcs/x.packedAt,pcs:x.pcs,pack:x.packedAt,rate:x.rate,basicRate:x.basicRate,gstRate:x.gstRate,basicPaise:x.basicPaise,taxPaise:x.taxPaise,grossPaise:x.grossPaise,...(x.discount?{discount:x.discount}:{}),...(x.pricingVersion===DISCOUNT_ENGINE_VERSION&&x.discountV2?{discountV2:publicV2(x.discountV2)}:{})});
-const receipt=(orders:Entry[])=>({requestId:orders[0].requestId||"",ref:orders[0].ref,date:orders[0].date,party:orders[0].party,city:orders[0].city,address:orders[0].address||"",gstin:orders[0].gstin||"",lines:orders.map(receiptLine)});
+const receipt=(orders:Entry[])=>({requestId:orders[0].requestId||"",ref:orders[0].ref,date:orders[0].date,party:orders[0].party,city:orders[0].city,address:orders[0].address||"",gstin:orders[0].gstin||"",status:orders[0].workflowStatus||"Requires reconciliation",lines:orders.map(receiptLine)});
 const requestKey=(value:unknown)=>typeof value==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
 class OrderInputError extends Error{constructor(message:string,public readonly code="INVALID_ORDER"){super(message);this.name="OrderInputError"}}
 function invalid(message:string,code="INVALID_ORDER"):never{throw new OrderInputError(message,code)}
@@ -79,6 +81,7 @@ export async function POST(req:Request){
    created.push(state.orders[0]);
   }
   try{priceNewPrimaryOrder(state,created,a,selected?.id||"")}catch(e){if(e instanceof Error&&/^(Order pricing changed|Old discount fields|Product, colour, rate|Product master changed|New discount engine is not active|Order amount exceeds supported limits)/.test(e.message))invalid(e.message,/changed|not active/.test(e.message)?"STALE_PRICING":"INVALID_ORDER");throw e}
+  if(selected){if(a.draft!==undefined&&typeof a.draft!=="boolean")invalid("Choose Save draft or Submit order.");registerOrder(state,created,{distributorId:selected.id,company:await linkedCompany(selected.id),source:account?"Distributor":"Admin",creator:account?submitter:(req.headers.get("oai-authenticated-user-id")||"admin:sphomes_admin"),status:a.draft?"Draft":"Submitted",priority:typeof a.priority==="string"?a.priority.slice(0,40):"Normal",committedDate:typeof a.committedDate==="string"?a.committedDate.slice(0,10):""});}
   if(!await saveState(state,revision))return response({error:"Order data changed. Please submit again."},409);
   return response(receipt(created));
  }catch(e){

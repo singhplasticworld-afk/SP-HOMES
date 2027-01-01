@@ -1,0 +1,62 @@
+[
+  {
+    "name": "01 increase above original quantity must retain original unit terms",
+    "passed": true
+  },
+  {
+    "name": "02 unfulfilled order remains cancellable after reviewed decrease",
+    "passed": true
+  },
+  {
+    "name": "03 changed statement with SAME source timestamp invalidates paid exception",
+    "passed": true
+  },
+  {
+    "name": "04 mapped ledger change invalidates credit statement at DN issue",
+    "passed": true
+  },
+  {
+    "name": "05 UTR history prevents reuse after first DN exception is replaced",
+    "passed": true
+  },
+  {
+    "name": "06 credit day overflow is rejected before it can break evaluation/report",
+    "passed": true
+  },
+  {
+    "name": "07 multi-rack saved GST and rounded payable can be verified exactly",
+    "passed": true
+  },
+  {
+    "name": "08 distributor cannot forge linked ledger or perform Admin amendments",
+    "passed": true
+  },
+  {
+    "name": "09 all required payment fields and future dates fail atomically",
+    "passed": true
+  },
+  {
+    "name": "10 changed settings and quoted payable force new exception",
+    "passed": true
+  },
+  {
+    "name": "11 stale or absent statement stays review; report is read-only",
+    "passed": true
+  },
+  {
+    "name": "12 exact prospective payable limit and overdue boundaries clear independently",
+    "passed": true
+  },
+  {
+    "name": "13 concurrent invoice verification commits one movement only",
+    "passed": true
+  },
+  {
+    "name": "14 original ledger enforcement rejects user-forged linkedLedger",
+    "passed": true
+  },
+  {
+    "name": "15 linked original-line production plan still blocks request edits after amendment",
+    "passed": true
+  }
+]
