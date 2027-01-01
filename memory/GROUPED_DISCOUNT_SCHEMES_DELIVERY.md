@@ -1,0 +1,49 @@
+# Grouped discount schemes — delivery and safety report
+
+## Scope and user choices
+- The existing SP HOMES Operations web ERP has gained **Primary Sales** SID, SKU Colour and applicable item-targeted QD schemes with multiple category filters, multiple **explicitly selected existing SKUs**, and **exactly one canonical colour** for a SKU Colour scheme. DD, dispatch-only FD, all pricing/GST/rounding/stacking rules and legacy single-SKU rules continue unchanged.
+- Removing a category **keeps** previously selected SKUs. Select All applies to filtered existing products across pagination; it does not subscribe a category or future products. The Item Master currently has 111 products and 15 categories. Its product records have no durable per-item ID, so unique existing SKU codes provide linkage; no master or historical record was rewritten.
+- The user's **“Keep Secondary manual”** choice is preserved: Secondary Company Sales per-order manual discounts and SFA agreed-rate behavior are unchanged. No Secondary automatic/grouped engine or Secondary multi-selection management UI was created. Primary scheme children never enter a Secondary quote.
+
+## Application changes
+- `lib/discount-scheme-groups.ts`: additive `discountV2.groups` parent with category metadata, explicit SKU eligibility, one colour, current version, linked rule IDs and audit. Each selected SKU receives a linked rule interpreted by the **existing** Primary discount engine, so there is no parallel financial calculator. Strict server-side validation checks Item Master codes and colours, missing/duplicate/unknown items, required explicit numeric rate/BDL threshold, date/status, active overlaps, role/revision and parent version. Parent and children save atomically through a cloned revision-checked D1 state. A repeated create identifier cannot duplicate the group; size preflight refuses unsafe writes rather than leaving partial rules. Archived parents and linked rules stay in history and cannot be edited/reactivated; duplication makes a new inactive draft.
+- `app/api/discount-management/route.ts`: Admin-only grouped preview, atomic save/status and whole-workbook preview/import with exact version checks. Errors identify the failed row, conflict, colour, capacity or changed version. Old rule/import API rejects direct changes to linked children. Existing activation approvals remain required and **off**.
+- `app/admin/discount-management/{discount-management,grouped-scheme-picker,grouped-scheme-form,grouped-scheme-list,grouped-scheme-workbook}.tsx` and `grouped-schemes.module.css`: searchable multi-category checkboxes with tags, clear and select-all; searchable paginated item table with photo/fallback, SKU/name/category/size/pack/GST-inclusive reference price; visible eligibility warnings, selected and ineligible views; one-colour selector; read-only conflict/capacity preview; one-row parent list, filters, view/edit/duplicate/status/archive and visible errors; numeric Excel export, explicit-version import and error report. Form blanks are not silently converted to a 0% discount or a zero-BDL threshold; a deliberate numeric 0 is valid. Confirm Archive warns that it is irreversible for that parent and keeps historical documents unchanged.
+- `lib/discount-v2.ts`: India-local date helper assembles `YYYY-MM-DD` from `Intl.formatToParts`; WebKit otherwise formatted `en-CA` as `MM/DD/YYYY`, mislabelling dates and leaving date inputs invalid. Worker price/date semantics and formulas remain the same. `app/admin/discount-management/xlsx.ts` and `lib/colour-preview.ts` provide grouped workbook and colour preview support.
+- Additive persistence is within the existing D1 operations state (`discountV2.groups`, `schemeId` on new linked rules and scheme audit entries). No D1 schema migration, reset, reseed, historical reprice, account/master edit or financial activation was performed.
+
+## Acceptance evidence — isolated data only
+The retained fixture invokes real Admin login, Worker routes, pricing and D1; it generates TEST accounts/items/orders in disposable Miniflare D1 and destroys them. It never POSTs to public/staging.
+
+| # | Check | Result |
+|---|---|---|
+| 1 | One existing category / one explicitly selected SKU | Passed |
+| 2 | Multiple categories / multiple individually selected SKUs | Passed |
+| 3 | Select All filtered matches across pages, with individual exclusions | Passed |
+| 4 | Remove category without dropping already selected products | Passed |
+| 5 | Explicit SKU eligibility; new future products not inherited by category | Passed |
+| 6 | Exactly one canonical SKU colour, not a colour array | Passed |
+| 7 | Reject absent, unknown and non-canonical colours with no writes | Passed |
+| 8 | Incompatible SKU–colour warnings, correction and safe rejection | Passed |
+| 9 | SID whole-item, SKU single-colour and QD product-specific eligibility | Passed |
+| 10 | QD aggregates eligible BDL across colours; explicit zero threshold allowed but missing threshold rejected | Passed |
+| 11 | Grouped rules match equivalent standalone DD/SID/SKU/QD pricing, GST/rounding and saved paise | Passed |
+| 12 | Active overlaps reject; inactive duplicates warn without overwriting or stacking | Passed |
+| 13 | Parent edit adds/removes SKU children atomically, archives removed children, keeps saved orders | Passed |
+| 14 | Duplicate becomes new inactive parent; original keeps ID/version/status | Passed |
+| 15 | Status/Archive changes all linked rules with parent version; archived parent read-only | Passed |
+| 16 | Preview does not write; oversized 2,000-item selection safely rejects before D1 write | Passed, **not supported for save** |
+| 17 | One-row-per-parent Excel numeric export, create/update/preview, blank QD rate/threshold and invalid-batch atomic rejection | Passed |
+| 18 | Admin role, foreign-origin guard, audit, idempotent retry, revision/version concurrency | Passed |
+| 19 | Legacy single-SKU behavior, disabled activation gate, historical snapshots, Secondary manual and local Tally contracts | Passed in isolated regressions; live Tally not tested |
+| 20 | Desktop/tablet/phone layouts, actual WebKit and Chromium emulation, search/actions/no horizontal overflow | Passed in emulation; physical devices not tested |
+
+- Final retained API: **20/20** (`test_reports/grouped_api_iter48.json`); extra strictness/date/archive/future-product API: **9/9** (`grouped_extra_api_iter49.json`). Retained browser: **89/89** each desktop Chromium, WebKit iPhone emulation and Chromium Android emulation (`grouped_browser_iter48*.json`), including an individual exclusion after Select All. Extra grouped browser: **15/15** each Chromium/WebKit (`grouped_extra_browser_iter49_*.json`); zero runtime errors. Earlier independent `iteration_48.json` and `iteration_49.json` document **pre-fix findings**, not final failures.
+- Existing finance: `tests/discount-v2-api.mts` verifies **15 financial examples** plus order → partial dispatch FD → saved PDF and unchanged legacy orders; `tests/primary-discounts-api.mts`, Tally invoices/debtors isolated tests, Company/SFA **6 selected pytest checks**, and Excel/report **2 pytest checks** pass. TypeScript, production build and focused ESLint/Python lint pass; build retains a non-blocking large-chunk advisory. Live Tally synchronization and invoices were **not** exercised.
+- Representative isolated fixture screenshots (TEST products, no customer records): [desktop grouped form](../test_reports/grouped_1280_iter48.jpeg), [iPhone-width WebKit form](../test_reports/grouped_390_iter48_iphone.jpeg), [Android-width Chromium form](../test_reports/grouped_390_iter48_android.jpeg), [blank percentage protection](../test_reports/grouped_blank_form_iter49.jpeg) and [invalid grouped workbook](../test_reports/grouped_blank_qd_iter49.jpeg).
+
+## Data protection, rollback and limits
+- Verified read-only staging **revision 83**, operations payload SHA-256 `680bd7ad74d36df4cd557ff0c5665fa31a4a439f6b5913d21e3f1e48fee5c6d8`, SQLite integrity `ok`, 111 products, 19 orders, 2 dispatches, 7 stock rows, and `discountV2.enabled=false` before/after testing. Backup `/tmp/sp-homes-grouped-discounts-20261231T204500Z/staging-before-grouped-schemes.sqlite` and companion pre-change source archive both pass their SHA manifest. No edits to Company/SFA, Tally, commercial PDF, original pricing, stock/packing, masters or previously saved orders. There is **no verified production backup** here; staging's checkpoint must not be mistaken for one.
+- If a rollback is approved, use the application's normal controlled source rollback to the pre-grouped checkpoint and coordinate a verified **staging-only** restoration from the listed backup if needed. First protect any business changes made after that checkpoint. Do not automatically restore a backup into production or overwrite later customer records.
+- The existing single-state-cell D1 architecture has a **750 KB grouped-save safety limit**. A simulated 2,000-SKU scheme needs more space and is clearly rejected *before* persistence; it is **not** a supported save. At today's 111-product scale, grouped schemes save end-to-end. Supporting much larger future masters would require a separately assessed additive normalized store, not unsafe truncation or destructive migration.
+- Physical iPhone/Android touch/keyboard behavior, authenticated public SSR, native Excel desktop applications, live Tally and real accounting sign-off remain unverified. Financial activation stays blocked until the original production backup, accounting compatibility and approval gates are satisfied. An optional future **manual** Secondary item-selection workflow would require its own explicit scope; no automatic Secondary discounts should be inferred from this release.

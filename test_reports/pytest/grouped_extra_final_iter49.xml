@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="8.226" timestamp="2027-01-01T05:50:53.481978+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_grouped_schemes_review" name="test_grouped_schemes_api_and_browser" time="8.191"><failure message="AssertionError: Approved master imports completed {&quot;rack&quot;:{&quot;id&quot;:&quot;2026-12-24-3f6d05a5101cefc2&quot;,&quot;assignments&quot;:251,&quot;items&quot;:48,&quot;rackCodes&quot;:130,&quot;addedRacks&quot;:130,&quot;addedColours&quot;:2,&quot;addedProductColours&quot;:120,&quot;changedMappings&quot;:251,&quot;unchangedMappings&quot;:0},&quot;weight&quot;:{&quot;id&quot;:&quot;2026-12-24-55b5973ab1cde8b6&quot;,&quot;items&quot;:107,&quot;changedWeights&quot;:107,&quot;unchangedWeights&quot;:0,&quot;unit&quot;:&quot;g/PCS&quot;},&quot;colour&quot;:{&quot;id&quot;:&quot;2026-12-24-f4888a27643d0af1&quot;,&quot;items&quot;:107,&quot;options&quot;:597,&quot;mixedAllowed&quot;:89,&quot;mixedDisabled&quot;:18,&quot;newGlobalColours&quot;:4,&quot;changedItem...&#10;[+81 more lines; full report in element text]">def test_grouped_schemes_api_and_browser():
+        bundle=ROOT/'tests/.grouped-review48.mjs'
+        try:
+            subprocess.run([str(ROOT/'node_modules/.bin/esbuild'),'tests/grouped-schemes-review-iter48.mts','--bundle','--platform=node','--format=esm','--packages=external',f'--outfile={bundle}'],cwd=ROOT,capture_output=True,text=True,check=True)
+            result=subprocess.run(['node',str(bundle)],cwd=ROOT,capture_output=True,text=True,timeout=260,env=os.environ.copy())
+            (ROOT/'test_reports/grouped_review_iter48.log').write_text(result.stdout+result.stderr)
+            print(result.stdout)
+&gt;           assert result.returncode==0,result.stdout+result.stderr
+E           AssertionError: Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}
+E             PASS 01 owner-only and foreign origin cannot write
+E             PASS 02 preview does not persist valid or conflicting scheme
+E             PASS 03 one parent two linked unique children and actor audit GET persistence
+E             PASS 04 exact single canonical colour arrays aliases and mismatched combinations rejected atomically
+E             PASS 05 overlapping inactive draft saves but activation is blocked without overwrite
+E             PASS 06 edit add remove archives children and keeps original historical values
+E             PASS 07 stale revision and parent version rejected
+E             PASS 08 create lost-response replay same requestId no second audit; changed retry409
+E             PASS 09 child direct edit status duplicate and legacy import blocked
+E             PASS 10 status atomic children and inactive duplicate original preserved
+E             PASS 11 duplicate of ACTIVE parent can save as INACTIVE without changing original
+E             PASS 12 batch preview row errors and import all-or-nothing
+E             PASS 13 workbook import create update explicit revision persists no masters
+E             PASS 14 repeated requestId within import cannot create duplicate parents
+E             PASS 15 malformed scalar field types rejected not coerced into financial settings
+E             PASS 16 oversized scheme rejected before storage write with actionable safe-capacity guidance
+E             PASS 17 grouped vs equivalent standalone DD SID SKU QD GST paise rounding and matching colours
+E             PASS 18 legacy absent groups and activation gate remain disabled
+E             PASS 19 status requires supplied stale parent version even with current global revision
+E             PASS 20 batch create retry current revision cannot duplicate committed requestId
+E             PASS EXTRA expanded primitive rejects leave exact state hash unchanged
+E             FAIL EXTRA group edits require a numeric primitive parent version: AssertionError [ERR_ASSERTION]: [{"version":[1],"status":200,"before":"af8a5f3d72bfa906d712f51c12055d252aa72dd52ed8b4ea66105776893ab35a","after":"e52725ea97a1cb9800d472c0d3e556ee7d241dc19c7d00880848692aae1b5eb3"},{"version":true,"status":200,"before":"c29c5d649acc43c53f00b841b574e63b9b403f9883016526c42c7e5820993f49","after":"d25034c525d921f77f661e2be8e2ac7d21a43218c53ca0a52bd5cff8abda1147"},{"version":"1","status":200,"before":"175217e8326c81f9480916be325d2d7bb499ae9722216b05f76caf6a3fb8d594","after":"b12653ead71b8ca32ed2cc30fb7109763f10da8c7fa5eafb5a51736e31472e9c"}]
+E             PASS EXTRA missing and malformed status versions reject without writes
+E             PASS EXTRA duplicate import IDs and invalid final batch row preserve hashes
+E             PASS EXTRA inactive overlapping draft warns and active rejection preserves exact hash
+E             PASS EXTRA archive parent and linked children preserves historical snapshots
+E             PASS EXTRA India midnight leap holiday year-end status boundaries
+E             FAIL EXTRA blank form percent is not silently converted to explicit zero {'display': '0', 'status': 200, 'save_enabled': True}
+E             FAIL EXTRA blank XLSX QD threshold rejected rather than zero {'created': 1, 'updated': 0, 'rejected': 0, 'errors': []}
+E             PASS EXTRA blank QD preview has zero persistence 
+E             FAIL EXTRA blank QD threshold cannot persist via confirmed import {'status': 200, 'created': 1, 'persisted_threshold': 0}
+E             PASS EXTRA 390px workbook panel fits viewport {'scroll': 334, 'width': 334, 'right': 363, 'viewport': 390}
+E             PASS EXTRA create isolated parent for group filters 
+E             PASS EXTRA filter includes correct group group-filter-search 
+E             PASS EXTRA filter includes correct group group-filter-category 
+E             PASS EXTRA filter includes correct group group-filter-status 
+E             PASS EXTRA filter includes correct group group-filter-date 
+E             PASS EXTRA date filter excludes expired group after exact holiday boundary 
+E             PASS EXTRA shared India date leap/holiday/year-end parity chromium ['2026-12-31', '2027-01-01', '2028-02-29', '2028-03-01', '2026-01-26', '2026-08-15']
+E             PASS EXTRA default date equals current India date chromium 2027-01-01
+E             No error messages found on the page
+E             Browser exit 1
+E             Traceback (most recent call last):
+E               File "/app/tests/e2e_grouped_extra_iter49.py", line 99, in &lt;module&gt;
+E                 if __name__=='__main__':asyncio.run(main())
+E                                         ^^^^^^^^^^^^^^^^^^^
+E               File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run
+E                 return runner.run(main)
+E                        ^^^^^^^^^^^^^^^^
+E               File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run
+E                 return self._loop.run_until_complete(task)
+E                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               File "/usr/local/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+E                 return future.result()
+E                        ^^^^^^^^^^^^^^^
+E               File "/app/tests/e2e_grouped_extra_iter49.py", line 97, in main
+E                 assert all(r['passed'] for r in results),'Independent extra findings retained'
+E                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E             AssertionError: Independent extra findings retained
+E             node:internal/modules/run_main:107
+E                 triggerUncaughtException(
+E                 ^
+E             
+E             AssertionError [ERR_ASSERTION]: Browser failures
+E             
+E             1 !== 0
+E             
+E                 at file:///app/tests/.grouped-review48.mjs:1030:13
+E                 at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E               generatedMessage: false,
+E               code: 'ERR_ASSERTION',
+E               actual: 1,
+E               expected: 0,
+E               operator: 'strictEqual',
+E               diff: 'simple'
+E             }
+E             
+E             Node.js v24.19.0
+E             
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['node', '/app/tests/.grouped-review48.mjs'], returncode=1, stdout='Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}\nPASS 01 owner-only and foreign origin cannot write\nPASS 02 preview does not persist valid or conflicting scheme\nPASS 03 one parent two linked unique children and actor audit GET persistence\nPASS 04 exact single canonical colour arrays aliases and mismatched combinations rejected atomically\nPASS 05 overlapping inactive draft saves but activation is bloc...n())\n                            ^^^^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File "/app/tests/e2e_grouped_extra_iter49.py", line 97, in main\n    assert all(r[\'passed\'] for r in results),\'Independent extra findings retained\'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Independent extra findings retained\nnode:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Browser failures\n\n1 !== 0\n\n    at file:///app/tests/.grouped-review48.mjs:1030:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: false,\n  code: \'ERR_ASSERTION\',\n  actual: 1,\n  expected: 0,\n  operator: \'strictEqual\',\n  diff: \'simple\'\n}\n\nNode.js v24.19.0\n').returncode
+
+backend/tests/test_grouped_schemes_review.py:13: AssertionError</failure></testcase></testsuite></testsuites>

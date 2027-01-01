@@ -1,0 +1,42 @@
+"use client";
+import {useState} from "react";
+import type {DiscountConfig} from "../../../lib/discount-v2";
+import type {DiscountScheme,SchemeInput} from "../../../lib/discount-scheme-groups";
+import {downloadWorkbook,readWorkbook} from "./xlsx";
+import styles from "./grouped-schemes.module.css";
+
+type Props={revision:number;settings:DiscountConfig;onUpdated:(revision:number,settings:DiscountConfig)=>void};
+type Row={operation:"create"|"update";scheme:SchemeInput};
+type Preview={created:number;updated:number;rejected:number;errors:{row:number;error:string}[]};
+const columns=["operation","id","version","type","name","percent","categoryKeys","productCodes","color","threshold","thresholdType","start","end","noExpiry","status","remarks","requestId"];
+const instructionRows=[["Field","How to complete"],["categoryKeys","Pipe-separated existing Item Master category labels; only a filter/selection record"],["productCodes","Pipe-separated existing SKU codes; no future SKU is automatically included"],["color","Exactly one canonical Item Master colour for SKU type; blank for SID/QD"],["operation","create for new scheme; update needs exported scheme ID and current version"],["status","inactive or active; active conflicts are rejected"],["noExpiry","TRUE or FALSE; if FALSE, provide an end date (YYYY-MM-DD)"],["requestId","Leave blank for a new scheme; assigned locally for a safe retry"]];
+const field=(g:DiscountScheme):Array<string|number|boolean>=>["update",g.id,g.version,g.type,g.name,g.percent,JSON.stringify(g.categoryKeys),JSON.stringify(g.productCodes),g.color,g.threshold,g.thresholdType,g.start,g.end,g.noExpiry,g.status,g.remarks,g.requestId];
+function list(raw:string){const text=raw.trim();if(!text)return [];if(text.startsWith("[")){const parsed=JSON.parse(text) as unknown;if(!Array.isArray(parsed)||!parsed.every(x=>typeof x==="string"))throw Error("Use pipe-separated SKU/category values or a JSON string array.");return parsed as string[]}return text.split("|").map(x=>x.trim()).filter(Boolean)}
+function parse(rows:string[][]):Row[]{
+ const header=rows.shift()?.map(x=>x.replace(/^\uFEFF/,"").trim())||[];
+ if(!columns.every(c=>header.includes(c)))throw Error("Upload a Grouped Schemes template with every required column.");
+ if(!rows.length||rows.length>100)throw Error("Choose 1–100 grouped scheme rows.");
+ return rows.map((cells,i)=>{const raw=Object.fromEntries(header.map((key,j)=>[key,cells[j]?.trim()||""]));if(!["create","update"].includes(raw.operation))throw Error(`Row ${i+2}: choose create or update.`);
+  const operation=raw.operation as Row["operation"];
+  if(operation==="create"&&raw.id)throw Error(`Row ${i+2}: new schemes must not have an existing ID.`);
+  if(operation==="update"&&(!raw.id||!raw.version))throw Error(`Row ${i+2}: updates need an exported scheme ID/version.`);
+  if(!["SID","SKU","QD"].includes(raw.type))throw Error(`Row ${i+2}: choose SID, SKU or QD; DD and FD are unchanged.`);
+  if(raw.percent===""||!Number.isFinite(Number(raw.percent)))throw Error(`Row ${i+2}: enter a numeric discount percentage; explicit 0 is allowed.`);
+  if(raw.type==="QD"&&raw.threshold==="")throw Error(`Row ${i+2}: enter a QD BDL threshold; enter 0 explicitly if approved.`);
+  if(!["true","false"].includes(raw.noExpiry.toLowerCase()))throw Error(`Row ${i+2}: noExpiry must be TRUE or FALSE.`);
+  return {operation,scheme:{id:raw.id||undefined,version:raw.version?Number(raw.version):undefined,requestId:raw.requestId||crypto.randomUUID(),type:raw.type as SchemeInput["type"],name:raw.name,percent:Number(raw.percent),categoryKeys:list(raw.categoryKeys),productCodes:list(raw.productCodes),color:raw.color,threshold:Number(raw.threshold||0),thresholdType:raw.thresholdType as SchemeInput["thresholdType"],start:raw.start,end:raw.end,noExpiry:raw.noExpiry.toLowerCase()==="true",status:raw.status as SchemeInput["status"],remarks:raw.remarks}};
+ });
+}
+export default function GroupedSchemeWorkbook({revision,settings,onUpdated}:Props){
+ const [rows,setRows]=useState<Row[]>([]),[filename,setFilename]=useState(""),[preview,setPreview]=useState<Preview|null>(null),[error,setError]=useState(""),[busy,setBusy]=useState(false);
+ const workbook=(name:string,data:(string|number|boolean)[][])=>downloadWorkbook(name,[{name:"Grouped Schemes",rows:data},{name:"Instructions",rows:instructionRows}]);
+ async function upload(file?:File){setRows([]);setPreview(null);setError("");setFilename(file?.name||"");if(!file)return;try{setRows(parse(await readWorkbook(file,"Grouped Schemes")))}catch(e){setError(e instanceof Error?e.message:"Could not read workbook.")}}
+ async function request(action:"previewSchemeBatch"|"importSchemeBatch"){if(!rows.length||busy)return;setBusy(true);setError("");try{const r=await fetch("/api/discount-management",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,revision,schemes:rows,reason:"Admin reviewed grouped scheme workbook"})});if(!/\bapplication\/json\b/i.test(r.headers.get("content-type")||""))throw Error("Discount service unavailable. Your workbook is still loaded; check the scheme list before retrying.");const data=await r.json() as Preview&{error?:string;revision?:number;settings?:DiscountConfig};if(!r.ok)throw Error(data.error||"Grouped scheme import was rejected.");if(action==="previewSchemeBatch"){setPreview(data);return}if(!Number.isSafeInteger(data.revision)||!data.settings)throw Error("Could not confirm the import. Reload and review the scheme list before retrying.");onUpdated(data.revision!,data.settings);setRows([]);setPreview(null);setFilename("");setError("")}catch(e){setError(e instanceof Error?e.message:"Grouped scheme import could not be completed.")}finally{setBusy(false)}}
+ const exported=(settings.groups||[]).map(field);
+ return <section data-testid="grouped-scheme-workbook" className={styles.picker}><h3>Grouped SID · SKU · QD schemes — Excel</h3><p className={styles.info}>One row represents one grouped scheme. The selected SKU list is explicit; no Item Master entry is created. Preview every row before confirmation. Existing individual-rule templates above remain unchanged.</p>
+  <div className={styles.pickerActions}><button className={styles.button} type="button" data-testid="group-workbook-template" onClick={()=>workbook("SP_HOMES_Grouped_Scheme_Template.xlsx",[columns])}>Download grouped template</button><button className={styles.button} type="button" data-testid="group-workbook-export" onClick={()=>workbook("SP_HOMES_Grouped_Schemes.xlsx",[columns,...exported])}>Export {exported.length} grouped schemes</button><label className={styles.button}>Upload grouped .xlsx<input type="file" data-testid="group-workbook-upload" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onClick={e=>{e.currentTarget.value="";setRows([]);setPreview(null)}} onChange={e=>void upload(e.target.files?.[0])}/></label></div>
+  {filename&&<p data-testid="group-workbook-filename">{filename} · {rows.length} rows loaded</p>}{rows.length>0&&<button type="button" className={styles.primary} data-testid="group-workbook-preview" disabled={busy} onClick={()=>void request("previewSchemeBatch")}>Preview and validate all rows</button>}
+  {preview&&<div className={styles.preview} data-testid="group-workbook-preview-results"><b>{preview.created} new · {preview.updated} explicit updates · {preview.rejected} rejected</b>{preview.errors.map(x=><p key={x.row} className={styles.conflict}>Row {x.row}: {x.error}</p>)}{preview.errors.length>0&&<button className={styles.button} type="button" data-testid="group-workbook-errors" onClick={()=>workbook("SP_HOMES_Grouped_Import_Errors.xlsx",[["Row","Error"],...preview.errors.map(x=>[x.row,x.error])])}>Download error report</button>}{preview.rejected===0&&<button type="button" className={styles.primary} data-testid="group-workbook-confirm" disabled={busy} onClick={()=>{if(window.confirm(`Create ${preview.created} and update ${preview.updated} grouped schemes together? No partial import will be saved.`))void request("importSchemeBatch")}}>Confirm atomic import</button>}</div>}
+  {error&&<p role="alert" className={styles.warning} data-testid="group-workbook-error">{error}</p>}
+ </section>;
+}

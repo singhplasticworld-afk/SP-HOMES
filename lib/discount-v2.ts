@@ -2,14 +2,14 @@ import type {State} from "./operations";
 import {shippingStates} from "./primary-discounts";
 
 export type RuleType="DD"|"SID"|"SKU"|"QD"|"FD";
-export type DiscountRule={id:string;version:number;name:string;type:RuleType;percent:number;distributorId:string;state:string;code:string;color:string;threshold:number;thresholdType:">"|">=";start:string;end:string;noExpiry:boolean;status:"active"|"inactive"|"archived";remarks:string;createdBy:string;createdAt:string;modifiedBy:string;modifiedAt:string};
+export type DiscountRule={id:string;version:number;name:string;type:RuleType;percent:number;distributorId:string;state:string;code:string;color:string;threshold:number;thresholdType:">"|">=";start:string;end:string;noExpiry:boolean;status:"active"|"inactive"|"archived";remarks:string;createdBy:string;createdAt:string;modifiedBy:string;modifiedAt:string;schemeId?:string};
 export type RuleAudit={id:string;at:string;actor:string;action:string;ruleId:string;before:DiscountRule|null;after:DiscountRule|null;beforeSettings?:unknown;afterSettings?:unknown;reason:string};
 export type FreightSettings={automatic:boolean;mode:"all"|"full"|"part";outOfState:boolean;minimumValuePaise:number;minimumWeightKg:number;distributorIds:string[];states:string[];start:string;end:string;noExpiry:boolean};
-export type DiscountConfig={version:number;enabled:boolean;activationAt:string;freight:FreightSettings;rules:DiscountRule[];audit:RuleAudit[]};
+export type DiscountConfig={version:number;enabled:boolean;activationAt:string;freight:FreightSettings;rules:DiscountRule[];audit:RuleAudit[];groups?:import("./discount-scheme-groups").DiscountScheme[]};
 export const DISCOUNT_ENGINE_VERSION="PRIMARY_DISCOUNTS_V2";
-export const emptyDiscountConfig=():DiscountConfig=>({version:0,enabled:false,activationAt:"",freight:{automatic:true,mode:"all",outOfState:false,minimumValuePaise:0,minimumWeightKg:0,distributorIds:[],states:[],start:"",end:"",noExpiry:true},rules:[],audit:[]});
+export const emptyDiscountConfig=():DiscountConfig=>({version:0,enabled:false,activationAt:"",freight:{automatic:true,mode:"all",outOfState:false,minimumValuePaise:0,minimumWeightKg:0,distributorIds:[],states:[],start:"",end:"",noExpiry:true},rules:[],audit:[],groups:[]});
 export const discountConfig=(s:State)=>s.discountV2||emptyDiscountConfig();
-export const indiaDate=(at=new Date())=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(at);
+export const indiaDate=(at=new Date())=>{const parts=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(at);const value=(part:string)=>parts.find(x=>x.type===part)?.value||"";return `${value("year")}-${value("month")}-${value("day")}`};
 function fail(ok:unknown,message:string):asserts ok{if(!ok)throw Error(message)}
 const date=(x:unknown,label:string)=>{const v=String(x||"");fail(/^\d{4}-\d{2}-\d{2}$/.test(v)&&new Date(v+"T00:00:00Z").toISOString().slice(0,10)===v,`Choose a valid ${label}.`);return v};
 const text=(x:unknown,max:number)=>{const v=String(x||"").trim();fail(v.length<=max,"Field is too long.");return v};
@@ -56,8 +56,8 @@ export function validateFreight(raw:unknown,s:State,ids:string[]):FreightSetting
  const start=a.start?date(a.start,"freight start date"):"",noExpiry=a.noExpiry!==false,end=noExpiry?"":date(a.end,"freight end date");fail(!start||noExpiry||end>=start,"Freight eligibility end date precedes the start date.");
  return {automatic:a.automatic as boolean,mode:a.mode as FreightSettings["mode"],outOfState:a.outOfState as boolean,minimumValuePaise,minimumWeightKg,distributorIds:list(a.distributorIds,"distributor selection",ids),states:list(a.states,"state selection",[...shippingStates]),start,end,noExpiry};
 }
-export function recordAudit(config:DiscountConfig,actor:string,action:string,before:DiscountRule|null,after:DiscountRule|null,reason="",settings?:{before:unknown;after:unknown}){
- config.audit.unshift({id:crypto.randomUUID(),at:new Date().toISOString(),actor,action,ruleId:after?.id||before?.id||"settings",before:before?structuredClone(before):null,after:after?structuredClone(after):null,...(settings?{beforeSettings:structuredClone(settings.before),afterSettings:structuredClone(settings.after)}:{}),reason});config.version++;
+export function recordAudit(config:DiscountConfig,actor:string,action:string,before:DiscountRule|null,after:DiscountRule|null,reason="",settings?:{before:unknown;after:unknown},groupId?:string){
+ config.audit.unshift({id:crypto.randomUUID(),at:new Date().toISOString(),actor,action,ruleId:groupId||after?.id||before?.id||"settings",before:before?structuredClone(before):null,after:after?structuredClone(after):null,...(settings?{beforeSettings:structuredClone(settings.before),afterSettings:structuredClone(settings.after)}:{}),reason});config.version++;
 }
 // Only use an exact Indian state name or a last comma-delimited state component; do not infer by city.
 export function registeredState(city:string){const part=city.trim().split(",").at(-1)?.trim().toLowerCase();return shippingStates.find(x=>x.toLowerCase()===part)||"";}

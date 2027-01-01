@@ -1,0 +1,102 @@
+[
+  {
+    "name": "01 owner-only and foreign origin cannot write",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "02 preview does not persist valid or conflicting scheme",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "03 one parent two linked unique children and actor audit GET persistence",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "04 exact single canonical colour arrays aliases and mismatched combinations rejected atomically",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "05 overlapping inactive draft saves but activation is blocked without overwrite",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "06 edit add remove archives children and keeps original historical values",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "07 stale revision and parent version rejected",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "08 create lost-response replay same requestId no second audit; changed retry409",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "09 child direct edit status duplicate and legacy import blocked",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "10 status atomic children and inactive duplicate original preserved",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "11 duplicate of ACTIVE parent can save as INACTIVE without changing original",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "12 batch preview row errors and import all-or-nothing",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "13 workbook import create update explicit revision persists no masters",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "14 repeated requestId within import cannot create duplicate parents",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "15 malformed scalar field types rejected not coerced into financial settings",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "16 oversized scheme rejected before storage write with actionable safe-capacity guidance",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "17 grouped vs equivalent standalone DD SID SKU QD GST paise rounding and matching colours",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "18 legacy absent groups and activation gate remain disabled",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "19 status requires supplied stale parent version even with current global revision",
+    "passed": true,
+    "details": ""
+  },
+  {
+    "name": "20 batch create retry current revision cannot duplicate committed requestId",
+    "passed": true,
+    "details": ""
+  }
+]

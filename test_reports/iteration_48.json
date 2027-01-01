@@ -1,0 +1,127 @@
+{
+  "summary": "Independent grouped Primary SID/SKU/QD review against fresh production Worker build. New API14/20 groups pass; actual Admin component browser77/81 checks pass across1280/800/390/320px. Seven established pricing/PDF/Secondary regression wrappers pass. Build/TypeScript pass, scoped ESLint0 errors/4 image warnings. High-priority validation/import/size findings remain; no application fixes or public/staging writes.",
+  "backend_issues": {
+    "critical": [
+      {
+        "endpoint": "POST /api/discount-management saveSchemeGroup/importSchemeBatch",
+        "issue": "HIGH: malformed scalar fields persist with200. type=['SID'] is stored as an array on parent/children, bypasses strict type-specific validation and disappears from type-filtered UI/pricing; status=['active'] persists but is not treated as active. percent=true becomes1, percent=[] becomes0, name object becomes '[object Object]', QD thresholdType=['>='] silently becomes '>'. Reproduced twice in disposable D1, GET exposes persisted malformed values. scope String(raw.type), validateRule String(type/status), Number(percent), and text String coercions do not enforce runtime types; TypeScript casts offer no request validation.",
+        "priority": "HIGH"
+      },
+      {
+        "endpoint": "POST /api/discount-management importSchemeBatch",
+        "issue": "HIGH: the same inactive create row/requestId twice within one import saves200 with two parents and four children. Importing that committed requestId again at a current revision creates another parent rather than replay/reject. Single saveSchemeGroup lost-response replay correctly returns the original. Batch loop calls saveScheme directly and bypasses route-level requestId uniqueness/fingerprint handling. Ambiguous duplicate IDs also make subsequent single-save replay select only the first parent.",
+        "priority": "HIGH"
+      },
+      {
+        "endpoint": "POST /api/discount-management saveSchemeGroup with2000 selected products",
+        "issue": "HIGH: declared valid maximum2000 fails400 with raw 'D1_ERROR: string or blob too big: SQLITE_TOOBIG'. Reproduced twice using2000 distinct current TEST products; scope accepts selection, then parent+2000 child rules+2001 audits exceed the single operations_state JSON cell limit at saveState. No UI capacity warning prevents this advertised valid selection. Final retained test verifies failure preserves exact payload/revision; see grouped_large_iter48.json. Smaller tested two-/23-item flows work. Do not claim2000-item support without bounded payload/storage design and review.",
+        "priority": "HIGH"
+      }
+    ],
+    "minor": [
+      {
+        "endpoint": "POST /api/discount-management setSchemeStatus",
+        "issue": "MEDIUM: body.version=0 for an existingv1 parent with current global revision still succeeds200 and changes parent/children tov2/active. Handler reloads current group and sends its own version into saveScheme, ignoring caller version; UI sends no expected parent version. Global revision CAS still works and ordinary saveSchemeGroup rejects stale versions. Add an explicit expected parent version contract for status actions."
+      },
+      {
+        "endpoint": "POST /api/discount-management previewScheme/saveSchemeGroup (active-parent duplicate)",
+        "issue": "UX/policy limitation, not permission bypass: Duplicate on an active scheme prepopulates an inactive copy, but preview reports the source as conflicting and Save remains disabled. API also400. Inactive-source duplication works and original stays unchanged. This follows the user's blanket overlap-block requirement, but makes active-scheme Duplicate unusable with unchanged scope/dates. Explain the constraint or obtain approval before allowing inactive overlapping drafts; do not silently relax overlap protection. Retained acceptance assertion records this expectation mismatch."
+      }
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "DiscountManagement dashboard counts",
+        "issue": "LOW: one active two-product SID parent plus one legacy SID displays Active SID schemes=3, expected2 logical schemes. counts/active metrics inspect all child rules, unlike grouped list which correctly shows one parent. Scheduled/expired scheme totals inherit the same duplication. Actual browser failure and source discount-management.tsx85-101.",
+        "testID": "metric-active-sid-schemes",
+        "priority": "LOW"
+      }
+    ],
+    "integration_issues": [
+      {
+        "flow": "Grouped list Activate/Deactivate failure feedback",
+        "issue": "MEDIUM: create two inactive overlapping copies, activate one, then Activate the other. Real API400 correctly returns detailed conflict, but no visible error appears. groupRequest catch only sets schemeError, rendered exclusively inside GroupedSchemeForm while no editor exists for list status actions; discount-error stays absent. Same path hides stale409/network errors. Screenshot grouped_silent_status_iter48.jpeg.",
+        "affected_testIDs": ["scheme-toggle-<id>", "discount-error", "scheme-form-error"]
+      },
+      {
+        "flow": "Grouped native XLSX import validation",
+        "issue": "HIGH: upload valid create row with BLANK percent and JSON category/SKU arrays. Real preview returns created1/rejected0 and shows Confirm atomic import. Parser uses Number(raw.percent), turning required blank into0 before server validation. Source grouped-scheme-workbook.tsx25. Explicit numeric0 is valid and must remain distinguishable from missing input. Reviewer did NOT confirm the malformed workbook; successful explicit numeric export/edit/reimport was verified separately. Screenshot grouped_blank_percent_iter48.jpeg.",
+        "affected_testIDs": ["group-workbook-upload", "group-workbook-preview", "group-workbook-preview-results", "group-workbook-confirm"]
+      }
+    ],
+    "design_issues": [
+      {
+        "screen": "390px Excel Import / Export",
+        "issues": ["LOW visual finding: grouped workbook heading/upload/preview controls extend past their panel/right viewport in grouped_blank_percent_iter48.jpeg. Modal forms separately passed page/backdrop overflow checks at320/390/800/1280; workbook overflow was observed visually, not measured with a dedicated browser assertion."]
+      }
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_grouped_schemes_review.py",
+    "/app/tests/grouped-schemes-review-iter48.mts",
+    "/app/tests/e2e_grouped_schemes_iter48.py",
+    "/app/tests/check_grouped_staging_iter48.py",
+    "/app/test_reports/grouped_api_iter48.json",
+    "/app/test_reports/grouped_browser_iter48.json",
+    "/app/test_reports/grouped_large_iter48.json",
+    "/app/test_reports/grouped_pytest_iter48.log",
+    "/app/test_reports/grouped_api_final_iter48.log",
+    "/app/test_reports/pytest/grouped_full_iter48.xml",
+    "/app/test_reports/pytest/grouped_api_final_iter48.xml",
+    "/app/test_reports/pytest/grouped_regression_iter48.xml",
+    "/app/test_reports/pytest/grouped_secondary_iter48.xml",
+    "/app/test_reports/grouped_staging_readonly_iter48.json",
+    "/app/test_reports/grouped_build_iter48.log",
+    "/app/test_reports/grouped_final_typecheck_iter48.log",
+    "/app/test_reports/grouped_lint_iter48.log",
+    "/app/test_reports/grouped_1280_iter48.jpeg",
+    "/app/test_reports/grouped_800_iter48.jpeg",
+    "/app/test_reports/grouped_390_iter48.jpeg",
+    "/app/test_reports/grouped_320_iter48.jpeg",
+    "/app/test_reports/grouped_silent_status_iter48.jpeg",
+    "/app/test_reports/grouped_blank_percent_iter48.jpeg",
+    "/app/test_reports/TEST_grouped_export_iter48.xlsx",
+    "/app/test_reports/grouped_public_iter48.jpeg"
+  ],
+  "action_items": [
+    "Validate grouped request scalar types explicitly before any coercion or save; reject arrays/objects/booleans where scalar text/numbers are required. Preserve legacy formulas and valid explicit0 rates.",
+    "Enforce requestId uniqueness and fingerprint replay/rejection inside shared grouped save/batch logic, including duplicate rows and committed import retries. Retain all-or-nothing CAS.",
+    "Resolve2000-item payload capacity with a reviewed bounded-storage approach or clearly supported upfront limit; never silently truncate selections. Recheck audit growth/large edits as well as initial creation.",
+    "Treat blank workbook percent as missing rather than0; show list-level status errors; require caller parent version for status actions; count parent schemes once in dashboard.",
+    "Explain active-copy conflict restrictions or seek approval for an alternative draft workflow; do not change eligibility rules without user approval.",
+    "Fix workbook narrow-screen sizing, then rerun retained API/browser and established regressions. Keep Secondary manual/agreed-rate behavior, real activation gate, business data, financial formulas/GST/Tally untouched."
+  ],
+  "critical_code_review_comments": [
+    "New valid parent CRUD persists one group and linked unique per-SKU children; same discount percentages/date/status saved with one revision. Actor is authenticated server Admin, three audit entries for two children+parent. Removed children archived with incremented version; historical order snapshots and all non-discount state fields asserted unchanged. Legacy config without groups parses and accepts new groups; old standalone SID remains visible and unchanged.",
+    "Anonymous/distributor/forged owner-body and foreign-origin mutations denied403. Valid/conflicting preview never persists; exact colour Dark Blue works; colors/colourIds arrays, color array/case mismatch and incompatible last product reject atomically. Baby Blue line receives no Dark Blue SKU reduction. Whitespace-normalized duplicate codes, invalid final product and2001-item bounds reject. Child edit/status/duplicate/legacy-import update blocked. Source children never appear as independent list rows.",
+    "Grouped vs equivalent standalone pricing matches every quoted monetary/snapshot field after removing timestamps. Existing DD→SID→SKU→QD order and per-SKU across-colour QD aggregation preserved. Fixture DD15/SID3/SKU10/QD8 produces first30-PCS line basic204806/tax36865/gross241671 paise; Baby Blue receives SKU0 and QD8, distinct lower-quantity SKU receives QD0. Existing discount-v2-api's15 financial examples plus order/partial-dispatch/FD/PDF snapshots pass. This is not a new formula or production GST/Tally certification.",
+    "Actual browser checks across1280x900,800x1024,390x844,320x667: category search/checkbox tags/apply/select-all/clear, OR filtering, select-all23 across20-item pagination, category-removal preserves23 selected, selected/ineligible views, incompatible unselected disabled but selected removable, colour-first/product-first warnings, clear/remove, code/name search, one-colour control, preview/read-only, invalidated preview after edits and sticky actions. Sampled button/select/text input targets>=44px and page/backdrop form widths fit. No runtime exceptions. Checkbox label hit areas are not certified by raw input dimensions.",
+    "Browser save/reload/full product view/edit add/remove/status/inactive duplicate and native numeric XLSX export/edit/upload/real preview/atomic update succeed. Invalid replacement workbook removes confirmation. Blank-percent preview failure retained. Browser test records JSON-array category/SKU parsing but deliberately does not persist the malformed-percent workbook. Group list search/status/category/date filters and photo rendering were reviewed in source but not exhaustively browser exercised; no successful managed photo-upload claim.",
+    "Seven established wrappers pass: discount-v2-api, primary-discounts-api, commercial-pdf-api, fullpage-orders-browser, company-sales.test.ts, sfa.test.ts, company-sales-api. Fullpage browser26/26 includes actual manual Company discount caps/queued save and Secondary agreed-rate save/checkout/logout. lib/company-sales.ts, lib/sfa.ts and discount-v2-pricing.ts have no feature diff. No Secondary scheme engine was added or claimed.",
+    "Fresh production build and initial/final tsc pass. Scoped ESLint0 errors/4 direct-img advisories (three new grouped photo views, one existing). No new700-line module. Existing synthetic fixture photo property is not a managed Item Master photo; custom TEST rows correctly show fallback because API uses canonical productPhoto(code/photoId).",
+    "Read-only SQLite baseline and second read: revision83/full payload hash matches supplied protected backup exactly; V2 enabled=false; products111/orders19/dispatch2/stock7. All checked business tables match backup and previous read. No public login, API business POST, migration/reset/seed against persistent D1, backup write or Tally call. Public protected page redirects to readable390px Admin login. All auth and saves run actual built Worker routes in isolated Miniflare; no app API responses MOCKED.",
+    "Coverage limitations: physical Safari/Android, authenticated public SSR, actual Tally integration/production cutover, full20 user-mandated financial/protection acceptance mapping, all grouped filters, photo fetches and simultaneous grouped CAS races not fully tested. UI preview-gating verified; direct API does not require a previous preview, but recomputes validations. Parent archival exists via API status but grouped list/form offers no archive action (source-only UI completeness concern). QD UI threshold min1 differs from existing validator permitting0; source-only backwards-compatibility concern, not runtime tested.",
+    "Harness corrections only: importRules returns grouped-child detail under errors[0] rather than top-level generic error; first exact monetary expectation mistakenly used20% DD instead of fixture15%, corrected to204806/36865/241671 paise. These were test errors, not product pricing failures. No business/app code was modified to make tests pass. Latest API-only replay overwrites grouped_review_iter48.log; full combined browser output remains in grouped_pytest_iter48.log."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_grouped_schemes_review.py",
+    "/app/tests/grouped-schemes-review-iter48.mts",
+    "/app/tests/e2e_grouped_schemes_iter48.py",
+    "/app/tests/check_grouped_staging_iter48.py",
+    "/app/auth_testing.md",
+    "/app/memory/PRD.md",
+    "/app/test_reports/iteration_48.json",
+    "New iteration48 artifacts; inherited test runners also regenerated their legacy test-only logs/PDF/browser evidence. No application/config/env/business source changed."
+  ],
+  "success_rate": {
+    "backend": "New14/20 groups70%; seven established pytest regression wrappers7/7 pass. Combined wrapper intentionally red. One failed active-copy expectation is a documented policy/UX mismatch, not a proven protection defect.",
+    "frontend": "New77/81 checks95.1%; inherited full-page saved workflows26/26 pass. Anonymous public login render passes."
+  },
+  "seed_data_creation": "TEST45 products plus one TEST historical order/distributor and generated Admin/distributor sessions only in disposable D1; separate capacity case adds2000 TEST products only there. Fixture baseline restoration affects only its private D1 and all data is destroyed at teardown. No real accounts/masters/photos/orders or staged business data changed; no app API mocks.",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Read auth_testing.md iteration48 and memory/test_credentials.md. Build first. Run GROUPED_BROWSER=1 PYTHONPATH=/tmp/TEST_sid47_python /root/.venv/bin/python -m pytest backend/tests/test_grouped_schemes_review.py -v -s -p no:cacheprovider -n0 --junitxml=test_reports/pytest/grouped_full_iter48.xml. Generated fixture URL/cookie stay loopback only; never point at public/staging. Retain failures until code fixes, do not weaken valid financial/rollback assertions. Final API replay includes2000 capacity case not present in earlier combined XML, so consult grouped_api_final_iter48.xml and grouped_large_iter48.json too. Existing protected backup not production authorization. No stage writes or activation; Secondary stays manual. Review active-duplicate expected behavior with main agent before changing blanket conflict protection.",
+  "rca_of_issue": "Runtime type checking is replaced by String()/Number() coercion despite TS-only casts; import loop bypasses route-only create replay; large child/audit arrays are serialized inside a single D1 operations_state cell; setSchemeStatus fetches current version instead of checking body; status UI catch stores errors in unmounted form state; dashboard counts raw child rules; XLSX parser erases missing percentage via Number(''). Reproduction and concrete response evidence are retained in API/browser JSON and screenshots. No functionality fixes applied."
+}

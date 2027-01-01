@@ -1,0 +1,95 @@
+[
+  {
+    "name": "blank form percent is not silently converted to explicit zero",
+    "passed": true,
+    "details": {
+      "display": "",
+      "status": 400,
+      "save_enabled": false
+    }
+  },
+  {
+    "name": "cleared QD threshold remains blank and cannot save",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "blank XLSX QD threshold rejected rather than zero",
+    "passed": true,
+    "details": {
+      "local_error": "Row 2: enter a QD BDL threshold; enter 0 explicitly if approved."
+    }
+  },
+  {
+    "name": "blank QD preview has zero persistence",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "390px workbook panel fits viewport",
+    "passed": true,
+    "details": {
+      "scroll": 334,
+      "width": 334,
+      "right": 363,
+      "viewport": 390
+    }
+  },
+  {
+    "name": "create isolated parent for group filters",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "filter includes correct group group-filter-search",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "filter includes correct group group-filter-category",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "filter includes correct group group-filter-status",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "filter includes correct group group-filter-date",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "date filter excludes expired group after exact holiday boundary",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "shared India date leap/holiday/year-end parity webkit",
+    "passed": true,
+    "details": [
+      "2026-12-31",
+      "2027-01-01",
+      "2028-02-29",
+      "2028-03-01",
+      "2026-01-26",
+      "2026-08-15"
+    ]
+  },
+  {
+    "name": "default date equals current India date webkit",
+    "passed": true,
+    "details": "2027-01-01"
+  },
+  {
+    "name": "Archive button preserves history and archives parent plus linked SKUs",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "archived scheme is read-only in list; duplication remains available",
+    "passed": true,
+    "details": null
+  }
+]

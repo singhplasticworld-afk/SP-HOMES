@@ -1,0 +1,85 @@
+{
+  "summary": "Fresh independent final review: all original iteration48 fixes pass retained API20/20 and actual browser85/85 each in Chromium desktop, WebKit iPhone13 and Chromium Pixel7 emulation. Additional tests retain three new validation findings: blank XLSX QD threshold imports as0, cleared form percent becomes0, edit version accepts arrays/booleans/strings. Build/TypeScript pass; scoped lint0 errors/4 image warnings; seven financial/PDF/Secondary regression wrappers pass. Public anonymous phone preview loads; protected staging and backup unchanged. No application functionality fixes or public writes.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/discount-management saveSchemeGroup (and shared importSchemeBatch update path)", "issue": "LOW: current v1 parent edit with version=[1], true or string '1' returns200 and saves percent9/version2. lib/discount-scheme-groups.ts58 compares Number(raw.version), while batch update route44 also coerces. All three reproduced independently with before/after SHA256 evidence. Numeric global revision CAS still applies and genuinely stale parent versions reject; this is a strict-validation gap, not a demonstrated stale-write bypass. setSchemeStatus correctly rejects missing/array/boolean/string/null versions with unchanged hashes."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "GroupedSchemeForm discount percent", "issue": "MEDIUM: enter5 then clear Discount%. Controlled input immediately displays0; real Preview returns200 and Save becomes enabled for0%. Number(e.target.value) erases missing input before strict API validation. Confirmed Chromium and WebKit; did not save this form. Preserve an empty draft value and distinguish approved explicit0.", "testID": "scheme-percent", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [
+      {"flow": "Grouped XLSX QD create with blank threshold", "issue": "HIGH: genuine XLSX with typeQD, percent5, threshold blank, thresholdType>=, valid SKU/date/status previews created1/rejected0 and confirmed import returns200. GET verifies threshold0 persisted. Reproduced independently in Chromium and WebKit against disposable D1 only. grouped-scheme-workbook.tsx26 uses Number(raw.threshold||0), bypassing required-threshold validation and potentially enabling quantity discounts at any quantity once activated. Explicit numeric0 remains valid; blank must reject before conversion. This is not a raw backend threshold-type failure: direct malformed thresholds correctly400.", "affected_testIDs": ["group-workbook-upload", "group-workbook-preview", "group-workbook-preview-results", "group-workbook-confirm"]}
+    ],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/tests/grouped-schemes-review-iter48.mts",
+    "/app/tests/grouped-extra-review-iter49.ts",
+    "/app/tests/e2e_grouped_extra_iter49.py",
+    "/app/tests/grouped-date-browser-iter49.ts",
+    "/app/backend/tests/test_grouped_schemes_review.py",
+    "/app/test_reports/grouped_extra_api_iter49.json",
+    "/app/test_reports/grouped_extra_browser_iter49_chromium.json",
+    "/app/test_reports/grouped_extra_browser_iter49_webkit.json",
+    "/app/test_reports/grouped_full_iter49.log",
+    "/app/test_reports/grouped_iphone_retest_iter49.log",
+    "/app/test_reports/grouped_android_iter49.log",
+    "/app/test_reports/grouped_extra_final_iter49.log",
+    "/app/test_reports/grouped_extra_webkit_final_iter49.log",
+    "/app/test_reports/grouped_financial_iter49.log",
+    "/app/test_reports/grouped_secondary_iter49.log",
+    "/app/test_reports/pytest/grouped_full_iter49.xml",
+    "/app/test_reports/pytest/grouped_iphone_retest_iter49.xml",
+    "/app/test_reports/pytest/grouped_android_iter49.xml",
+    "/app/test_reports/pytest/grouped_extra_final_iter49.xml",
+    "/app/test_reports/pytest/grouped_extra_webkit_final_iter49.xml",
+    "/app/test_reports/grouped_blank_form_iter49.jpeg",
+    "/app/test_reports/grouped_blank_qd_iter49.jpeg",
+    "/app/test_reports/grouped_public_iter49/public_phone.jpeg",
+    "/app/test_reports/grouped_staging_readonly_iter48.json",
+    "/app/test_reports/grouped_build_iter49.log",
+    "/app/test_reports/grouped_final_typecheck_iter49.log",
+    "/app/test_reports/grouped_lint_iter49.log"
+  ],
+  "action_items": [
+    "Reject blank QD workbook thresholds before Number conversion; retain valid explicit0 and test create/update and entire-batch atomic rejection.",
+    "Keep cleared percentage blank in grouped form; preview/save must reject missing values rather than reinterpret them as0.",
+    "Require primitive numeric safe-integer matching versions for grouped edits/import updates, consistent with status actions.",
+    "Review source-only grouped Archive UI omission: API archival succeeds but list/form offer only Activate/Deactivate; archived list filter alone does not provide an archive workflow.",
+    "Rerun the intentionally red extra suites after fixes. Keep Primary activation blocked, Secondary manual/agreed-rate flows unchanged, and public/staging read-only. Physical iPhone/Android and authenticated public SSR remain manual follow-ups."
+  ],
+  "critical_code_review_comments": [
+    "Original malformed percent/status/name/type/threshold checks now reject; additional14 primitive/container cases400 with identical before/after payload+revision hashes. Duplicate requestId batch and invalid final row preview/import reject atomically with identical hashes; lost-response single-create replay still idempotent. Inactive overlapping duplicate saves with explicit warning, activation400 leaves exact state unchanged; matching numeric parent version required for status.",
+    "2000-SKU preview capacity.ok=false and Save400 provides actionable safe750KB guidance before D1 write; exact payload+revision unchanged. Measured simulated need3156KB; baseline with large TEST master315KB. This is safe rejection, NOT a claim that2000-SKU saves are supported. Existing single-state-cell storage/audit-growth limits remain architectural.",
+    "Parent+unique child persistence/audits, edit child archive, direct-child mutation blocks, one-colour exact eligibility, QD per-SKU across-colour aggregation, standalone/grouped paise parity, no double stacking, unchanged historical order snapshots, legacy rules and closed activation gate verified. Extra parent archive returns200 and all linked children become archived/v2 with historical orders unchanged.",
+    "Retained actual UI tests verify searchable category selection/tags/select-all, category-removal KEEPS selections, all23 filtered selections across20-item pages, product metadata/fallback photos, incompatible warnings/removal, preview invalidation, save/reload/edit/status/duplicate, one-row-parent numeric XLSX roundtrip and blank-percent workbook rejection. Dashboard counts parents once. Extra name/category/status/effective-date filters and390px grouped workbook width pass. No new application module exceeds700 lines.",
+    "Exact shared production indiaDate helper bundled for Chromium/WebKit: India-midnight rollover, year-end, leap-day, Jan26/Aug15 fixtures and current-date defaults agree; Node helper and inclusive one-day scheduled/active/expired boundary checks pass. Retained real Worker pricing regressions pass. No historical dates or price formulas changed by reviewer.",
+    "Build and initial/final TypeScript pass. Focused eight-file ESLint0 errors/4 raw-image advisories; build emits >500KB chunk advisory. lib/company-sales.ts, lib/sfa.ts and lib/discount-v2-pricing.ts have no git diff. Actual Company manual cap/order and SFA agreed-rate full-page regressions26/26 plus Company/SFA/API suites pass; financial15 examples and primary/PDF regressions pass.",
+    "Read-only public protected page redirects to readable390px Admin login; no sign-in/POST attempted. Backup SQLite/source SHA256 manifest verifies. Staging reads before/after remain revision83/payloadSHA680bd7ad74d36df4cd557ff0c5665fa31a4a439f6b5913d21e3f1e48fee5c6d8, enabledfalse, products111/orders19/dispatch2/stock7, all business arrays/tables unchanged. All writes/auth happen inside disposable Miniflare D1. No application API responses MOCKED.",
+    "Source-only remaining concern: grouped parent API supports archived status but form/list expose no Archive action, unlike standalone rules. No business UI/navigation fix attempted. Physical devices, authenticated public SSR, real Tally/production/GST sign-off, managed-photo upload and concurrent simultaneous CAS beyond stale-version tests remain outside verified coverage. Existing fixture photo property is not a canonical managed master photo, so fallback is expected.",
+    "Test-harness issues corrected only: WebKit executable initially missing; test-only install succeeded and full replay85/85 passed. Initial extra workbook test inspected controls before async parsing finished; added one targeted ready/error wait, then both browsers reached all13 checks. These are not app auth failures or flaky application assertions. Extra suites remain intentionally red for real findings."
+  ],
+  "updated_files": [
+    "/app/tests/grouped-schemes-review-iter48.mts (optional extra-module/browser-script test hooks; default assertions unchanged)",
+    "/app/tests/grouped-extra-review-iter49.ts",
+    "/app/tests/e2e_grouped_extra_iter49.py",
+    "/app/tests/grouped-date-browser-iter49.ts",
+    "/app/auth_testing.md",
+    "/app/memory/PRD.md",
+    "/app/test_reports/iteration_49.json",
+    "Iteration49 evidence and inherited runner-generated iteration48 JSON/screenshots, financial PDFs/logs; no application/config/env/business source changed."
+  ],
+  "success_rate": {
+    "backend": "Retained20/20 (100%); extra6/7 (85.7%); seven established financial/PDF/Secondary wrappers7/7. Extra wrapper intentionally fails for findings.",
+    "frontend": "Retained85/85 (100%) on each desktop Chromium/WebKit iPhone/Chromium Android; extra10/13 (76.9%) each Chromium/WebKit, with3 failing checks representing2 blank-field defects. Established full-page26/26; public anonymous render pass."
+  },
+  "seed_data_creation": "Only generated TEST accounts/products/history/discount groups in disposable D1; all destroyed with fixture teardown. Two deliberately malformed blank-QD imports were committed only in private fixtures to verify GET persistence, never activated. No persistent masters/orders/accounts/stock changed; no public writes, managed uploads, migrations, resets or Tally calls.",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Read auth_testing.md iteration49 and memory/test_credentials.md. Fresh build before Worker tests; optional GROUPED_EXTRA_REVIEW=1 adds7 API groups and GROUPED_BROWSER_SCRIPT=tests/e2e_grouped_extra_iter49.py adds13 UI checks. Bundle grouped-date-browser-iter49.ts as documented. Retained default suite is green; extra suite must stay red until app fixes. Inherited artifacts still use iter48 filenames; iteration49 per-run logs/JUnit establish current execution. Never target these fixtures at public/staging. No physical-device or production activation certification.",
+  "rca_of_issue": "Blank QD workbook threshold: Number(raw.threshold||0) replaces missing required data with0 before backend receives it; valid explicit0 is therefore indistinguishable. Blank form percentage: Number(e.target.value) maps empty string to0 and controlled value re-renders0, so strict server numeric check correctly accepts a wrongly transformed draft. Edit version: Number(raw.version) coerces arrays/booleans/strings before comparison; status action already uses Number.isSafeInteger(body.version) without coercion and rejects them. Reproduce via retained extra scripts; evidence includes actual preview/import responses, GET-confirmed0 threshold and edit before/after hashes. Reviewer made no functionality fixes."
+}

@@ -1,0 +1,456 @@
+{
+  "checks": [
+    {
+      "name": "1280 India date defaults to ISO for date inputs on this browser",
+      "passed": true,
+      "details": "2027-01-01"
+    },
+    {
+      "name": "1280 save gated before preview",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "1280 select all filtered across pagination20",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "1280 page2 selection retained",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "1280 individual exclusion after Select All retained",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "1280 category removal KEEPS selected products",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "1280 product-first eligibility warning accurate",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "1280 selected incompatible remains removable",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "1280 remove ineligible keeps eligible23",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "1280 unselected incompatible disabled",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "1280 exactly one colour control",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "1280 no horizontal page/modal overflow",
+      "passed": true,
+      "details": "[1280, 1280]"
+    },
+    {
+      "name": "1280 action/input targets44px",
+      "passed": true,
+      "details": "[]"
+    },
+    {
+      "name": "1280 preview real API no persistence",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "1280 save enabled only after valid preview",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "1280 edits invalidate preview",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "1280 cancel leaves state revision unchanged",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "800 India date defaults to ISO for date inputs on this browser",
+      "passed": true,
+      "details": "2027-01-01"
+    },
+    {
+      "name": "800 save gated before preview",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "800 select all filtered across pagination20",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "800 page2 selection retained",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "800 individual exclusion after Select All retained",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "800 category removal KEEPS selected products",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "800 product-first eligibility warning accurate",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "800 selected incompatible remains removable",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "800 remove ineligible keeps eligible23",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "800 unselected incompatible disabled",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "800 exactly one colour control",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "800 no horizontal page/modal overflow",
+      "passed": true,
+      "details": "[800, 800]"
+    },
+    {
+      "name": "800 action/input targets44px",
+      "passed": true,
+      "details": "[]"
+    },
+    {
+      "name": "800 preview real API no persistence",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "800 save enabled only after valid preview",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "800 edits invalidate preview",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "800 cancel leaves state revision unchanged",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "390 India date defaults to ISO for date inputs on this browser",
+      "passed": true,
+      "details": "2027-01-01"
+    },
+    {
+      "name": "390 save gated before preview",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "390 select all filtered across pagination20",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "390 page2 selection retained",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "390 individual exclusion after Select All retained",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "390 category removal KEEPS selected products",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "390 product-first eligibility warning accurate",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "390 selected incompatible remains removable",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "390 remove ineligible keeps eligible23",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "390 unselected incompatible disabled",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "390 exactly one colour control",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "390 no horizontal page/modal overflow",
+      "passed": true,
+      "details": "[390, 390]"
+    },
+    {
+      "name": "390 action/input targets44px",
+      "passed": true,
+      "details": "[]"
+    },
+    {
+      "name": "390 preview real API no persistence",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "390 save enabled only after valid preview",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "390 edits invalidate preview",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "390 cancel leaves state revision unchanged",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "320 India date defaults to ISO for date inputs on this browser",
+      "passed": true,
+      "details": "2027-01-01"
+    },
+    {
+      "name": "320 save gated before preview",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "320 select all filtered across pagination20",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "320 page2 selection retained",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "320 individual exclusion after Select All retained",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "320 category removal KEEPS selected products",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "320 product-first eligibility warning accurate",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "320 selected incompatible remains removable",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "320 remove ineligible keeps eligible23",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "320 unselected incompatible disabled",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "320 exactly one colour control",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "320 no horizontal page/modal overflow",
+      "passed": true,
+      "details": "[320, 320]"
+    },
+    {
+      "name": "320 action/input targets44px",
+      "passed": true,
+      "details": "[]"
+    },
+    {
+      "name": "320 preview real API no persistence",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "320 save enabled only after valid preview",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "320 edits invalidate preview",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "320 cancel leaves state revision unchanged",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "save actual parent+two children",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "one visible group and unchanged separate existing SID",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "full product view after reload",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "edit category removal retains both items",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "edit add/remove one parent and version",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "inactive duplicate leaves original unchanged",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "parent status toggles with confirmation",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "conflicting duplicate activation rejects real API",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "failed list activation displays visible error",
+      "passed": true,
+      "details": "{\"error\": \"2 selected items overlap existing active rules: TEST_000 (TEST_BROWSER_GROUP 5%, 2026-01-01\\u2013No expiry), TEST_002 (TEST_BROWSER_GROUP 5%, 2026-01-01\\u2013No expiry). Save as an inactive draft or change the scope/dates before activation.\"}"
+    },
+    {
+      "name": "dashboard counts one active group plus one legacy rule not linked children",
+      "passed": true,
+      "details": "Active SID schemes\n2; browser en-CA today=2027-01-01"
+    },
+    {
+      "name": "active scheme duplicate can be saved as inactive draft with overlap warning",
+      "passed": true,
+      "details": "{\"eligible\": [\"TEST_000\", \"TEST_002\"], \"ineligible\": [], \"conflicts\": [{\"code\": \"TEST_000\", \"name\": \"TEST_BROWSER_GROUP\", \"percent\": 5, \"start\": \"2026-01-01\", \"end\": \"No expiry\", \"ruleId\": \"bd26f5ef-4087-4688-b198-ed0eb2b381fa\"}, {\"code\": \"TEST_002\", \"name\": \"TEST_BROWSER_GROUP\", \"percent\": 5, \"start\": \"2026-01-01\", \"end\": \"No expiry\", \"ruleId\": \"0dfcf5ae-e70d-4c5f-bc71-4fbc15e1550b\"}], \"categoryKeys\": [], \"color\": \"\", \"selected\": 2, \"capacity\": {\"bytes\": 90106, \"limit\": 750000, \"ok\": true, \"reason\": \"\"}}"
+    },
+    {
+      "name": "colour first eligible-only excludes wrong colour",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "name search selected-only retains correct item",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "clear all selected",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "category select-all clear apply",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "group workbook native numeric export one row per parent",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "XLSX roundtrip real preview no writes",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "XLSX atomic update persists",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "invalid replacement workbook removes confirmation",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "blank workbook percentage rejected locally before confirmation",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "no browser runtime exceptions",
+      "passed": true,
+      "details": "[]"
+    }
+  ],
+  "runtime_errors": [],
+  "dialogs": [
+    "Activate TEST_BROWSER_GROUP for 2 selected SKUs?",
+    "Activate TEST_BROWSER_GROUP copy for 2 selected SKUs?",
+    "Deactivate TEST_BROWSER_GROUP for 2 selected SKUs?",
+    "Create 0 and update 2 grouped schemes together? No partial import will be saved."
+  ]
+}

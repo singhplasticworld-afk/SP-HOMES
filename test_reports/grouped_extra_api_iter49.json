@@ -1,0 +1,311 @@
+[
+  {
+    "name": "expanded primitive rejects leave exact state hash unchanged",
+    "passed": true,
+    "details": [
+      {
+        "patch": {
+          "percent": "5"
+        },
+        "status": 400,
+        "before": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2",
+        "after": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2"
+      },
+      {
+        "patch": {
+          "percent": null
+        },
+        "status": 400,
+        "before": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2",
+        "after": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2"
+      },
+      {
+        "patch": {
+          "percent": {}
+        },
+        "status": 400,
+        "before": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2",
+        "after": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2"
+      },
+      {
+        "patch": {
+          "status": true
+        },
+        "status": 400,
+        "before": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2",
+        "after": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2"
+      },
+      {
+        "patch": {
+          "name": [
+            "TEST"
+          ]
+        },
+        "status": 400,
+        "before": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2",
+        "after": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2"
+      },
+      {
+        "patch": {
+          "name": true
+        },
+        "status": 400,
+        "before": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2",
+        "after": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2"
+      },
+      {
+        "patch": {
+          "threshold": true,
+          "type": "QD"
+        },
+        "status": 400,
+        "before": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2",
+        "after": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2"
+      },
+      {
+        "patch": {
+          "threshold": [],
+          "type": "QD"
+        },
+        "status": 400,
+        "before": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2",
+        "after": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2"
+      },
+      {
+        "patch": {
+          "thresholdType": true,
+          "type": "QD",
+          "threshold": 2
+        },
+        "status": 400,
+        "before": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2",
+        "after": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2"
+      },
+      {
+        "patch": {
+          "noExpiry": "true"
+        },
+        "status": 400,
+        "before": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2",
+        "after": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2"
+      },
+      {
+        "patch": {
+          "start": [
+            "2026-01-01"
+          ]
+        },
+        "status": 400,
+        "before": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2",
+        "after": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2"
+      },
+      {
+        "patch": {
+          "end": []
+        },
+        "status": 400,
+        "before": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2",
+        "after": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2"
+      },
+      {
+        "patch": {
+          "remarks": {}
+        },
+        "status": 400,
+        "before": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2",
+        "after": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2"
+      },
+      {
+        "patch": {
+          "color": [
+            "Dark Blue"
+          ],
+          "type": "SKU"
+        },
+        "status": 400,
+        "before": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2",
+        "after": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2"
+      }
+    ]
+  },
+  {
+    "name": "group edits require a numeric primitive parent version",
+    "passed": true,
+    "details": [
+      {
+        "version": [
+          1
+        ],
+        "status": 400,
+        "before": "bc814b5a15c431e5a6a6e2d6ec07b8f8c258a6c07fd7a43d7f6fb0dcffc12b4b",
+        "after": "bc814b5a15c431e5a6a6e2d6ec07b8f8c258a6c07fd7a43d7f6fb0dcffc12b4b"
+      },
+      {
+        "version": true,
+        "status": 400,
+        "before": "d1641a7c6027fc9c1e5ba5a2c6f80ee20c82a421fb4af8439c7c7392e7f9934b",
+        "after": "d1641a7c6027fc9c1e5ba5a2c6f80ee20c82a421fb4af8439c7c7392e7f9934b"
+      },
+      {
+        "version": "1",
+        "status": 400,
+        "before": "caa10e740bc5163d86c33ca82a351ec0ddf7b04b26fa920c9d1c447b93a6a151",
+        "after": "caa10e740bc5163d86c33ca82a351ec0ddf7b04b26fa920c9d1c447b93a6a151"
+      }
+    ]
+  },
+  {
+    "name": "workbook parent updates require a numeric primitive version and stay atomic",
+    "passed": true,
+    "details": [
+      {
+        "version": [
+          1
+        ],
+        "rejected": 1,
+        "status": 400,
+        "hash": "856d1034136f3631433212333f359f38cb0bc37c6998252644047816d88c4704"
+      },
+      {
+        "version": true,
+        "rejected": 1,
+        "status": 400,
+        "hash": "856d1034136f3631433212333f359f38cb0bc37c6998252644047816d88c4704"
+      },
+      {
+        "version": "1",
+        "rejected": 1,
+        "status": 400,
+        "hash": "856d1034136f3631433212333f359f38cb0bc37c6998252644047816d88c4704"
+      }
+    ]
+  },
+  {
+    "name": "missing and malformed status versions reject without writes",
+    "passed": true,
+    "details": [
+      {
+        "status": 400,
+        "hash": "2640c0f26b296ddfe0abc819147703e1cc55aebd6cdad7e924127caf7986362e"
+      },
+      {
+        "version": [
+          1
+        ],
+        "status": 400,
+        "hash": "2640c0f26b296ddfe0abc819147703e1cc55aebd6cdad7e924127caf7986362e"
+      },
+      {
+        "version": true,
+        "status": 400,
+        "hash": "2640c0f26b296ddfe0abc819147703e1cc55aebd6cdad7e924127caf7986362e"
+      },
+      {
+        "version": "1",
+        "status": 400,
+        "hash": "2640c0f26b296ddfe0abc819147703e1cc55aebd6cdad7e924127caf7986362e"
+      },
+      {
+        "version": null,
+        "status": 400,
+        "hash": "2640c0f26b296ddfe0abc819147703e1cc55aebd6cdad7e924127caf7986362e"
+      }
+    ]
+  },
+  {
+    "name": "duplicate import IDs and invalid final batch row preserve hashes",
+    "passed": true,
+    "details": [
+      {
+        "status": 400,
+        "error": "Nothing imported. Row 3: This scheme request identifier was already saved. Review the existing scheme before retrying.",
+        "before": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2",
+        "after": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2"
+      },
+      {
+        "status": 400,
+        "error": "Nothing imported. Row 3: An Item Master SKU is unavailable. Review selected items.",
+        "before": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2",
+        "after": "b87fe9b32513964b6deb142531b6afd48901a81cdb07c158a47d538e930659c2"
+      }
+    ]
+  },
+  {
+    "name": "inactive overlapping draft warns and active rejection preserves exact hash",
+    "passed": true,
+    "details": {
+      "conflicts": [
+        {
+          "code": "TEST_000",
+          "name": "TEST grouped",
+          "percent": 5,
+          "start": "2026-01-01",
+          "end": "2026-12-31",
+          "ruleId": "555d78a0-be9d-4f94-8f07-18087c8aa7b0"
+        },
+        {
+          "code": "TEST_023",
+          "name": "TEST grouped",
+          "percent": 5,
+          "start": "2026-01-01",
+          "end": "2026-12-31",
+          "ruleId": "5d66570f-5ce3-405e-b320-15f86168e74a"
+        }
+      ],
+      "status": 400,
+      "before": "36ecea2495f9221f6efec8b16c75adb8774210c2793a86332f13fc8cb8018d46",
+      "after": "36ecea2495f9221f6efec8b16c75adb8774210c2793a86332f13fc8cb8018d46"
+    }
+  },
+  {
+    "name": "archive parent and linked children preserves historical snapshots",
+    "passed": true,
+    "details": {
+      "status": 200,
+      "children": 2,
+      "readOnly": true
+    }
+  },
+  {
+    "name": "future Item Master addition never inherits old category selection",
+    "passed": true,
+    "details": {
+      "existingSid": 5,
+      "futureSid": 0,
+      "recordedSkuCount": 1
+    }
+  },
+  {
+    "name": "India midnight leap holiday year-end status boundaries",
+    "passed": true,
+    "details": {
+      "fixtures": [
+        [
+          "2026-12-31T18:29:59.999Z",
+          "2026-12-31"
+        ],
+        [
+          "2026-12-31T18:30:00Z",
+          "2027-01-01"
+        ],
+        [
+          "2028-02-28T18:30:00Z",
+          "2028-02-29"
+        ],
+        [
+          "2028-02-29T18:30:00Z",
+          "2028-03-01"
+        ],
+        [
+          "2026-01-25T18:30:00Z",
+          "2026-01-26"
+        ],
+        [
+          "2026-08-14T18:30:00Z",
+          "2026-08-15"
+        ]
+      ],
+      "current": "2027-01-01"
+    }
+  }
+]

@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="3.082" timestamp="2027-01-01T05:29:10.618081+00:00" hostname="agent-env-bbbbdc33-606f-4c7b-b55b-5feb6ee35eea"><testcase classname="backend.tests.test_grouped_schemes_review" name="test_grouped_schemes_api_and_browser" time="3.045"><failure message="AssertionError: Approved master imports completed {&quot;rack&quot;:{&quot;id&quot;:&quot;2026-12-24-3f6d05a5101cefc2&quot;,&quot;assignments&quot;:251,&quot;items&quot;:48,&quot;rackCodes&quot;:130,&quot;addedRacks&quot;:130,&quot;addedColours&quot;:2,&quot;addedProductColours&quot;:120,&quot;changedMappings&quot;:251,&quot;unchangedMappings&quot;:0},&quot;weight&quot;:{&quot;id&quot;:&quot;2026-12-24-55b5973ab1cde8b6&quot;,&quot;items&quot;:107,&quot;changedWeights&quot;:107,&quot;unchangedWeights&quot;:0,&quot;unit&quot;:&quot;g/PCS&quot;},&quot;colour&quot;:{&quot;id&quot;:&quot;2026-12-24-f4888a27643d0af1&quot;,&quot;items&quot;:107,&quot;options&quot;:597,&quot;mixedAllowed&quot;:89,&quot;mixedDisabled&quot;:18,&quot;newGlobalColours&quot;:4,&quot;changedItem...&#10;[+311 more lines; full report in element text]">def test_grouped_schemes_api_and_browser():
+        bundle=ROOT/'tests/.grouped-review48.mjs'
+        try:
+            subprocess.run([str(ROOT/'node_modules/.bin/esbuild'),'tests/grouped-schemes-review-iter48.mts','--bundle','--platform=node','--format=esm','--packages=external',f'--outfile={bundle}'],cwd=ROOT,capture_output=True,text=True,check=True)
+            result=subprocess.run(['node',str(bundle)],cwd=ROOT,capture_output=True,text=True,timeout=260,env=os.environ.copy())
+            (ROOT/'test_reports/grouped_review_iter48.log').write_text(result.stdout+result.stderr)
+            print(result.stdout)
+&gt;           assert result.returncode==0,result.stdout+result.stderr
+E           AssertionError: Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}
+E             PASS 01 owner-only and foreign origin cannot write
+E             PASS 02 preview does not persist valid or conflicting scheme
+E             PASS 03 one parent two linked unique children and actor audit GET persistence
+E             PASS 04 exact single canonical colour arrays aliases and mismatched combinations rejected atomically
+E             PASS 05 active conflicts block inactive save and activation without overwrite
+E             PASS 06 edit add remove archives children and keeps original historical values
+E             PASS 07 stale revision and parent version rejected
+E             PASS 08 create lost-response replay same requestId no second audit; changed retry409
+E             FAIL 09 child direct edit status duplicate and legacy import blocked: AssertionError [ERR_ASSERTION]: The input did not match the regular expression /group/i. Input:
+E             
+E             'Import contains invalid or conflicting rules. Correct the preview before saving.'
+E             
+E             PASS 10 status atomic children and inactive duplicate original preserved
+E             FAIL 11 duplicate of ACTIVE parent can save as INACTIVE without changing original: AssertionError [ERR_ASSERTION]: {"error":"2 selected items overlap existing active rules: TEST_000 (TEST grouped 5%, 2026-01-01–2026-12-31), TEST_023 (TEST grouped 5%, 2026-01-01–2026-12-31)"}
+E             
+E             400 !== 200
+E             
+E             PASS 12 batch preview row errors and import all-or-nothing
+E             PASS 13 workbook import create update explicit revision persists no masters
+E             FAIL 14 repeated requestId within import cannot create duplicate parents: AssertionError [ERR_ASSERTION]: {"status":200,"groups":2}
+E             
+E             200 !== 400
+E             
+E             FAIL 15 malformed scalar field types rejected not coerced into financial settings: AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+E             + actual - expected
+E             
+E             + [
+E             +   {
+E             +     patch: {
+E             +       type: [
+E             +         'SID'
+E             +       ]
+E             +     },
+E             +     scheme: {
+E             +       categoryKeys: [
+E             +         'TEST_ALPHA',
+E             +         'TEST_BETA'
+E             +       ],
+E             +       color: '',
+E             +       createdAt: '2027-01-01T05:29:13.092Z',
+E             +       createdBy: 'sphomes_admin',
+E             +       end: '2026-12-31',
+E             +       id: '87bfd2d5-d08c-4a03-abb1-a886d7dcd19f',
+E             +       modifiedAt: '2027-01-01T05:29:13.092Z',
+E             +       modifiedBy: 'sphomes_admin',
+E             +       name: 'TEST grouped',
+E             +       noExpiry: false,
+E             +       percent: 5,
+E             +       productCodes: [
+E             +         'TEST_000',
+E             +         'TEST_023'
+E             +       ],
+E             +       remarks: 'TEST review',
+E             +       requestFingerprint: '{"type":["SID"],"name":"TEST grouped","percent":5,"categoryKeys":["TEST_ALPHA","TEST_BETA"],"productCodes":["TEST_000","TEST_023"],"color":"","threshold":0,"thresholdType":"&gt;","start":"2026-01-01","end":"2026-12-31","noExpiry":false,"status":"inactive","remarks":"TEST review"}',
+E             +       requestId: 'a12f709d-78dc-47c1-83d4-c576c510b00d',
+E             +       ruleIds: [
+E             +         '37182373-9771-4bb3-9913-b17880c49771',
+E             +         'c891f16c-872c-4b55-9275-e72716e73211'
+E             +       ],
+E             +       start: '2026-01-01',
+E             +       status: 'inactive',
+E             +       threshold: 0,
+E             +       thresholdType: '&gt;',
+E             +       type: [
+E             +         'SID'
+E             +       ],
+E             +       version: 1
+E             +     },
+E             +     status: 200
+E             +   },
+E             +   {
+E             +     patch: {
+E             +       status: [
+E             +         'active'
+E             +       ]
+E             +     },
+E             +     scheme: {
+E             +       categoryKeys: [
+E             +         'TEST_ALPHA',
+E             +         'TEST_BETA'
+E             +       ],
+E             +       color: '',
+E             +       createdAt: '2027-01-01T05:29:13.133Z',
+E             +       createdBy: 'sphomes_admin',
+E             +       end: '2026-12-31',
+E             +       id: '6dbef452-6d8b-40b9-9773-5eaab6e66182',
+E             +       modifiedAt: '2027-01-01T05:29:13.133Z',
+E             +       modifiedBy: 'sphomes_admin',
+E             +       name: 'TEST grouped',
+E             +       noExpiry: false,
+E             +       percent: 5,
+E             +       productCodes: [
+E             +         'TEST_000',
+E             +         'TEST_023'
+E             +       ],
+E             +       remarks: 'TEST review',
+E             +       requestFingerprint: '{"type":"SID","name":"TEST grouped","percent":5,"categoryKeys":["TEST_ALPHA","TEST_BETA"],"productCodes":["TEST_000","TEST_023"],"color":"","threshold":0,"thresholdType":"&gt;","start":"2026-01-01","end":"2026-12-31","noExpiry":false,"status":["active"],"remarks":"TEST review"}',
+E             +       requestId: '743b258f-6d94-4fac-94ec-2b792f6384c1',
+E             +       ruleIds: [
+E             +         '4625c05f-e92e-46b8-9d02-359c8f482566',
+E             +         '14cffa3d-6a58-4ae3-a443-ccd1b7088c66'
+E             +       ],
+E             +       start: '2026-01-01',
+E             +       status: [
+E             +         'active'
+E             +       ],
+E             +       threshold: 0,
+E             +       thresholdType: '&gt;',
+E             +       type: 'SID',
+E             +       version: 1
+E             +     },
+E             +     status: 200
+E             +   },
+E             +   {
+E             +     patch: {
+E             +       percent: true
+E             +     },
+E             +     scheme: {
+E             +       categoryKeys: [
+E             +         'TEST_ALPHA',
+E             +         'TEST_BETA'
+E             +       ],
+E             +       color: '',
+E             +       createdAt: '2027-01-01T05:29:13.169Z',
+E             +       createdBy: 'sphomes_admin',
+E             +       end: '2026-12-31',
+E             +       id: '5031398d-f711-4aa8-a276-1306ec07d202',
+E             +       modifiedAt: '2027-01-01T05:29:13.169Z',
+E             +       modifiedBy: 'sphomes_admin',
+E             +       name: 'TEST grouped',
+E             +       noExpiry: false,
+E             +       percent: 1,
+E             +       productCodes: [
+E             +         'TEST_000',
+E             +         'TEST_023'
+E             +       ],
+E             +       remarks: 'TEST review',
+E             +       requestFingerprint: '{"type":"SID","name":"TEST grouped","percent":true,"categoryKeys":["TEST_ALPHA","TEST_BETA"],"productCodes":["TEST_000","TEST_023"],"color":"","threshold":0,"thresholdType":"&gt;","start":"2026-01-01","end":"2026-12-31","noExpiry":false,"status":"inactive","remarks":"TEST review"}',
+E             +       requestId: 'dfd1cc5b-07e5-461f-a946-da220de2b404',
+E             +       ruleIds: [
+E             +         '374c2c52-449b-4807-806c-456696cb3389',
+E             +         '704785d0-040b-4b55-a62c-d1e32a460b96'
+E             +       ],
+E             +       start: '2026-01-01',
+E             +       status: 'inactive',
+E             +       threshold: 0,
+E             +       thresholdType: '&gt;',
+E             +       type: 'SID',
+E             +       version: 1
+E             +     },
+E             +     status: 200
+E             +   },
+E             +   {
+E             +     patch: {
+E             +       percent: []
+E             +     },
+E             +     scheme: {
+E             +       categoryKeys: [
+E             +         'TEST_ALPHA',
+E             +         'TEST_BETA'
+E             +       ],
+E             +       color: '',
+E             +       createdAt: '2027-01-01T05:29:13.206Z',
+E             +       createdBy: 'sphomes_admin',
+E             +       end: '2026-12-31',
+E             +       id: 'fe5cf7ef-aa84-4cbd-955b-2db8165a7bcc',
+E             +       modifiedAt: '2027-01-01T05:29:13.206Z',
+E             +       modifiedBy: 'sphomes_admin',
+E             +       name: 'TEST grouped',
+E             +       noExpiry: false,
+E             +       percent: 0,
+E             +       productCodes: [
+E             +         'TEST_000',
+E             +         'TEST_023'
+E             +       ],
+E             +       remarks: 'TEST review',
+E             +       requestFingerprint: '{"type":"SID","name":"TEST grouped","percent":[],"categoryKeys":["TEST_ALPHA","TEST_BETA"],"productCodes":["TEST_000","TEST_023"],"color":"","threshold":0,"thresholdType":"&gt;","start":"2026-01-01","end":"2026-12-31","noExpiry":false,"status":"inactive","remarks":"TEST review"}',
+E             +       requestId: '98adf54c-552d-4c0d-bd2d-f559aeb2f393',
+E             +       ruleIds: [
+E             +         '58c822cf-c51e-4270-8a42-226d8e8cdfc5',
+E             +         'e366a4ca-3b92-406c-b63c-9809d54a526b'
+E             +       ],
+E             +       start: '2026-01-01',
+E             +       status: 'inactive',
+E             +       threshold: 0,
+E             +       thresholdType: '&gt;',
+E             +       type: 'SID',
+E             +       version: 1
+E             +     },
+E             +     status: 200
+E             +   },
+E             +   {
+E             +     patch: {
+E             +       name: {
+E             +         text: 'TEST object'
+E             +       }
+E             +     },
+E             +     scheme: {
+E             +       categoryKeys: [
+E             +         'TEST_ALPHA',
+E             +         'TEST_BETA'
+E             +       ],
+E             +       color: '',
+E             +       createdAt: '2027-01-01T05:29:13.262Z',
+E             +       createdBy: 'sphomes_admin',
+E             +       end: '2026-12-31',
+E             +       id: '993a2484-5bf6-43e7-b8aa-4096da86ccf4',
+E             +       modifiedAt: '2027-01-01T05:29:13.262Z',
+E             +       modifiedBy: 'sphomes_admin',
+E             +       name: '[object Object]',
+E             +       noExpiry: false,
+E             +       percent: 5,
+E             +       productCodes: [
+E             +         'TEST_000',
+E             +         'TEST_023'
+E             +       ],
+E             +       remarks: 'TEST review',
+E             +       requestFingerprint: '{"type":"SID","name":{"text":"TEST object"},"percent":5,"categoryKeys":["TEST_ALPHA","TEST_BETA"],"productCodes":["TEST_000","TEST_023"],"color":"","threshold":0,"thresholdType":"&gt;","start":"2026-01-01","end":"2026-12-31","noExpiry":false,"status":"inactive","remarks":"TEST review"}',
+E             +       requestId: '49b277f8-7c87-4668-a833-d83f05f8fa8e',
+E             +       ruleIds: [
+E             +         '61eec3a6-3c59-4126-9c40-7b05112d4bf7',
+E             +         '11ac8c32-76e3-4e1d-bebe-eedde3c3ec06'
+E             +       ],
+E             +       start: '2026-01-01',
+E             +       status: 'inactive',
+E             +       threshold: 0,
+E             +       thresholdType: '&gt;',
+E             +       type: 'SID',
+E             +       version: 1
+E             +     },
+E             +     status: 200
+E             +   },
+E             +   {
+E             +     patch: {
+E             +       threshold: 2,
+E             +       thresholdType: [
+E             +         '&gt;='
+E             +       ],
+E             +       type: 'QD'
+E             +     },
+E             +     scheme: {
+E             +       categoryKeys: [
+E             +         'TEST_ALPHA',
+E             +         'TEST_BETA'
+E             +       ],
+E             +       color: '',
+E             +       createdAt: '2027-01-01T05:29:13.293Z',
+E             +       createdBy: 'sphomes_admin',
+E             +       end: '2026-12-31',
+E             +       id: '7ee99b38-360c-4627-991f-ac390a8b6494',
+E             +       modifiedAt: '2027-01-01T05:29:13.293Z',
+E             +       modifiedBy: 'sphomes_admin',
+E             +       name: 'TEST grouped',
+E             +       noExpiry: false,
+E             +       percent: 5,
+E             +       productCodes: [
+E             +         'TEST_000',
+E             +         'TEST_023'
+E             +       ],
+E             +       remarks: 'TEST review',
+E             +       requestFingerprint: '{"type":"QD","name":"TEST grouped","percent":5,"categoryKeys":["TEST_ALPHA","TEST_BETA"],"productCodes":["TEST_000","TEST_023"],"color":"","threshold":2,"thresholdType":["&gt;="],"start":"2026-01-01","end":"2026-12-31","noExpiry":false,"status":"inactive","remarks":"TEST review"}',
+E             +       requestId: 'eb10e102-9d10-485d-8ff1-b2a31e54a335',
+E             +       ruleIds: [
+E             +         '7bcbf75e-a820-4093-a6bd-ea40310019f2',
+E             +         'dc1c51e0-ad13-4255-8edd-54a214ad1553'
+E             +       ],
+E             +       start: '2026-01-01',
+E             +       status: 'inactive',
+E             +       threshold: 2,
+E             +       thresholdType: '&gt;',
+E             +       type: 'QD',
+E             +       version: 1
+E             +     },
+E             +     status: 200
+E             +   }
+E             + ]
+E             - []
+E             
+E             PASS 16 SKU duplicates trim max2000 and invalid final product atomic
+E             FAIL 17 grouped vs equivalent standalone DD SID SKU QD GST paise rounding and matching colours: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+E             
+E             204806 !== 192758
+E             
+E             PASS 18 legacy absent groups and activation gate remain disabled
+E             FAIL 19 status requires supplied stale parent version even with current global revision: AssertionError [ERR_ASSERTION]: {"status":200,"version":2}
+E             
+E             200 !== 400
+E             
+E             FAIL 20 batch create retry current revision cannot duplicate committed requestId: AssertionError [ERR_ASSERTION]: {"status":200,"groups":2}
+E             node:internal/modules/run_main:107
+E                 triggerUncaughtException(
+E                 ^
+E             
+E             AssertionError [ERR_ASSERTION]: API findings retained
+E             
+E             7 !== 0
+E             
+E                 at file:///app/tests/.grouped-review48.mjs:839:10
+E                 at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+E               generatedMessage: false,
+E               code: 'ERR_ASSERTION',
+E               actual: 7,
+E               expected: 0,
+E               operator: 'strictEqual',
+E               diff: 'simple'
+E             }
+E             
+E             Node.js v24.19.0
+E             
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['node', '/app/tests/.grouped-review48.mjs'], returncode=1, stdout='Approved master imports completed {"rack":{"id":"2026-12-24-3f6d05a5101cefc2","assignments":251,"items":48,"rackCodes":130,"addedRacks":130,"addedColours":2,"addedProductColours":120,"changedMappings":251,"unchangedMappings":0},"weight":{"id":"2026-12-24-55b5973ab1cde8b6","items":107,"changedWeights":107,"unchangedWeights":0,"unit":"g/PCS"},"colour":{"id":"2026-12-24-f4888a27643d0af1","items":107,"options":597,"mixedAllowed":89,"mixedDisabled":18,"newGlobalColours":4,"changedItems":102,"legacyRackMappings":24,"copiedFirozaRacks":24,"legacyStockLines":0,"legacyLooseLines":0,"legacyPendingOrders":0,"activePlanConflicts":0,"innerStandardConflicts":0,"bomConflicts":0,"reviewDetails":{"innerStandards":[],"assemblyBoms":[],"pendingOrders":[]}}}\nPASS 01 owner-only and foreign origin cannot write\nPASS 02 preview does not persist valid or conflicting scheme\nPASS 03 one parent two linked unique children and actor audit GET persistence\nPASS 04 exact single canonical colour arrays aliases and mismatched combinations rejected atomically\nPASS 05 active conflicts block inactive save and activation wit...thresholdType: \'&gt;\',\n+       type: \'QD\',\n+       version: 1\n+     },\n+     status: 200\n+   }\n+ ]\n- []\n\nPASS 16 SKU duplicates trim max2000 and invalid final product atomic\nFAIL 17 grouped vs equivalent standalone DD SID SKU QD GST paise rounding and matching colours: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n204806 !== 192758\n\nPASS 18 legacy absent groups and activation gate remain disabled\nFAIL 19 status requires supplied stale parent version even with current global revision: AssertionError [ERR_ASSERTION]: {"status":200,"version":2}\n\n200 !== 400\n\nFAIL 20 batch create retry current revision cannot duplicate committed requestId: AssertionError [ERR_ASSERTION]: {"status":200,"groups":2}\n', stderr="node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: API findings retained\n\n7 !== 0\n\n    at file:///app/tests/.grouped-review48.mjs:839:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: 7,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.19.0\n").returncode
+
+backend/tests/test_grouped_schemes_review.py:13: AssertionError</failure></testcase></testsuite></testsuites>
